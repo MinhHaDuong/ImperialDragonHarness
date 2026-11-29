@@ -1,0 +1,91 @@
+%erg 0.1
+Title: replicate: source exposure and immutable plan records (1606 A)
+Created: 2026-11-29
+Author: raid1606
+Closed: autoclosed — PR #2601
+
+--- log ---
+2026-11-29T23:29Z raid1606 created
+2026-11-29T23:33Z reviewer Plan/Execute: prose-only source and plan-identity contract. Metadata stays selection-only; claim/output precedes sourced numeric targets; non-estimating environment preparation is disclosed. New authority/disposition records are separate; historical source-bound shared-container approvals retained. Advisor two-pass optional and actual input/effort evidence explicit; pending question/cost/time and skill drift preserved. No scientific execution or scope/schema changes; no overlap in open merge requests at start.
+2026-11-29T23:40Z reviewer closed — autoclosed — PR #2601
+
+--- body ---
+## Context
+
+Parent tracker:1606.
+
+Child of1606, explicit author /raid1606 implementation mandate. Notes: 5,7,8,10,11,12,13,14,18,20,21,23.
+Generic harness contracts only; no scientific campaign, foreign artifact edit,
+empirical run, schema/score change, or trial closure. Parent retains original
+acceptance and integration review;1598/1589/1602/1605 remain separately owned.
+
+## Relevant files
+
+skills/replicate/SKILL.md; references/main-result.md, validation.md, probe-approval.md, decision-delegation.md
+
+## Exit criteria
+
+- [x] Distinguish permitted paper-selection metadata from answer-bearing package inspection, claim/output choice from later sourced comparison targets, and environment restore/smoke from estimate-producing execution; preserve prospective freezes and disclose exposure/actions.
+- [x] Document a proportionate two-pass advisor workflow (source-only proposal frozen before draft critique where useful), actual input/exposure provenance, requested versus observed model/effort, disagreements, and limits; no fixed routing tier or universal independence claim.
+- [x] Keep empirical plan bytes/version immutable; approval, delegation, amendments, question provenance/time, and append-only dispositions bind that version in separate records. Preserve existing valid modes, including source-bearing transcriptions and prior bounded delegation; no new signature or approval authority.
+- [x] When stopping early, retain a pending scope question/cost estimate and source-bearing question time without inventing elapsed time. Record skill revision/relevant drift, without automatic adoption or rerun.
+- [x] Checks appropriate to prose and scoped changed references pass; no scientific execution.
+
+## Plan and verification
+
+Deliverable: prose/reference assets. Follow live hunt inline contract in own
+worktree. Choose minimal changes against current main. Use evidence review,
+render where applicable, lint/fast checks and actual gaze then gate; no tests
+that pin prose wording. Requested route gpt-6.1-sol/OpenAI/medium for bounded
+implementation; actual runtime identity kept distinct. Sequential waves avoid
+shared-file conflicts; later units start on landed prior main.
+
+## Implementation and verification
+
+The source/exposure contract lives in main-result.md and validation.md: supplied
+selection-only metadata precedes a recorded claim/output choice; sourced numeric
+comparison targets follow that choice and precede the estimates they govern.
+Primary fact checks keep the run's source boundary. Preparation is classified
+by actual actions: restore/smoke may not produce empirical estimates.
+
+The optional advisor sequence freezes a permitted-source proposal before draft
+critique where proportionate. Actual prompts/inputs, prior exposure, requested
+versus observed identity/effort, disagreements, and limits remain explicit;
+route owns selection. Matching advice supplies no independence or authority.
+
+SKILL.md startup/challenge and probe-approval.md/decision-delegation.md direct
+all new startup, question, delegation, approval, and execution dispositions to
+separate host records. Dispositions bind exact plan/version and check ID.
+Empirical amendments preserve the old bytes and receive new-version approval.
+Historical shared-container source-bound approvals remain valid without forced
+migration or a second signature; whole-file helper limits retain the manual
+source comparison. No approval mode or mandate perimeter is expanded.
+
+A stop before rerun retains its scope question and sourced cost/effort estimate
+or unknown; relays retain original message/source, precision, and relay time.
+Unknown/date-only question times cannot prove elapsed minutes. Resume records
+the used skill revision and relevant drift without automatic adoption or rerun.
+
+Verification: diff/evidence review, not prose wording-pin tests. `make lint`:
+191 passed. `make check-fast`:1992 passed,7 existing deprecation warnings.
+Fresh memory-only main advance6030dcb was rebased cleanly; implementation diff
+unchanged. Post-rebase lint191 PASS, agnostic guard PASS, pipefail guard PASS,
+skills-catalog drift PASS, ERG validate/check PASS, and diff whitespace PASS.
+Adherence: PASS; required semantic review completed via native distinct worker,
+no semantic findings; observed identity/effort unavailable, same-family route,
+no lineage-independence claim. No manuscript reference-resolution check applies
+to this Markdown/ticket-only diff. New code/tests/schema were not introduced.
+
+Declared pre-merge selection: selected: validate-tickets, agnostic-guard,
+pipefail-guard, skills-drift, lint. skipped: pytest-guard (declared after-merge
+only). Fast-tier result is additional evidence, not a full-suite claim. Caller
+retains actual gaze, candidate gate, merge, and full after-merge verification.
+This child neither closes parent1606 nor certifies any scientific trial.
+
+## Runtime identity evidence
+
+The1607 native executor returned generic GPT-6/OpenAI from its system wording;
+the exact served model ID/effort were not exposed. Requested routing was
+gpt-6.1-sol/OpenAI/medium, not proof of service. The lead plan runtime likewise
+does not expose a precise served model ID in its system prompt. Attribution
+uses runtime-masked rather than inferring a full ID from the launch request.

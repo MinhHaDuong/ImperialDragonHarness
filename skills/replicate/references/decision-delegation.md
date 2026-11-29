@@ -2,9 +2,10 @@
 
 This sequence applies only to rerun scope and challenge-plan decisions. Perform
 it sequentially; consultation depends on verified authority, and computation
-depends on the recorded decision. The existing `robustness/plan.md` approval
-record is the source of truth. Plain prose remains sufficient; no new authority
-store or machine-readable mandate is required. Model choices belong in that
+depends on the recorded decision. The source-bearing approval/delegation
+record under `probe-approval.md` is the source of truth; keep new records
+separate from immutable empirical-plan bytes. Plain prose remains sufficient;
+no new authority store or machine-readable mandate is required. Model choices belong in that
 local mandate and are resolved through route, not fixed by this generic skill.
 
 1. **At START**, establish ON/OFF/UNSPECIFIED before dependent work. For ON,
@@ -19,8 +20,11 @@ local mandate and are resolved through route, not fixed by this generic skill.
    grant for future unanswered questions.
 2. Disclose wake/resumption capability at START. Ask the actual bounded question
    with exact plan path/version or hash, inputs, alternatives, and the author
-   decision needed; retain its source and UTC time. Before 300 elapsed seconds,
-   wait. If the runtime cannot resume automatically, wait for explicit resume
+   decision needed; retain its asking session/message source and UTC time.
+   For a relay retain the original source, recorded precision, and relay time
+   separately. Unknown or date-only question times cannot establish elapsed
+   seconds; recover source timing or keep the question pending. Before 300
+   elapsed seconds, wait. If the runtime cannot resume automatically, wait for explicit resume
    and measure elapsed time then. A queued message is not evidence of a wake.
 3. When at least five minutes have elapsed unanswered, reread the source record
    and current conversation for revocation, changed plan, and author response.
@@ -30,8 +34,8 @@ local mandate and are resolved through route, not fixed by this generic skill.
    rationale under the delegated rule. Resolve any plan-review requirement in
    the mandate before this decision. If the route is unavailable, retain a
    human stop; do not silently substitute another role or infer an answer.
-4. Retain the decision in `robustness/plan.md` as “Decision under author
-   delegation of <date>”, with grant/source reference, exact plan/hash, question,
+4. Retain the decision in the separate approval/delegation record as
+   “Decision under author delegation of <date>”, with grant/source reference, exact plan/hash, question,
    input references, requested role/alias, actual served identity and effort
    evidence, question/consultation/decision times, rationale, disagreements,
    decision rule, and conditions. A refusal, request for clarification, or
@@ -67,10 +71,11 @@ hash; no challenge plan needs to exist yet. The helper's `plan_path` and
 `plan_sha256` names mean that decision input for scope, and the exact real
 challenge plan for challenge approval. Do not create a challenge plan to pass
 the helper. `record_path` identifies the existing approval/delegation record;
-a snapshot copies evidence from it and creates no authority. If the empirical
-plan and append-only approval record share `plan.md`, appending a decision does
-not amend the empirical plan. Keep its identified version/content binding and
-compare that content separately on the manual route; refresh the record hash.
+a snapshot copies evidence from it and creates no authority. For historical
+shared containers where the empirical plan and append-only approval record share `plan.md`, a record-only append does
+not amend the identified empirical content. Preserve that valid binding without
+retroactive migration or a second signature; place new records separately.
+Keep its identified version/content binding and compare that content separately on the manual route; refresh the record hash.
 The helper compares whole-file bytes only and cannot distinguish these sections.
 A helper hash refusal calls for source reconciliation, not automatic withdrawal
 of an unchanged plan's approval.

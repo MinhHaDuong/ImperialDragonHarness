@@ -45,8 +45,10 @@ For helper commands, set `IDH_ROOT="${IDH_ROOT:-$(p="<loaded-SKILL.md>"; [ -d "$
 Before dependent work, establish **ON**, **OFF**, or **UNSPECIFIED** for
 unanswered rerun-scope and challenge-plan decisions. Follow
 `references/decision-delegation.md` sequentially: later steps depend on the
-source check. Record this startup state in the existing `robustness/plan.md`
-approval/delegation record, including when starting at an earlier stage.
+source check. Record this startup state in a separate approval/delegation
+record as specified in `references/probe-approval.md`, including at an earlier
+stage;
+keep frozen empirical-plan bytes unchanged.
 ON requires the actual source-bearing bounded author grant, decision maker or
 selection rule, perimeter, limits, duration/end, revocation check, and current
 route availability. Implementation of this skill grants no campaign authority.
@@ -147,7 +149,10 @@ rechecking affected evidence before reusing categories or comparisons.
 
 1. **Resume from evidence.** Read the existing folder, input hashes, source
    versions, target/scope declarations, approval/disposition records, and all
-   written cumulative sections before acting. Perform stages 1..k in order;
+   written cumulative sections before acting. Record the skill revision used
+   and relevant drift on resume; assess its effect without silently adopting
+   new rules, rerunning estimates, or rewriting earlier freezes. Perform stages
+   1..k in order;
    reuse valid computations rather than executing them again. Revisit missing,
    stale, blocked, or contradicted evidence when inputs, access, criteria, or
    declared targets change. Preserve earlier observations and freezes.
@@ -265,7 +270,9 @@ no answer exclusions or exposure requirements.
 1. **Identify the paper.** Get the full text and the Zotero item by the
    `reading-note` skill's § 1, subject to the blind assessment boundary. Choose the
    **main result** by the original abstract/introduction central claim, then
-   its supporting table or figure, before package inspection or execution.
+   its supporting table or figure, before answer-bearing package inspection
+   or execution. Selection-only metadata and later sourced numeric targets
+   follow the sequence in `references/main-result.md`.
    Follow `references/main-result.md` for the source record, prospective
    motivated ties, proportionate advisor support, and optional official
    Highlights/Key findings under the blind source boundary. If full text and Zotero are unavailable,
@@ -339,6 +346,7 @@ scientific reasoning advisor through the route skill, with the existing
 causal review's distinct-perspective requirement where applicable; record actual
 advice, disagreements, provenance, and unavailable perspectives. Apply blind
 source exclusions to the advisor's brief and all retrieval before any lookup.
+Use the proportionate advisor-input protocol in `references/validation.md`.
 
 For causal claims, follow `references/identification-review.md`: source the
 DAG and estimand, distinguish estimation fidelity to that graph from the
@@ -376,7 +384,12 @@ If the caller supplied scope, record it and proceed without asking again.
 Otherwise ask in plain words: **main result** (inventory's chosen table/figure),
 **I4R scope** (the assignment's authoritative requested outputs), or **whole
 paper** (all applicable tables/figures, appendices, SI, and empirical footnotes).
-Record the exact question, README/scope-proposal version binding, and question time. Wait for
+Retain the pending question and a sourced estimate of effort/cost for the
+alternatives in README even if the caller stops before rerun; unknown cost
+remains unknown. Record the exact question, README/scope-proposal version
+binding, asking session/message source, and source-bearing UTC question time.
+A relay records the original source and time precision; a date alone or an
+unknown time cannot establish elapsed minutes. Wait for
 the answer. After five unanswered minutes, only a valid prior ON mandate
 allows consultation of the actual routed decision role under
 `references/decision-delegation.md`. Obtain and record its deliberated scope
@@ -412,7 +425,10 @@ native execution status separately. This eligibility changes neither the
 required scope and comparisons nor CRR eligibility.
 
 1. Run `fetch.sh`. Rebuild the authors' environment and lock it: interpreter,
-   packages and versions go into `manifest.json` `environment`.
+   packages and versions go into `manifest.json` `environment`. Environment
+   restore and non-estimating smoke checks may precede a numeric-target freeze
+   under `references/validation.md`; estimate-producing commands wait for
+   every applicable prospective freeze and approval.
 2. Map each applicable published result, including tables, figures, appendices,
    and empirical footnotes supporting the target, to its source passage,
    producers, and required comparison statistics or assertion evidence under
@@ -480,8 +496,8 @@ Whole-paper assessment remains the default; the execution-scope choice above
 does not replace this selected-target contract or the canonical ACRe criteria. Follow these steps sequentially: each
 freeze precedes the execution or diagnosis it governs.
 
-1. Before executing code, commit a dated, hashed freeze of the authoritative
-   paper targets, every required statistic and analysis/raw route, tolerance
+1. Before estimate-producing execution, commit a dated, hashed freeze of the
+   authoritative paper targets, every required statistic and analysis/raw route, tolerance
    under the existing printed-digit rule, and comparison rules (including
    rounding and exact counts where applicable). Freeze any sourced assertion,
    target/quantifier, and boundary semantics separately from exact numeric
@@ -562,7 +578,9 @@ approved plan precedes execution.
    Keep case variables, thresholds, and unit choices in the paper folder.
 3. **Fix reporting before execution.** Give each planned check an identifier
    and require a reported disposition: completed, failed, blocked, or withdrawn,
-   with a reason and evidence. Report completed results beside the original
+   with a reason and evidence in a separate append-only disposition record
+   bound to the plan version/hash. Keep frozen plan bytes unchanged.
+   Report completed results beside the original
    estimate, including adverse or inconclusive results. A count of passes
    cannot decide an overall robustness verdict. Preserve the amendment history
    and reasons for changes, including withdrawals; amendments need renewed
@@ -585,7 +603,8 @@ approved plan precedes execution.
    `spec` naming the alteration. A resumed challenge runs only checks with no valid results yet; inspect
    the disposition ledger first so a failure, block, or withdrawal is not
    mistaken for an unattempted check. Record every planned check's disposition
-   in `robustness/plan.md`, including those that produce no CSV rows.
+   in the separate append-only disposition record, bound to the exact
+   plan/version and check ID, including checks that produce no CSV rows.
 
 For validation against a held-out replication report, apply § Validation
 exposure and calibration before reading it or preparing the plan. The executor

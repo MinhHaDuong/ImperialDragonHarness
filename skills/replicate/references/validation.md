@@ -67,3 +67,43 @@ known exposure support that description. Unknown or prior exposure remains
 visible; withholding this audit cannot erase earlier answers. Same-family review
 adds replication, not independent model lineage. A PDF-first sequence alone
 certifies neither blind/fresh-paper validation nor scientific validity.
+
+## Permitted fact checks and preparation
+
+Apply source exclusions before every lookup. A targeted primary-source check
+of a material fact, such as an election date, may support appraisal when its
+route is permitted by the run's source boundary. Record the question, route,
+source passage, and exposure. It supplies no exemption for title discovery,
+prior replication answers, or secondary case commentary in blind mode. If the
+needed route is excluded or unavailable, retain the factual gap.
+
+Environment restoration may precede the numeric-target freeze: install locked
+dependencies, verify inputs, and run a smoke check that produces no empirical
+estimate or target output. Inspect the command's actual actions first; a script
+called “smoke” that fits a model or emits estimates is estimate-producing.
+Record commands, versions, hashes, logs, timing, and any earlier outputs or
+exposure. Lock the environment and complete every applicable target/plan freeze
+and approval before estimate-producing execution. An unexpected estimate is
+prior execution to disclose and preserve; a later freeze cannot erase it.
+
+## Proportionate advisor inputs
+
+Choose the advisor's role and effort through route for the judgment at hand.
+Record the requested role, model/effort, actual served identity and observed
+effort (unavailable when hidden), prompt, actual inputs and versions, prior
+exposure, and source exclusions. Requested settings are not observed settings.
+Preserve sourced advice, disagreements, limits, and the driver's disposition;
+advice grants no scientific approval or extra source access.
+
+For a pivotal choice where anchoring matters and two passes are proportionate,
+use this sequential workflow. First supply only the permitted original sources
+and the question, withholding the driver's draft and comparison answers. Have
+the advisor make a sourced proposal; preserve its bytes/version/hash and
+completion time before disclosing the draft. Then supply the draft, record its
+disclosure time and actual additional inputs, and ask for a critique of both
+proposals against the sources. Preserve both passes and unresolved differences.
+If the draft or answers were already exposed, disclose that fact; do not call
+the first pass source-only. A single-pass critique remains available where it
+suffices, with its actual inputs and reason recorded. Agreement does not measure
+accuracy or establish independence; source exposure and model lineage remain
+separate limits under route.
