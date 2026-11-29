@@ -1,3 +1,5 @@
+# Controller normalization after verify-gate round1: host checkout prefix replaced
+# with a repository-relative worktree path; reviewer meaning is unchanged.
 reviewed_rules:
   - rule_section: "skills/verify-adherence/SKILL.md#3-semantic-subagent-fallback-only"
     evidence: "Required architectural review completed for base 8735f3f471624bafd99855b0e1e6a94c22d28908 and head 916e9ce72072be3c9cb5ae795d09864b5d3050ab; observed merge-base matches the supplied base. Observed worker task is /root/raid1593_1599/coder1603/adherence1603 through collaboration transport; no model pin was requested in this brief, and served model/family/effort are unavailable. Review covers the seven changed replicate Markdown files; it does not certify execution history or unrelated rules."
@@ -36,7 +38,7 @@ reviewed_rules:
   - rule_section: "rules/workflow.md#check-scope"
     evidence: "This is the required semantic fallback for ticket1603's seven changed Markdown files, not a full mechanical or merge gate. No claim of full-suite success is made."
   - rule_section: "rules/workflow.md#worktree-paths"
-    evidence: "All file reads and the report write use /home/haduong/.agents/.claude/worktrees/t1603-266508-17727; no primary checkout or sibling worktree is adopted."
+    evidence: "All file reads and the report write use .claude/worktrees/t1603-266508-17727; no primary checkout or sibling worktree is adopted."
   - rule_section: "rules/workflow.md#escalation-protocol"
     evidence: "1593's approved delivery decomposition records the author's inventory placement ruling. published-arithmetic.md:35-37 does not extend it into scientific specification or empirical execution; discrepancies.md:147-152 retains existing execution approvals."
   - rule_section: "rules/workflow.md#diagnosis-discipline"
