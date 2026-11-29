@@ -1,0 +1,25 @@
+%erg 0.1
+Title: replicate: record receiver decision delegation trial for 1599
+Created: 2026-11-29
+Author: raid-lead
+Label: needs-human
+Blocked-by: 1604
+
+--- log ---
+2026-11-29T22:12Z raid-lead created
+
+--- body ---
+## Parent and scope
+
+Receiver-evidence child of1599, blocked by1604 delivery. Harness implementation alone cannot establish the original acceptance criterion “One replicator run shows a recorded Fable decision under delegation.”
+
+## Exit criteria
+
+- [ ] Receive source-bearing evidence from an authorized replicator owner of one real run with valid explicit bounded delegation and a recorded routed decision after an unanswered in-scope question.
+- [ ] Review actual grant bounds/revocation, requested and observed role identity, question/decision timestamps, inputs, rationale, exact plan/version, conditions, later author response handling, and exclusions without claiming unobserved execution.
+- [ ] Record receiving Imagine/completion evidence and integration conclusion on1599; parent closes only after all original criteria are met.
+
+## Boundary
+
+Label needs-human marks receiver trial pending, not unresolved harness design. This ticket authorizes no foreign science, paper choice, rerun, challenge, freeze, old raid, wake cadence, or outward act. Ask an already authorized owner for existing proof; a synthetic fixture is not a real trial. Keep open if that proof is unavailable.
+
