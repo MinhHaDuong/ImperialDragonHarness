@@ -83,8 +83,10 @@ multi-affinity on a rectangular domain or proven coordinate monotonicity over
 that domain. General nonlinear expressions may have interior extrema;
 dependence constraints, singularities, and domain restrictions need a suitable
 interval/extremum argument. Retain the method and its bounds or state that the
-bound remains unresolved. A loose enclosure containing the printed output does
-not show an attainable reconciliation; exclusion by a valid enclosure can rule
+bound remains unresolved. Compare feasible derived values with the printed
+output's own rounding interval under its recorded rule, rather than treating
+the displayed output as exact. A loose enclosure overlapping that interval
+does not show an attainable reconciliation; disjoint valid enclosures can rule
 it out under the recorded assumptions. Report feasibility or uncertainty
 accordingly. A roughly constant printed-to-derived factor can suggest a unit
 slip; the factor alone, or its absence, does not isolate a cause.
