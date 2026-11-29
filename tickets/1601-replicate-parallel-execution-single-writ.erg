@@ -31,3 +31,36 @@ Blind-Spot findings and original trial status are retained on parent1600. Feasib
 ## Feasibility
 
 WARN resolved in implementation plan: actual source paths exist; no existing replicate worker-handoff helper/test found. Validate repo-relative folder containment including symlinks, reject bad refs/read failures, and inspect both rename endpoints (or disable rename detection to see deletion plus addition). Track untracked nonignored proposed files, nested roots, deletions, and folder escapes in behavior tests. Ignored files and runtime external effects remain explicitly outside lint measurement and require isolation/destination review. No cross-cutting registry or multi-implementation collision identified; open2516 is memory-only. Feasibility requested gpt-6-luna@medium, OpenAI; observed actual identity unavailable.
+
+## Implementation evidence
+
+Handoff protocol walkthrough (documentation check, no scientific run): planned
+IDs C1 and C2 have valid approval for the unchanged version. C1 returns a frozen
+failure log and disposition `failed` after a crash before estimates; C2 returns
+an input-access blocker and disposition `blocked` without execution. Neither
+handoff contains rows. The coordinator matches both IDs to the plan, records both
+reasons/evidence, preserves C1's first failure freeze, and compiles the available
+report with unexecuted checks visible. No CSV row, success, automatic retry, or
+new approval is inferred. A later C2 input or changed C1 specification requires
+the existing resume/approval checks. This walkthrough exercises the protocol;
+it does not establish runtime overlap or receiver trial acceptance.
+
+Negative-first evidence: four shared-path controls (out/robustness.csv,
+out/auxiliary.csv, report/new.md, assessment.json) failed by AssertionError
+against an allow-all CLI baseline. Targeted Git-fixture suite then passed19
+cases, covering private no-row dispositions/frozen rows, nested folders,
+deletions, rename source, staged/committed/untracked changes, invalid refs,
+folder escapes, and canonical symlink aliases. Ignored/runtime paths remain
+unmeasured by design; dispatch requires actual isolation review.
+
+Executor identity evidence: the current runtime does not expose the executor's
+actual model ID or effort. The launch requested gpt-6.1-sol at medium effort;
+that request is unverified and is not observed identity. Record model-state
+runtime-masked. The semantic reviewer likewise supplied no observed identity.
+
+Verification: standard-library helper uses no new dependencies; targeted19
+behavior cases PASS. make lint191PASS and make check-fast1966PASS after rebase
+onto origin/main05a1392. Semantic adherence reviewed the changed instructions
+and code against applicable rules with no concrete violation; same-family
+reviewer requested gpt-6.1-sol at medium, runtime identity unavailable. Receiver
+trial1602 and parent1600 remain open. Ticket closure belongs to lead gate.
