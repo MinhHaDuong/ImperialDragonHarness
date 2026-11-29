@@ -1,9 +1,12 @@
 # Challenge-plan approval
 
 The current command is challenge; this contractual reference path is retained.
-There is no signature timeout: refusal, silence, or elapsed time never supplies
-approval, including when a later request asks to complete. Compile the available
-local report and retain the pending plan/dispositions while blocked.
+Refusal, silence, or elapsed time never supplies approval. An explicit prior
+bounded mandate may authorize the decision role to decide an unanswered plan
+question after five minutes under `decision-delegation.md`; the role's actual
+decision supplies approval under that grant, without a second author signature.
+Outside that grant there is no signature timeout, including on a later request
+to complete. Compile available evidence and retain pending plans while blocked.
 
 Before any robustness execution, retain an approval record in
 `robustness/plan.md` identifying the exact plan path, version or content hash,
@@ -27,17 +30,17 @@ If the source does not identify which plan was approved, return to the author.
 
 ## Bounded campaign delegation
 
-The author may explicitly delegate plan approval to a panel for a defined
+The author may explicitly delegate plan approval to a panel or decision role for a defined
 campaign and fixed perimeter. Retain the actual author delegation or its
 truthful, source-bearing transcription under the preceding provenance rules.
-Record the campaign identifier, authorized panel or panel-selection rule,
+Record the campaign identifier, authorized panel/decision role or selection rule,
 perimeter (covered work and permitted changes), duration or end condition,
-approval decision rule, and author conditions. Unspecified authority remains
+approval decision rule, limits, revocation route/state, and author conditions. Unspecified authority remains
 with the author; incomplete delegation cannot be filled in by a driver.
 
-For each plan/version, retain the panel opinions, disagreements, approval
+For each plan/version, retain the panel or decision-role opinions, disagreements, approval
 decision under the delegated rule, conditions and evidence of their fulfilment,
-and the panel approval record with identities and date. A majority or unanimous
+and the delegated approval record with actual identities and date. A majority or unanimous
 vote has authority only when the author delegated that decision rule. Unresolved
 conditions block execution. The panel cannot extend its own perimeter, renew
 its mandate, or turn campaign approval into permanent authority.
@@ -58,3 +61,13 @@ the identified empirical checks, subject to other applicable permissions. It
 adds no pipeline, publication, author contact, paid-spend, comparison, or scoring
 authority. Keep campaign names, drivers, projects, cohorts, and model choices
 in the local plan and delegation record rather than in this generic policy.
+
+For unanswered decisions, perform the startup and five-minute consultation
+sequence in `decision-delegation.md`. Retain requested role and served identity
+separately, question and input references, plan hash, grant source/date,
+consultation and decision times, rationale, disagreements, and conditions.
+Label it a decision under author delegation, never an author-written signature.
+Recheck current grant/revocation, plan/version, fulfilled conditions, and later
+author answers immediately before computation. A later author answer overrides
+before execution where possible; if work already ran, preserve its decision
+and execution record beside the later answer and stop/reconcile affected work.
