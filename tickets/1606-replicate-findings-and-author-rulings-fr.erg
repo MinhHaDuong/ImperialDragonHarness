@@ -1,0 +1,110 @@
+%erg 0.1
+Title: /replicate: findings and author rulings from the 0010 rehearsal (replicator, Leininger 2023), including a plain-language report template
+Created: 2026-11-29
+Author: reviewer
+Label: needs-human
+
+--- log ---
+2026-11-29T22:12Z reviewer created
+2026-11-29T22:00Z reviewer filed from replicator ticket 0010 (Leininger 2023 rehearsal, PR replicator#11 head 45979096a9c9) at the author's request 2026-11-29; receiving Imagine pending; siblings 1599 (Fable escalation) and 1600 (parallel checks); overlaps 1593, 1598
+
+--- body ---
+## Context and authority
+
+Filed from replicator at the author's request ("OK pour le ticket groupé,
+inclus le template", 2026-11-29). Replicator ticket 0010 rehearsed the five
+cumulative stages on Leininger, Sohnius, Faas, Roßteutscher and Schäfer
+(2023), APSR 117(1), chosen blind from the I4R set. Skill commit used
+`cf3734f6` (unchanged at harness `05a1392`). Result: main result reproduced
+122/122 printed statistics on two routes; identification weakly identified;
+ten author-signed challenge checks run; final report compiled. The harness
+owns `/replicate`; replicator edited nothing here. The 0010 completion
+report to 1589/1591 is separate and follows the PR merge.
+
+Full notes, with file and line references into the skill:
+`replications/leininger2023temporary/SKILL-NOTES.md` on replicator branch
+`t0010-rehearsal` at `45979096a9c9b6134502801cb7f87e9f6beb06ef` (PR #11).
+
+## Author rulings (verbatim, 2026-11-29)
+
+- R1. "The skill should forbid model-invented subjective probabilities, but
+  allow frequencies." Today `identification-review.md` forbids any
+  probability while replicator's `doc/identification-method.md` asks for one
+  (note 9); replicator will fix its doc.
+- R2. "When samples are small, frequencies are better given as M / N (%)
+  rather than just %."
+- R3. Attrition and tipping points in absolute numbers of respondents, not
+  scale points or percentages (note 27: a linear tipping point converts to
+  a count, K ≈ effect × N, with a linearity check).
+- R4. Report template, in plain language for a non-specialist reader:
+  - the eleven identification prompts become "How the causal claim could be
+    wrong": one plain sentence per risk, technical name in parentheses
+    ("2.2 The eleven prompts of the method" meant nothing to the author);
+  - a short "Where this design is weak, in plain words" paragraph before the
+    tables, then what the checks found for each weakness;
+  - a reusable reference appendix: per risk, the plain sentence, a classic
+    or intuitive example, and a minimal causal diagram (TikZ, fewest
+    variables). Prototype: `report/causal-risks-appendix.tex` in the same
+    folder;
+  - a defined status vocabulary with a legend for the threats table,
+    replacing "open / present / no supported threat / not applicable":
+    Unresolved, not yet tested; Unresolved, not testable with these data;
+    Unresolved, tested but inconclusive; Confirmed problem; Not a concern
+    here (reason); Does not apply (reason). Later evidence goes in a
+    separate "after the checks" note, not over the identify record.
+
+## Skill findings (numbers as in SKILL-NOTES.md)
+
+Reports and stage cuts
+- 1. Stage cuts are not retained; say to keep each compiled stage report.
+- 2. Where the four provision rows go in an inventory-only report.
+- 6. Required LaTeX build route has no offline path (tectonic cannot run the
+  template; LuaLaTeX + Biber used).
+- 18, 21. A signature line in, or dispositions written into, `plan.md` break
+  the approved plan's hash; keep approval and dispositions in separate files.
+- 22. An AI Disclosure cannot name the commit that carries it.
+
+Package grading
+- 3. No grid level for a nearly complete package before any run.
+- 4. No materiality rule for hand-compiled contextual outputs.
+- 16. "Partially" versus "not yet assessed" for execution rows after a
+  main-result-only run.
+- 17. Whether to byte-compare regenerated author outputs (line-ending-only
+  differences seen).
+
+Order of steps and blindness
+- 5. "Choose the main result before package inspection" conflicts with
+  selecting the paper on package metadata.
+- 7. The main result's printed statistics live in an appendix read only
+  after the main-result choice is recorded.
+- 11. Whether outside fact checks (e.g. election dates) are allowed in blind
+  mode.
+- 14. Whether environment restore may precede the target freeze.
+
+Advisor
+- 8. Advisor anchoring: nothing says whether the advisor sees the draft.
+- 10. Advisor reasoning effort not pinned.
+- 20. Positive: two-pass protocol (blind proposal, then critique) worked;
+  consider making it the rule.
+
+Identification and challenge
+- 9. See R1.
+- 15. How to read printed significance stars (inequalities on p-values).
+- 19. No robustness-menu entry for a change of design (DiD to RDD).
+
+Scope question and run record
+- 12. No place for the scope question when the caller stops before rerun.
+- 13. Who records the question time when another session puts it.
+- 23. Harness moved during the run but the skill did not; no action.
+
+Covered elsewhere: Fable escalation of unanswered decisions (1599);
+parallel independent checks (1600). Notes 24-27 restate R1-R4.
+
+## Acceptance
+
+- [ ] Receiver Imagine with the four premise checks; dispositions per
+  finding and ruling, checking overlap with 1593 and 1598.
+- [ ] R1-R4 implemented in the skill and report template, with tests or
+  lints where mechanical (e.g. no bare percentage under a size threshold,
+  no subjective probability in identify outputs, status vocabulary).
+- [ ] Remaining findings implemented or deferred with reasons.
