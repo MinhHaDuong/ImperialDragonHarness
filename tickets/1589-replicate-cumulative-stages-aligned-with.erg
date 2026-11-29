@@ -18,6 +18,7 @@ Label: deferred
 
 2026-11-27T21:41Z reviewer note RAID1580 generic report contracts delivered1594-1597 in PR2575-2578; baseline277012304ca6869ddaddfbcf25c9270e3283a3fc fullafterPASS and distinct original24-row integration CLEAN. W15/W17 source gap resolved with bounded historical evidence; no rehearsal/freeze/plan approval inferred. Completion payload reviewed at tickets/reviews/t1580/receiver-completion.md; actual receiver filing waits explicit cross-project branch authorization after auto-review rejection.1589 stays open/deferred on0010.
 2026-11-29T23:03Z reviewer replicator filed from replicator 0010: interim receiver result, criteria 1-5 met, 6-9 open; replicator main 08faf51 (PR #11 merge a8849640, follow-up PR #12); section appended below. Not a completion: 1589 stays open
+2026-11-29T23:51Z reviewer replicator filed from replicator 0010: final return, 0010 closed by replicator PR #15 (merge 8c160a30, main e52f7aa); section appended below
 
 --- body ---
 ## Context and authority
@@ -335,3 +336,28 @@ The original outstanding0010 items6-8 remain:1580 row dispositions, author
 batch freeze, and old-name mapping removal. Item9 is an interim return.
 All parent criteria retain their scope; neither a source review verdict nor
 a documentary merge establishes missing integration evidence.
+
+## Final return from replicator 0010 (2026-11-30)
+
+Replicator ticket 0010 is closed (PR replicator#15, merge `8c160a30`, main
+`e52f7aa`). This supersedes the interim section's open items:
+
+- Criterion 6 (1580 ledger): done, 20 applied and 4 not applicable in the
+  Leininger report r3 (`replications/leininger2023temporary/LEDGER-1580.md`,
+  PR replicator#13); two skill gaps added to 1606 (PR #2599).
+- Criterion 7 (Brodeur batch skill freeze): moved out of 0010 by author
+  ruling 2026-11-30, verbatim "Cut the deadlock. It is finish 010 first,
+  freeze second." The freeze happens in replicator's Toulouse batch after
+  the harness drains its open `/replicate` work; the batch's first stages
+  run on harness `43faf258` as a pre-freeze commit. The frozen commit will
+  be reported to this ticket when it is set.
+- Criterion 8 (old-name mapping): a final search on 2026-11-30 finds no
+  old-to-new mapping in `skills/replicate/` or in replicator's docs. Open
+  replicator ticket 0009 still says "probe" once; the mapping is kept in the
+  closed 0010, which Git keeps.
+- Criterion 9: this return. Exact evidence: replicator PR #11 head
+  `a8849640`, PR #12 head `636baddc`, PR #13 head `3d910180`; gate notes
+  `rv-20261129-pr-11-6dde`, `rv-20261129-pr-12-a9d9`, `rv-20261129-pr-13-d51e`.
+
+What 1589 receives here: the receiver rehearsal is complete. The batch
+freeze reference is still pending and will arrive later.
