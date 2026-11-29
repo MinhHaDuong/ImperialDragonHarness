@@ -1,0 +1,13 @@
+# Runtime identity and review-attribution evidence
+
+The lead, native writers, semantic workers, and native gaze readers for PRs2593/2594 expose no exact served model or observed effort. Requested routes were gpt-6.1-sol/OpenAI/medium; the exposed system identifies Codex based on GPT-6. Requested pins are not observed identities; no independent-family view is claimed.
+
+PR2593: coder1603 and its distinct semantic/consistency contexts reported masked identity. Durable writer evidence is tickets/reviews/t1603/delivery.md:7; gaze answer20261129T222809138Z-padme-9d8048c2 explicitly states actual identity unavailable. The generated reviewer field names the requested manifest pin only.
+
+PR2594: writer evidence is tickets/reviews/1604/implementation.md:21. Gaze owner /root/raid1593_1599/coder1604/adherence1604 and native redteam context /root/raid1593_1599/coder1604/adherence1604/gaze2594_redteam reported masked exact identity. Answer20261129T224704249Z-padme-6724eefb explicitly qualifies generated model fields as requested pins. Full native report and failed prelaunch history remain in that answer on Git notes.
+
+Factual capture replaces only those generated requested-model fields with runtime-masked identity anchored here. Raw review answers/attribution remain unchanged and linked. Gate lead is the same native lead context across its rounds; raw verdict entries disclose its masked identity. No self-report or alias is promoted to an observed model id.
+
+Initial native review launch hit capacity before a worker was created. Ending the coder turn freed a slot and the planned redteam completed in the same pass and deadline. Two external launch proposals were rejected by automatic approval review for repository/ticket payload sensitivity before launch; no remote payload or review occurred. Exact proposed route metadata is retained separately when available. These are failed prelaunch attempts, not completed reviews or evidence of independent lineage.
+
+Failed route proposals, from the gaze owner's completed factual handoff: Pi headless request `mistral/zai-glm-5-3:high` through gaze_seat.py (effort high), and Codex headless request `openai/gpt-6.1-sol` (CLI model gpt-6.1-sol, effort medium). Both shell proposals were rejected before execution, with no process, model call, or served identity. Native request openai/gpt-6.1-sol/medium initially hit the thread limit before a worker was created; the later actual native launch is a separate completed context in the same pass. Failed-attempt model fields identify the requested route only, never a served model. Exact per-attempt start/end times were not measured.
