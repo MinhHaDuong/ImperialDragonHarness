@@ -2,10 +2,12 @@
 Title: replicate: source exposure and immutable plan records (1606 A)
 Created: 2026-11-29
 Author: raid1606
+Closed: autoclosed — PR #2601
 
 --- log ---
 2026-11-29T23:29Z raid1606 created
 2026-11-29T23:33Z reviewer Plan/Execute: prose-only source and plan-identity contract. Metadata stays selection-only; claim/output precedes sourced numeric targets; non-estimating environment preparation is disclosed. New authority/disposition records are separate; historical source-bound shared-container approvals retained. Advisor two-pass optional and actual input/effort evidence explicit; pending question/cost/time and skill drift preserved. No scientific execution or scope/schema changes; no overlap in open merge requests at start.
+2026-11-29T23:40Z reviewer closed — autoclosed — PR #2601
 
 --- body ---
 ## Context
@@ -79,3 +81,11 @@ pipefail-guard, skills-drift, lint. skipped: pytest-guard (declared after-merge
 only). Fast-tier result is additional evidence, not a full-suite claim. Caller
 retains actual gaze, candidate gate, merge, and full after-merge verification.
 This child neither closes parent1606 nor certifies any scientific trial.
+
+## Runtime identity evidence
+
+The1607 native executor returned generic GPT-6/OpenAI from its system wording;
+the exact served model ID/effort were not exposed. Requested routing was
+gpt-6.1-sol/OpenAI/medium, not proof of service. The lead plan runtime likewise
+does not expose a precise served model ID in its system prompt. Attribution
+uses runtime-masked rather than inferring a full ID from the launch request.
