@@ -10,6 +10,8 @@ Label: needs-human
 
 2026-11-29T20:40Z receiver note documentary reception from replicator PR2585 source headc255b575ffe7d79d93283dd950467195eab8e1db; four receiving-owner premise checks and disposition appended; needs-human and all acceptance boxes retained; no implementation, parallel run, or automatic resumption started
 
+2026-11-29T20:39Z receiver note receiving Imagine criterion checked after root review; remaining implementation/trial criteria stay open; corrected1593 desk-check versus1597 independent-recomputation overlap below; preceding reception log retained
+
 --- body ---
 ## Context and authority
 
@@ -46,7 +48,7 @@ Safety rules:
 
 ## Acceptance
 
-- [ ] Receiver Imagine with the four premise checks.
+- [x] Receiver Imagine with the four premise checks.
 - [ ] Skill text states the default, the single-writer rule and the cap;
   a test or lint guards the single-writer rule.
 - [ ] One replicator run shows parallel challenge execution with per-check
@@ -54,10 +56,10 @@ Safety rules:
 
 ## Receiving Imagine — harness, 2026-11-29
 
-Disposition: receive the request for planning, preserving the complete source
-above. This receipt supplies the four premise checks but leaves the acceptance
-boxes open: it does not authorize implementation or demonstrate a parallel
-scientific run. The source author's request for parallelism is recorded as
+Disposition: receive the request for planning, preserving the source text
+above apart from checking the fulfilled receiving-Imagine criterion. This receipt supplies the four premise checks and records the acceptance
+criterion for those checks as met; the other two boxes stay open. It does not
+authorize implementation or demonstrate a parallel scientific run. The source author's request for parallelism is recorded as
 such; it grants no new scope, approval, or runtime authority here.
 
 1. Facts against framing: read PR2585 at
@@ -76,9 +78,10 @@ such; it grants no new scope, approval, or runtime authority here.
    recent replicate commits, and live open PR files.1599/PR2584 proposes
    unanswered-decision delegation and is received through PR2586; it changes
    no approval rule and does not authorize these checks.1584's approval contract
-   and1589's cumulative stages remain applicable. Recent1593 independent
-   recomputation delivery separates auxiliary production from scored comparison;
-   it does not establish execution concurrency. PR2516 contains prior memory.
+   and1589's cumulative stages remain applicable. 1593 is the separate
+   pre-data desk-check reception;1597 delivered independent recomputation,
+   separating auxiliary production from scored comparison. Neither establishes
+   execution concurrency. PR2516 contains prior memory.
    No open implementation PR was observed.1599 and1600 may touch the same
    generic contracts later and require coordinated ownership at implementation.
    Preserve both sender branches and all unrelated worktrees.
