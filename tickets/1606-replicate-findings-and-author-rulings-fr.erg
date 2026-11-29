@@ -7,6 +7,7 @@ Label: needs-human
 --- log ---
 2026-11-29T22:12Z reviewer created
 2026-11-29T22:00Z reviewer filed from replicator ticket 0010 (Leininger 2023 rehearsal, PR replicator#11 head 45979096a9c9) at the author's request 2026-11-29; receiving Imagine pending; siblings 1599 (Fable escalation) and 1600 (parallel checks); overlaps 1593, 1598
+2026-11-29T23:27Z reviewer replicator filed from replicator 0010 criterion 6 (PR replicator#13): two further skill gaps from the 1580 ledger audit, section appended below
 
 --- body ---
 ## Context and authority
@@ -194,3 +195,19 @@ preserved above. This reception fulfills only acceptance1. Acceptance2 and3
 remain open: no skill/template edits, wording tests, scientific rerun, Brodeur
 freeze, or automatic continuation occurred.1598 remains open;1593/1603 and
 1599/1604 delivery states are preserved without claiming either trial complete.
+
+## Addendum from replicator: two gaps from the 1580 ledger audit (2026-11-30)
+
+Filed from replicator 0010 criterion 6 (PR replicator#13, merge `3d910180`;
+`replications/leininger2023temporary/LEDGER-1580.md`, section "Harness gaps,
+for later filing"). The audit found 20 of 24 rows applied in the Leininger
+report r3 and 4 not applicable; these two rows exposed rule gaps.
+
+- G1 (W3). `report-style.md` and `assessment.md` do not say how to mark a
+  row that is partly executed when the grid derives "Partially" after a
+  main-result-only run (relates to note 16): which marker (`?`, not yet run,
+  not yet assessed) applies to the unexecuted part, and where.
+- G2 (W13). `discrepancies.md:128` asks for a model/selection discussion when
+  a key result "reverses" but does not define reversal: sign change only, or
+  also loss of significance at the paper's own level (Leininger's net effect
+  went from p 0.091 to 0.335 on the common panel, same sign).
