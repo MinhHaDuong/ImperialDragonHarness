@@ -57,9 +57,9 @@ Proposed scope, from the replicator interface session's advice to the author
 
 ## Acceptance
 
-- [ ] Receiver Imagine with the four premise checks and an author ruling on
+- [x] Receiver Imagine with the four premise checks and an author ruling on
   the challenge-signature conflict.
-- [ ] Skill text and tests implement the escalation for the in-scope points
+- [x] Skill text and tests implement the escalation for the in-scope points
   and refuse it for the out-of-scope ones.
 - [ ] One replicator run shows a recorded Fable decision under delegation.
 
@@ -137,3 +137,13 @@ This ruling adds an early authority check. It does not settle the separate propo
 The interface owner relays the author's subsequent “1599 on a décidé, go raid”: implement the bounded delegation mechanism, including the ON/OFF/UNSPECIFIED startup ruling. An explicit prior campaign mandate can authorize the decision role to decide unanswered rerun-scope/challenge-plan questions after five minutes; silence only triggers consultation and cannot create that mandate. Earlier no-signature-timeout text is superseded within this bounded grant only. No author-written signature is fabricated; later author answers override. Merges, outward acts, spending, and batch freeze stay excluded.
 
 Implementation authority is settled. This grants no scientific mandate for any current run. Children:1604 implementation;1605 actual receiver-trial evidence. This tracker preserves every original acceptance box and remains open pending the real trial. Historical receiving annotations above remain testimony to earlier authority state. General workflow escalation and raid timers remain outside scope.
+
+## Implementation delivery and receiver receipt —2026-11-29
+
+Child1604 delivered PR2594, exact merged head42d63cb1f3c99d57a323a893207bb67bcf73f4e0 and main commit8a81f4885fba5bd0c3598887bc6ee3fac4156026. Substantive implementation e829cb9bcef69cb98d06b945d0b1b9c05f41cbaa adds standard START tri-state verification, complete consultation/actual-decision/record/fresh-execution-check flow, and an optional consultation-only helper with26 behavioral cases. Valid source-bearing mandates may use the manual route for opaque end conditions and approval records sharing plan containers; no second authority store or extra author signature is introduced for covered decisions. No grant or current scientific execution is inferred from this harness implementation.
+
+Receiving Imagine and the subsequent author ruling settle the original challenge-timeout conflict only under an explicit valid prior bounded grant. Outside it, silence supplies no authority. Merges, outward acts, spending, and batch freeze remain excluded; later author answers and revocation are checked before computation. Generic role/model selection remains in the local mandate and route. Gaze REVIEWED/plan PASS with an actual native redteam; same-family requested route, observed served identity masked, no independence claim. verify-gate round1 APPROVED; all five before checks and selected tests/test_replicate_decision.py26 cases pass. Full after-merge record PASS on8a81f488: all six declared checks, pytest44.0s and lint10.5s.
+
+The interface owner deposited one bounded1599/1604 notification in existing replicator thread01a216a0-1d97-77a2-9137-14509485661e and read the active thread back, giving exact8a81f488/42d63cb commits, tri-state START, prior grant before decision, fresh source checks, and trial1605 pending. Root then relayed a documentary receiver acknowledgment: local receive-1593-inventory head1c1a4a53b10ebf6202fb1f2bceceed86b4a237a3 verifies the references and source contract, appends a correction to former timeout defaults, and passes ERG; no push, science, or baseline switch. It rebases onto receiver main08faf51 after PR12; earlier1593 receipt b938181484fac3c1e911390c552989b5191b48b1 becomes78fa052008e77385adda38cbd33fa3eeb60bcb38, retained in that local head. This is documentary receipt, not scientific-owner adoption, a campaign mandate, or an executed Fable-decision trial. No additional notification or receiver action is requested here.
+
+Acceptance1 and2 are met. Acceptance3 remains unchanged and open under1605: an actual authorized replicator run must record a real delegated decision. needs-human now denotes that separately identified receiver proof, not an unresolved harness implementation decision. Parent1599 stays open;1600/1602 and1598 are unaffected.
