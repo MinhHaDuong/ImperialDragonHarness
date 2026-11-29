@@ -61,7 +61,7 @@ numbers.
 
 ## Exit criteria
 
-- [x] Receiving Imagine records overlap with the five cumulative stages
+- [ ] Receiving Imagine records overlap with the five cumulative stages
   (85ff8b30c) and with PR #2559 (published assertions), and decides
   placement for each of lessons 1-5 or rejects it with a reason.
 - [ ] The accepted lessons land in the skill or its references, without
@@ -72,7 +72,8 @@ numbers.
 ## Receiving Imagine — harness, 2026-11-29
 
 Disposition: accept all five lessons for future generic design consideration.
-Only the receiving exit is settled. Original request, numerical observations,
+The substantive receiving review is complete; the original placement exit
+remains partly pending an author decision on lesson1. Original request, numerical observations,
 and sender log above are preserved as source testimony. This receipt grants
 no implementation priority, new execution perimeter, scientific-plan approval,
 rehearsal, or batch freeze. Keep this ticket open and `needs-human` until the
@@ -136,6 +137,11 @@ references/assessment.md Published assertions and comparison contracts;
 references/independent-recomputation.md eligibility and counts;
 references/discrepancies.md evidenced causes and unchanged strict outcomes;
 references/validation.md exposure and fresh-paper eligibility.
+
+The original placement criterion remains open because lesson1 computation
+placement and authority await the author; candidate homes in the table are
+proposals. All five lessons received a bounded disposition and all four
+premise checks were recorded.
 
 Implementation and resulting-commit notification remain open. This reception
 is not the landed skill delivery requested by the sender and does not release
