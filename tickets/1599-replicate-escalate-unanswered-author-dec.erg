@@ -1,0 +1,123 @@
+%erg 0.1
+Title: /replicate: escalate unanswered author decisions to Fable after five minutes (replicator author proposal)
+Created: 2026-11-29
+Author: reviewer
+Label: needs-human
+
+--- log ---
+2026-11-29T20:27Z reviewer created
+2026-11-29T20:27Z reviewer filed from replicator (ticket 0010 rehearsal, Leininger 2023, PR replicator#11) at the author's request 2026-11-29; receiving Imagine pending; touches 1584 approval rules and 1589 stops
+
+2026-11-29T20:36Z receiver note documentary reception from replicator PR2584 source head9ea53b27208ec68257892668e607fae8b4f2e382; four receiving-owner premise checks and disposition appended below; author ruling unresolved, needs-human and all acceptance boxes retained; no implementation or scientific resumption authorized
+
+--- body ---
+## Context and authority
+
+Filed from replicator at the author's request, 2026-11-29. During the 0010
+rehearsal (Leininger et al. 2023, replicator PR #11) the rerun-scope question
+went unanswered and the main-result default applied after five minutes; the
+challenge plan then waited for the author with no timeout. The author proposed
+(verbatim): "Je propose qu'après 5 mn sans réponse, ça escalade auto a Fable
+pour décision", and asked for this ticket. The harness owns `/replicate`,
+`route` and the escalation rules; replicator edits none of them.
+
+## Request
+
+When a `/replicate` author decision point gets no answer within five minutes,
+escalate it to Fable (`fable`, the top routed model), which decides with the
+run's context instead of a blind default or an indefinite wait.
+
+Proposed scope, from the replicator interface session's advice to the author
+(the receiver judges it):
+
+- In scope: the `rerun` scope choice (replaces the blind main-result default)
+  and the `challenge` plan signature, the latter as an explicitly bounded
+  campaign delegation under 1584, written down by the author once.
+- Out of scope, stays with the author: merges, any outward act (publication,
+  contact), spending, and the batch skill freeze.
+- Recording: the decision is logged as "Fable decision under author delegation
+  of <date>", with model id, inputs, rationale and time; never transcribed as
+  the author's signature. A later author answer overrides it, before execution
+  where possible, and is logged beside it.
+- Decorrelation: executor, advisor and Fable may share a family; a
+  cross-family review of the plan before Fable decides limits self-approval.
+
+## Points for the receiver
+
+- Conflicts with 0010's and 1589's "No signature timeout" for `challenge`:
+  needs an author ruling recorded in the harness, not inferred from this filing.
+- Where the delegation is stored (per project, per campaign, per run) and how
+  it is revoked.
+- Whether the rule generalizes beyond `/replicate` to `rules/workflow.md`
+  § Escalation protocol (today: advisor model first, then ask the author and
+  keep working).
+- Interface sessions without a wake facility: who measures the five minutes.
+
+## Acceptance
+
+- [ ] Receiver Imagine with the four premise checks and an author ruling on
+  the challenge-signature conflict.
+- [ ] Skill text and tests implement the escalation for the in-scope points
+  and refuse it for the out-of-scope ones.
+- [ ] One replicator run shows a recorded Fable decision under delegation.
+
+## Receiving Imagine — harness, 2026-11-29
+
+Disposition: receive the proposal for author decision and planning. Preserve
+all source text above, including the author's quoted proposal. Filing and this
+receipt supply neither a challenge-plan approval nor a campaign delegation.
+The first acceptance box remains open because it also requires the unresolved
+author ruling. No acceptance criterion is implemented or closed by this receipt.
+
+1. Facts against framing: read the exact ticket and claim in PR2584 at
+   9ea53b27208ec68257892668e607fae8b4f2e382. Its Leininger rehearsal and
+   unanswered-scope sequence are sender-reported observations; this receipt
+   verifies no scientific run. Current `skills/replicate/SKILL.md`, "Choose
+   execution scope before computation", authorizes main result after five
+   unanswered minutes, with automatic continuation optional and explicit
+   resumption where unavailable. Its challenge stage and
+   `skills/replicate/references/probe-approval.md` require identified-plan
+   approval; silence or elapsed time cannot supply it. The proposed escalation
+   changes those contracts rather than reporting an existing capability.
+2. Duplicates and overlap: read1589 and closed1584, and the current approval
+   reference.1589 already records the rerun default, optional continuation,
+   and no signature timeout;1584 delivered explicit bounded campaign approval.
+   Neither supplies the new delegation proposed here. PR2585/ticket1600 files
+   a separate proposal for parallel checks; its eventual implementation could
+   share replicate contracts, but it does not settle this authority question.
+   Live PR2584 adds only this ticket and its claim; PR2516 concerns prior
+   replication memory. No open implementation PR was observed. Preserve the
+   sender branch and other sessions' worktrees; this reception owns only its
+   dedicated branch and ticket diff.
+3. Ownership: harness owns generic replicate and routing/escalation contracts.
+   Replicator owns its paper, run context, local delegation/plan records,
+   scientific execution, and batch freeze. This ticket receipt changes no
+   foreign project and starts no rerun, challenge, old raid, or freeze. Any
+   future implementation and receiver trial require their own authorization.
+4. Standing rulings:1584's existing delegation requires an actual author grant
+   identifying campaign, authorized panel or selection rule, perimeter,
+   duration/end condition, decision rule, and conditions.1589 and the current
+   challenge contract retain no signature timeout; the0010 conflict is
+   reported by the sender and remains unresolved here. The author's present
+   instruction to start no auto-resume work remains in force. A prior
+   night-mode ruling is contextual, not a delegation for this run. No timer,
+   wake, automatic resumption, or scientific delegation is commissioned.
+
+## Decision still reserved to the author
+
+The source word "Fable" names the proposed decision role. Its parenthetical
+identification as the top routed model is sender framing, not a verified
+runtime identity, availability promise, or grant of authority. Any later
+approved design must resolve the actual route through the route contract and
+record observed identity separately from the requested role/model.
+
+The unresolved decision is whether and under which explicit bounded mandate
+an unanswered rerun-scope question or challenge-plan approval may go to that
+role. Challenge approval must reconcile the no-signature-timeout ruling and
+specify the required delegation, decision rule, revocation, and treatment of a
+later author answer. The proposed cross-family review is advice, not a newly
+adopted gate. The exclusions for merges, outward acts, spending, and batch
+freeze remain part of the proposal; receiving it grants none of those powers.
+Whether to generalize beyond replicate and how to measure elapsed time in a
+runtime without wake capability are also open design questions. No answer is
+inferred from five minutes of silence, "Incoming!", or this documentary merge.
