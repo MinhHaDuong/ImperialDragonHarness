@@ -1,0 +1,23 @@
+%erg 0.1
+Title: replicate parallel challenge receiver trial evidence
+Created: 2026-11-29
+Author: reviewer
+Label: needs-human
+Blocked-by: 1601
+
+--- log ---
+2026-11-29T20:45Z reviewer created
+
+--- body ---
+## Parent and receiver ownership
+
+Child of1600; needs-human pending receiver-owned evidence. Blocked by harness delivery1601 for final integration assessment, though existing trial evidence may be inspected now. This ticket authorizes documentary receipt only, never a new scientific run, foreign-project write, automatic resumption, approval, or freeze.
+
+## Acceptance
+
+- [ ] Receive verifiable replicator evidence of overlapping independent challenge checks, per-check first-output freeze timestamps before diagnosis, and single-writer assembly preserving frozen rows and unchanged results contract.
+- [ ] Record receiver authority, source revision, commands/intervals, frozen output hashes/timestamps, assembly equality/schema evidence, and limits; reconcile with1601 and parent1600 original acceptance.
+
+## Existing evidence, not yet a verdict
+
+Read-only source: replicator worktree t0010-rehearsal at7d9688111aa183a2835507dc0bffd61a48e2a221, replications/leininger2023temporary/robustness/. dispositions.md states isolated branches, per-check freezes and single assembly; C5/freeze.json is prospective/date-only, and first outputs appear in commit c08b463. The existing work may suffice once actual execution intervals and per-check first-output commit/diagnosis ordering, immutable rows and canonical schema are reconciled by the receiver. Branch count alone is no overlap measurement. No criterion is checked here and no rerun is requested.

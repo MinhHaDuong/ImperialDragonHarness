@@ -12,6 +12,8 @@ Label: needs-human
 
 2026-11-29T20:39Z receiver note receiving Imagine criterion checked after root review; remaining implementation/trial criteria stay open; corrected1593 desk-check versus1597 independent-recomputation overlap below; preceding reception log retained
 
+2026-11-29T20:46Z raid-lead note explicit target override: author agreed to raid1600; needs-human discovery exclusion overridden for this named target only. Scheduling approved checks is authorized; no1599 implementation, scientific run, foreign write, timer or automatic resumption. MOE approved decomposition before implementation:1601 harness delivery and1602 receiver-owned trial evidence; original acceptance unchanged, parent stays open until union and integration review.
+
 --- body ---
 ## Context and authority
 
@@ -115,3 +117,15 @@ requested executor route in the run record and distinguish requested identity
 from the identity actually observed. A reported parallel trial will require
 receiver-owned evidence; this receipt supplies none. No guard, source-string
 test, model mandate, or new execution authority is adopted here.
+
+## Raid1600 tracker and Imagine
+
+Author-authorized partition: [1601](1601-replicate-parallel-execution-single-writ.erg) delivers the harness instructions and single-writer handoff lint; [1602](1602-replicate-parallel-challenge-receiver-tr.erg) retains receiver-owned trial evidence. This parent keeps the original acceptance above and stays open until both children and the integration review are evidenced. No scientific execution follows from this partition.
+
+Receiving premises remain valid at main15cabe99: the per-check append instruction still conflicts with concurrent writers. Existing source rulings and all acceptance criteria are preserved. Open merge request2516 changes memory only; no implementation overlap was observed. The existing receiving Imagine is reused.
+
+Blind-Spot pass: material omissions were shared mutable paths/caches/RNG/container mounts, CPU and inner-thread capacity, the CRA-before-CRR dependency, handoff lint limits, and existing receiver trial evidence. Plan incorporates each: demonstrate isolation or serialize; record a concrete host/runtime cap; retain route ordering unless independence is shown; lint actual submitted paths while disclosing runtime-write limits. Failed or blocked checks need no rows to retain their disposition.
+
+Receiver proof audit, read-only: replicator worktree t0010-rehearsal at7d9688111aa183a2835507dc0bffd61a48e2a221 contains robustness/dispositions.md, check-specific prospective freeze.json and first-output commits, and assemble.py. Source paths are under replications/leininger2023temporary/. Its ledger asserts isolated branches and first-output preservation. C5/freeze.json supplies a date and prospective specification, not an execution interval. Commit c08b463 records first outputs; branch-merging and commit timestamps alone cannot establish overlapping computations. Acceptance3 remains unresolved pending receiver evidence reconciliation, rather than being declared missing or fulfilled.
+
+Attribution: lead requested gpt-6.1-sol@medium, OpenAI; actual model/effort not exposed by this runtime. Blind-Spot and Plan seats requested gpt-6.1-sol@medium, OpenAI; both report actual identity unavailable. These are same-family perspectives, not independent model-family review.

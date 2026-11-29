@@ -1,0 +1,33 @@
+%erg 0.1
+Title: replicate parallel execution single-writer harness delivery
+Created: 2026-11-29
+Author: reviewer
+
+--- log ---
+2026-11-29T20:45Z reviewer created
+
+--- body ---
+## Parent and scope
+
+Child of1600, authorized harness delivery only. Parent acceptance remains unchanged and open. No new campaign delegation, scientific execution, receiver write, automatic resumption, or1599 implementation. The existing approval handshake must already authorize the scheduled plan/version.
+
+## Acceptance
+
+- [ ] Skill states within-stage independent work runs in parallel by default, stages sequential; single writer for canonical out/*.csv, report artifacts, assessment.json.
+- [ ] Dependency/state evidence, host/runtime concrete cap (CPU, inner threads, memory/container), serial fallback when unknown, and requested/observed executor identity recorded.
+- [ ] Existing approval, prospective/first-output freezes, strict CSV/schema/assessment and all dispositions preserved.
+- [ ] Meaningful handoff lint rejects worker changes to shared artifact destinations; behavioral positive/negative controls, lint and fast checks pass.
+
+## Plan
+
+Add shared within-stage instructions in skills/replicate/SKILL.md; replace challenge workers' direct append with private frozen rows and one coordinator integration. Preserve CRA-before-CRR unless source dependencies demonstrate route independence. Workers use isolated worktrees, private temporary/cache/output state and controlled threads; record independence and concrete cap before dispatch.
+
+Implement a small standard-library handoff lint exercising actual worker changes, including untracked files; refuse unreadable refs/paths and shared artifact additions, modifications, deletions or renames before integration. It measures proposed paths, not arbitrary runtime writes; isolation and complete evidence remain required. Manual review follows the same destinations.
+
+First test: a real temporary Git repository submitting out/robustness.csv must be rejected; private rows/evidence accepted. Exercise report/, assessment.json, nested folder placement, untracked paths, bad base and deletion/rename. Avoid source-string tests. Check failed/blocked no-row handoff by documented protocol walkthrough rather than adding a new result assembler. Dependencies: existing approvals and isolation/cap evidence for any future run; no receiver trial required to close this child.
+
+Blind-Spot findings and original trial status are retained on parent1600. Feasibility seat checks actual paths and helper boundaries before Execute.
+
+## Feasibility
+
+WARN resolved in implementation plan: actual source paths exist; no existing replicate worker-handoff helper/test found. Validate repo-relative folder containment including symlinks, reject bad refs/read failures, and inspect both rename endpoints (or disable rename detection to see deletion plus addition). Track untracked nonignored proposed files, nested roots, deletions, and folder escapes in behavior tests. Ignored files and runtime external effects remain explicitly outside lint measurement and require isolation/destination review. No cross-cutting registry or multi-implementation collision identified; open2516 is memory-only. Feasibility requested gpt-6-luna@medium, OpenAI; observed actual identity unavailable.
