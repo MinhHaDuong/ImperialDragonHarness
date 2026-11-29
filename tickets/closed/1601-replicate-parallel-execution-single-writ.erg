@@ -2,9 +2,11 @@
 Title: replicate parallel execution single-writer harness delivery
 Created: 2026-11-29
 Author: reviewer
+Closed: autoclosed — PR #2589
 
 --- log ---
 2026-11-29T20:45Z reviewer created
+2026-11-29T21:12Z reviewer closed — autoclosed — PR #2589
 
 --- body ---
 ## Parent and scope
@@ -13,10 +15,10 @@ Child of1600, authorized harness delivery only. Parent acceptance remains unchan
 
 ## Acceptance
 
-- [ ] Skill states within-stage independent work runs in parallel by default, stages sequential; single writer for canonical out/*.csv, report artifacts, assessment.json.
-- [ ] Dependency/state evidence, host/runtime concrete cap (CPU, inner threads, memory/container), serial fallback when unknown, and requested/observed executor identity recorded.
-- [ ] Existing approval, prospective/first-output freezes, strict CSV/schema/assessment and all dispositions preserved.
-- [ ] Meaningful handoff lint rejects worker changes to shared artifact destinations; behavioral positive/negative controls, lint and fast checks pass.
+- [x] Skill states within-stage independent work runs in parallel by default, stages sequential; single writer for canonical out/*.csv, report artifacts, assessment.json.
+- [x] Dependency/state evidence, host/runtime concrete cap (CPU, inner threads, memory/container), serial fallback when unknown, and requested/observed executor identity recorded.
+- [x] Existing approval, prospective/first-output freezes, strict CSV/schema/assessment and all dispositions preserved.
+- [x] Meaningful handoff lint rejects worker changes to shared artifact destinations; behavioral positive/negative controls, lint and fast checks pass.
 
 ## Plan
 

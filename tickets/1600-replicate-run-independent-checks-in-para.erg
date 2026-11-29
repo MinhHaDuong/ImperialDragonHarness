@@ -120,7 +120,7 @@ test, model mandate, or new execution authority is adopted here.
 
 ## Raid1600 tracker and Imagine
 
-Author-authorized partition: [1601](1601-replicate-parallel-execution-single-writ.erg) delivers the harness instructions and single-writer handoff lint; [1602](1602-replicate-parallel-challenge-receiver-tr.erg) retains receiver-owned trial evidence. This parent keeps the original acceptance above and stays open until both children and the integration review are evidenced. No scientific execution follows from this partition.
+Author-authorized partition: [1601](closed/1601-replicate-parallel-execution-single-writ.erg) delivers the harness instructions and single-writer handoff lint; [1602](1602-replicate-parallel-challenge-receiver-tr.erg) retains receiver-owned trial evidence. This parent keeps the original acceptance above and stays open until both children and the integration review are evidenced. No scientific execution follows from this partition.
 
 Receiving premises remain valid at main15cabe99: the per-check append instruction still conflicts with concurrent writers. Existing source rulings and all acceptance criteria are preserved. Open merge request2516 changes memory only; no implementation overlap was observed. The existing receiving Imagine is reused.
 
