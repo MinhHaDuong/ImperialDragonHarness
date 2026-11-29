@@ -10,6 +10,8 @@ Label: needs-human
 
 2026-11-29T20:36Z receiver note documentary reception from replicator PR2584 source head9ea53b27208ec68257892668e607fae8b4f2e382; four receiving-owner premise checks and disposition appended below; author ruling unresolved, needs-human and all acceptance boxes retained; no implementation or scientific resumption authorized
 
+2026-11-29T20:46Z raid-lead note author ruling conveyed by root: verify at the start whether delegation is ON/OFF/UNSPECIFIED and clarify early, before dependent work. This records an early authority check only; no Fable mandate, signature timeout, new execution authority, or automatic continuation granted; original acceptance and needs-human retained.
+
 --- body ---
 ## Context and authority
 
@@ -121,3 +123,11 @@ freeze remain part of the proposal; receiving it grants none of those powers.
 Whether to generalize beyond replicate and how to measure elapsed time in a
 runtime without wake capability are also open design questions. No answer is
 inferred from five minutes of silence, "Incoming!", or this documentary merge.
+
+## Author ruling: check delegation at the start
+
+Author's exact instruction, conveyed by the interface session2026-11-29: “You verify AT THE START of the work if the delegation is on / off / unspeficied and clarify early. So that I don't come back to a surprise stop”.
+
+At run start, establish ON, OFF, or UNSPECIFIED. ON requires verifying the actual grant, decision maker, bounds, limits, duration/end condition and revocation; OFF surfaces author-reserved stops before execution; UNSPECIFIED requires early clarification before dependent work. Scheduling already approved checks in raid1600 is authorized and requires no Fable delegation.
+
+This ruling adds an early authority check. It does not settle the separate proposal to delegate unanswered decisions, reconcile challenge signature timeout, or grant a campaign mandate. All original acceptance boxes remain open, and needs-human remains. Silence cannot create authority. No1599 implementation or scientific resumption is authorized by this annotation.
