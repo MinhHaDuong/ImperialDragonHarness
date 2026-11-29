@@ -9,6 +9,8 @@ Label: needs-human
 2026-11-29T21:12Z reviewer note blocker 1601 closed — Blocked-by removed.
 2026-11-29T21:18Z raid-lead note read-only pinned assembly equality verified; process overlap/freeze ordering unresolved; no new scientific execution authorized
 
+2026-11-30T00:00Z receiver note Rechecked pinned08faf51: ten rows remain byte-identical to first outputs; field/order assembly equality and canonical SHA25625d3320d54d94519a79cf282198faabb12f4af7197c4f4872da31eb2757e5dab retained. C8/E1/E2 intervals, C1-C3 starts, C4 end, and C5-C7 no intervals do not prove required overlap. C6 post-freeze diagnostic commit544db06b follows first rows c08b463, but all-check freeze/diagnosis chronology remains unestablished; acceptance unchanged. See1589 receiving result review.
+
 --- body ---
 ## Parent and receiver ownership
 
