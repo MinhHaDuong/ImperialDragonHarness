@@ -229,3 +229,56 @@ explicit implemented/deferred dispositions; W15/W17 remain missing. The
 Brodeur freeze and final scientific integration belong to the receiver. No
 autoresume was implemented or attempted. Full local after-merge checks at
 183128ce08a9 passed; that is software verification, not the scientific trial.
+
+## Receiver result from replicator 0010 (interim, 2026-11-30)
+
+Filed from replicator at the author's request ("Report 0010 results").
+Replicator `main` at `08faf51f46dad00b239909d54d8ea55507dd0e68`: rehearsal
+merged in PR #11 (head `a8849640039d7b3141f64d1db388165ead4c1784`), follow-up
+in PR #12 (head `636baddc86902a1f2b6577d7b8fb0df9f59a702a`). Folder
+`replications/leininger2023temporary/`. Skill commit used: harness
+`cf3734f6` (replicate skill unchanged at `05a1392`).
+
+Paper: Leininger, Sohnius, Faas, Roßteutscher and Schäfer (2023), APSR
+117(1), chosen blind from the I4R set on paper-side metadata only, outside
+`dev-exposed-2026-11-26.csv`, `validation-2026-11.csv` and existing
+folders (`selection/query.sql`, `candidates.csv`).
+
+Per 0010 acceptance criterion:
+
+1. Receiver Imagine, selection, exposure, skill version, perimeter, gaps:
+   met (`IMAGINE-0010.md`, `selection/`).
+2. Five stages, a compiled cut per stage, coherence and reuse evidence,
+   local Zotero-note draft: met (`report/stages/stage1-inventory.pdf` to
+   `stage5-complete-r2.pdf`; README revision record; note unpublished).
+3. Rerun scope recorded before computation: met. Question put 2026-11-29, no
+   author answer, main-result scope by the elapsed five-minute default; I4R
+   scope unavailable (no assignment). 122/122 printed statistics match on
+   two routes (analysis data; rebuilt from the survey extract), R 4.1.2
+   sealed podman.
+4. Challenge plan from identify threats, out-of-frame check, actual
+   approval: met. Plan v2 cross-family reviewed; author approval in
+   conversation, verbatim "Je signe C1-C8 E1-E2", transcribed in
+   `robustness/approval.md` (plan hash unchanged). Ten checks run in
+   parallel, each frozen before diagnosis; 10/10 dispositions. Surprises
+   kept visible, not diagnosed: C6 Romano-Wolf below unadjusted p; C8
+   baseline jump at the cut-off. C4 imputation reading accepted by the
+   coordinator's default, author informed.
+5. Preservation of assessment, out/*.csv, strict tolerance, frozen misses:
+   met (no misses; no frozen-pilot edits).
+6. 1580 report-style ledger dispositions per row: not done.
+7. Brodeur batch skill freeze: not done; the author's call, expected after
+   the harness receives 1606.
+8. Old-name mapping removal: not done.
+9. This return: interim, criteria 6-8 outstanding. 1591 is closed and
+   could not take a log line (`erg log` finds no closed ticket); this
+   section is the return for both.
+
+Scientific outcome: weakly identified; the loss effect (−0.19) holds across
+all checks (−0.17 to −0.21); its persistence after re-enfranchisement
+(−0.14) is fragile.
+
+Rehearsal findings and author rulings: 1606 (PR #2591); siblings 1599
+(received #2586) and 1600 (received #2587). Gate evidence: gaze REVIEWED and
+verify-gate APPROVED on both replicator PRs (notes `rv-20261129-pr-11-6dde`,
+`rv-20261129-pr-12-a9d9`).
