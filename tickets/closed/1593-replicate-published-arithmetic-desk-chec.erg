@@ -3,6 +3,7 @@ Title: /replicate: published-arithmetic desk check before data (replicator, de S
 Created: 2026-11-27
 Author: reviewer
 Label: needs-human
+Closed: delivered by PR2593; exact landed commit notified and full after-merge/integration evidence verified
 
 --- log ---
 2026-11-27T18:44Z reviewer created
@@ -11,6 +12,8 @@ Label: needs-human
 2026-11-29T16:55Z receiver received source PR2574 head fe7c7a8691f03bf175ece618dcf0111b86a9d83d; receiving-owner Imagine below; documentary reception only, implementation and notification outstanding
 
 2026-11-29T16:57Z receiver note reception landed PR2582 head53fd867dece41db971be84c267f974e5109315dc, merge23af4ed36dde7738513496c9548f6721bf10717b; exact MERGED head read back; PR2574 CLOSED at unchanged fe7c7a8691f03bf175ece618dcf0111b86a9d83d with branch retained. Roar close-claim sweep:30PRs/22claims/0findings. Full after-merge record PASS on23af4ed36dde7738513496c9548f6721bf10717b. No ticket closure; placement, implementation and resulting-skill-commit notification remain open. No reviewed merge attribution to capture (bookkeeping); no new rule/methodology or significant-experience capture, no propagation beyond1598 receipt log. Temporary-session report skipped: exact live session id unavailable; no id inferred. Source/pending sweep found only historical receipt statements and the still-valid pending implementation reference; no new defect ticket.
+2026-11-29T22:36Z reviewer delivery complete: PR2593 integrated3cc8f3affb98bec105f7da470f33c78e145f3928; full after PASS and union CLEAN; root deposited exact-commit bounded notification in existing replicator thread and read it back, no receiver adoption or scientific execution claimed
+2026-11-29T22:36Z reviewer closed — delivered by PR2593; exact landed commit notified and full after-merge/integration evidence verified
 
 --- body ---
 ## Context and authority
@@ -63,12 +66,12 @@ numbers.
 
 ## Exit criteria
 
-- [ ] Receiving Imagine records overlap with the five cumulative stages
+- [x] Receiving Imagine records overlap with the five cumulative stages
   (85ff8b30c) and with PR #2559 (published assertions), and decides
   placement for each of lessons 1-5 or rejects it with a reason.
-- [ ] The accepted lessons land in the skill or its references, without
+- [x] The accepted lessons land in the skill or its references, without
   paper-specific content: de Soyres numbers stay in replicator.
-- [ ] Replicator is told the landed commit.
+- [x] Replicator is told the landed commit.
 
 
 ## Receiving Imagine — harness, 2026-11-29
@@ -165,3 +168,13 @@ not a scientific review, implementation approval, or gate verdict.
 Author placement ruling relayed by interface owner: “Inventory alors. C'est pas de la science”, then “go1593”. Inventory performs internal consistency of printed-paper arithmetic before data: formulas, conversions, units, rounding. This grants no new-data estimate or scientific-validity judgment. The five bounded lesson dispositions above govern implementation.
 
 Children:1603 delivers generic contracts; this tracker retains all original exit criteria and stays open until actual landed-commit notification to replicator. Receiving placement criterion is settled for delivery by the ruling; earlier unresolved-design prose above is preserved as dated history. No foreign execution is authorized.
+
+## Delivery completion and integration review —2026-11-29
+
+Child1603 delivered PR2593, merged with exact head7737e82052bd1c8d94f557b5d8e9c6bf9c1f9092 at main commit3cc8f3affb98bec105f7da470f33c78e145f3928. The normative arithmetic contract is commit916e9ce72072be3c9cb5ae795d09864b5d3050ab. Inventory executes the approved printed-paper internal-consistency arithmetic before data; all five accepted lessons are generic and bounded. No empirical estimate, scientific-validity judgment, CSV/schema/scoring change, or mandatory extra panel was introduced.
+
+Union review re-read the seven changed skill/reference contracts together; distinct wave integration seat /root/raid1593_1599/blindspot returned CLEAN. Source arithmetic remains separate from executed assertion/comparison/independent-recomputation evidence and grade promotion. Parent placement overlap with cumulative stages and PR2559 is addressed by the receiving dispositions and the new separate source record. Gaze REVIEWED; verify-gate round1 reproduced an absolute host path in a retained semantic YAML report, corrected transparently without normative changes; round2 APPROVED at7737e820. Existing full after-merge runner PASS on3cc8f3af: validate-tickets, agnostic/pipefail guards, pytest-guard44.8s, skills-drift, and lint10.4s. No full-suite success is inferred from the docs-only touched-test skip.
+
+The interface owner deposited one notification in the existing replicator thread01a216a0-1d97-77a2-9137-14509485661e and read the active thread back. The notification gives1593/1603, PR2593, exact integrated3cc8f3a and substantive916e9ce commits, inventory arithmetic bounds, optional PDF-first review, unchanged schema/scores, and explicit absence of foreign scientific execution/rehearsal/freeze/old-raid authority. Root confirmed deposit/readback2026-11-29. This satisfies telling replicator; no receiver adoption, foreign ticket log, scientific execution, or acknowledgment is claimed without later evidence.
+
+All original criteria are met. This completion closes1593 only;1599/1605 still await the separately identified receiver-delegation trial.
