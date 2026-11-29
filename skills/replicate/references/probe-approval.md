@@ -8,14 +8,23 @@ decision supplies approval under that grant, without a second author signature.
 Outside that grant there is no signature timeout, including on a later request
 to complete. Compile available evidence and retain pending plans while blocked.
 
-Before any robustness execution, retain an approval record in
-`robustness/plan.md` identifying the exact plan path, version or content hash,
-and date. Approval covers that identified plan; a driver supplies scope and
-provenance and cannot grant itself authority. Use one of these two modes.
+Before any robustness execution, retain an approval record separate from the
+empirical plan, for example `robustness/approvals.md`, identifying the exact
+plan path, immutable version/content hash, and date. New startup, delegation,
+question, and approval records go there (rerun-scope records may live beside
+the scope proposal in README). Check dispositions go in a separate append-only
+record such as `robustness/dispositions.md`, keyed by plan version/hash and
+check ID. Never append these records to the frozen empirical-plan bytes.
+Approval covers that identified plan; a driver supplies scope and provenance and cannot grant itself authority. Use one of these two modes.
 
 ## Author approval
 
-The author may approve the identified plan in its file or in conversation.
+The author may approve the identified plan in a separate record or in
+conversation. Existing source-bearing approvals in a shared plan container
+remain valid when their approved empirical content/version is verifiably bound;
+retain that historical container and its evidence without forced migration or
+a second signature. Compare the approved empirical content separately from
+appended records under `decision-delegation.md`.
 Preserve an actual author-written `Signed-off-by: <name>, <YYYY-MM-DD>` line
 as such; agents never write that line on the author's behalf. For approval in
 conversation, or another author-written approval without that line, an agent
@@ -47,9 +56,10 @@ its mandate, or turn campaign approval into permanent authority.
 
 ## Amendments and boundaries
 
-Preserve every plan amendment, its reason and changed version/hash, and its
-approval before executing the changed plan. The author may approve amendments
-directly. A delegated panel may approve them only within its existing perimeter
+Preserve each frozen empirical-plan version unchanged. Save amendments as a
+new version, with their reasons and changed hashes in the separate record,
+and retain approval before executing the changed plan. The author may approve
+amendments directly. A delegated panel may approve them only within its existing perimeter
 and mandate; changes outside it return to the author. Earlier approval never
 silently transfers to a changed plan.
 
