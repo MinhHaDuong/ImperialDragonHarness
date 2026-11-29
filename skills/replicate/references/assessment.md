@@ -600,6 +600,12 @@ requested reassessment separately, without silently rescoring them.
 
 ## Published assertions
 
+Inventory [printed-paper arithmetic](published-arithmetic.md) checks internal
+source consistency using printed inputs. Keep it in README/report evidence,
+separate from the executed-route assertion ledger below; it supplies no
+assertion confirmation, numeric match, or assessment promotion. Link shared
+source/target identifiers when relevant without combining denominators.
+
 When the paper publishes a range or inequality, evaluate the actual sourced
 assertion separately from exact statistic comparison. Record it in
 `out/assertions.csv`, one row per declared assertion and executed route; bind

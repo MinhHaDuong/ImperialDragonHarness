@@ -17,7 +17,7 @@ names are accepted; historical names are not aliases.
 
 | # | Stage | Adds to the local report | Execution and stop |
 |---|---|---|---|
-| 1 | `inventory` | Opening, original claim, package and four provision rows | No estimates; unattended, batchable |
+| 1 | `inventory` | Opening, original claim, package and four provision rows | Printed-paper arithmetic; no empirical estimates; unattended, batchable |
 | 2 | `identify` | Identification immediately after the opening | No estimates; unattended targeted source appraisal |
 | 3 | `rerun` | Computational Reproducibility and two execution rows | Scope choice before computation unless supplied by caller |
 | 4 | `challenge` | Robustness Reproduction | Only checks approved under `references/probe-approval.md`; no signature timeout |
@@ -219,10 +219,13 @@ list and disposition before the coordinator integrates private evidence.
 
 ## inventory
 
-The goal is to grade the package from its contents, before running anything,
+The goal is to grade the package from its contents, before running analysis code,
 while retaining the original claim and source-based scientific premises under
 `references/scientific-appraisal.md`. Scientific appraisal is distinct from
-the computational grade.
+the computational grade. Inventory also performs internal-consistency arithmetic
+on printed-paper quantities before data or reruns, under
+`references/published-arithmetic.md`; this produces no empirical estimate or
+scientific-validity judgment and runs even when no package is available.
 Contents alone settle L1 to L3, L6 and L7; L4, L5
 and L8 to L10 wait for `rerun`. Batchable: for a reading list, or for a team
 choosing among candidate papers, loop over the papers sequentially in one session, one
@@ -256,7 +259,13 @@ no answer exclusions or exposure requirements.
    assessment was requested, also declare its exact outputs/statistics and
    numerical or literal-rendering target from authoritative paper evidence;
    unavailable target evidence blocks its declaration.
-2. **Find the package.** Inspect explicitly caller-supplied local bytes when
+2. **Check printed arithmetic.** Follow `references/published-arithmetic.md`
+   sequentially: inventory sourced derived quantities, resolve formulas and
+   units, recompute from printed inputs, then bound rounding and record gaps.
+   Retain source arithmetic in existing README/report evidence, separately from
+   executed-result ledgers and package grades. An unavailable paper blocks
+   this check, with its coverage and missing evidence explicit.
+3. **Find the package.** Inspect explicitly caller-supplied local bytes when
    provided. Otherwise, in ordinary mode, check the journal supplement, the
    data archive the paper cites, the authors' pages and repositories, and a
    web search. In blind mode, inspect only the supplied URL or local bytes.
@@ -265,7 +274,7 @@ no answer exclusions or exposure requirements.
    failed download proves blocked inspection, not absent contents. Name the
    next step (for example, a logged-in download into `data/`) and resume when
    access is supplied. Check that the deposit matches the published version.
-3. **Write `manifest.json` and `fetch.sh`.** Follow the checksum schema in
+4. **Write `manifest.json` and `fetch.sh`.** Follow the checksum schema in
    `references/assessment.md`: record archive-listed algorithm, digest,
    source, and representation separately from the observed SHA-256 and byte
    count of acquired bytes. For a private local package, set
@@ -282,7 +291,7 @@ no answer exclusions or exposure requirements.
    Inspect and flag scraper/API/download acquisition producers under
    `references/acquisition.md`; retain their actual replay status separately
    from package ingestion and any proposed temporal extension.
-4. **Grade.** Account for every grid criterion exactly once as established,
+5. **Grade.** Account for every grid criterion exactly once as established,
    examined but not established, or unexamined, with blocked reasons where
    applicable (`references/assessment.md`). An empty `criteres` is valid only
    with that full dossier. Inventory the whole paper, including applicable
@@ -298,7 +307,7 @@ no answer exclusions or exposure requirements.
    Bind inspected inputs to manifest paths and exact representations; existing
    fetch/checksum requirements apply unchanged. Leave selected execution rows
    unassessed until their evidence permits a category.
-5. **Open the report.** Start its introduction with the paper, substantive
+6. **Open the report.** Start its introduction with the paper, substantive
    claim, method, chosen supporting result, package coverage, and unknowns.
    Select the template and compile under `references/cumulative-report.md`;
    update the single local note draft. Record source and AI provenance now,

@@ -26,7 +26,7 @@ convention by matching the printed value or resolve ambiguity with an assumed
 default. Apply `validation.md` to exposure and prospective decisions.
 
 Only execute within the caller's authorized `rerun` perimeter. This route adds
-no pre-data arithmetic audit, new data acquisition, model/specification choice,
+no authority for the separate inventory [printed-arithmetic check](published-arithmetic.md), new data acquisition, model/specification choice,
 challenge approval, translation permission, or automatic historical reassessment.
 If producing the quantity needs a discretionary scientific choice, retain the
 unresolved reason and propose the needed decision under the existing contract.

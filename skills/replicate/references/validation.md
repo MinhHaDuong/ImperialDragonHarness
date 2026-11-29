@@ -45,3 +45,25 @@ validation of the resulting rules, as required by Replicator ticket 0004
 exposed calibration evidence. These cases remain usable for ordinary
 reproduction or appraisal with disclosure. Paper/cohort eligibility and
 exposure are separate from a within-paper unused-table split; report both.
+
+## Optional PDF-first arithmetic review
+
+When a reviewer is used for inventory's [printed-arithmetic check](published-arithmetic.md),
+an optional staged workflow can reduce anchoring. This adds no universal
+reviewer or panel requirement and respects the run's existing source exclusions.
+First record the actual PDF version/hash, permitted inputs, reviewer context,
+and prior exposure. Ask the reviewer to read that PDF and write sourced formulas,
+units, calculations, rounding limits, and unresolved readings before seeing the
+audit. Preserve this first-pass artifact with its revision/hash and completion
+time before disclosing the audit. A missing first-pass freeze leaves the staged
+sequence unverified.
+
+Then disclose the audit and record the disclosure time and inputs. Ask the
+reviewer to compare both records, seek source-supported alternative readings
+that could reconcile the discrepancy, and preserve disagreements and unresolved
+assumptions. Keep both passes rather than rewriting the first after disclosure.
+Describe this as PDF-only only if the actual permitted first-pass inputs and
+known exposure support that description. Unknown or prior exposure remains
+visible; withholding this audit cannot erase earlier answers. Same-family review
+adds replication, not independent model lineage. A PDF-first sequence alone
+certifies neither blind/fresh-paper validation nor scientific validity.
