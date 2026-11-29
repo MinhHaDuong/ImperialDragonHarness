@@ -115,7 +115,9 @@ appraisal is a separately dated, sourced conclusion.
 ## Carry the two conclusions through the workflow
 
 During `inventory`, record the original claim, source-based premises, inspected
-facts, and gaps. During `identify`, appraise the argument/model and material
+facts, and gaps. Reuse inventory's [printed-arithmetic record](published-arithmetic.md)
+as internal source-consistency evidence; its observations alone establish no
+scientific-validity judgment. During `identify`, appraise the argument/model and material
 facts with targeted verified source checks, causal fidelity/credibility where
 applicable, and appropriate noncausal reasoning otherwise. Run no estimates;
 record premises needing literature support before publication. Deep literature

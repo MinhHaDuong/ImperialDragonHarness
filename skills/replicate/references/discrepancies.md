@@ -147,5 +147,6 @@ New model fits, simulations, repetitions, corrected estimates, or sensitivity
 checks require coverage by the authorized rerun perimeter or the existing
 approved challenge plan under `probe-approval.md`; do not infer authority from
 calling a check a diagnostic. Retain unavailable evidence instead of running
-an unsigned extension. This procedure does not add the separate pending1593
-pre-data published-arithmetic audit or change frozen reports.
+an unsigned extension. Pre-data internal article arithmetic follows
+[published-arithmetic.md](published-arithmetic.md) during inventory, separately
+from these executed-output diagnostics. Neither route changes frozen reports.
