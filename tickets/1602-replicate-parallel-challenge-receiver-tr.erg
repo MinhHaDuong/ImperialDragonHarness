@@ -7,6 +7,7 @@ Label: needs-human
 --- log ---
 2026-11-29T20:45Z reviewer created
 2026-11-29T21:12Z reviewer note blocker 1601 closed — Blocked-by removed.
+2026-11-29T21:18Z raid-lead note read-only pinned assembly equality verified; process overlap/freeze ordering unresolved; no new scientific execution authorized
 
 --- body ---
 ## Parent and receiver ownership
@@ -21,3 +22,11 @@ Child of1600; needs-human pending receiver-owned evidence. Blocked by harness de
 ## Existing evidence, not yet a verdict
 
 Read-only source: replicator worktree t0010-rehearsal at7d9688111aa183a2835507dc0bffd61a48e2a221, replications/leininger2023temporary/robustness/. dispositions.md states isolated branches, per-check freezes and single assembly; C5/freeze.json is prospective/date-only, and first outputs appear in commit c08b463. The existing work may suffice once actual execution intervals and per-check first-output commit/diagnosis ordering, immutable rows and canonical schema are reconciled by the receiver. Branch count alone is no overlap measurement. No criterion is checked here and no rerun is requested.
+
+## Read-only reconciliation, 2026-11-29
+
+Pinned receiver source7d9688111aa183a2835507dc0bffd61a48e2a221, read through git show rather than the active worktree. Verified that each robustness/<check>/rows.csv is byte-identical to the first commit adding it. Parsed those CSVs in the assembler's declared C1..C8,E1,E2 order and compared every field and its ordering with out/robustness.csv; headers and rows agree. Canonical CSV SHA-256:25d3320d54d94519a79cf282198faabb12f4af7197c4f4872da31eb2757e5dab. This compares existing artifacts only and computes no estimates or scores.
+
+First-output source commits: C1/C2/C3 at62ca8439bdb8157a0af0f5c6df40eb9ae9063217; C4 at6c3b0aa9d5eb4988fe6455db8d7359e9eb289cd7; C5/C6/C7 atc08b46308d9b9538d3b6123688b90549f99c89c0; C8 atb4a7bb0a34bbc2d14ac3f055ae8925eee5a231c8; E1/E2 at5fc2d3a4b01c70fe244729795988c7a474026e18.
+
+Missing evidence remains actual process execution intervals proving overlap, reconciled per-check first-output freeze timestamps/hashes and diagnosis ordering. Commit order and branch count alone do not measure overlap. The receiver reported an active owner on t0010-rehearsal atcd6b426e341d0069d23cecdf535006b8160919d1; its dirty prose and all receiver worktrees were left untouched. No rerun is requested or authorized here. Both acceptance boxes remain open pending that receiver-owned reconciliation.
