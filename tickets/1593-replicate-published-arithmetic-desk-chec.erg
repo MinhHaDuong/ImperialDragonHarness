@@ -1,0 +1,159 @@
+%erg 0.1
+Title: /replicate: published-arithmetic desk check before data (replicator, de Soyres IMF WP/26/128)
+Created: 2026-11-27
+Author: reviewer
+Label: needs-human
+
+--- log ---
+2026-11-27T18:44Z reviewer created
+2026-11-27T18:45Z reviewer reviewer filed from replicator (step 1.4 de Soyres desk check) at author request 2026-11-27; receiving Imagine pending
+
+2026-11-29T16:55Z receiver received source PR2574 head fe7c7a8691f03bf175ece618dcf0111b86a9d83d; receiving-owner Imagine below; documentary reception only, implementation and notification outstanding
+
+--- body ---
+## Context and authority
+
+Filed from replicator (Games timeline step 1.4, `handoff-refresh` branch, PR
+MinhHaDuong/replicator#4) at the author's request, 2026-11-27. The author
+approved sending these five lessons to the harness. The harness owns the
+skill; replicator does not edit it. Evidence:
+`replications/desoyres2026climate/` (README.md, targets.csv,
+reproduce/arithmetic.py, out/arithmetic.csv) at replicator commit a9282a3.
+
+## Observation
+
+An audit of printed numbers only took about 1.5 agent-hours, with no data, no
+code and no paid API calls, on de Soyres, Obeng and Tan (2026), IMF WP/26/128. It found two
+large inconsistencies, including the paper's headline yardstick:
+p.18 reads the Table 1 log-odds coefficient (0.026) as psi = 2.6 pp of default
+probability, about 26 times the logit marginal effect at the 4% sample share.
+The Eq. 4 damage changes are 185-1,350 times what Tables 2-3 imply, and
+rounding cannot explain the gap. One independent reviewer, from the same
+model family, confirmed the result. A grep of
+`skills/replicate/` at 85ff8b30c finds only half-unit numeric matching; no
+step checks derived quantities the paper computes from its own printed
+numbers.
+
+## Request (five lessons; the receiver decides placement and wording)
+
+1. **Desk check of published arithmetic before any data or rerun.** Recompute
+   every printed number derived from other printed numbers: conversions,
+   back-of-envelope chains, magnitudes quoted in the text or abstract. The
+   natural home looks like `inventory` or `identify`. It runs even when no
+   package exists.
+2. **Checklist of common conversion errors.** A log-odds or odds percentage
+   read as percentage points of probability (100*beta taken as pp; the logit
+   effect is beta*p(1-p), capped at beta/4). Unit slips (millions and billions;
+   fraction and percent). A flow scale applied to a stock.
+3. **Model invariants as checks without data.** In a linear model, an effect
+   scales with the increment. Ratios across specifications or evaluation
+   points must match; here this showed the two ODA specifications contradict
+   each other.
+4. **Rounding intervals, not assertions.** To ask whether unrounded inputs
+   explain a gap, evaluate the derived quantity at the corners of the
+   half-unit intervals of its printed inputs. A single unit slip would show as
+   one constant printed-to-recomputed factor across cases.
+5. **Two-phase reviewer prompt.** The reviewer first recomputes from the PDF
+   alone and writes its numbers down. Only then does it read the audit and
+   search for a reading of the paper that rescues the paper. This cost about
+   47k tokens on Sonnet and was cleanly decorrelated from the author of the
+   audit.
+
+## Exit criteria
+
+- [ ] Receiving Imagine records overlap with the five cumulative stages
+  (85ff8b30c) and with PR #2559 (published assertions), and decides
+  placement for each of lessons 1-5 or rejects it with a reason.
+- [ ] The accepted lessons land in the skill or its references, without
+  paper-specific content: de Soyres numbers stay in replicator.
+- [ ] Replicator is told the landed commit.
+
+
+## Receiving Imagine — harness, 2026-11-29
+
+Disposition: accept all five lessons for future generic design consideration.
+The substantive receiving review is complete; the original placement exit
+remains partly pending an author decision on lesson1. Original request, numerical observations,
+and sender log above are preserved as source testimony. This receipt grants
+no implementation priority, new execution perimeter, scientific-plan approval,
+rehearsal, or batch freeze. Keep this ticket open and `needs-human` until the
+remaining design decisions and delivery are actually settled.
+
+### Four premise checks
+
+1. Facts versus framing: live source PR2574 is OPEN at
+   `fe7c7a8691f03bf175ece618dcf0111b86a9d83d`, adding only this ticket and
+   `tickets/.claims/1593`. Read-only source inspection at replicator `a9282a3`
+   confirms the README's printed-number audit, target-freeze account, reported
+   discrepancies, and same-family reviewer account; its tree contains the
+   named targets, producer, and output artifacts. No PDF verification,
+   recomputation, timing measurement, or reviewer-transcript inspection was
+   performed here. Numbers, causes, effort, and token cost remain reported,
+   not independent scientific findings. The README itself leaves causes and
+   some units unresolved. Its same-family review adds replication, not
+   independent model lineage; neither source wording nor this receipt proves
+   decorrelation or fresh-paper validation.
+2. Duplicates and overlap: the five-stage contract at `85ff8b30c` already
+   separates source appraisal from estimates. Current inventory and identify
+   still prohibit estimates. PR2559, merge
+   `829f915e3c6bb54e08b33ca0edfdad7231dfd67d`, supplies published-assertion
+   evidence/coverage rules, not a general pre-data arithmetic execution route.
+   Landed1597's `independent-recomputation.md` concerns trivial statistics
+   from existing analysis inputs within authorized rerun scope, explicitly
+   excluding this pre-data audit.1598, received through PR2580, finding10
+   shares lesson1's stage/CSV question; findings6 and8 partly concern prose
+   reimplementation and advisor exposure. Preserve both requests and their
+   distinct findings. No duplicate closure or implementation inferred. The
+   live open-PR scan found2574 and2516;2516 is a1552 wrap-up, not an arithmetic
+   implementation. Listed locked worktrees include this reception and the
+   unrelated session-role design tree; no other tree is adopted or mutated.
+3. Ownership: harness owns generic skill contracts and future placement.
+   Replicator owns the paper evidence, scripts, outputs, scientific review,
+   and any authorized execution. This branch receives the sender payload
+   without writing its branch or foreign project. Numerical examples remain
+   source evidence in the ticket, not generic skill content.
+4. Standing rulings: retain cumulative stages, no-estimates stage boundaries,
+   scope/approval, exposure and calibration, canonical CSV/schema, strict
+   printed-digit comparison, assessment criteria, and separate evidence/counts.
+   `Ticketwork is automerge` permits this documentary integration only. A
+   future owner/author decision must settle any changed computation perimeter,
+   stage placement or review mandate.1589 and receiver0010 stay needs-human
+   under their existing dependency; no old raid resumes, paper is selected,
+   or scientific execution/freeze is authorized.
+
+### Five lesson dispositions
+
+| Lesson | Receiving disposition, proposed placement, and unresolved boundary |
+|---|---|
+|1|Accept pre-data published-arithmetic design. Inventory can capture sourced targets, units, dependencies, and ambiguity; identify's scientific appraisal is a candidate home for the interpretation. Actual recomputation before rerun requires an explicit owner/author decision against today's no-estimates boundary. Do not adopt mandatory computation of every printed derived number, a new stage, or a canonical `stage=reproduce` label here. Coordinate1598 finding10. Keep desk arithmetic distinct from1597 and from published-assertion counts.|
+|2|Accept generic conversion guidance for scientific-appraisal/discrepancy references. Preserve probability versus odds, percent versus percentage points, units, and stock/flow distinctions. Qualify beta*p*(1-p) as a local derivative under the stated logit model and units; finite changes need their actual formula and baselines. The absolute derivative is bounded by abs(beta)/4 per predictor unit under its assumptions, not a universal finite-change equality. Do not infer the paper's baseline, variable scaling, or causal interpretation.|
+|3|Accept source-based invariant checks in scientific appraisal. A scaling or ratio test needs the actual same model, estimand, units, evaluation point, and compatible specification assumptions. Different fitted specifications need not share coefficients or ratios. A contradiction is conditional evidence to report, not an established cause, universal invariance rule, or new empirical reimplementation authority.|
+|4|Accept rounding-propagation diagnostics alongside discrepancy guidance, preserving the strict comparison contract. Checking corners suffices only when the extrema are established there, such as a multi-affine expression on a rectangular domain. General nonlinear expressions, correlated rounded inputs, singularities, and domain restrictions require an appropriate interval/extremum argument or an explicit unresolved limit. A constant factor can support a unit-slip hypothesis; its presence or absence alone does not isolate cause. No replacement tolerance or changed match verdict follows.|
+|5|Accept staged advisor/reviewer-input design as a future option in scientific-appraisal/validation guidance: retain the actual PDF version, permitted first-pass inputs, frozen calculations, later audit exposure, alternative readings, and disagreements. A PDF-only first pass can reduce anchoring; same-family review remains replication, and prior exposure cannot be erased by hiding a report. Do not create a universal extra reviewer mandate, claim lineage independence, or certify fresh/blind validation. Coordinate1598 finding8.|
+
+Applicable current anchors: skills/replicate/SKILL.md inventory, identify,
+Validation exposure and calibration, and Every stage;
+references/assessment.md Published assertions and comparison contracts;
+references/independent-recomputation.md eligibility and counts;
+references/discrepancies.md evidenced causes and unchanged strict outcomes;
+references/validation.md exposure and fresh-paper eligibility.
+
+The original placement criterion remains open because lesson1 computation
+placement and authority await the author; candidate homes in the table are
+proposals. All five lessons received a bounded disposition and all four
+premise checks were recorded.
+
+Implementation and resulting-commit notification remain open. This reception
+is not the landed skill delivery requested by the sender and does not release
+any scientific prerequisite.
+
+
+A distinct one-shot receiving advisor agreed with these bounded dispositions,
+with corrections incorporated for future-design wording, the absolute local
+logit derivative bound, and dependency-aware rounding extrema. Requested
+route gpt-6.1-sol/OpenAI/medium per route's judgment guidance; actual served
+model/effort unavailable. Runtime worker /root/receive1593/advisor1593 returned
+a completed read-only answer after inspecting source1593, received1598, and
+the relevant current skill/assessment/recomputation/validation contracts.
+Same family; no lineage independence claimed. This was advice on receipt,
+not a scientific review, implementation approval, or gate verdict.
