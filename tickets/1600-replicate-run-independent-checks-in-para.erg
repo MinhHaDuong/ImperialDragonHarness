@@ -1,0 +1,117 @@
+%erg 0.1
+Title: /replicate: run independent checks in parallel by default (replicator author request)
+Created: 2026-11-29
+Author: reviewer
+Label: needs-human
+
+--- log ---
+2026-11-29T20:34Z reviewer created
+2026-11-29T20:40Z reviewer filed from replicator (ticket 0010 rehearsal, Leininger 2023, PR replicator#11) at the author's request 2026-11-29; receiving Imagine pending; sibling of 1599
+
+2026-11-29T20:40Z receiver note documentary reception from replicator PR2585 source headc255b575ffe7d79d93283dd950467195eab8e1db; four receiving-owner premise checks and disposition appended; needs-human and all acceptance boxes retained; no implementation, parallel run, or automatic resumption started
+
+2026-11-29T20:39Z receiver note receiving Imagine criterion checked after root review; remaining implementation/trial criteria stay open; corrected1593 desk-check versus1597 independent-recomputation overlap below; preceding reception log retained
+
+--- body ---
+## Context and authority
+
+Filed from replicator at the author's request, 2026-11-29. In the 0010
+rehearsal (Leininger et al. 2023, replicator PR #11), the ten signed
+`challenge` checks were independent but the skill gives no parallelism
+instruction, so execution defaulted to serial until the author asked
+("Je demande du parallélisme"). The harness owns `/replicate`; replicator
+edits nothing there.
+
+Current settings, read 2026-11-29: `CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH=3`
+(`settings.shared.json`); no concurrent-subagent cap set; Workflow size
+guideline "medium" (under 10 agents). These suffice; the gap is in the skill.
+
+## Request
+
+`/replicate` runs independent work within a stage in parallel by default:
+
+- `challenge`: signed checks that share no intermediate output run
+  concurrently, each in its own process or worktree.
+- `rerun`: separate target tables (or routes, e.g. analysis-data vs raw)
+  recomputed concurrently when they share no state.
+- Stages stay sequential (cumulative contract unchanged).
+
+Safety rules:
+
+- One writer for `out/*.csv`, the report and `assessment.json`; workers return
+  rows, the writer appends them.
+- Each check freezes its outputs when it finishes, before any diagnosis;
+  strict reporting, dispositions and unexecuted-check visibility unchanged.
+- Concurrency cap tied to the Workflow size guideline and host limits;
+  a check needing the sealed R/Python container counts against host memory.
+- Executor model pinned per `route`, stated in the run record.
+
+## Acceptance
+
+- [x] Receiver Imagine with the four premise checks.
+- [ ] Skill text states the default, the single-writer rule and the cap;
+  a test or lint guards the single-writer rule.
+- [ ] One replicator run shows parallel challenge execution with per-check
+  freeze timestamps and an unchanged results contract.
+
+## Receiving Imagine — harness, 2026-11-29
+
+Disposition: receive the request for planning, preserving the source text
+above apart from checking the fulfilled receiving-Imagine criterion. This receipt supplies the four premise checks and records the acceptance
+criterion for those checks as met; the other two boxes stay open. It does not
+authorize implementation or demonstrate a parallel scientific run. The source author's request for parallelism is recorded as
+such; it grants no new scope, approval, or runtime authority here.
+
+1. Facts against framing: read PR2585 at
+   c255b575ffe7d79d93283dd950467195eab8e1db, containing only this ticket
+   and its claim. The ten signed checks and serial rehearsal are sender-reported
+   observations; this reception verifies no scientific execution. Current
+   `skills/replicate/SKILL.md` requires cumulative stages, valid approval,
+   one script per challenge check, and each script appending robustness rows.
+   It gives no within-stage parallel default or coordinated single-writer
+   contract. The new proposal therefore needs reconciliation with that append
+   instruction before concurrent execution. Current `settings.shared.json`
+   does set spawn depth3; depth is not concurrency capacity or proof of host
+   memory. The claimed Workflow "medium" guideline and available host capacity
+   are unverified source framing, not a measured or adopted cap.
+2. Duplicates and overlap: searched current and closed replication tickets,
+   recent replicate commits, and live open PR files.1599/PR2584 proposes
+   unanswered-decision delegation and is received through PR2586; it changes
+   no approval rule and does not authorize these checks.1584's approval contract
+   and1589's cumulative stages remain applicable. 1593 is the separate
+   pre-data desk-check reception;1597 delivered independent recomputation,
+   separating auxiliary production from scored comparison. Neither establishes
+   execution concurrency. PR2516 contains prior memory.
+   No open implementation PR was observed.1599 and1600 may touch the same
+   generic contracts later and require coordinated ownership at implementation.
+   Preserve both sender branches and all unrelated worktrees.
+3. Ownership: harness owns generic replicate scheduling/report instructions
+   and route-based worker selection. Replicator owns run dependencies, local
+   processes/worktrees, host/resource feasibility, plan approval evidence, and
+   the scientific trial. This receiver edits only its own ticket reception.
+   Source settings describe one runtime; they establish no portable availability
+   promise. Any proposed lint/test or concurrency mechanism is future design,
+   not work commissioned by this documentary integration.
+4. Standing rulings: cumulative stages retain their order; selected-claim
+   confirmation preserves its prospective and first-output freezes before the
+   execution or diagnosis they govern. Challenge requires valid approval for
+   the identified plan/version; changed plans need renewed approval. Keep
+   strict comparisons, all check dispositions, full-precision results and
+   schemas, blind exclusions, and outward/spending/freeze boundaries. Parallel
+   eligibility would require actual dependency/shared-state evidence, bounded
+   host capacity, and serialization of shared output writes. A worker cannot
+   infer independence from a separate script name or extend its approval.
+   The author's no-auto-resume instruction remains in force; receiving this
+   request starts no timer, wake, scientific delegation, old raid, or run.
+
+## Open planning decisions
+
+Before implementation, define how dependency/state independence is established,
+which writer assembles shared artifacts under existing reporting contracts,
+and how runtime/host limits select a concrete cap. The proposed per-check freeze
+must preserve every applicable pre-execution and first-output freeze; it cannot
+replace them or allow diagnosis to overwrite earlier evidence. Retain the
+requested executor route in the run record and distinguish requested identity
+from the identity actually observed. A reported parallel trial will require
+receiver-owned evidence; this receipt supplies none. No guard, source-string
+test, model mandate, or new execution authority is adopted here.
