@@ -20,7 +20,7 @@ names are accepted; historical names are not aliases.
 | 1 | `inventory` | Opening, original claim, package and four provision rows | Printed-paper arithmetic; no empirical estimates; unattended, batchable |
 | 2 | `identify` | Identification immediately after the opening | No estimates; unattended targeted source appraisal |
 | 3 | `rerun` | Computational Reproducibility and two execution rows | Scope choice before computation unless supplied by caller |
-| 4 | `challenge` | Robustness Reproduction | Only checks approved under `references/probe-approval.md`; no signature timeout |
+| 4 | `challenge` | Robustness Reproduction | Only checks approved under `references/probe-approval.md`; bounded decision delegation where granted |
 | 5 | `complete` | Conclusion, rewritten introduction, AI Disclosure | No new estimates; outward acts remain the author's |
 
 Every stage compiles the report through its latest section and updates one
@@ -39,6 +39,23 @@ and calibration. `references/gavard-scotch-mapping.md` routes historical
 exposed development evidence to the current stages without changing its records.
 
 For helper commands, set `IDH_ROOT="${IDH_ROOT:-$(p="<loaded-SKILL.md>"; [ -d "$p" ] || p=$(dirname "$p"); cd -P "$p/../.." && pwd -P)}"` in the same shell call. Replace `<loaded-SKILL.md>` with the absolute path the runtime supplied for this skill, its SKILL.md or its directory. A pre-set `IDH_ROOT` wins.
+
+## Start: establish decision authority
+
+Before dependent work, establish **ON**, **OFF**, or **UNSPECIFIED** for
+unanswered rerun-scope and challenge-plan decisions. Follow
+`references/decision-delegation.md` sequentially: later steps depend on the
+source check. Record this startup state in the existing `robustness/plan.md`
+approval/delegation record, including when starting at an earlier stage.
+ON requires the actual source-bearing bounded author grant, decision maker or
+selection rule, perimeter, limits, duration/end, revocation check, and current
+route availability. Implementation of this skill grants no campaign authority.
+OFF surfaces the author-reserved stops now. UNSPECIFIED asks for clarification
+now, before work that depends on it; independent inventory may continue.
+
+Disclose at START whether the runtime can wake and resume. Where unavailable,
+keep unanswered questions pending until explicit resumption and measure actual
+elapsed time then. Never imply a timer or automatic resumption occurred.
 
 ## The folder
 
@@ -359,15 +376,13 @@ If the caller supplied scope, record it and proceed without asking again.
 Otherwise ask in plain words: **main result** (inventory's chosen table/figure),
 **I4R scope** (the assignment's authoritative requested outputs), or **whole
 paper** (all applicable tables/figures, appendices, SI, and empirical footnotes).
-Record the question time and the authorized default: main result after five
-unanswered minutes. Do not compute before the answer or elapsed default.
-
-Automatic continuation is optional. Where the runtime cannot resume on its own,
-disclose that limitation, keep the question pending, compile the local report,
-and wait for explicit resumption. On resume, use the actual answer if supplied;
-otherwise, after verifying that five minutes elapsed, record and use the
-authorized main-result default. Before then the question remains pending.
-Never claim a timer or queued message resumed the session when it did not.
+Record the exact question, README/scope-proposal version binding, and question time. Wait for
+the answer. After five unanswered minutes, only a valid prior ON mandate
+allows consultation of the actual routed decision role under
+`references/decision-delegation.md`. Obtain and record its deliberated scope
+decision, then check current authority and any later author answer before
+computation. There is no blind main-result default. OFF, UNSPECIFIED, or an
+invalid mandate retains the human stop; silence creates no grant.
 
 For an explicit I4R choice, resolve the perimeter from primary assignment
 instructions/pre-games slides and the named template: record source/version,
@@ -376,8 +391,8 @@ General template defines main claims and reporting/category coverage; it does
 not establish a universal Games table subset. Pilot Tables1–3 are not authority.
 If the assignment-specific perimeter is unavailable or conflicting, report that
 I4R scope remains unresolved and request the missing source/clarification;
-never convert an explicit I4R choice to main-only by timeout. The five-minute
-default applies only to the unanswered generic scope question.
+never convert an explicit I4R choice to main-only by timeout. A delegated
+decision also cannot fill missing assignment authority.
 
 Carry the chosen execution perimeter and source through README, coverage map,
 comparisons, and report. Results outside it remain not yet run; limited execution
@@ -556,9 +571,14 @@ approved plan precedes execution.
    approval in file or conversation, or panel approval under explicit bounded
    campaign delegation, for the identified plan/version. Keep actual author
    signatures distinct from truthful approval transcriptions. Without valid
-   approval or with unmet conditions, report the plan path and blocker, compile
-   the local report/update the note, and stop. No timeout or silence supplies
-   approval. Refusal remains a blocker, including on resumed requests for complete.
+   approval or with unmet conditions, use `references/decision-delegation.md`
+   only where an explicit prior bounded mandate covers this unanswered plan
+   question. Obtain the routed role's actual decision under that mandate,
+   retain it under `references/probe-approval.md`, and recheck before execution;
+   a covered decision requires no additional author signature. Otherwise report
+   the plan path and blocker, compile the local report/update the note, and stop.
+   Silence supplies no authority. Refusal remains a blocker, including on
+   resumed requests for complete.
 5. **After approval**, write one script per check under `robustness/`. Apply
    § Within-stage execution: each script returns private frozen rows; the sole
    coordinator appends them to `out/robustness.csv` with `stage=robustness` and
