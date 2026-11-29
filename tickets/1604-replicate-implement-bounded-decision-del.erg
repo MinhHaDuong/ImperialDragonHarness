@@ -14,12 +14,20 @@ Implementation child of1599. Original acceptance remains unchanged; actual repli
 
 ## Exit criteria
 
-- [ ] Run startup establishes ON/OFF/UNSPECIFIED before dependent work; validates actual source-bearing bounded mandate, decision maker/selection, perimeter, limits, duration/end, revocation, and actual route availability for ON; OFF surfaces author stops and UNSPECIFIED clarifies early.
-- [ ] For unanswered rerun-scope and challenge-plan decisions, five elapsed minutes trigger the routed decision role only under valid prior bounded delegation; silence creates no mandate. OFF/unspecified/invalid/expired/revoked grants cannot authorize it. Later author answer overrides, before execution where possible.
-- [ ] Merges, outward acts, spending, and batch freeze remain excluded. No author signature is forged. Decision record retains actual identity, inputs, rationale, times, grant/plan binding, disagreements and conditions; unavailable role cannot silently default.
-- [ ] Skill and approval contracts reconcile prior main-result default/no-signature-timeout text within approved bounded delegation only. Behavioral tests cover permitted and refused paths; no tautological source-string pins.
+- [x] Run startup establishes ON/OFF/UNSPECIFIED before dependent work; validates actual source-bearing bounded mandate, decision maker/selection, perimeter, limits, duration/end, revocation, and actual route availability for ON; OFF surfaces author stops and UNSPECIFIED clarifies early.
+- [x] For unanswered rerun-scope and challenge-plan decisions, five elapsed minutes trigger the routed decision role only under valid prior bounded delegation; silence creates no mandate. OFF/unspecified/invalid/expired/revoked grants cannot authorize it. Later author answer overrides, before execution where possible.
+- [x] Merges, outward acts, spending, and batch freeze remain excluded. No author signature is forged. Decision record retains actual identity, inputs, rationale, times, grant/plan binding, disagreements and conditions; unavailable role cannot silently default.
+- [x] Skill and approval contracts reconcile prior main-result default/no-signature-timeout text within approved bounded delegation only. Behavioral tests cover permitted and refused paths; no tautological source-string pins.
 
 ## Plan and authority
 
 Author proposal quoted in1599 plus latest interface-session ruling: delegation checked AT THE START (ON/OFF/UNSPECIFIED); author then said “1599 on a décidé, go raid”. This authorizes implementing the bounded mechanism; it grants no campaign mandate or scientific execution here. Earlier receiving annotations are historical and superseded only for this implementation authority. Keep role naming in local records and resolve decision role through route; verify served identity separately from requested role. Scope is replicate, not a general workflow rewrite. No raid cadence/wake timer commissioned. A small standard-library decision helper may make state/time/authority behavior testable without scientific execution; documented manual route remains available. Dependencies:1603 shared contracts must land first.
 
+
+## Implementation evidence
+
+Implemented in scripts/replicate_decision.py and the replicate skill's
+references/decision-delegation.md, with existing probe-approval.md reconciled.
+Behavioral tests and source-bound manual route are retained. See
+ tickets/reviews/1604/implementation.md for gate evidence. These completed
+implementation criteria do not close parent1599 or substitute for trial1605.
