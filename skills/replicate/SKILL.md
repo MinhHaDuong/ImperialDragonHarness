@@ -158,6 +158,65 @@ rechecking affected evidence before reusing categories or comparisons.
 Sending author questions, reports, or notes and publication remain outward
 acts under the host's existing gates. Local drafting grants no send authority.
 
+## Within-stage execution
+
+Stages remain sequential. Within an authorized stage, run independent work
+in parallel by default: separate rerun targets or routes and approved challenge
+checks may overlap only after documenting their dependency and mutable-state
+map. Preserve CRA-before-CRR unless source dependencies demonstrate independent
+routes. Separate script names alone establish no independence. Scheduling adds
+no approval: verify the existing plan/version handshake and conditions first;
+changed plans still need renewed approval.
+
+Before dispatch, name one coordinator as the sole writer of canonical
+`out/*.csv`, `report/` artifacts, and `assessment.json`. Review actual worker
+isolation: separate worktrees/processes with private output, temporary files,
+caches, RNG state, and container mounts; immutable shared inputs with hashes;
+no shared mutable intermediate paths. Record dependencies, worker destinations,
+and isolation evidence in the existing run record. Serialize dependent work or
+work whose isolation cannot be established.
+
+Record a concrete concurrency cap as the minimum of available runtime slots,
+the applicable workflow bound, CPU capacity divided by controlled per-worker
+inner threads, and available memory/container capacity divided by the bounded
+per-worker requirement (round down). Include coordinator and existing workload
+reservations and sealed R/Python container memory. Record measured limits,
+estimated requirements, their sources, and the resulting integer; spawn depth
+is not concurrent capacity. Unknown capacity means serial execution; insufficient
+capacity blocks even a serial launch. Select executors through the route skill,
+recording requested model/effort separately from observed runtime identity
+(unavailable when hidden), with actual start/end times for overlap evidence.
+
+Workers return private per-check rows and evidence, never append canonical
+artifacts. Preserve all applicable prospective and first-output freezes; at
+completion freeze the outputs, logs, code/input/environment hashes, and timestamp
+before diagnosis. A later correction stays separate. Return every check's
+completed, failed, blocked, or withdrawn disposition with reason and evidence,
+including checks producing no rows. The coordinator reconciles every planned ID
+against handoffs, retains failures/blocks/withdrawals and visible unexecuted
+checks, and integrates valid frozen rows once under the existing schemas,
+precision, tolerances, and assessment rules. Missing rows cannot imply success
+or authorize a retry or changed check.
+
+Before integration, stop the worker and inspect its actual Git-visible changes:
+
+```bash
+python3 "$IDH_ROOT/scripts/replicate_handoff.py" --repo "$WORKER_TREE" --base "$DISPATCH_COMMIT" --folder "$REPO_RELATIVE_FOLDER"
+```
+
+A rejection requires correcting the handoff; unavailable inspection blocks
+integration. Private frozen rows such as `robustness/<check>/rows.csv` are
+allowed. This lint measures committed, staged, unstaged, and nonignored untracked
+paths, including deletion and both rename endpoints. It checks canonical
+destinations and folder containment; it cannot observe ignored files, writes
+outside Git, discarded runtime writes, or changing files after inspection.
+Actual isolation and destination review before dispatch remain required.
+Manual alternative: at additional review cost, enumerate those same change sets
+against the dispatch commit, with rename detection disabled; inspect nonignored
+untracked paths and symlink targets, verify folder containment, and reject any
+canonical destination change or unreadable evidence. Preserve the reviewed path
+list and disposition before the coordinator integrates private evidence.
+
 ## inventory
 
 The goal is to grade the package from its contents, before running anything,
@@ -491,9 +550,10 @@ approved plan precedes execution.
    approval or with unmet conditions, report the plan path and blocker, compile
    the local report/update the note, and stop. No timeout or silence supplies
    approval. Refusal remains a blocker, including on resumed requests for complete.
-5. **After approval**, write one script per check under `robustness/`. Each
-   appends rows to `out/robustness.csv` with `stage=robustness` and `spec`
-   naming the alteration. A resumed challenge runs only checks with no valid results yet; inspect
+5. **After approval**, write one script per check under `robustness/`. Apply
+   § Within-stage execution: each script returns private frozen rows; the sole
+   coordinator appends them to `out/robustness.csv` with `stage=robustness` and
+   `spec` naming the alteration. A resumed challenge runs only checks with no valid results yet; inspect
    the disposition ledger first so a failure, block, or withdrawal is not
    mistaken for an unattempted check. Record every planned check's disposition
    in `robustness/plan.md`, including those that produce no CSV rows.
