@@ -2,10 +2,12 @@
 Title: replicate: implement bounded decision delegation for 1599
 Created: 2026-11-29
 Author: raid-lead
+Closed: autoclosed — PR #2594
 
 --- log ---
 2026-11-29T22:12Z raid-lead created
 2026-11-29T22:29Z reviewer note blocker 1603 closed — Blocked-by removed.
+2026-11-29T22:48Z reviewer closed — autoclosed — PR #2594
 
 --- body ---
 ## Parent and scope
