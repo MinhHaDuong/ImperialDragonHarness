@@ -13,6 +13,7 @@ Label: needs-human
 2026-11-29T20:39Z receiver note receiving Imagine criterion checked after root review; remaining implementation/trial criteria stay open; corrected1593 desk-check versus1597 independent-recomputation overlap below; preceding reception log retained
 
 2026-11-29T20:46Z raid-lead note explicit target override: author agreed to raid1600; needs-human discovery exclusion overridden for this named target only. Scheduling approved checks is authorized; no1599 implementation, scientific run, foreign write, timer or automatic resumption. MOE approved decomposition before implementation:1601 harness delivery and1602 receiver-owned trial evidence; original acceptance unchanged, parent stays open until union and integration review.
+2026-11-29T21:18Z raid-lead note harness child1601 merged by2589 with full after-merge PASS; parent remains open for receiver trial1602
 
 --- body ---
 ## Context and authority
@@ -51,7 +52,7 @@ Safety rules:
 ## Acceptance
 
 - [x] Receiver Imagine with the four premise checks.
-- [ ] Skill text states the default, the single-writer rule and the cap;
+- [x] Skill text states the default, the single-writer rule and the cap;
   a test or lint guards the single-writer rule.
 - [ ] One replicator run shows parallel challenge execution with per-check
   freeze timestamps and an unchanged results contract.
@@ -118,7 +119,7 @@ from the identity actually observed. A reported parallel trial will require
 receiver-owned evidence; this receipt supplies none. No guard, source-string
 test, model mandate, or new execution authority is adopted here.
 
-## Raid1600 tracker and Imagine
+## Children
 
 Author-authorized partition: [1601](closed/1601-replicate-parallel-execution-single-writ.erg) delivers the harness instructions and single-writer handoff lint; [1602](1602-replicate-parallel-challenge-receiver-tr.erg) retains receiver-owned trial evidence. This parent keeps the original acceptance above and stays open until both children and the integration review are evidenced. No scientific execution follows from this partition.
 
@@ -129,3 +130,7 @@ Blind-Spot pass: material omissions were shared mutable paths/caches/RNG/contain
 Receiver proof audit, read-only: replicator worktree t0010-rehearsal at7d9688111aa183a2835507dc0bffd61a48e2a221 contains robustness/dispositions.md, check-specific prospective freeze.json and first-output commits, and assemble.py. Source paths are under replications/leininger2023temporary/. Its ledger asserts isolated branches and first-output preservation. C5/freeze.json supplies a date and prospective specification, not an execution interval. Commit c08b463 records first outputs; branch-merging and commit timestamps alone cannot establish overlapping computations. Acceptance3 remains unresolved pending receiver evidence reconciliation, rather than being declared missing or fulfilled.
 
 Attribution: lead requested gpt-6.1-sol@medium, OpenAI; actual model/effort not exposed by this runtime. Blind-Spot and Plan seats requested gpt-6.1-sol@medium, OpenAI; both report actual identity unavailable. These are same-family perspectives, not independent model-family review.
+
+## Delivery status, 2026-11-29
+
+1601 closed by merge request2589, merged at7d031ac5d73d96d6ad752f2ee1ea3088be9e7d5c into mainfd23a476828f6024dc4a0bfc8c463d6a3373d058. Gaze REVIEWED, verify-gate APPROVED round1; full after-merge record PASS on that main tip. The second original acceptance criterion is now fulfilled.1602 and the third original acceptance criterion stay open pending receiver evidence. No new scientific run or campaign authority was supplied.1599 remains a separate unresolved proposal.
