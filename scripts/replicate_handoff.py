@@ -11,8 +11,11 @@ import subprocess
 
 
 def git(repo, *args):
-    return subprocess.run(['git', '-C', str(repo), *args], check=True,
-                          stdout=subprocess.PIPE, stderr=subprocess.PIPE).stdout
+    result = subprocess.run(['git', '-C', str(repo), *args], check=True,
+                            stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    if result.stderr:
+        raise ValueError('Git inspection emitted diagnostics; path coverage unavailable')
+    return result.stdout
 
 
 def check(repo, base, folder):

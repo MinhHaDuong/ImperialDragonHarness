@@ -47,7 +47,7 @@ it does not establish runtime overlap or receiver trial acceptance.
 
 Negative-first evidence: four shared-path controls (out/robustness.csv,
 out/auxiliary.csv, report/new.md, assessment.json) failed by AssertionError
-against an allow-all CLI baseline. Targeted Git-fixture suite then passed19
+against an allow-all CLI baseline. Targeted Git-fixture suite then passed20
 cases, covering private no-row dispositions/frozen rows, nested folders,
 deletions, rename source, staged/committed/untracked changes, invalid refs,
 folder escapes, and canonical symlink aliases. Ignored/runtime paths remain
@@ -58,9 +58,15 @@ actual model ID or effort. The launch requested gpt-6.1-sol at medium effort;
 that request is unverified and is not observed identity. Record model-state
 runtime-masked. The semantic reviewer likewise supplied no observed identity.
 
-Verification: standard-library helper uses no new dependencies; targeted19
+Verification: standard-library helper uses no new dependencies; targeted20
 behavior cases PASS. make lint191PASS and make check-fast1966PASS after rebase
 onto origin/main05a1392. Semantic adherence reviewed the changed instructions
 and code against applicable rules with no concrete violation; same-family
 reviewer requested gpt-6.1-sol at medium, runtime identity unavailable. Receiver
 trial1602 and parent1600 remain open. Ticket closure belongs to lead gate.
+
+Read-error reproduction: Git ls-files skips an unreadable untracked directory
+with a warning and exit0. The behavioral test first failed (helper exit0 versus
+required2). The helper now refuses Git diagnostics, so incomplete path coverage
+cannot yield PASS; targeted20 cases then PASS. This check measures path coverage,
+not the scientific contents or runtime effects of private files.

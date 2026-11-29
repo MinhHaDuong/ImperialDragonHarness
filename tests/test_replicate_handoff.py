@@ -114,3 +114,14 @@ def test_staged_canonical_change_hidden_by_worktree_revert(repo):
 
 def test_unreadable_repository_fails_closed(repo):
     assert lint(repo / 'nonexistent').returncode == 2
+
+
+def test_unreadable_untracked_directory_fails_closed(repo):
+    private = repo / 'rep/private'
+    private.mkdir()
+    (private / 'rows.csv').write_text('rows\n')
+    private.chmod(0)
+    try:
+        assert lint(repo).returncode == 2
+    finally:
+        private.chmod(0o700)
