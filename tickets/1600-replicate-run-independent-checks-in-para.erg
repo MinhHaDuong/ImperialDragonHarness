@@ -1,0 +1,51 @@
+%erg 0.1
+Title: /replicate: run independent checks in parallel by default (replicator author request)
+Created: 2026-11-29
+Author: reviewer
+Label: needs-human
+
+--- log ---
+2026-11-29T20:34Z reviewer created
+2026-11-29T20:40Z reviewer filed from replicator (ticket 0010 rehearsal, Leininger 2023, PR replicator#11) at the author's request 2026-11-29; receiving Imagine pending; sibling of 1599
+
+--- body ---
+## Context and authority
+
+Filed from replicator at the author's request, 2026-11-29. In the 0010
+rehearsal (Leininger et al. 2023, replicator PR #11), the ten signed
+`challenge` checks were independent but the skill gives no parallelism
+instruction, so execution defaulted to serial until the author asked
+("Je demande du parallélisme"). The harness owns `/replicate`; replicator
+edits nothing there.
+
+Current settings, read 2026-11-29: `CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH=3`
+(`settings.shared.json`); no concurrent-subagent cap set; Workflow size
+guideline "medium" (under 10 agents). These suffice; the gap is in the skill.
+
+## Request
+
+`/replicate` runs independent work within a stage in parallel by default:
+
+- `challenge`: signed checks that share no intermediate output run
+  concurrently, each in its own process or worktree.
+- `rerun`: separate target tables (or routes, e.g. analysis-data vs raw)
+  recomputed concurrently when they share no state.
+- Stages stay sequential (cumulative contract unchanged).
+
+Safety rules:
+
+- One writer for `out/*.csv`, the report and `assessment.json`; workers return
+  rows, the writer appends them.
+- Each check freezes its outputs when it finishes, before any diagnosis;
+  strict reporting, dispositions and unexecuted-check visibility unchanged.
+- Concurrency cap tied to the Workflow size guideline and host limits;
+  a check needing the sealed R/Python container counts against host memory.
+- Executor model pinned per `route`, stated in the run record.
+
+## Acceptance
+
+- [ ] Receiver Imagine with the four premise checks.
+- [ ] Skill text states the default, the single-writer rule and the cap;
+  a test or lint guards the single-writer rule.
+- [ ] One replicator run shows parallel challenge execution with per-check
+  freeze timestamps and an unchanged results contract.
