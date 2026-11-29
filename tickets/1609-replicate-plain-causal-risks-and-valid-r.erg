@@ -1,0 +1,37 @@
+%erg 0.1
+Title: replicate: plain causal risks and valid respondent sensitivities (1606 C)
+Created: 2026-11-29
+Author: raid1606
+
+--- log ---
+2026-11-29T23:29Z raid1606 created
+
+--- body ---
+## Context
+
+Child of1606, explicit author /raid1606 implementation mandate. Notes: 9,19,R1,R2,R3,R4 identification contract.
+Generic harness contracts only; no scientific campaign, foreign artifact edit,
+empirical run, schema/score change, or trial closure. Parent retains original
+acceptance and integration review;1598/1589/1602/1605 remain separately owned.
+
+## Relevant files
+
+skills/replicate/references/identification-review.md, robustness-menus.md
+
+## Exit criteria
+
+- [ ] R1 forbids model-invented subjective causal probabilities, permits traceable frequencies; R2 reports small samples as M / N (%) with denominator/source and no arbitrary numeric cutoff guard.
+- [ ] R3 requests absolute respondent counts for attrition/tipping only where estimator, effect units, denominator, bounded outcome and linearity support the conversion; label arithmetic derived, check it, retain limits and no invented count or universal effect-times-N rule.
+- [ ] R4 supplies eleven plain-language risk sentences with technical names, weakness paragraph before tables, then evidence of what checks found, and exactly the six author-defined threat statuses with a reasoned legend.
+- [ ] Identify record remains frozen; later checks use a separate dated after-checks note. Threat status, reviewer judgment and computational categories remain distinct.
+- [ ] A justified change of design is an out-of-frame menu candidate with explicit applicability and renewed plan approval, never automatic DiD-to-RD validity.
+- [ ] Prose/math review and appropriate checks pass, no empirical calculation.
+
+## Plan and verification
+
+Deliverable: prose/reference assets. Follow live hunt inline contract in own
+worktree. Choose minimal changes against current main. Use evidence review,
+render where applicable, lint/fast checks and actual gaze then gate; no tests
+that pin prose wording. Requested route gpt-6.1-sol/OpenAI/medium for bounded
+implementation; actual runtime identity kept distinct. Sequential waves avoid
+shared-file conflicts; later units start on landed prior main.

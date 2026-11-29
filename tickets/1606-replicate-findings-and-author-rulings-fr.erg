@@ -2,11 +2,13 @@
 Title: /replicate: findings and author rulings from the 0010 rehearsal (replicator, Leininger 2023), including a plain-language report template
 Created: 2026-11-29
 Author: reviewer
-Label: needs-human
 
 --- log ---
 2026-11-29T22:12Z reviewer created
 2026-11-29T22:00Z reviewer filed from replicator ticket 0010 (Leininger 2023 rehearsal, PR replicator#11 head 45979096a9c9) at the author's request 2026-11-29; receiving Imagine pending; siblings 1599 (Fable escalation) and 1600 (parallel checks); overlaps 1593, 1598
+
+2026-11-29T23:27Z reviewer replicator filed from replicator 0010 criterion 6 (PR replicator#13): two further skill gaps from the 1580 ledger audit, section appended below
+2026-11-29T23:29Z raid1606 note Explicit author raid1606 authorizes generic implementation; stale needs-human removed. Earlier reception-only authority statements remain historical. Decomposition, Blind-Spot and plan below; no science authority.
 
 --- body ---
 ## Context and authority
@@ -194,3 +196,62 @@ preserved above. This reception fulfills only acceptance1. Acceptance2 and3
 remain open: no skill/template edits, wording tests, scientific rerun, Brodeur
 freeze, or automatic continuation occurred.1598 remains open;1593/1603 and
 1599/1604 delivery states are preserved without claiming either trial complete.
+
+## Addendum from replicator: two gaps from the 1580 ledger audit (2026-11-30)
+
+Source PR2599 at9303c2ab1a6181c8090ccec299cfa47e8afbd663, branch
+replicator-1606-gaps, reports replicator0010 criterion6/PR13 merge3d910180
+LEDGER-1580:20 of24 rows applied,4 not applicable. These are sender-reported
+coverage claims, not receiver certification or scientific/freeze completion.
+G1/W3 requests partial-execution display (note16); G2/W13 requests a definition
+of reversed results (sign reversal versus changed statistical support at the
+paper's own threshold). Received for existing1606 scope in child B. Four
+premises: facts bounded to reported ledger audit; duplicate G1→16, G2→existing
+discrepancies reporting; harness owns generic guidance, replicator owns audit;
+standing grid, strict match, no nonsignificance-as-zero, authority and freezes
+preserved. No additional empirical work follows. Source branch is retained.
+
+## Raid decomposition and Imagine/Plan
+
+Explicit-ID override recorded: author requested raid1606 despite needs-human.
+Current skill gaps persist;1593 arithmetic and1599/1600 contracts are reused,
+with no claim that1602/1605 trials ran. Applicable orchestration already exists:
+raid + hunt + gaze + verify-adherence + verify-gate + merge + one final roar.
+No new orchestrator or timer is built or armed; sitreps are manual.
+
+| Unit | Child | Scope |
+|---|---|---|
+|A|1607|Notes5,7,8,10–14,18,20,21,23: source/exposure, advisor and immutable plan records|
+|B|1608|Notes2,3,4,15–17 and G1/G2: assessment, execution coverage and discrepancies|
+|C|1609|Note9/19, R1–R3 and R4 identification language/statuses|
+|D|1610|Notes1,6,22 and R4 reusable report components/build/provenance|
+
+Original acceptance2/3 stay unchanged and open until union integration review.
+Every finding is covered above; note23 requires provenance only, no automatic
+adoption. New grid levels are deferred because no named-grid design was
+authorized. No subjective probability or arbitrary small-N threshold guard is
+created. R3 validity and diagram semantics need review, not wording pins.
+
+Imagine: lead skipped redundant per-ticket reimagine because receiver already
+recorded all premises/dispositions. Additional actual read-only Blind-Spot
+worker ran via native collaboration, requested gpt-6.1-sol/OpenAI/medium,
+observed identity unavailable, same family without lineage independence.
+Finding: Word consumers omitted by LaTeX-only path. Incorporated into D as
+manual transfer/export route; LaTeX rendering evidence stays scoped. Other
+prototype diagram overclaims will be rewritten, not blindly copied.
+
+Plan: four sequential implementation/review/landing waves, then parent
+integration review. Each child has its own MR and closes itself. Parent closes
+only after the union is checked against23notes+4rulings+G1/G2. No shared
+registry edited by3PRs; common reference files are serialized. Per-phase
+annotations land as a ticket-only MR before child branches fork, avoiding
+divergent annotation commits. Full after-merge checks and one roar cover final
+landed union, with cleanup limited to this raid's trees/branches.
+
+Feasibility: PASS for existing paths and sequential ownership; WARN on A's
+existing shared-plan container references (preserve historical validity while
+moving new approval/disposition writes out of hashed plan content). D rendering
+currently BLOCKED locally: LuaLaTeX/Biber/kpsewhich absent; Tectonic and Podman
+exist. Resolve an available toolchain before claiming rendered evidence; do not
+claim unavailable compiler success. C supplies risk/status contract for D reuse.
+This check was performed by the actual Blind-Spot worker in a separate turn.

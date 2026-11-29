@@ -1,0 +1,37 @@
+%erg 0.1
+Title: replicate: assessment coverage and discrepancy interpretation (1606 B)
+Created: 2026-11-29
+Author: raid1606
+
+--- log ---
+2026-11-29T23:29Z raid1606 created
+
+--- body ---
+## Context
+
+Child of1606, explicit author /raid1606 implementation mandate. Notes: 2,3,4,15,16,17,G1,G2.
+Generic harness contracts only; no scientific campaign, foreign artifact edit,
+empirical run, schema/score change, or trial closure. Parent retains original
+acceptance and integration review;1598/1589/1602/1605 remain separately owned.
+
+## Relevant files
+
+skills/replicate/references/assessment.md, discrepancies.md; report-style.md only for partial-execution display if needed
+
+## Exit criteria
+
+- [ ] Inventory-only reports visibly place all four provision and both unevaluated execution rows; partial main-result execution distinguishes the derived row from unexecuted coverage and category hesitation.
+- [ ] Preserve named-grid derivation/non_etabli where no rule fits; no nearly-complete grade, schema, score, or invented comparison row. Explain contextual hand-compiled output applicability/materiality with anchored whole-paper coverage.
+- [ ] Printed significance stars use the actual legend, interval and strict/inclusive bounds prospectively, never invented exact p-values.
+- [ ] Optional deposited/regenerated output fidelity diagnostics distinguish byte equality from declared normalization and have no scoring effect.
+- [ ] Define sign reversal separately from a change in statistical support at the paper's own threshold, preserve effect/uncertainty and avoid nonsignificant-as-zero or universal alpha; apply existing sourced specification discussion obligation with the trigger named.
+- [ ] Checks appropriate to prose pass; no scientific execution.
+
+## Plan and verification
+
+Deliverable: prose/reference assets. Follow live hunt inline contract in own
+worktree. Choose minimal changes against current main. Use evidence review,
+render where applicable, lint/fast checks and actual gaze then gate; no tests
+that pin prose wording. Requested route gpt-6.1-sol/OpenAI/medium for bounded
+implementation; actual runtime identity kept distinct. Sequential waves avoid
+shared-file conflicts; later units start on landed prior main.
