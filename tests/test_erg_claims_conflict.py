@@ -23,7 +23,7 @@ pytestmark = pytest.mark.integration
 
 
 def run(cwd, *args, check=True):
-    proc = subprocess.run(args, cwd=cwd, capture_output=True, text=True, env=child_env())
+    proc = subprocess.run(args, cwd=cwd, capture_output=True, text=True, env={**child_env(), "LC_ALL": "C"})
     if check:
         assert proc.returncode == 0, f"{args}: {proc.stdout}\n{proc.stderr}"
     return proc

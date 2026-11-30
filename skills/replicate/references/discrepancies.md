@@ -19,6 +19,14 @@ of these comparisons it represents:
   from an executed value under its frozen comparator. Link the comparison row
   and run evidence. An internal inconsistency can leave target interpretation
   unresolved; do not silently choose the entry that matches the output.
+- **Documentation/code difference:** a table note or passage describes a step
+  that the deposited code does differently, for example covariates said to
+  be standardized that the code leaves raw. Record both locations. Decide
+  which one the run follows before running, in the conventions addendum of
+  [validation.md](validation.md#calibration-and-unused-targets); a
+  reproduction normally follows the deposited code. Printed values that
+  agree with the code show which procedure produced them; they do not make
+  the note a typo.
 
 Record observation, cause, and scientific consequence separately. An internal
 inconsistency alone does not establish that either number is a typo. Qualify

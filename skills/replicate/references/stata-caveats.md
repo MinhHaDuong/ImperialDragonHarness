@@ -11,7 +11,8 @@ Preserve the skill's existing scope, comparison, CRR, and [plan-approval boundar
 ## Evidence and version boundary
 
 The official manual entries below are from **Stata Release 19**, copyright
-2025, checked on 2026-11-27. Page links refer to the entry's printed pages.
+2025, checked on 2026-11-27 (`pca` and `set rng` on 2026-11-30). Page links
+refer to the entry's printed pages.
 Record the package's Stata release, update, `version` directives, explicit
 options, storage types, and relevant session settings when known. Unknown
 historical settings and effective version behavior stay unknown; current
@@ -48,6 +49,22 @@ freeze there. Keep paper-specific results in the paper project.
   Out-of-range subscripts return missing. Inspect sort order and grouping at
   the statement, rather than substituting panel-relative indexing.
   [Release 19, User's guide §13.7–13.7.2, pp. 12–14](https://www.stata.com/manuals/u13.pdf#page=12).
+
+## Manual-documented behavior: signs and random numbers
+
+- **`pca` fixes component signs.** The direction of an eigenvector is
+  undefined; `pca` returns each principal component signed so that its
+  loadings sum to a positive number (`1'v > 0`). Another library's PCA may
+  flip a component and every score built from it; impose the same rule before
+  comparing. [Release 19, pca, p. 15](https://www.stata.com/manuals/mvpca.pdf#page=15).
+- **Version control selects the random-number generator.** Under the default
+  `set rng default`, code running under `version` 13 or earlier draws from the
+  32-bit KISS generator (`kiss32`), and code under version 14 or later from the
+  64-bit Mersenne Twister (`mt64`). A package that declares `version 10`
+  therefore uses `kiss32` even on a current Stata. Record the effective
+  generator with the seed; the same seed in another generator or language
+  gives different draws (see [discrepancies.md](discrepancies.md#monte-carlo-mechanisms)).
+  [Release 19, set rng, p. 1](https://www.stata.com/manuals/rsetrng.pdf#page=1).
 
 ## GMM: documented facts and documentary inference
 
