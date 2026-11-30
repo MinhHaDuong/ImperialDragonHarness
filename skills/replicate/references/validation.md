@@ -21,6 +21,13 @@ before another evaluation. An output used to choose or revise a convention is
 no longer unused for that choice. If choices or targets were fixed only after
 seeing results, disclose that timing; a later freeze cannot make it prospective.
 These records use the existing printed-digit tolerance and scope declarations.
+
+Some conventions become known only once the deposited code is read: a
+covariate's scaling, a sample filter, a clustering choice. Record them in a
+dated conventions addendum, committed after the target freeze and before
+any estimate-producing run. Cite the code lines and the paper passages it
+settles. The addendum chooses how to run; it changes no frozen target and
+names no expected value.
 For faithful Stata-to-Python canonical CRA eligibility, also apply
 [assessment.md](assessment.md#faithful-stata-to-python-cra). Calibration and
 unused-target records alone do not verify model, sample, or standard-error
@@ -120,7 +127,10 @@ completion time before disclosing the draft. Then supply the draft, record its
 disclosure time and actual additional inputs, and ask for a critique of both
 proposals against the sources. Preserve both passes and unresolved differences.
 If the draft or answers were already exposed, disclose that fact; do not call
-the first pass source-only. A single-pass critique remains available where it
+the first pass source-only. When the question itself must name the anomalies,
+state each as a source location and its observed values, without the draft's
+explanation, and record that pass one saw this framing: it is question-anchored,
+not source-only. A single-pass critique remains available where it
 suffices, with its actual inputs and reason recorded. Agreement does not measure
 accuracy or establish independence; source exposure and model lineage remain
 separate limits under route.

@@ -1,0 +1,97 @@
+%erg 0.1
+Title: /replicate: further skill findings from the Toulouse reruns and the paper 4 plan at be4b6c305 (replicator)
+Created: 2026-11-30
+Author: reviewer
+Closed: Findings 15-26 disposed: 7 accepted and implemented in replicate (fetch pieces, conventions addendum, documentation/code difference, inclusive boundary, Stata pca and RNG, question-anchored advisor pass), 5 declined as already covered.
+
+--- log ---
+2026-11-30T11:14Z reviewer created
+2026-11-30T11:20Z reviewer filed from replicator 0010 criterion 7 (Toulouse reruns, replicator PRs #22, #24, #25, #27) at the author's request 2026-11-30; follows closed 1614, whose findings 1-14 it does not reopen; receiving Imagine pending
+2026-11-30T11:20Z reviewer closed — Findings 15-26 disposed: 7 accepted and implemented in replicate (fetch pieces, conventions addendum, documentation/code difference, inclusive boundary, Stata pca and RNG, question-anchored advisor pass), 5 declined as already covered.
+
+--- body ---
+## Context and authority
+
+Filed from replicator at the author's request (2026-11-30). Ticket 1614
+carried fourteen findings from the Toulouse batch and is closed; findings
+15-26 below came afterwards, from the main-result reruns of papers 1, 4 and 5
+(replicator PRs #22, #25, #24) and the paper 4 challenge plan (#27), all run
+at the batch freeze `be4b6c305`. A log line with the same list landed on
+closed 1614 (PR #2626); this ticket gives them an open home. Replicator
+edited nothing here; the harness owns the skill and the dispositions. Each
+item is an executor observation, deduplicated; none is a proposed rule.
+
+## Findings
+
+15. **Packages fetched in pieces.** `fetch.sh` assumes one archive; paper 5's
+    openICPSR zip broke twice at 2.29 GB and was fetched folder by folder,
+    with a CRC-checked salvage of the data part. The executor added a
+    per-piece SHA-256 check.
+16. **Conventions fixed after the code arrives.** Targets freeze before
+    execution, but there is no named form for conventions that only become
+    known from the code; paper 5 used a separately committed addendum before
+    any estimate.
+17. **Printed metadata against code.** No rule when a table note (paper 5:
+    covariates "standardized") contradicts the code and the printed values;
+    the executor froze "follow the code" before running.
+18. **Six-row table and simulated stand-ins.** The rule marks provision
+    Partially even when the main result matches 31/31, because simulated
+    substitutes exist elsewhere in the paper; correct, but reads oddly to a
+    team.
+19. **Unfrozen printed numbers explained after the fact.** No slot (paper 5:
+    the "$6.8 million" equals the code's summary measure); recorded as
+    diagnosis, unscored.
+20. **Rebuild from an intermediate file the package generated.** No
+    category; paper 5 put its step-6 rebuild in the cross-reproduction
+    ledger, not under raw-data reproduction.
+21. **"Computed, target pending version of record".** `out/reproduce.csv`
+    has no such status (papers 1 and 4); values went to `out/auxiliary.csv`.
+22. **Simulated statistics whose draws cannot be reproduced.** No rule
+    (paper 4 mediation: Python cannot reproduce Stata's draws); the strict
+    rule was kept and a 200-seed envelope added as a diagnostic.
+23. **Rounding-boundary values.** A value at 0.1435 printed 0.143 and .144
+    makes the strict rule miss one of the two by about 2e-17.
+24. **`stata-caveats.md` gaps.** Missing: PCA signs components so weights sum
+    positive; packages run under `version 10` select the older RNG.
+25. **Two-pass advisor protocol.** When the prompt itself must name the
+    anomalies, pass 1 inherits part of the draft's framing.
+26. **Rebase versus freeze hashes.** Repeat of 1614 item 11, confirmed on
+    three more PRs (#22, #25, #27): the executors merged `origin/main`
+    instead of rebasing.
+
+## Exit criteria
+
+- The receiver records, per item, accept / merge into an existing ticket /
+  decline, with the reason.
+- Accepted items get child tickets or land in an existing tracker.
+
+## Receiving Imagine, 2026-11-30
+
+**Evidence.** Incoming ticket as merged by harness PR 2627 at 3846fa191.
+The findings are the sender's observations at the batch freeze `be4b6c305`;
+this reception checks them against current Harness main, which since the
+freeze includes 1615 (plan, runner and freeze evidence) and 1616. Stata facts
+for item 24 were read in the Release 19 manuals on 2026-11-30.
+
+**Standing decisions** from 1614 carry over: frozen batch revision, named
+grid, strict comparison, prospective target set, scientific delegation OFF,
+global rebase policy. Accepted items add guidance applied prospectively; none
+rescores a frozen record or grants calculation authority.
+
+| Item | Disposition and reason |
+| --- | --- |
+| 15 | Accept, small. SKILL.md step 4 now lets a package arrive in pieces, each a representation with its own SHA-256 verified by `fetch.sh`, salvage recorded; piece hashes do not attest deposit completeness (as in 1614 item 14). |
+| 16 | Accept. validation.md names the form: a dated conventions addendum, committed after the target freeze and before any estimate, citing code lines; it changes no target. |
+| 17 | Accept. discrepancies.md adds a documentation/code difference beside internal article inconsistency: decide which governs before running, normally the code, in the addendum. |
+| 18 | Decline. Correct by the executor's own account; assessment.md already says a main-result `cra_reussie` can coexist with a Partially whole-paper row. Explaining it to a team is report wording, not a rule. |
+| 19 | Decline. discrepancies.md already routes an after-the-fact explanation to dated, retrospective, unscored diagnosis, which is what paper 5 did. |
+| 20 | Decline. Existing routes suffice: compared with the paper, the rebuild is a reproduction row from analysis data at the package's own boundary; compared with the package's file, it belongs in the cross-reproduction ledger, as paper 5 did. |
+| 21 | Decline. assessment.md: produced estimates without exact comparators stay auxiliary. When the version of record is readable, its targets are frozen prospectively. |
+| 22 | Decline. discrepancies.md § Monte Carlo mechanisms covers translated RNG streams; strict rule kept plus a declared envelope diagnostic is the contract working. Item 24's version-control fact helps name the generator. |
+| 23 | Accept. assessment.md now states the half-unit boundary is inclusive, the printed value an exact decimal, and a float excess within four ULPs counts as `match`, with the case named in the README. Storage error only; no tolerance widened. |
+| 24 | Accept. stata-caveats.md gains both facts with manual citations: `pca` signs components so `1'v > 0` (pca, p. 15); `set rng default` under version 13 or earlier selects `kiss32` (set rng, p. 1). |
+| 25 | Accept, one sentence. validation.md: when the question must name anomalies, state them as locations and values without the draft's explanation, and label pass one question-anchored. |
+| 26 | Decline. runner-and-freeze.md § Preserving a freeze through rebase (1615) landed after `be4b6c305`; the three PRs predate it. Merging instead of rebasing is the receiver's practice to correct, not a skill gap. |
+
+**Receipt outcome.** Seven items accepted and implemented in this merge
+request; five declined with reasons. No child tickets.

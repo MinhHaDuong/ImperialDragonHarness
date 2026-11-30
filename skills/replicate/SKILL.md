@@ -336,6 +336,11 @@ no answer exclusions or exposure requirements.
    It must not compare an ingested `.tab` checksum with an original file or
    treat listed metadata alone as verified downloaded bytes. Record the local
    SHA-256 when bytes become available, preserving the archive checksum.
+   When the package arrives in pieces (a deposit fetched folder by folder
+   after a failed whole download), list each piece as its own representation
+   with its observed SHA-256 and have `fetch.sh` verify every piece. Record
+   any salvaged piece and how it was checked. Piece hashes attest those
+   bytes, not the completeness of the deposit.
    Inspect and flag scraper/API/download acquisition producers under
    `references/acquisition.md`; retain their actual replay status separately
    from package ingestion and any proposed temporal extension.
