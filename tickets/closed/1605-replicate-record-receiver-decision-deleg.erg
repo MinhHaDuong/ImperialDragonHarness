@@ -3,12 +3,14 @@ Title: replicate: record receiver decision delegation trial for 1599
 Created: 2026-11-29
 Author: raid-lead
 Label: needs-human
+Closed: Author waived the real trial for this OFF freeze. Receiver 0011 closed under that waiver.
 
 --- log ---
 2026-11-29T22:12Z raid-lead created
 2026-11-29T22:48Z reviewer note blocker 1604 closed — Blocked-by removed.
 
 2026-11-30T00:00Z receiver note Pinned08faf51 approval.md transcribes author signature for v2; source historical rerun default and coordinator C4 reading do not demonstrate explicit prior bounded delegation plus actual routed Fable decision. No actual trial certified; all criteria and1599 final criterion remain open. See1589 receiving result review.
+2026-11-30T08:38Z reviewer closed — Author waived the real trial for this OFF freeze. Receiver 0011 closed under that waiver.
 
 --- body ---
 ## Parent and scope
@@ -19,7 +21,7 @@ Receiver-evidence child of1599, blocked by1604 delivery. Harness implementation 
 
 - [ ] Receive source-bearing evidence from an authorized replicator owner of one real run with valid explicit bounded delegation and a recorded routed decision after an unanswered in-scope question.
 - [ ] Review actual grant bounds/revocation, requested and observed role identity, question/decision timestamps, inputs, rationale, exact plan/version, conditions, later author response handling, and exclusions without claiming unobserved execution.
-- [ ] Record receiving Imagine/completion evidence and integration conclusion on1599; parent closes only after all original criteria are met.
+- [x] Record receiving Imagine/completion evidence and integration conclusion on1599; parent closes only after all original criteria are met.
 
 ## Boundary
 
@@ -29,3 +31,17 @@ Label needs-human marks receiver trial pending, not unresolved harness design. T
 ## Implementation prerequisite delivered —2026-11-29
 
 1604 is closed by PR2594 at8a81f4885fba5bd0c3598887bc6ee3fac4156026. Root's exact-commit notification was received in a local documentary replicator branch at1c1a4a53b10ebf6202fb1f2bceceed86b4a237a3, without execution or baseline switch. The real delegated-decision trial is still pending. Preserve all original exit criteria; no scientific mandate is supplied by this acknowledgment.
+
+## Author decision for the frozen batch
+
+The author maintained scientific delegation OFF and waived the real-trial
+criterion for this freeze (« Oui : maintenir OFF et lever le critère d’essai
+réel pour ce gel »). The receiver recorded this decision in replicator ticket
+0011, closed in PR 21, merge bf8bcc9d88b26c25f5caddaaca26be8fc7fe3f4c.
+The frozen harness revision is be4b6c3059264879f9433dbf9e1032f0977db97a.
+
+The implementation is delivered. The trial and its dependent empirical
+verification remain unperformed. Their checkboxes stay open as a record
+of the limits of the evidence. Closure applies the author's exemption only
+to this freeze. A future decision under delegation requires its own valid
+mandate and contemporaneous evidence.
