@@ -36,6 +36,16 @@ For another method/design, inspect appropriate primary support before proposing
 its applicability; keep missing assignment/null evidence as an unresolved gap.
 All candidates remain subject to `probe-approval.md`; this menu grants no run.
 
+A change of design can be an outside-frame candidate only when its assignment
+mechanism and assumptions are supported. For example, replacing a
+difference-in-differences design with regression discontinuity requires a
+genuine assignment threshold, adequate support around it, and the applicable
+continuity and other RD assumptions. It can change the estimand and comparison
+population, so explain comparability and limits. A design's name grants no
+validity and does not complete the outside-frame proposal obligation. Put the
+actual design change and its evidence in a renewed plan for approval before
+execution; retain the original result and design.
+
 ## Meta-analysis
 
 | Candidate | Applicability and limit | Inspected methods support |
