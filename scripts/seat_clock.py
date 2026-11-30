@@ -33,18 +33,21 @@ too, so the posted line shows it. Exit 1 on FAIL only.
 model `self`) filed a report the plan check accepts, else `seats: self-only`.
 
 `identities <panel> [--session-runtime R] [--session-model M]` prints one `seat:` line
-per worker item of the manifest (ticket 1303), built from the plan and the
-launcher-set `worker:` header, never typed by the model: `seat: <item> ·
-runtime=<id> · family=<family> · route=<token> · model=<provider/id | not
-observed> · status: ran|failed|skipped`. A header with `door=headless` is the
-launcher's (its runtime and model) only when `launches.jsonl` holds a launch line for that seat's report file
-in this panel, this known unit (`IDH_UNIT`, else the branch; a `-` vouches nothing) and started after the
-plan was written (ticket 1399); the plan's reason text never decides, and an unreadable
-archive trusts no header, with one warning. Any other seat typed its own header, so its line takes the manifest pin and the session's runtime (`route=subagent`), and its
-family is the runtime door's (routes.json), the model's `<provider>/` prefix, else `unconfirmed`,
-never the plan label (a mismatch prints a `deviation:` line on stderr, ticket 1360);
-self takes the session's runtime and model (`route=self`); a seat with no
-report keeps its planned pin and the runtime its reason names, status `failed`.
+per worker item of the manifest (ticket 1303), using the session's observed
+identity for self and launch evidence for headless runtime attribution:
+`seat: <item> · runtime=<id> · family=<family> · route=<token> ·
+model=<provider/id | not observed> · status: ran|failed|skipped`.
+A header with `door=headless` supplies the runtime only when `launches.jsonl`
+holds a launch line for that seat's report file in this panel and known unit
+(`IDH_UNIT`, else the branch; a `-` vouches nothing), started after the plan
+was written (ticket 1399). An unreadable archive trusts no header, with one
+warning. Launcher headers stamp requested model/family values, so they cannot
+supply observed identities. Other seats take the session's runtime
+(`route=subagent`) or the headless runtime named in the reason. Every non-self
+model is `not observed`; requested pins remain in the manifest and headless
+route token. Family follows the known runtime door, else `unconfirmed`.
+Self takes the session's runtime and observed model (`route=self`). A seat
+with no report has status `failed`.
 Items of family `none` (scripts) are not workers and print nothing. The model id
 is provider-qualified by the door's billed provider (`gaze_seat.billed_provider`).
 Session values default from `IDH_SESSION_RUNTIME` and `IDH_SESSION_MODEL`.
@@ -369,15 +372,16 @@ def identities(panel: Path, session_runtime: str = '', session_model: str = '') 
             runtime, model, route = session_runtime, session_model.strip() or 'not observed', 'self'
             family = door_family(runtime, model)  # the session's family, not the label (1360)
         elif header.get('door') == 'headless' and header.get('runtime') and stamped:
-            # the launch line is the observed fact; neither the header text alone nor the plan's reason is (1388, 1396, 1399)
-            runtime, model, route = header['runtime'], header.get('model') or pin, _token(pin)
-            family = header.get('family') or family  # launcher-set: the plan cannot relabel it (1326)
+            # Launch evidence attests the runtime; launch/replay stamp requested model and family.
+            runtime, model, route = header['runtime'], 'not observed', _token(pin)
+            family = door_family(runtime, model)
         elif door:
-            runtime, model, route = door.group(1).strip('.,;)('), pin, _token(pin)
-            if name in accepted:  # a report the launcher did not stamp: its family is unconfirmed (1326)
+            runtime, model, route = door.group(1).strip('.,;)('), 'not observed', _token(pin)
+            family = door_family(runtime, model)
+            if name in accepted:  # a report the launcher did not stamp has no confirmed route (1326)
                 route = 'unconfirmed'
         else:
-            runtime, model, route = session_runtime, pin, 'subagent'
+            runtime, model, route = session_runtime, 'not observed', 'subagent'
             family = door_family(runtime, model)  # the door that ran it, not the label (1360)
         status = ('skipped' if reason.strip().lower().startswith('skipped')
                   else 'ran' if name in accepted and (is_self(cells) or substantive(panel / f'{name}.md'))

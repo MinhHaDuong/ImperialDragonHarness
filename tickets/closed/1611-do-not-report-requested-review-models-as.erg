@@ -1,0 +1,132 @@
+%erg 0.1
+Title: Do not report requested review models as observed identities
+Created: 2026-11-30
+Author: codex
+Closed: Requested review identities no longer become observed models; actual replay and parser regressions verified, local distinct rereview clean; formal review/gate required before merge
+
+--- log ---
+2026-11-30T00:28Z codex created
+2026-11-30T00:56Z reviewer Local distinct review FINDINGS relayed by lead zero_remaining: launch/replay stamp args.model and args.family, so vouched header origin does not attest served identity. Same raw bytes and matching launch with request-one/request-two produced those IDs; not observed produced openai/not. Manual served-id header positive control did not exercise actual launcher protocol. Reviewer identity unavailable to this implementer; this is not formal gaze. Initial local repair d14af0869410ca59089f8378b517e045ee7c0609 requires correction.
+2026-11-30T08:02Z reviewer note author explicitly replied Oui to publication of the approved plan at PUBLIC https://github.com/MinhHaDuong/ImperialDragonHarness, relayed by root on2026-11-30; destination isPrivate=false verified, scoped helper/tests/ticket payload reviewed; earlier local-only authority is superseded for this plan publication, no scientific authority added
+2026-11-30T08:02Z reviewer closed — Requested review identities no longer become observed models; actual replay and parser regressions verified, local distinct rereview clean; formal review/gate required before merge
+
+--- body ---
+## Context
+
+Filed during the author-approved harness zero-queue plan. The receiver owns
+this state-corruption repair; no scientific execution or historical model
+identity reconstruction is authorized.
+
+`scripts/seat_clock.py:identities()` uses a manifest's requested model pin as
+the native seat's reported model. A controlled call with the same substantive
+accepted report and unavailable observed identity emits
+`model=openai/gpt-6.1-sol` when the pin is `gpt-6.1-sol`, and `model=not observed`
+when the pin is `not observed`; both statuses are `ran`. This observation was
+isolated in the 1606 handoff at 92beab1570eb24a9479a3cbf8e32e47b7875a390.
+The requested route is not served-model telemetry. Closed ticket1360 handled
+the related family attribution; it did not settle this model attribution.
+
+## Scope and plan
+
+Keep requested identity available as a request, and emit an observed model
+only when existing trusted launcher/session evidence supplies it. Review the
+parallel native, unconfirmed headless, failed, and trusted headless paths as
+one logical unit. Preserve raw historical review attempts; make only factual
+corrections supported by available evidence. Do not trust worker self-report
+as launcher telemetry, add a guard, or launch external models for this repair.
+
+Before implementation, run the remaining-unit Blind-Spot/feasibility review.
+Regression first: exercise identities with identical actual evidence and
+different manifest pins; absence must stay absent. Positive control: a
+properly vouched launcher header still supplies the observed model. Verify
+the existing attribution parser accepts the truthful masked-model output.
+
+## Exit criteria
+
+- [ ] Requested pins cannot become observed model identities without trusted
+  observation; requested information remains available separately.
+- [ ] Trusted observed identities and report execution statuses remain intact.
+- [ ] Meaningful regression fails on the original implementation and passes
+  after the repair, including a trusted-observation positive control.
+- [ ] Appropriate tests, adherence, review, and merge gate pass; no historical
+  served model is invented.
+
+## Imagine and feasibility checkpoint — 2026-11-30
+
+Actual read-only Blind-Spot seat `/root/zero_blindspot` read this plan at
+39abf1d6e, original1552/1572/1598, and the approved global plan at056360e51.
+Verdict: BLIND-SPOT: CLEAN, relayed by the root coordinator. Requested route
+was Sol6.1/medium; served identity and effort were unavailable, so no lineage
+independence is claimed. The review included trusted-header and fallback
+counterexamples and cross-unit dependencies.
+
+Feasibility: identities(), its direct tests, and the attribution seat parser
+exist. The parser consumes the exact seat-line format; preserve it. The
+existing manifest retains requested intent, so no new output field or store
+is needed. Keep attested headless and explicit session identities; unknown
+models stay unknown, including failed/unconfirmed paths. Known runtime-door
+family evidence may remain, but a requested model prefix cannot establish
+family on a multi-provider door. No1606 source overlap. Implementation is
+local-only and does not depend on a new model call or scientific input.
+
+The actual local review route needs care: gaze_close.py always invokes
+review_notes.sync_background(), even for a branch unit. Do not run formal
+gaze until an audited no-export route or the public grant is available.
+Local semantic review can be recorded without claiming a formal gaze verdict.
+
+## Final local correctness rereview — 2026-11-30
+
+The original distinct read-only reviewer `/root/zero_remaining/local_review1611`
+returned CLEAN on code head e5cde5a116d54913e640973b996f1d328133cc37 after
+checking both reported defects. Attested launcher headers now establish the
+runtime only; their request-derived model values remain unavailable, including
+the literal `not observed` request. Known runtime-door family evidence remains;
+Pi stays unconfirmed. Explicit self/session observations, manifest requests,
+routes, and execution statuses remain intact. The reviewer independently ran
+the selected identity/replay tests: 30 passed, 31 deselected.
+
+This is local semantic review, not a formal gaze verdict or merge gate. The
+requested reviewer route was Sol6.1/medium; served identity and effort were not
+observed, and no lineage independence is claimed. The initial findings remain
+recorded above. No external call, code edit, publication, or notes sync was
+performed by this reviewer. Formal gaze, gate, and landing remain outstanding
+until the root coordinator supplies the explicit public-publication grant.
+
+## Current authority
+
+Local preparation only until the root session forwards the author's explicit
+public-publication grant. No push, PR, review-note sync, or public comment is
+authorized by this ticket's creation.
+
+## Local correction after distinct review — 2026-11-30
+
+The current `gaze_seat.launch()` and `replay()` stamp requested model and
+family values. Launch archive evidence attests runtime attribution, not the
+served model. The local `/models` check only establishes availability of the
+requested ID; no response execution identity reaches the header. There is no
+supported observed headless model field to preserve in this protocol.
+The correction masks headless model values and derives family only from a
+known runtime door; multi-provider doors remain unconfirmed. Explicit session
+observations for self remain supported. Request intent stays in the manifest
+and existing route token, with no new protocol or historical rewrite.
+
+Local reproduction against d14af0869410ca59089f8378b517e045ee7c0609:
+`test_actual_replay_header_does_not_attest_served_model` failed all six
+Codex/Pi and requested-ID/sentinel combinations with behavioral assertions.
+After correction, the complete `tests/test_seat_clock.py` suite passed
+61 tests, including attribution parsing with masked evidence and explicit
+session-observation positive control. Review and merge criteria remain open;
+this record claims neither a formal gaze verdict nor publication.
+
+## Native provenance for PR2607
+
+The plan writer was `/root/zero_remaining`; implementation was delegated to
+`/root/zero_remaining/execute1611`, requested as Sol6.1/low. The implementation
+worker reported its model and family unavailable. The controller likewise has
+no verified provider-qualified served model or effort for either writer.
+Formal gaze owner `/root/zero_remaining/formal_gaze1611` was requested as
+Sol6.1/medium through the native door; its requested pin is not observed
+telemetry, and the controller receives no verified served identifier or effort
+for that launch. Identities stay runtime-masked rather than deriving models
+from these requested routes. The local reviewers' separately recorded findings
+and limitations remain intact; no lineage independence is claimed.

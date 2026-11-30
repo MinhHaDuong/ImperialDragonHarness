@@ -16,8 +16,9 @@ runtime.
 
 The report lands as `<panel>/<name>.md`, written `.part` then renamed, its
 first line `worker: model=<pin> · family=<family> · runtime=<rt> ·
-door=headless` set by the launcher: the pin is what ran, and a CLI's own
-self-report of its model is not trusted. Whatever stops a seat (no door, a
+door=headless` set by the launcher: model and family record the requested
+route, not served-model telemetry. A CLI's own self-report is not trusted;
+`seat_clock.py identities` masks these request-derived model values. Whatever stops a seat (no door, a
 family the door cannot serve, no consent, an unreadable or moved review tree,
 a start failure, a nonzero exit, empty output, a `NOT-RUN:` refusal, a missing, invalid or `read=no` `reach:` line (a header wrapped in one balanced header-only Markdown block is
 unwrapped first, noted in the status line, the seat's answer kept as `<name>.md.raw`), the
