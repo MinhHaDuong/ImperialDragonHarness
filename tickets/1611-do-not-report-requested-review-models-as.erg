@@ -71,6 +71,24 @@ review_notes.sync_background(), even for a branch unit. Do not run formal
 gaze until an audited no-export route or the public grant is available.
 Local semantic review can be recorded without claiming a formal gaze verdict.
 
+## Final local correctness rereview — 2026-11-30
+
+The original distinct read-only reviewer `/root/zero_remaining/local_review1611`
+returned CLEAN on code head e5cde5a116d54913e640973b996f1d328133cc37 after
+checking both reported defects. Attested launcher headers now establish the
+runtime only; their request-derived model values remain unavailable, including
+the literal `not observed` request. Known runtime-door family evidence remains;
+Pi stays unconfirmed. Explicit self/session observations, manifest requests,
+routes, and execution statuses remain intact. The reviewer independently ran
+the selected identity/replay tests: 30 passed, 31 deselected.
+
+This is local semantic review, not a formal gaze verdict or merge gate. The
+requested reviewer route was Sol6.1/medium; served identity and effort were not
+observed, and no lineage independence is claimed. The initial findings remain
+recorded above. No external call, code edit, publication, or notes sync was
+performed by this reviewer. Formal gaze, gate, and landing remain outstanding
+until the root coordinator supplies the explicit public-publication grant.
+
 ## Current authority
 
 Local preparation only until the root session forwards the author's explicit
