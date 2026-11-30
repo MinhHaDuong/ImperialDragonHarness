@@ -18,6 +18,8 @@ Label: deferred
 
 2026-11-27T21:41Z reviewer note RAID1580 generic report contracts delivered1594-1597 in PR2575-2578; baseline277012304ca6869ddaddfbcf25c9270e3283a3fc fullafterPASS and distinct original24-row integration CLEAN. W15/W17 source gap resolved with bounded historical evidence; no rehearsal/freeze/plan approval inferred. Completion payload reviewed at tickets/reviews/t1580/receiver-completion.md; actual receiver filing waits explicit cross-project branch authorization after auto-review rejection.1589 stays open/deferred on0010.
 2026-11-29T23:03Z reviewer replicator filed from replicator 0010: interim receiver result, criteria 1-5 met, 6-9 open; replicator main 08faf51 (PR #11 merge a8849640, follow-up PR #12); section appended below. Not a completion: 1589 stays open
+2026-11-29T23:51Z reviewer replicator filed from replicator 0010: final return, 0010 closed by replicator PR #15 (merge 8c160a30, main e52f7aa); section appended below
+2026-11-30T00:03Z reviewer final receiver return verified at e52f7aad/closure8c160a30; receive source PR2603, ledger20 applied4NA; freeze remains pending, no trial evidence or scientific execution inferred
 
 --- body ---
 ## Context and authority
@@ -335,3 +337,67 @@ The original outstanding0010 items6-8 remain:1580 row dispositions, author
 batch freeze, and old-name mapping removal. Item9 is an interim return.
 All parent criteria retain their scope; neither a source review verdict nor
 a documentary merge establishes missing integration evidence.
+
+## Final return from replicator 0010 (2026-11-30)
+
+Replicator ticket 0010 is closed (PR replicator#15, merge `8c160a30`, main
+`e52f7aa`). This supersedes the interim section's open items:
+
+- Criterion 6 (1580 ledger): done, 20 applied and 4 not applicable in the
+  Leininger report r3 (`replications/leininger2023temporary/LEDGER-1580.md`,
+  PR replicator#13); two skill gaps added to 1606 (PR #2599).
+- Criterion 7 (Brodeur batch skill freeze): moved out of 0010 by author
+  ruling 2026-11-30, verbatim "Cut the deadlock. It is finish 010 first,
+  freeze second." The freeze happens in replicator's Toulouse batch after
+  the harness drains its open `/replicate` work; the batch's first stages
+  run on harness `43faf258` as a pre-freeze commit. The frozen commit will
+  be reported to this ticket when it is set.
+- Criterion 8 (old-name mapping): a final search on 2026-11-30 finds no
+  old-to-new mapping in `skills/replicate/` or in replicator's docs. Open
+  replicator ticket 0009 still says "probe" once; the mapping is kept in the
+  closed 0010, which Git keeps.
+- Criterion 9: this return. Exact evidence: replicator PR #11 head
+  `a8849640`, PR #12 head `636baddc`, PR #13 head `3d910180`; gate notes
+  `rv-20261129-pr-11-6dde`, `rv-20261129-pr-12-a9d9`, `rv-20261129-pr-13-d51e`.
+
+What 1589 receives here: the receiver rehearsal is complete. The batch
+freeze reference is still pending and will arrive later.
+
+## Receiving final return — harness, 2026-11-30
+
+Disposition: receive PR2603 at source head
+6d07e27c84388ffc692b14e8676fd8c6ab8ca853 as the completed receiver0010
+return. This supersedes the interim receiving statements about0010's open
+items, but does not certify a frozen batch version or close1589.
+
+1. Facts versus framing: read the receiver's closed0010 at pinned main
+   e52f7aad85ccb61aa50aebd12c49e215fc8281fa. Its Closed header and source
+   log record completion of criteria1-6,8,9 and the author's explicit movement
+   of criterion7 to the Toulouse batch. The closure commit is
+   8c160a3015966601b6fe7864a0e1df570677914a, an ancestor of that pinned main.
+   Read LEDGER-1580.md there: its24 rows and count table record20 applied
+   and4 not applicable, including the r3 presentation changes. This verifies
+   the source ledger and closure, not independent scientific efficacy or
+   every report cross-reference. No empirical producer or report build ran.
+2. Duplicates and overlap: this completes the existing0010 return; it creates
+   no replacement rehearsal. PR2599's two ledger gaps were received into1606
+   and its child1608. The current1606 raid owns those generic changes.
+   1591 remains closed.1602's incomplete execution/freeze chronology and
+   1605's missing real delegated-decision evidence are separate obligations;
+   neither is established by0010's closure or its author-signed checks.
+3. Ownership: replicator owns the batch, scientific evidence and actual
+   frozen-version record. Harness owns this receiving review and generic
+   contract integration. The final return reports the batch's earlier stages
+   on43faf258 as pre-freeze work; no adoption of a newer skill version is
+   inferred. No receiver worktree, scientific file, or frozen artifact changed.
+4. Standing rulings: the recorded author instruction is finish0010 first,
+   freeze second. The approved autonomous completion plan can proceed with
+   harness implementation while the final batch SHA is pending. Keep1589
+   open/deferred until the actual version and remaining integration evidence
+   arrive. The closed0010 reference is not proof of that later result, so it
+   is not released as if the complete original blocker were satisfied.
+
+Outstanding for1589: finish the authorized generic work, receive the actual
+batch freeze SHA and disclosure/perimeter record, reconcile the full integration,
+then close this tracker. The historical relative-reference warning in erg is
+not treated as evidence that any of these obligations has been completed.
