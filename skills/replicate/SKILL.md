@@ -262,12 +262,12 @@ on printed-paper quantities before data or reruns, under
 `references/published-arithmetic.md`; this produces no empirical estimate or
 scientific-validity judgment and runs even when no package is available.
 Contents alone settle L1 to L3, L6 and L7; L4, L5
-and L8 to L10 wait for `rerun`. Batchable: for a reading list, or for a team
+and L8 to L10 require run evidence. An exhausted search alone sets no final level. Batchable: for a reading list, or for a team
 choosing among candidate papers, loop over the papers sequentially in one session, one
 folder each.
 
-For a blind assessment, pass `--blind` with either `--package-url URL` or an
-explicitly caller-supplied local package path. Local bytes need acquisition
+For a blind assessment, pass `--blind`. Inspect a package only via a supplied
+`--package-url URL` or an explicitly caller-supplied local package path. Local bytes need acquisition
 provenance and observed hashes under `references/assessment.md`; no package
 URL is fabricated. Use only the supplied original paper and package, their
 direct source metadata, and
@@ -288,9 +288,14 @@ no answer exclusions or exposure requirements.
    follow the sequence in `references/main-result.md`.
    Follow `references/main-result.md` for the source record, prospective
    motivated ties, proportionate advisor support, and optional official
-   Highlights/Key findings under the blind source boundary. If full text and Zotero are unavailable,
-   set `main_result` to null and record a paper blocker until an authoritative
-   original-paper excerpt permits the choice. A package table cannot choose
+   Highlights/Key findings under the blind source boundary. Record the version of
+   record, pages actually read, and inaccessible sections. An abstract or appendix
+   can support a provisional observation. Until authoritative original passages
+   link the central claim to its supporting output, leave `main_result` null
+   and record the paper blocker. Honor any selection-only restriction on other
+   versions. If a supplied DOI fails, record the identifier and observed failure.
+   Request a corrected source or use a permitted original-paper route. Do not
+   guess a replacement DOI or widen a blind search. A package table cannot choose
    the result. Retain independently verifiable package evidence, but keep
    whole-paper completeness and unexamined comparisons unassessed. If a selected
    assessment was requested, also declare its exact outputs/statistics and
@@ -311,6 +316,9 @@ no answer exclusions or exposure requirements.
    failed download proves blocked inspection, not absent contents. Name the
    next step (for example, a logged-in download into `data/`) and resume when
    access is supplied. Check that the deposit matches the published version.
+   If no deposit turns up, state “no package located” for the places searched.
+   List excluded routes and any unresolved access separately. A private deposit
+   may exist. In blind mode with no supplied package route, record that limit.
 4. **Write `manifest.json` and `fetch.sh`.** Follow the checksum schema in
    `references/assessment.md`: record archive-listed algorithm, digest,
    source, and representation separately from the observed SHA-256 and byte
@@ -318,6 +326,8 @@ no answer exclusions or exposure requirements.
    `package.source_url` to null and record acquisition/provenance evidence;
    never invent a downloadable URL. MD5-only metadata is allowed; unavailable local
    hashes and sizes stay null. Record licence and redistribution rights.
+   For a search with no package bytes or a citation to external inputs, follow
+   [the no-package manifest and fetch procedure](references/assessment.md#when-no-package-is-located).
    Generate `fetch.sh` to download or verify/copy explicitly supplied local
    bytes into `data/`, following the public/local contract in that reference.
    Validate only checksums for that exact representation, and exit non-zero
@@ -432,6 +442,16 @@ comparisons, and report. Results outside it remain not yet run; limited executio
 cannot establish unexamined whole-paper rows or a different selected target.
 
 ### Execute the chosen perimeter
+
+If inputs block this perimeter, record the scope decision or pending question,
+the missing dependency, and affected required outcomes in `reproduce/README.md`.
+Use `missing_input` for an identifiable required comparison blocked by that input.
+Leave an unknown comparison inventory unresolved. Supply no invented target,
+value, row, or observed failure. Keep the validation exposure record and the
+blocked report cut. Defer join audits, engine-specific checks, and execution
+calibration until their inputs or proposed execution make them applicable.
+Reimplementing an empirical model from prose requires separate scope and
+authority. The narrow trivial-statistic exception appears in step 4.
 
 Before choosing implicit implementation conventions by matching paper outputs,
 apply the calibration freeze and disclosure in `references/validation.md`.
@@ -568,6 +588,12 @@ with its own approved plan before computation; it supplies no automatic late
 analysis or conditional-robustness completion. Carry material scientific-appraisal
 gaps and anomalies from `references/scientific-appraisal.md` into the candidate
 inventory with evidence and disposition; proposals await the existing approval.
+
+If rerun inputs are unavailable, carry the blocker into the plan when challenge
+is reached. Record infeasible proposals and seek a fair alternative in step 2.
+At a stop, distinguish a stage never reached, a check blocked by inputs, and a
+plan awaiting approval in the cumulative report and note. Apply the usual
+approval stop and build each reached stage cut, even in a single sitting.
 
 Follow these steps sequentially: the inventory precedes selection, and the
 approved plan precedes execution.

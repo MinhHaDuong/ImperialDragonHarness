@@ -54,7 +54,11 @@ population/sample, model assumptions, uncertainty, and claimed generalization
 or transport. A prediction match need not justify a causal interpretation.
 Use the argument appropriate to the claim; do not impose a causal DAG or causal
 identification label on noncausal work. Mixed papers require the appropriate
-appraisal for each material claim, with their scope visible.
+appraisal for each material claim, with their scope visible. When several
+estimates jointly support a conclusion, trace each link and the operation
+connecting them. Cite both the paper's qualification and any stronger causal
+interpretation, and examine what assumptions the latter needs. Keep
+printed-number arithmetic in inventory and prospective objections in identify.
 
 For meta-analysis, trace material links among eligibility, included studies,
 extracted effects and definitions, overlap/dependence, pooling assumptions,
