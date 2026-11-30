@@ -577,7 +577,7 @@ on the boundary yet compute just outside it: 0.1435 stored as a double is
 0.14349999999999999, so against a printed `.144` the difference exceeds
 0.0005 by about 1e-17. Treat the reproduced value as on the boundary only
 when it is the floating-point number nearest the exact boundary decimal
-(here `float(0.1435) == 0.1435` in the producing language): record `match`
+(here `reproduced == float("0.1435")` in the producing language): record `match`
 and name the boundary case in `reproduce/README.md`. Any other excess, however
 small, is a discrepancy. The tolerance is unchanged; this applies
 prospectively. The source (`analysis` or `raw`) is the
