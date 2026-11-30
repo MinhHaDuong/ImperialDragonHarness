@@ -14,6 +14,7 @@ from run_checked import run_checked
 ROOT = Path(__file__).resolve().parents[1]
 SETUP = ROOT / "scripts" / "gaze_setup.py"
 CLOSE = ROOT / "scripts" / "gaze_close.py"
+MASKED = ("--masked-evidence", "runtime.md:1")
 
 
 def git(cwd, *args):
@@ -30,7 +31,8 @@ def make_repo(tmp_path, body="Closes nothing"):
     git(seed, "config", "user.email", "t@example.com")
     git(seed, "config", "user.name", "T")
     (seed / "f.txt").write_text("base\n")
-    git(seed, "add", "f.txt")
+    (seed / "runtime.md").write_text("Synthetic worker model labels are requests; no served model was observed.\n")
+    git(seed, "add", "f.txt", "runtime.md")
     git(seed, "commit", "-m", "base")
     git(seed, "remote", "add", "origin", str(origin))
     git(seed, "push", "origin", "main")

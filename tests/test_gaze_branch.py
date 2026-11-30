@@ -7,7 +7,7 @@ import subprocess
 from pathlib import Path
 
 import pytest
-from gaze_fixture import CLOSE, SETUP, fields, git, make_repo, run
+from gaze_fixture import CLOSE, MASKED, SETUP, fields, git, make_repo, run
 
 pytestmark = pytest.mark.integration
 
@@ -50,7 +50,7 @@ def test_branch_review_records_an_answer_in_the_notes(tmp_path):
     comment.write_text(f"result: REVIEWED\nseats: panel\nreviewed_head_sha: {f['head']}\n"
                        "intent: default: the whole merge request\n{{plan_check}}\n{{seats}}\n{{duration}}\n")
     r = run(CLOSE, ["branch:feature", "--branch", "feature", "--token", f["clock"],
-                    "--attribution-file", str(attr), "--comment-file", str(comment)], primary, env)
+                    *MASKED, "--attribution-file", str(attr), "--comment-file", str(comment)], primary, env)
     assert r.returncode == 0, r.stdout + r.stderr
     assert not tree.exists()
     assert "(local; background sync started)" in r.stdout  # ticket 1300: written locally, synced detached
@@ -59,7 +59,8 @@ def test_branch_review_records_an_answer_in_the_notes(tmp_path):
     assert answer["result"] == "REVIEWED" and answer["seats"] == "panel"
     assert answer["head"] == f["head"] and len(answer["attribution"]) == 1
     assert answer["attribution"][0].startswith(
-        "reviewer: step=review · seat=a · runtime=codex · model=openai/m ·")  # ticket 1303: generated
+        "reviewer: step=review · seat=a · runtime=codex · model-state=runtime-masked ·")
+    assert "model-evidence=runtime.md:1" in answer["attribution"][0]
     assert "plan check:" in answer["text"] and "{{" not in answer["text"]
     # where the gate reads it: coverage of the reviewed head, from a fresh clone of the remote
     cov = rn.coverage(primary, rid, f["head"])
@@ -91,7 +92,7 @@ def close_with(tmp_path, primary, env, f, intent_line):
     comment.write_text(f"result: REVIEWED\nseats: panel\nreviewed_head_sha: {f['head']}\n{intent_line}"
                        "{{plan_check}}\n{{seats}}\n")
     return run(CLOSE, ["branch:feature", "--branch", "feature", "--token", f["clock"],
-                       "--attribution-file", str(attr), "--comment-file", str(comment)], primary, env)
+                       *MASKED, "--attribution-file", str(attr), "--comment-file", str(comment)], primary, env)
 
 
 def gate(primary, env, f, head):
@@ -263,7 +264,7 @@ def test_gaze_rebinds_a_request_whose_base_was_deleted(tmp_path):
     comment.write_text(f"result: REVIEWED\nseats: panel\nreviewed_head_sha: {f['head']}\n"
                        "intent: default\n{{plan_check}}\n{{seats}}\n")
     r = run(CLOSE, ["branch:upper base=origin/main", "--branch", "upper", "--token", f["clock"],
-                    "--attribution-file", str(attr), "--comment-file", str(comment)], primary, env)
+                    *MASKED, "--attribution-file", str(attr), "--comment-file", str(comment)], primary, env)
     assert r.returncode == 0, r.stdout + r.stderr
     answer = [e for e in rn.entries(primary, rid) if e["kind"] == "answer"][-1]
     assert answer["base_ref"] == "origin/main" and answer["head"] == f["head"]
