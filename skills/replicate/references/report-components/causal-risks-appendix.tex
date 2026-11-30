@@ -1,0 +1,179 @@
+% Requires tikz; libraries arrows.meta and positioning. Illustrative, not evidence.
+\section{Reference examples of causal risks}\label{sec:causal-risk-reference}
+These examples are hypothetical teaching aids, not findings about a paper.
+Their arrows state assumptions of each example; a missing arrow is an exclusion
+assumption, not evidence of absence. Applicability and every causal link in an
+actual report require the source appraisal in Section~\ref{sec:identification}.
+A directed acyclic graph (DAG) uses arrows for assumed causal directions.
+Rectangles denote observed variables, dashed rectangles unobserved variables,
+and double borders variables conditioned on. A bold arrow marks the target
+path; grey arrows show other paths. Read each graph with its stated assumptions.
+
+\newcommand{\riskgraph}[3]{%
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[>=Stealth,node distance=17mm and 24mm,
+ every node/.style={draw,rectangle,align=center,font=\small,inner sep=4pt},
+ hidden/.style={dashed}, adjusted/.style={double},
+ target/.style={->,very thick}, path/.style={->,gray}]
+#1
+\end{tikzpicture}
+\caption{#2}\label{#3}\end{figure}}
+
+\subsection{Confounding}
+A common cause of treatment and outcome can make their association look causal
+(confounding). For example, prior health could affect both exercise and later
+health. In Figure~\ref{fig:risk1}, unobserved prior health U opens the path
+D $\leftarrow$ U $\rightarrow$ Y; the exercise effect needs an argument that
+blocks this path. Neither the graph nor this hypothetical story proves that
+such confounding exists in any actual study.
+\riskgraph{\node (D) {D: exercise}; \node[right=of D] (Y) {Y: later health};
+\node[hidden,above=of D] (U) {U: prior health};
+\draw[target] (D)--(Y); \draw[path] (U)--(D); \draw[path] (U)--(Y);}
+{Prior health could open a backdoor path from exercise to later health.}{fig:risk1}
+
+\subsection{Association with treatment}
+A difference between treatment groups threatens the claim only if it also
+affects the outcome through an open path (confounding versus association with
+treatment). Suppose a randomly assigned invitation colour changes take-up but
+has no direct effect on the outcome or other causes of it. Figure~\ref{fig:risk2}
+then gives colour C an arrow to treatment D, without a backdoor path to Y.
+The exclusions are assumptions of this example. In an RD design, smoothness
+of one covariate cannot establish continuity of all potential outcomes or
+absorb every other cause.
+\riskgraph{\node (C) {C: invitation}; \node[right=of C] (D) {D: take-up};
+\node[right=of D] (Y) {Y: outcome};
+\draw[path] (C)--(D); \draw[target] (D)--(Y);}
+{An assignment predictor alone need not create an open backdoor path.}{fig:risk2}
+
+\subsection{The two links of a confounding path}
+Evidence linking a factor to treatment need not link it to the outcome, or
+conversely (the two arms of a confounding path). Suppose family resources U
+predict training D. A separate argument is needed that resources also affect
+later earnings Y, and that the design leaves this path open, as illustrated
+in Figure~\ref{fig:risk3}. Outcome measurement after treatment does not turn
+pre-treatment resources into a post-treatment variable.
+\riskgraph{\node (D) {D: training}; \node[right=of D] (Y) {Y: earnings};
+\node[hidden,above=of D] (U) {U: resources};
+\draw[target] (D)--(Y); \draw[path] (U)--(D); \draw[path] (U)--(Y);}
+{Both links involving resources need support before calling this an open confounding path.}{fig:risk3}
+
+\subsection{Bad controls}
+Adjusting for something treatment changes can remove part of its effect or
+introduce bias (bad controls). A training programme D could raise skills M,
+which raise earnings Y. Conditioning on skills in Figure~\ref{fig:risk4}
+blocks that mediated part of the total effect. A direct-effect target is a
+different estimand and needs its own adjustment assumptions; mediator
+adjustment is not universally invalid or sufficient to identify that effect.
+\riskgraph{\node (D) {D: training}; \node[adjusted,right=of D] (M) {M: skills};
+\node[right=of M] (Y) {Y: earnings};
+\draw[target] (D)--(M); \draw[target] (M)--(Y);
+\draw[target,bend right=25] (D) to (Y);}
+{Conditioning on skills blocks one path contributing to the total training effect.}{fig:risk4}
+
+\subsection{Colliders and sample selection}
+Restricting the sample can connect otherwise separate causes (colliders and
+sample selection). Suppose programme participation D and prior motivation U
+both affect survey response S, and motivation affects outcome Y.
+Figure~\ref{fig:risk5} conditions on response, opening
+D $\rightarrow$ S $\leftarrow$ U $\rightarrow$ Y. Selection alone does not
+establish bias; the shared effect and the actual restriction need support.
+\riskgraph{\node (D) {D: programme}; \node[right=of D] (Y) {Y: outcome};
+\node[adjusted,below=of D] (S) {S: response};
+\node[hidden,below=of Y] (U) {U: motivation};
+\draw[target] (D)--(Y); \draw[path] (D)--(S);
+\draw[path] (U)--(S); \draw[path] (U)--(Y);}
+{Conditioning on response can open a path through motivation.}{fig:risk5}
+
+\subsection{M-bias}
+Adjusting for a pre-treatment variable can connect separate causes of treatment
+and outcome (M-bias). Suppose household history U affects treatment D and a
+baseline score C, while a separate aptitude V affects C and outcome Y.
+Conditioning on C in Figure~\ref{fig:risk6} opens
+D $\leftarrow$ U $\rightarrow$ C $\leftarrow$ V $\rightarrow$ Y.
+The problem requires this structure and actual conditioning; baseline timing
+alone establishes neither safety nor bias.
+\riskgraph{\node (D) {D: treatment}; \node[right=42mm of D] (Y) {Y: outcome};
+\node[hidden,above=of D] (U) {U: history};
+\node[hidden,above=of Y] (V) {V: aptitude};
+\node[adjusted] (C) at (1.8,1.3) {C: score};
+\draw[target] (D)--(Y); \draw[path] (U)--(D); \draw[path] (U)--(C);
+\draw[path] (V)--(C); \draw[path] (V)--(Y);}
+{Adjusting for the shared effect C can open an otherwise blocked path.}{fig:risk6}
+
+\subsection{Table 2 fallacy}
+A control variable's coefficient need not measure its causal effect (Table 2
+fallacy). Suppose prior attainment C influences both training D and earnings
+Y, while family resources U influence C and Y. Conditioning on C can block
+D's backdoor path in this assumed graph, but U still confounds the effect of
+C on Y (Figure~\ref{fig:risk7}). A causal interpretation of C's coefficient
+requires a separate estimand and identification argument; it is not granted
+by the argument for D.
+\riskgraph{\node (D) {D: training}; \node[right=of D] (Y) {Y: earnings};
+\node[adjusted,above=of D] (C) {C: attainment};
+\node[hidden,above=of Y] (U) {U: resources};
+\draw[target] (D)--(Y); \draw[path] (C)--(D); \draw[path] (C)--(Y);
+\draw[path] (U)--(C); \draw[path] (U)--(Y);}
+{Identification of the training effect does not identify the attainment coefficient.}{fig:risk7}
+
+\subsection{Mechanism from two total effects}
+Finding that treatment changes an intermediate variable and an outcome does
+not establish that the former caused the latter (mechanism from two total
+effects). An exercise programme D might improve both sleep M and performance
+Y through separate channels. Figure~\ref{fig:risk8} is a competing account
+with no M $\rightarrow$ Y arrow. Observing the two total effects cannot
+choose between it and a mediated account; mechanism identification needs
+additional evidence and assumptions.
+\riskgraph{\node (D) {D: programme}; \node[above right=of D] (M) {M: sleep};
+\node[below right=of D] (Y) {Y: performance};
+\draw[path] (D)--(M); \draw[target] (D)--(Y);}
+{Separate programme effects are compatible with no sleep-to-performance effect.}{fig:risk8}
+
+\subsection{Compound treatment and exclusion}
+A recorded treatment can combine several changes, obscuring the intervention
+named in the claim (compound treatment and exclusion). A programme D could
+supply both instruction A and a grant B, each affecting earnings Y. The upper
+graph in Figure~\ref{fig:risk9} identifies the bundle's proposed paths, not
+its components separately. In the lower graph an instrument Z affects D but
+also Y directly; this violates the usual exclusion restriction for that
+instrumental-variable claim. Instrument relevance and the design's other
+assumptions still need separate appraisal.
+\riskgraph{\node (D) {D: programme}; \node[above right=of D] (A) {A: instruction};
+\node[below right=of D] (B) {B: grant}; \node[right=of A] (Y) {Y: earnings};
+\draw[target] (D)--(A); \draw[target] (D)--(B);
+\draw[target] (A)--(Y); \draw[target] (B)--(Y);
+\node[below=35mm of D] (Z2) {Z: instrument};
+\node[right=of Z2] (D2) {D: treatment}; \node[right=of D2] (Y2) {Y: outcome};
+\draw[path] (Z2)--(D2); \draw[target] (D2)--(Y2);
+\draw[path,bend right=25] (Z2) to (Y2);}
+{A bundle mixes pathways; a direct instrument-to-outcome path violates exclusion.}{fig:risk9}
+
+\subsection{Treatment misclassification}
+Errors in treatment recording can change the comparison (treatment
+misclassification). Actual participation D might be recorded incorrectly as R.
+Figure~\ref{fig:risk10} distinguishes the participation effect on Y from the
+record used to form groups. The size and direction of resulting bias depend
+on the error process, design, and estimator; attenuation is not universal.
+A real appraisal must consider whether recording errors depend on outcomes
+or other causes, beyond this simple example.
+\riskgraph{\node (D) {D: actual}; \node[right=of D] (Y) {Y: outcome};
+\node[below=of D] (R) {R: recorded};
+\draw[target] (D)--(Y); \draw[path] (D)--(R);}
+{Recorded participation need not equal the exposure whose effect is claimed.}{fig:risk10}
+
+\subsection{Interference and sorting}
+Treatment can affect comparison units, and people can choose which group they
+enter (interference and sorting). Vaccinating unit A could affect outcomes of
+both A and B: the upper graph in Figure~\ref{fig:risk11} requires an exposure
+and estimand that account for spillovers. Interference does not automatically
+destroy identification of every estimand. Separately, motivation U could
+affect both chosen treatment D and outcome Y (lower graph). Sorting threatens
+the comparison when the design leaves such a path open; RD sorting near an
+assignment threshold is one design-specific case, not a universal requirement.
+\riskgraph{\node (D) {D A: vaccination}; \node[right=of D] (Y) {Y A: health};
+\node[below=of Y] (B) {Y B: health};
+\draw[target] (D)--(Y); \draw[path] (D)--(B);
+\node[below=35mm of D] (D2) {D: chosen group};
+\node[right=of D2] (Y2) {Y: outcome};
+\node[hidden,below=of D2] (U) {U: motivation};
+\draw[target] (D2)--(Y2); \draw[path] (U)--(D2); \draw[path] (U)--(Y2);}
+{Spillovers alter relevant exposure; sorting can open a separate confounding path.}{fig:risk11}

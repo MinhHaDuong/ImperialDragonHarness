@@ -1,0 +1,47 @@
+% Synthetic build fixture; no paper data or empirical assessments.
+% Execution-stage index controls available WRITTEN sections, not final numbering.
+\providecommand{\fixturestage}{5}
+\title{Synthetic report-component build fixture}
+\author{Template verification fixture}
+\date{\today}
+\hypersetup{pdftitle={Synthetic report-component build fixture},
+  pdfauthor={Template verification fixture}}
+\maketitle
+\section{Introduction}
+This document tests generic report components against the archived Institute
+for Replication General template's preamble and bibliography toolchain.
+All examples are hypothetical; no scientific replication is represented.
+The inventory opening records a factual baseline and gaps, not a full
+scientific review. A synthetic bibliography entry exercises the APA/Biber
+route \parencite{syntheticfixture}.
+\ifnum\fixturestage>2
+\section{Computational Reproducibility}
+This synthetic written section tests reading order only. It supplies no
+computed result, package assessment, or empirical execution evidence.
+\fi
+\ifnum\fixturestage>3
+\section{Robustness Reproduction}
+This synthetic written section illustrates conditional robustness under the
+same causal identification assumptions, possibly with a different statistical
+model or inference method. A fair outside-statistical-frame main-result
+proposal remains required; an alternative causal identification strategy
+needs its own separate proposal and approved plan before calculation.
+No analysis is authorized or represented by this fixture.
+\fi
+\ifnum\fixturestage>1
+\input{identification-body.tex}
+\fi
+\ifnum\fixturestage>3
+\input{after-checks.tex}
+\fi
+\ifnum\fixturestage>4
+\section{Conclusion}
+This is the synthetic complete cut. Stage indices refer to execution order;
+available written sections are arranged in final reading order. Earlier cuts
+and the original identify record remain separate and unchanged.
+\fi
+\ifnum\fixturestage>1
+\appendix
+\input{causal-risks-appendix.tex}
+\fi
+\printbibliography

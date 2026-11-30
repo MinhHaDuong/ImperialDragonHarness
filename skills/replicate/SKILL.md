@@ -18,13 +18,19 @@ names are accepted; historical names are not aliases.
 | # | Stage | Adds to the local report | Execution and stop |
 |---|---|---|---|
 | 1 | `inventory` | Opening, original claim, package and four provision rows | Printed-paper arithmetic; no empirical estimates; unattended, batchable |
-| 2 | `identify` | Identification immediately after the opening | No estimates; unattended targeted source appraisal |
+| 2 | `identify` | Source-based Identification draft, placed in the reading order below | No estimates; unattended targeted source appraisal |
 | 3 | `rerun` | Computational Reproducibility and two execution rows | Scope choice before computation unless supplied by caller |
 | 4 | `challenge` | Robustness Reproduction | Only checks approved under `references/probe-approval.md`; bounded decision delegation where granted |
 | 5 | `complete` | Conclusion, rewritten introduction, AI Disclosure | No new estimates; outward acts remain the author's |
 
-Every stage compiles the report through its latest section and updates one
-local Zotero-note draft. A blocked stage compiles available evidence and states
+Execution order remains inventory → identify → rerun → challenge → complete.
+The next-version report reading order is opening/inventory, Computational
+Reproducibility, conditional Robustness Reproduction, Identification discussion,
+and conclusion. A partial report includes only available written sections in
+that order, with no empty chapters or forced holes. Stage/cut indices record
+execution stages, not immutable final section numbers.
+
+Every stage compiles those available sections and updates one local Zotero-note draft. A blocked stage compiles available evidence and states
 what has not run; it cannot claim completion or bypass its prerequisite.
 Follow § Every stage and `references/cumulative-report.md` throughout.
 Apply `references/report-style.md` for report presentation and disclosure.
@@ -168,8 +174,8 @@ rechecking affected evidence before reusing categories or comparisons.
    stays unknown. Author files remain read-only; verify hashes, put fixes in
    new scripts, and preserve original outputs before diagnosis.
 4. **Compile and update locally.** Follow `references/cumulative-report.md`
-   after each stage, including at a scope or approval stop: build through the
-   latest written section, with unexecuted rows visibly “not yet assessed — not yet run” and reasons.
+   after each stage, including at a scope or approval stop: compile the available
+   written sections in final reading order, with unexecuted rows visibly “not yet assessed — not yet run” and reasons.
    Update the same `report/<citekey>-replication.html` Zotero-note draft. Record
    build failure as a blocker, never as a compiled report. Collect AI provenance
    from inventory onward. The host's review/merge/publication gates still apply.
@@ -243,7 +249,8 @@ list and disposition before the coordinator integrates private evidence.
 
 The goal is to grade the package from its contents, before running analysis code,
 while retaining the original claim and source-based scientific premises under
-`references/scientific-appraisal.md`. Scientific appraisal is distinct from
+`references/scientific-appraisal.md`. This is a factual baseline and gap record,
+not the full scientific review reserved for identify. Scientific appraisal is distinct from
 the computational grade. Inventory also performs internal-consistency arithmetic
 on printed-paper quantities before data or reruns, under
 `references/published-arithmetic.md`; this produces no empirical estimate or
@@ -339,7 +346,11 @@ no answer exclusions or exposure requirements.
 
 ## identify
 
-Follow the opening with an **Identification** section. Work unattended using
+Draft **Identification** early, before rerun and without empirical estimates;
+its later place in report reading order does not postpone this work. Preserve
+dated pre-output questions and objections and freeze the original identify
+record before output-based diagnosis; later checks use a separate dated
+after-checks note. Work unattended using
 source-based appraisal in `references/scientific-appraisal.md`: original claim,
 argument/model, material facts, assumptions, and evidence limits. Use a strong
 scientific reasoning advisor through the route skill, with the existing
@@ -359,10 +370,13 @@ not permission for estimates during this stage.
 Perform targeted verified checks of material source claims through permitted
 primary evidence. State sources and passages actually inspected, the reasoned
 judgment, disagreement, contradictions, and remaining gaps; unavailable evidence
-cannot become confirmation. Finish with “Graph points or scientific premises
-to support by a literature review before publication.” Deep literature search
-or saturation is a separate request, outside this chain; no stop-and-offer is
-required for these bounded targeted checks. Run no new estimates. Feed threats
+cannot become confirmation. For a claim that a study establishes a graph link,
+inspect the primary study, actual claim, context, and limits: association alone
+is not causal evidence, and a study-specific result is not universal. Retain
+unresolved graph links or premises as evidence gaps. A saturated literature
+review of the causal model and ontology is an optional additional report
+section only on explicit request, never a default identify requirement or
+blocker. It adds no workflow stage; targeted primary checks remain required. Run no new estimates. Feed threats
 and unresolved premises into challenge candidates, then reconcile all written
 sections, compile, and update the same local note.
 
@@ -540,7 +554,12 @@ it supplies no required dependency or universal validation result.
 
 ## challenge
 
-The goal is to run fair robustness checks derived from identify. Carry material scientific-appraisal
+The goal is to run fair conditional robustness checks derived from identify,
+retaining the paper's causal identification assumptions. A different statistical
+model or inference method can test robustness within those assumptions. A
+change of causal identification strategy is a separate proposal/discussion
+with its own approved plan before computation; it supplies no automatic late
+analysis or conditional-robustness completion. Carry material scientific-appraisal
 gaps and anomalies from `references/scientific-appraisal.md` into the candidate
 inventory with evidence and disposition; proposals await the existing approval.
 
@@ -563,8 +582,13 @@ approved plan precedes execution.
    additions the paper does not already run. Link each to its identify threat
    or premise and the evidence it would discriminate. Include at least one
    fair main-result check outside the paper's statistical frame: a justified
-   model-independent comparison, different design on the same data, or derived
-   implication of the same hypothesis. Explain its assumptions and relevance;
+   model-independent comparison, alternative statistical inference, or derived
+   implication of the same hypothesis, while retaining the causal identification
+   framework. Distinguish that framework from the statistical model/frame: an
+   alternative identification strategy belongs in a separate proposal with its
+   own approved plan and does not discharge this conditional-robustness
+   obligation. Sensitivity shows dependence on assumptions, not a newly
+   identified effect. Explain each check's assumptions and relevance;
    if unavailable or infeasible, record the blocker and seek a fair alternative
    rather than claiming the obligation met. A robustness check asserted in the
    paper without numbers or code is eligible for the plan and cannot be rejected

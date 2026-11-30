@@ -1,0 +1,14 @@
+% Requires longtable and array. These are threat statuses, not overall judgments.
+\begin{longtable}{@{}p{.40\linewidth}p{.54\linewidth}@{}}
+\caption{Threat statuses for the declared causal claim.}\label{tab:threat-legend}\\
+\textbf{Status} & \textbf{Meaning and required reason}\\\hline
+\endfirsthead
+\textbf{Status} & \textbf{Meaning and required reason}\\\hline
+\endhead
+Unresolved, not yet tested & A relevant concern has no adequate completed check; identify the missing check or source.\\[.5em]
+Unresolved, not testable with these data & These data cannot discriminate the concern; name the assumption and evidence needed elsewhere.\\[.5em]
+Unresolved, tested but inconclusive & A completed check leaves the concern unresolved; give its result, detectable alternatives, and available precision or power.\\[.5em]
+Confirmed problem & Evidence establishes a specific failure for this claim; identify the failed condition and consequence.\\[.5em]
+Not a concern here (reason) & An applicable concern is ruled out by a claim-specific argument and adequate evidence; state the reason and scope. A passed diagnostic alone cannot establish an untestable assumption.\\[.5em]
+Does not apply (reason) & The concern does not arise under this design or claim; give the design-based reason. Missing evidence is not inapplicability.\\
+\end{longtable}
