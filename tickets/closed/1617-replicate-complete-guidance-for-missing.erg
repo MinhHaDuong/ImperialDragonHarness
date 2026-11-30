@@ -1,0 +1,81 @@
+%erg 0.1
+Title: replicate: complete guidance for missing packages and inaccessible inputs
+Created: 2026-11-30
+Author: reviewer
+Closed: Delivered the missing-source workflow and bounded walkthrough; parent 1598 owns landed-revision notification.
+
+--- log ---
+2026-11-30T09:14Z reviewer created
+2026-11-30T09:20Z reviewer closed — Delivered the missing-source workflow and bounded walkthrough; parent 1598 owns landed-revision notification.
+
+--- body ---
+
+## Delivery scope
+
+Implementation child of 1598. The parent owns the thirteen findings, its
+receiving dispositions, the two source-access cases from 1614, and the
+separate duty to tell replicator the actual landed revision. The delivery
+needs its own sign-off because that notification can occur only after merge.
+
+## Exit criteria
+
+- [x] Reconcile all thirteen receiving dispositions and the two 1614 cases against the current merged skill. Identify each existing implementation or decision by path and record the changes needed for genuine gaps.
+- [x] Make the no-package and blocked-input route usable from the normal stage entry points, including the search record, third-party provision and accessibility, permissible evidence, claim scope and the recorded run/coverage disposition. Preserve blind-source limits and distinguish a provisional source from a canonical main-result target.
+- [x] Apply the named assessment grid and existing stage, report, CSV and provenance contracts. Retain strict comparisons, blocked stage cuts and explicit approval limits. Any source suggestion already declined or placed with another owner remains recorded with its reason.
+- [x] Verify the affected paths using bounded hypothetical inputs for unavailable material and applicable positive controls. Record the scope and results of validation; use no empirical case, data acquisition or scientific execution.
+
+Parent 1598 remains open until the resulting main revision has actually been communicated to the receiver.
+
+## Disposition against product 3ee6c227e60319626025dc24967ec2c84052c49d
+
+Paths below are under skills/replicate/. The numbers correspond to 1598.
+
+| Finding | Applied route and retained decision |
+|---|---|
+| 1 | SKILL.md, inventory 3/5, and references/assessment.md, assessment.json. Log permitted sites, exclusions, failures and private uncertainty. Only the named acre-i4r-1 grid and complete criterion dossier derive the level. |
+| 2 | references/assessment.md, When no package is located and fetch.sh. Empty inventory records no receipt or measurements. The retained fetch contract reports a missing source with nonzero exit. |
+| 3 | Same manifest section. Record cited third-party inputs and raw/analysis role in the README, separating location, observed access, acquisition, and verification. Use existing manifest representations. |
+| 4 | Same section and Raw inputs and cleaning code. Public availability alone settles neither author provision nor the raw-inaccessibility criterion. Grid ownership stays with its source project. |
+| 5 | references/assessment.md, The six-row table. Only inspected final-analysis-only provision with the missing required raw route can support the existing from-raw impossibility exception. A package search alone establishes neither execution row. |
+| 6 | SKILL.md, Execute the chosen perimeter, and references/independent-recomputation.md. General model reimplementation requires separate scope and authority. The existing prospective trivial-statistic exception grants no scoring success. |
+| 7 | SKILL.md, rerun, and references/assessment.md, Comparison CSVs. Map known required missing inputs to their outcomes, preserve attempted failures, leave unknown coverage unresolved. No fabricated comparison or discrepancy. |
+| 8 | references/scientific-appraisal.md, Connect the existing audits, and references/validation.md, Proportionate advisor inputs. Trace each link and its combination, including qualified versus causal language. Retain actual inputs, exposure, advice, disagreements and disposition in the existing source/report record. Conditional two-pass review does not mandate withholding in every review or a new advisor directory. |
+| 9 | SKILL.md, rerun scope and challenge steps 1–4. Keep the sourced scope question, authority check and timing. Record infeasibility, seek a fair alternative, and stop at an unapproved required plan. Inputs or an unapproved change cannot trigger computation. |
+| 10 | references/published-arithmetic.md (1593) owns printed-source arithmetic during inventory before data, including without a package. Missing operands leave a gap. No reproduce row or package credit. |
+| 11 | references/report-style.md, Signature and AI Disclosure (1594). Disclose an unavailable served identity; a requested identity supplies no observation. |
+| 12 | references/cumulative-report.md step 1. State the closest named template and person-confirmed adaptations. The receiver declined a new generic template. |
+| 13 | SKILL.md, Every stage, rerun and challenge, and references/cumulative-report.md step 2. Defer execution-specific reading while blocked, retain exposure checks, label the stop, reread all written sections, update the note and compile each reached cut, including consecutive stages. |
+| 1614 items 1 and 9 | SKILL.md, inventory 1, and references/main-result.md. Retain version, accessible pages, provisional claims, and a null target until supported. Preserve assignment-specific selection-only restrictions. A failed supplied DOI is a recorded failure with a corrected-source or permitted-route next step. |
+
+## Bounded walkthrough
+
+Read the normal stage entries against the following hypothetical inputs at
+the product commit above. These are documentation checks.
+
+- Ordinary search with no hits: record searched locations and unknown private
+  availability. A separate login wall with a listed file retains the URL
+  and file metadata, with unknown local measurements. A public third-party
+  source mentioned only in text gets a README citation; no receipt date,
+  observed hash, automatic raw criterion, or execution outcome follows.
+- Blind assignment with a failed supplied DOI, abstract and appendix only,
+  and a working paper restricted to selection: log the failed route and
+  readable pages. With the central claim-to-output link unclear, retain a
+  provisional observation, a null target, and a paper blocker. A permitted
+  original excerpt establishing that link allows prospective selection.
+- No package route or execution: the execution rows remain unassessed. A
+  known required outcome with a missing input can be recorded; an unknown
+  target inventory yields no made-up rows. As a positive control, an inspected
+  final-data-only deposit with the required raw path demonstrably absent can
+  support a provision-based from-raw No. An unobserved failure supplies no
+  failed run criterion in either case.
+- Unanswered scope without a covering mandate stops before computation.
+  At an unapproved required challenge, the operator retains the plan, blocker,
+  reached-stage cut and note. The reviewer traced the execution paths and
+  consulted the source-exposure rule without simulating a grant or run.
+- Decimal control for the unchanged printed comparison rule: 1.234 and
+  1.236 differ from printed 1.23 by 0.004 and 0.006, on opposite sides
+  of 0.005. These arithmetic controls produced no scientific output.
+
+Markdown reference paths and the new section anchor resolved. The fast and
+adherence Make targets passed on the product. Author authority and receiver
+notification remain with their owners. Parent 1598 stays open.
