@@ -17,28 +17,48 @@ counts, and truthful signature/disclosure. Reuse valid computations; a coherence
    explain the uncertainty. Copy the chosen Word or
    LaTeX files into `report/` if absent and record in `manifest.json`
    `template{name, record, version, reason}`; the reason is one sentence naming
-   the evidence. The template governs the format, with Identification added immediately after
-   the introduction under the cumulative stage contract. Where it is silent, follow
+   the evidence. The template governs the format, with the author's R5 next-version reading
+   order: opening/inventory, Computational Reproducibility, conditional
+   Robustness Reproduction, Identification discussion, and conclusion. Where it is silent, follow
    `rules.md`.
    No template fits (a format or field none covers)? Say so, give the reason,
    and propose an adapted structure for this replication in
    `report/structure.md`, starting from the closest template and naming each
-   section changed. Record the closest template with `"adapted": true`. Never
-   add a new generic template to the skill. A person confirms the adapted
+   section changed. Record the closest template with `"adapted": true`. Do not add a replacement generic I4R template. The explicitly requested
+   R4 supplement in `report-components/README.md` supplies owned Identification
+   components alongside the selected template; it is already authorized and
+   needs no renewed confirmation. It changes no archived template or assessment
+   row. Other format adaptations retain the confirmation requirement below. A person confirms the adapted
    structure before using that adapted structure; retain an available local opening and
    record the adaptation blocker meanwhile.
    Optionally read each record's `links.latest` on Zenodo (needs the network)
    and report a newer version; do not switch to it.
 2. Write and compile the cumulative report in `report/` after each stage,
-   stopping at the latest written section. Inventory begins the opening and
-   provision assessment; identify adds Identification immediately after it;
-   rerun adds Computational Reproducibility; challenge adds Robustness
-   Reproduction (same data, alternative analytical decisions); complete
-   writes the conclusion and rewrites the introduction and AI Disclosure.
+   including every available written section in that reading order, without
+   empty chapters or forced holes. Inventory begins the opening and provision
+   assessment, not a full scientific review. Identify still runs next, early
+   and without empirical estimates; its draft is then the last available
+   section. Rerun inserts Computational Reproducibility before that discussion;
+   challenge inserts conditional Robustness Reproduction after reproduction
+   and before Identification. Complete adds the conclusion and rewrites the
+   introduction and AI Disclosure. Execution remains inventory → identify →
+   rerun → challenge → complete. Cut indices name those execution stages, not
+   immutable final section numbers. Preserve dated pre-output questions and
+   objections, the original identify freeze, and separate append-only
+   after-checks notes; reordering a later report must not rewrite those records.
    Keep relevant template-specific preregistration/other sections where
    evidence applies. Preserve their source and state unavailable evidence.
    Use the template's documented build route; inspect the compiled artifact
-   and unresolved references. Record actual build/artifact status and blocker.
+   and unresolved references. Retain each compiled stage cut, including consecutive stages in one session
+   and scope/approval stops: give it a distinct stage/version path and record
+   its source/evidence-base commit, build command and environment version,
+   artifact SHA-256, and actual build status in the existing report README or
+   manifest. Keep earlier cuts rather than overwriting them with the final PDF.
+   A failed build records its blocker and log, with no successful artifact hash;
+   retain the last successful cut under its own stage. Use the pinned offline
+   LuaLaTeX/Biber route in `report-components/README.md` when available, checking
+   the selected template dependencies rather than substituting another engine.
+   Record actual build/artifact status and blocker.
    A failed build or absent compiler cannot be reported as a compiled output. Name the paper's method in the summary
    (rule 8). Include all six rows of the Reproducibility Table, derived from
    `assessment.json`, with each evidence basis and any "not yet assessed"
@@ -97,8 +117,11 @@ counts, and truthful signature/disclosure. Reuse valid computations; a coherence
    second-digit counts, and sourced specification-selection discussion after
    a key-result reversal.
 
-Local report order follows the science. Identification is source-based and
-runs no new estimates; its threats lead to approved challenge checks. Deep
-literature is separate. The report exists from inventory rather than waiting
+The R5 reading order applies to the next report version; historical stage
+cuts and the existing frozen batch remain unchanged. Identification is still
+source-based, early, and runs no new estimates; its threats lead to approved challenge checks. Deep
+literature review of the causal model and ontology is an optional additional
+report section only on explicit request, not a default identify requirement
+or blocker; targeted primary-source spot checks remain required. The report exists from inventory rather than waiting
 for a final command. One resumed request updates one note draft, without
 publishing it or mutating historical notes/frozen artifacts.

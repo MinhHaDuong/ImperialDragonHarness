@@ -38,8 +38,11 @@ only in a change of their own.
 ## Cumulative use and execution scope
 
 Use these templates from inventory onward under `../cumulative-report.md`,
-adding Identification immediately after the opening and compiling through the
-latest written section. Complete rewrites introduction/conclusion/disclosure.
+compiling only available written sections in next-version reading order:
+opening/inventory, reproduction, conditional robustness, Identification
+discussion, and conclusion. Identify still executes early without estimates;
+cut indices name execution stages, not fixed final section numbers. Preserve
+all historical cuts and freezes. Complete rewrites introduction/conclusion/disclosure.
 Template-specific sections remain where applicable; the staged report order
 follows the science. The General template's main-claim and coverage language
 is not an assignment-specific Games execution whitelist. Resolve an explicit
@@ -47,3 +50,16 @@ I4R execution choice from authoritative assignment instructions/slides and the
 named template with source/version and a target inventory before running it.
 Missing assignment perimeter stays unresolved, never inferred from a pilot.
 The existing assessment, selected-target, and printed-tolerance contracts remain.
+
+
+## Owned Identification supplement
+
+The author-requested R4 components in [`../report-components/`](../report-components/README.md)
+add a report-body skeleton, six-status legend, illustrated reference appendix,
+and separately dated after-checks note to whichever I4R template is selected.
+They are owned additions, not new upstream templates or changes to these six
+archived files, their checksums, or provenance. The authorization covers this
+supplement; other format adaptations still follow `../cumulative-report.md`.
+Keep all six assessment rows and the selected template's other requirements.
+The component README gives the pinned offline LuaLaTeX/Biber build and manual
+Word transfer route, with Word rendering explicitly untested.

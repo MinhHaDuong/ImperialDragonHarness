@@ -80,14 +80,19 @@ proposals separately. List each not-run check with its reason; preserve
 withdrawn, blocked, adverse, and inconclusive dispositions and amendments.
 Do not substitute counts of statistics or model calls for counts of checks.
 
-Report in-frame and out-of-frame checks separately, with stable plan IDs,
-the main claim/estimand and the reason for that classification. “Out-of-frame”
-needs an actual change of analytical frame or discriminating implication;
-a method's label alone is insufficient. Put each result beside the original
+Report checks inside and outside the paper's statistical frame separately,
+with stable plan IDs, the main claim/estimand, and reasons. Conditional
+robustness retains the causal identification assumptions; an alternative
+statistical model or inference method may still be outside the statistical
+frame. The required fair outside-statistical-frame main-result proposal remains
+mandatory; a method's label alone is insufficient. A separate alternative
+causal identification strategy needs its own proposal and approved plan before
+computation and cannot discharge that conditional-robustness obligation.
+Sensitivity describes dependence on assumptions, not a newly identified effect. Put each result beside the original
 estimate when comparable, explaining changed estimands, nulls, or units and
 unavailable comparators. Preserve actual approval, execution and result
 dispositions, including failed/blocked/withdrawn checks and unavailable evidence.
-An infeasible outside-frame proposal remains an unmet obligation with its
+An infeasible outside-statistical-frame proposal remains an unmet obligation with its
 reason and search for a fair alternative; it is never reported as run or met.
 
 “Signed” counts include every valid approval mode in `probe-approval.md`,
@@ -116,3 +121,34 @@ shares as unavailable, never zero or invented percentages. Preserve masked
 identity, partial logging, reviewer independence limits, and source/exposure
 boundaries. Stage updates retain gaps rather than reconstructing fictitious
 history. Local disclosure supplies no authority to publish or contact anyone.
+
+
+## Identification supplement
+
+For the next report version, place the Identification discussion after available
+reproduction and conditional robustness, before the conclusion. Execution
+identify remains early and source-based. Partial reports include available
+written sections only, in that reading order; per-stage compilation/coherence
+and frozen pre-output records remain mandatory.
+
+Use the owned `report-components/` body skeleton and reference appendix as the
+explicit R4 supplement to the chosen I4R template. The body heading is
+“How the causal claim could be wrong”: write the weakness paragraph before
+appraisal tables, then explain what the available checks found. The appendix
+supplies eleven hypothetical examples and minimal DAGs, not assessments or
+automatic applicability. Apply `identification-review.md` to actual claims,
+sources, and statuses. Preserve the original identify freeze; later findings
+belong in its separate dated after-checks note with threat/check/source IDs.
+The six threat statuses, overall reviewer judgment, and six computational
+assessment rows remain distinct. Follow the component README for LaTeX
+integration and manual Word prose/legend transfer and diagram-image export;
+no Word rendering check is implied.
+
+In AI Disclosure, distinguish the evidence-base commit from later report-only
+commits. Give the actual ancestor holding the evidence and the verified
+report-only ancestry/range through the last already-existing report-source
+commit. The commit containing the disclosure cannot embed its own hash; an
+external build/stage record can record that commit after it exists. Verify
+changed paths and execution records before calling later work “report-only”
+or saying that no new estimates were run. If that evidence is unavailable,
+state the gap rather than infer a no-estimate claim from the prose diff.

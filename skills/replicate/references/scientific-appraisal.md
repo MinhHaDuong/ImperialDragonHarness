@@ -120,8 +120,11 @@ as internal source-consistency evidence; its observations alone establish no
 scientific-validity judgment. During `identify`, appraise the argument/model and material
 facts with targeted verified source checks, causal fidelity/credibility where
 applicable, and appropriate noncausal reasoning otherwise. Run no estimates;
-record premises needing literature support before publication. Deep literature
-is separate. Computational outcomes remain unassessed before execution.
+record premises needing source support. Inspect the actual primary study,
+claim, context, and limits when appraising a purported causal link; association
+is not causal evidence or a universal result. Saturated literature review of
+the causal model and ontology is an optional additional report section only
+on explicit request, not a default identify requirement, stage, or blocker. Computational outcomes remain unassessed before execution.
 During `rerun`, connect executed specification and data-audit evidence to
 that record, retaining first-run comparisons and subsequent diagnoses separately.
 During `challenge`, derive fair proposals from material unresolved premises and
@@ -146,3 +149,31 @@ rule 4. Validation exposure and blind source exclusions govern all retrieval,
 advisors, and review contexts under the skill and `validation.md`; missing
 scientific evidence authorizes no excluded-source discovery. No new spending,
 outward communication, publication, or plan-approval authority follows.
+
+
+## Separate execution order from report reading order
+
+The next-version report reads opening/inventory, reproduction, conditional
+robustness, Identification discussion, and conclusion. Include only available
+written sections in partial reports, with no empty chapters or forced holes.
+Execution remains inventory → identify → rerun → challenge → complete:
+inventory records the factual baseline and gaps, not the full scientific
+review; identify appraises sources early, without empirical estimates.
+Preserve dated pre-output questions/objections and the original identify
+freeze. Later findings use a separately dated append-only after-checks note;
+a later discussion position grants no retrospective change to that record.
+Compile and check coherence after every stage, including stops. Stage-cut
+indices describe execution stages rather than fixed final section numbers.
+Existing frozen batches and historical reports are not rewritten or repinned.
+
+Distinguish the statistical frame (fitted model and inference) from the causal
+identification framework (assumptions making a comparison causal). Conditional
+robustness can change the former while retaining the latter, including fair
+model-independent checks with their own statistical assumptions. Keep the
+required fair main-result proposal outside the paper's statistical frame.
+Changing causal identification strategy is a separate proposal/discussion and
+needs its own approved plan before any calculation; it is no automatic late
+analysis and cannot substitute for that conditional-robustness obligation.
+A sensitivity analysis shows dependence on assumptions; it does not establish
+a newly identified effect. These distinctions change neither execution
+permission nor computational categories.

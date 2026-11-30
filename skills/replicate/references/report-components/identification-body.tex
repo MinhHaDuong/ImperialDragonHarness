@@ -1,0 +1,70 @@
+% Order-independent supplement: Identification discussion follows available
+% reproduction and conditional robustness in next-version report reading order.
+% Replace every bracketed instruction with source-based report prose.
+\section{Identification}\label{sec:identification}
+\noindent\textit{[State the treatment, outcome, population, comparison, horizon,
+and estimand. Link the numerical target/scope ID; explain any difference.]}
+\begin{figure}[htbp]
+\centering\fbox{\parbox{.85\linewidth}{\textit{[Insert the claim-specific DAG.
+Anchor each node, arrow, absent-arrow assumption, selection, and control to its
+source; distinguish author, critic, and reviewer inference.]}}}
+\caption{Assumed design for the declared causal claim; replace this placeholder
+with its precise estimand and source anchors.}\label{fig:identification}
+\end{figure}
+\FloatBarrier
+
+\subsection{How the causal claim could be wrong}
+\noindent\textit{[Before any appraisal table, explain the material weaknesses in
+plain language: how each could change the comparison, which evidence supports
+it, and which part of the claim remains uncertain. Distinguish untestable
+assumptions from testable implications. No empirical finding is supplied by
+this skeleton or the illustrative appendix.]}
+
+Figure~\ref{fig:identification} states the assumed design;
+Table~\ref{tab:threat-appraisal} records the appraisal.
+The following questions guide the source appraisal. Each needs a
+claim-specific applicability reason, evidence, uncertainty, and status;
+the examples in Appendix~\ref{sec:causal-risk-reference} supply no assessment.
+\begin{enumerate}
+\item A common cause of treatment and outcome can make their association look causal (confounding).
+\item A treatment-group difference threatens the claim only if it also affects the outcome through an open path (confounding versus association with treatment).
+\item Evidence linking a factor to treatment need not link it to the outcome, or conversely (the two arms of a confounding path).
+\item Adjusting for something treatment changes can remove part of its effect or introduce bias (bad controls).
+\item Restricting the sample can connect otherwise separate causes (colliders and sample selection).
+\item Adjusting for a pre-treatment variable can connect separate causes of treatment and outcome (M-bias).
+\item A control variable's coefficient need not measure its causal effect (Table 2 fallacy).
+\item Finding that treatment changes an intermediate variable and an outcome does not establish that the former caused the latter (mechanism from two total effects).
+\item A recorded treatment can combine several changes, obscuring the intervention named in the claim (compound treatment and exclusion).
+\item Errors in treatment recording can change the comparison (treatment misclassification).
+\item Treatment can affect comparison units, and people can choose which group they enter (interference and sorting).
+\end{enumerate}
+\input{threat-legend.tex}
+\begin{longtable}{@{}p{.14\linewidth}p{.23\linewidth}p{.29\linewidth}p{.23\linewidth}@{}}
+\caption{Source appraisal of threats to the declared claim.}\label{tab:threat-appraisal}\\
+\textbf{Threat ID/path} & \textbf{Threat status} & \textbf{Evidence and limits} & \textbf{Discriminating evidence}\\\hline
+\endfirsthead
+\textbf{Threat ID/path} & \textbf{Threat status} & \textbf{Evidence and limits} & \textbf{Discriminating evidence}\\\hline
+\endhead
+\textit{[ID and assumption]} & \textit{[One status from Table~\ref{tab:threat-legend}]} &
+\textit{[Source/page; author, critic, or reviewer inference; uncertainty]} &
+\textit{[What would distinguish the threat; say if untestable]}\\
+\end{longtable}
+
+\subsection{What the available checks found}
+\noindent\textit{[After the weakness paragraph and appraisal tables, explain each
+reported check's observable implication, source/page or artifact, actual result,
+detectable alternatives, and available power/precision. An article's check is
+not a team execution. State unrun proposals and approval needs. A passed
+diagnostic cannot establish an untestable assumption.]}
+
+\subsection{Reviewer judgment and remaining questions}
+\noindent\textit{[Argue the claim-specific reviewer judgment using the distinct
+judgment scale in identification-review.md. State what evidence would change
+it, missing sources, graph links needing literature support, and questions for
+the authors. Keep threat statuses and ACRe/computational categories separate.
+No invented causal probabilities; sourced frequencies need actual numerator,
+denominator, units, and source.]}
+
+\noindent\textit{[Freeze this original identify record and preserve its hash.
+Later evidence belongs in the separately dated after-checks note; do not
+rewrite the frozen assessment.]}

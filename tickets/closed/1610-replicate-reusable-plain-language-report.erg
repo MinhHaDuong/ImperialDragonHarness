@@ -1,0 +1,161 @@
+%erg 0.1
+Title: replicate: reusable plain-language report components (1606 D)
+Created: 2026-11-29
+Author: raid1606
+Closed: Delivered the reusable identification components and verified the final reading order on five compiled synthetic reports.
+
+--- log ---
+2026-11-29T23:29Z raid1606 created
+
+2026-11-30T00:17Z coder note Native review identity evidence: requested route gpt-6.1-sol@medium via Codex subagent; served model and effort are not observed. Positive source: the collaboration spawn-agent tool returns a runtime agent ID without a served-model header. Plan model must be not observed, requested pin in reason; same-family review, no independence claim. Local-only preparation authorized while publication awaits caller authorization.
+
+2026-11-30T00:21Z coder note Local verification: actual offline I4R General-preamble synthetic fixture built ten pages with pinned image d7a903aeecb727f24e5a5dfb5e13c58282ae403bf7c9b9ad39e3a93f39544bfe, LuaHBTeX 1.22.0/TL2025, Biber 2.21. Final fourth-pass log clear of warnings, undefined references/citations, and overfull boxes after fixing a long table heading. All eleven DAGs visually inspected, M-bias at higher resolution, risk9/risk11 each distinguish their two cases. PDF SHA256 34494cc2d9167f7219bc78aabf9137fbf5ad48924570910950730c473845b4d9. Six archived assets actual cmp PASS against be4b6c305; verification command/source/facts in report-components/README.md, outputs in own .tmp/report-components. Word rendering untested. No empirical calculation performed in this task.
+
+2026-11-30T00:24Z coder note Local checkpoint: product f18fb006e07ed8bc373de353d23e93ce33c110cc passed make lint (191), check-fast (1992), reference resolution and diff hygiene. Distinct native semantic/correctness worker (native semantic reviewer) returned valid evidence and no findings; requested gpt-6.1-sol@medium, served model/effort not observed, same-family only. Full reports and scope/limits preserved in design/1610-local-verification.md. Publication remains on hold; no 1610 PR/gaze/gate/merge claimed. Own worktree retained.
+2026-11-30T08:46Z reviewer closed — Delivered the reusable identification components and verified the final reading order on five compiled synthetic reports.
+
+--- body ---
+## Context
+
+Child of1606, explicit author /raid1606 implementation mandate. Notes: 1,6,22,R4 template.
+Generic harness contracts only; no scientific campaign, foreign artifact edit,
+empirical run, schema/score change, or trial closure. Parent retains original
+acceptance and integration review;1598/1589/1602/1605 remain separately owned.
+
+## Relevant files
+
+skills/replicate/references/cumulative-report.md, report-style.md, templates/INDEX.md; new owned LaTeX components outside archived I4R directories
+
+## Exit criteria
+
+- [x] Provide reusable report-body skeleton and reference appendix: eleven risk sentences/technical names, intuitive examples and minimal valid TikZ DAGs, weakness paragraph before tables, six-status legend and separate after-checks note tied to unchanged identify freeze.
+- [x] Preserve all upstream I4R Word/LaTeX archive bytes and provenance. Document generic add-on integration under explicit R4 request and a manual Word transfer route for prose/legend/diagram export, without claiming a Word rendering test.
+- [x] Retain each compiled stage cut with stage/version/hash and note actual consecutive-stage/blocked build status. Document pinned offline LuaLaTeX+Biber route matching selected template dependencies, and honest missing-environment blockers.
+- [x] Disclosure names evidence-base commit and later report-only ancestry, never its own containing commit or an unverified no-estimate assertion.
+- [x] Compile/inspect a generic synthetic LaTeX fixture with no unresolved references/overflow; inspect diagram semantics and verify archived bytes unchanged. No paper-specific content or scientific run.
+
+## Plan and verification
+
+Deliverable: prose/reference assets. Follow live hunt inline contract in own
+worktree. Choose minimal changes against current main. Use evidence review,
+render where applicable, lint/fast checks and actual gaze then gate; no tests
+that pin prose wording. Requested route gpt-6.1-sol/OpenAI/medium for bounded
+implementation; actual runtime identity kept distinct. Sequential waves avoid
+shared-file conflicts; later units start on landed prior main.
+
+
+## AUTHOR OVERRIDE / ADDENDUM R5 — next-version report order
+
+Author decision relayed by the raid lead: « Oui : changer l’ordre du rapport
+seulement ». The next-version reading order is opening/inventory → reproduction
+→ conditional robustness → Identification discussion → conclusion. The workflow
+inventory → identify → rerun → challenge → complete is unchanged: identify
+runs early without empirical estimates; inventory is a factual baseline, not
+a full scientific review. Partial reports include only available written
+sections sorted in final reading order, with no empty chapters or forced holes.
+Stage/cut indices refer to execution stages, not fixed final section numbers.
+Per-stage compilation/coherence, dated pre-output questions/objections, the
+original identify freeze, and separate append-only after-checks remain binding.
+The existing be4 frozen batch is not repinned or rewritten.
+
+Distinguish the statistical frame from the causal identification framework.
+Conditional robustness retains the latter and may change statistical model or
+inference. The required fair outside-statistical-frame main-result proposal
+(A7) remains mandatory. An alternative causal identification strategy belongs
+in a separate proposal/discussion with its own approved plan before calculation;
+it neither triggers automatic late analysis nor discharges A7. Sensitivity
+shows dependence on assumptions, not a newly identified effect. Astra advice
+was requested through the lead at gpt-6.2-astra@medium; served identity is not
+observed here. This addendum records the author's ruling and bounded method
+distinction, not a scientific verdict or new execution authority.
+
+This is a living-document change for the next version. Original criteria,
+prior rulings, historical logs, six upstream archives, computational schemas,
+and frozen scientific records remain preserved. D1610 owns the full logical
+unit of placement/frame guidance and reusable components; completion still
+requires its actual verification and formal review.
+
+
+## AUTHOR ADDENDUM R6 — targeted sources and optional literature section
+
+The author's clarification retains targeted primary-literature spot checks in
+the Identification discussion: inspect the actual study, claim, context, and
+limits before saying it supports a causal link. Association is not causal
+evidence, and a context-specific study supplies no universal result. A saturated
+literature/state-of-the-art review of the causal model and ontology is an
+optional additional report section only on explicit request, not a default
+identify requirement, blocker, or new workflow stage. Existing targeted primary
+checks and named evidence gaps remain. No R7/new-data execution rule or required
+section has been adopted; historical frozen outputs remain unchanged.
+
+## R5/R6 final synthetic verification, 2026-11-30
+
+The final five cuts use the archived I4R General preamble, the component
+sources in this change, and the pinned offline image documented in the
+component README (LuaHBTeX 1.22.0 and Biber 2.21). For each stage wrapper,
+the actual build ran LuaLaTeX, Biber on its job name, and three more LuaLaTeX
+passes with `-interaction=nonstopmode -halt-on-error`. Podman used
+`--pull=never --network=none`. All five builds succeeded. The final logs had
+no warnings, undefined references or citations, or overfull boxes.
+
+| Execution cut (fixture R5/R6 v2) | Pages | SHA-256 |
+| --- | ---: | --- |
+| inventory | 1 | `45e93324a9c64a3bab202539c92bf89401e43d7b3a20498839a12a5bded76743` |
+| identify | 9 | `a32feddaf4d6585a35dca87dae76822862af05208bd9c3b63995bc03b0b88c0a` |
+| rerun | 10 | `542c0e0216ff643c490042a56a1a7e351bdf0ed48bd1d4a8f05e24a87dc9b936` |
+| challenge | 10 | `b048da3b084cde0348ac9f5608144a91010710e051fc833d5f3203cfd00bab0f` |
+| complete | 10 | `a299814787845ec3b9bd8417ba57604b54f280b884029f0a650d1338f62f2b1a` |
+
+Every PDF page was rendered and inspected, with headings independently read
+from the PDFs. Inventory contains the opening. Identify adds Identification
+as section 2. Rerun inserts reproduction as section 2 and moves
+Identification to 3. Challenge adds conditional robustness as section 3 and
+Identification as 4. Its separately maintained later-checks note renders as
+subsection 4.4. Complete then adds Conclusion as section 5. No empty chapters
+or visibly clipped tables or diagrams appeared. The initial render floated
+the opening DAG past the start of its discussion in two cuts. A forced figure
+produced tagged-PDF warnings. A local float barrier kept the captioned graph
+before the weakness discussion in all four applicable PDFs and preserved
+tagging without those warnings.
+
+The semantic check followed the stage order, early source-only identify
+work, dated pre-output questions, and separately maintained later evidence.
+The fair outside-statistical-frame proposal retains its causal assumptions.
+An alternative causal strategy requires a separately approved plan. Primary
+spot checks remain required and the optional saturated literature section
+requires an explicit request. The source still distinguishes six threat
+statuses from judgment and computation. Its count illustration specifies
+unit bounds, fixed denominator, unweighted linear mean, affected arm, and
+rescaling before deriving absolute respondents. It distinguishes an altered
+denominator from editing an observed response.
+
+All six vendor Word and LaTeX archives passed byte comparison with their
+blobs at `be4b6c3059264879f9433dbf9e1032f0977db97a`. The final local
+`make check-fast` passed 1,992 tests (seven deprecation warnings), and
+`make lint` passed 191. A sandboxed fast run initially lacked permission
+to open test fixture sockets; the isolated failing fixture confirmed this
+before the full fast check reran with socket access. This evidence covers
+the synthetic General LaTeX fixture. Word and other preambles remain
+untested. Formal review and the gate are separate.
+
+
+## Publication and provenance
+
+The R6 entry above predates the author's R7 decision. The R7 addendum on
+1606 and child 1613 now govern the optional new-data proposal. This delivery
+supplies the report components and the R5/R6 reading order. It grants no
+case-specific acquisition or execution authority.
+
+The earlier checkpoint referred to a local working note. The portable
+verification records are this ticket's R5/R6 table and the build procedure
+in `skills/replicate/references/report-components/README.md`. The earlier
+ten-page verification refers to the original component version. The five
+R5/R6 v2 hashes above identify the corrected versions. All component files,
+including the synthetic bibliography, match the inputs used for those PDFs.
+
+Native writer provenance: the implementation and rendering sessions identified
+their roles through native collaboration. The final worker received a task
+and agent path, with no provider-qualified served-model ID or observed effort.
+The earlier review recorded a requested route and also lacked served-model
+telemetry. A formal reviewer should report its own observed identity or its
+actual absence. No inference from a requested model establishes service identity.

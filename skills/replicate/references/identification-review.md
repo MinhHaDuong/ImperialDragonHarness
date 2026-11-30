@@ -12,9 +12,14 @@ another paper.
 
 ## Scope and evidence
 
-Write an **Identification** section within `report/`, immediately after the
-opening, during identify. It precedes Computational Reproducibility and is
-compiled with the cumulative report after every stage. Declare the exact causal claim and estimand: the
+Draft an **Identification** section within `report/` during identify, before
+rerun and without empirical estimates. In the next-version final reading order
+it follows Computational Reproducibility and conditional Robustness Reproduction;
+a partial report includes only available written sections, sorted in that
+order. Compile and reread them after every stage. Preserve dated pre-output
+questions and objections, the original identify freeze, and a separate
+append-only after-checks note; later placement changes no execution stage
+or historical frozen record. Declare the exact causal claim and estimand: the
 treatment or exposure, outcome, population, comparison, and time horizon.
 Reuse a selected-target scope ID when applicable and state any difference
 between that numerical target and the causal claim reviewed.
@@ -48,9 +53,14 @@ unavailable; inspect the reported specification and source/code evidence without
 claiming it ran. Use targeted verified primary-source checks for material links,
 retaining inspected passages, contradictions, and missing evidence. Work
 unattended within the source boundary; pass blind exclusions to every advisor
-before retrieval. Deep literature review/saturation is a separate request.
-End with graph points needing literature support before publication. No new
-estimates are authorized by this source appraisal.
+before retrieval. When saying a study supports a graph link, inspect its
+primary evidence, actual claim, context, and limits. Association alone is not
+causal evidence; a result in one context is not universal. Retain unresolved
+links as evidence gaps. Saturated literature review of the causal model and
+ontology is an optional additional report section only on explicit request,
+not a default identify requirement, workflow stage, or blocker. Targeted
+primary spot checks remain required. No new estimates are authorized by this
+source appraisal.
 
 ## Map the design with a DAG
 

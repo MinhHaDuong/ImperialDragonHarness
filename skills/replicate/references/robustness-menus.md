@@ -23,8 +23,9 @@ assumption or design feature changes and which claim the check discriminates.
 If the paper already uses that method/frame, the label alone supplies no new
 outside-frame check. Keep the existing fair main-result proposal obligation;
 blocked or inapplicable candidates require reasons and a fair alternative,
-not a claim that the obligation was met. Different designs on the same data
-or derived implications remain possible under the existing challenge contract.
+not a claim that the obligation was met. Alternative statistical inference or derived implications can supply fair
+checks while retaining the causal identification framework. Distinguish this
+from a change of causal identification strategy, handled separately below.
 
 | Candidate | Applicability and limit | Inspected methods support |
 |---|---|---|
@@ -36,13 +37,15 @@ For another method/design, inspect appropriate primary support before proposing
 its applicability; keep missing assignment/null evidence as an unresolved gap.
 All candidates remain subject to `probe-approval.md`; this menu grants no run.
 
-A change of design can be an outside-frame candidate only when its assignment
-mechanism and assumptions are supported. For example, replacing a
+A change of causal identification strategy is a separate proposal/discussion,
+not conditional robustness or completion of its required outside-statistical-
+frame main-result proposal. Its assignment mechanism and assumptions need
+independent support and its own approved plan before computation. For example, replacing a
 difference-in-differences design with regression discontinuity requires a
 genuine assignment threshold, adequate support around it, and the applicable
 continuity and other RD assumptions. It can change the estimand and comparison
 population, so explain comparability and limits. A design's name grants no
-validity and does not complete the outside-frame proposal obligation. Put the
+validity and does not discharge that conditional-robustness obligation. Put the
 actual design change and its evidence in a renewed plan for approval before
 execution; retain the original result and design.
 

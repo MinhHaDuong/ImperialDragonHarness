@@ -257,6 +257,51 @@ claim unavailable compiler success. C supplies risk/status contract for D reuse.
 This check was performed by the actual Blind-Spot worker in a separate turn.
 
 
+## AUTHOR OVERRIDE / ADDENDUM R5 — next-version report order
+
+Author decision relayed by the raid lead: « Oui : changer l’ordre du rapport
+seulement ». The next-version reading order is opening/inventory → reproduction
+→ conditional robustness → Identification discussion → conclusion. The workflow
+inventory → identify → rerun → challenge → complete is unchanged: identify
+runs early without empirical estimates; inventory is a factual baseline, not
+a full scientific review. Partial reports include only available written
+sections sorted in final reading order, with no empty chapters or forced holes.
+Stage/cut indices refer to execution stages, not fixed final section numbers.
+Per-stage compilation/coherence, dated pre-output questions/objections, the
+original identify freeze, and separate append-only after-checks remain binding.
+The existing be4 frozen batch is not repinned or rewritten.
+
+Distinguish the statistical frame from the causal identification framework.
+Conditional robustness retains the latter and may change statistical model or
+inference. The required fair outside-statistical-frame main-result proposal
+(A7) remains mandatory. An alternative causal identification strategy belongs
+in a separate proposal/discussion with its own approved plan before calculation;
+it neither triggers automatic late analysis nor discharges A7. Sensitivity
+shows dependence on assumptions, not a newly identified effect. Astra advice
+was requested through the lead at gpt-6.2-astra@medium; served identity is not
+observed here. This addendum records the author's ruling and bounded method
+distinction, not a scientific verdict or new execution authority.
+
+This is a living-document change for the next version. Original criteria,
+prior rulings, historical logs, six upstream archives, computational schemas,
+and frozen scientific records remain preserved. D1610 owns the full logical
+unit of placement/frame guidance and reusable components; completion still
+requires its actual verification and formal review.
+
+
+## AUTHOR ADDENDUM R6 — targeted sources and optional literature section
+
+The author's clarification retains targeted primary-literature spot checks in
+the Identification discussion: inspect the actual study, claim, context, and
+limits before saying it supports a causal link. Association is not causal
+evidence, and a context-specific study supplies no universal result. A saturated
+literature/state-of-the-art review of the causal model and ontology is an
+optional additional report section only on explicit request, not a default
+identify requirement, blocker, or new workflow stage. Existing targeted primary
+checks and named evidence gaps remain. No R7/new-data execution rule or required
+section has been adopted; historical frozen outputs remain unchanged.
+
+
 ## Author addendum R7 and additional child E — 2026-11-30
 
 New explicit intent: « D’accord, crée l’option. Le skill examine faisabilité
