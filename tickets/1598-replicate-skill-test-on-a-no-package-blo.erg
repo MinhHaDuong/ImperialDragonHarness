@@ -11,6 +11,7 @@ Label: needs-human
 2026-11-27T21:33Z receiver received PR2579 source5a550d5a72973d3eb73a421dcb4da60d20163d7a; four premises and all13 dispositions below; ticket-only planning receipt, no implementation/science;1593 overlap recorded but not received or closed here
 
 2026-11-29T16:57Z receiver note 1593 substantive receiving Imagine integrated via PR2582 head53fd867dece41db971be84c267f974e5109315dc, merge23af4ed36dde7738513496c9548f6721bf10717b; five dispositions and overlap with finding10 recorded. Earlier pending statements below are historical. Original placement criterion still open (lesson1 stage authority awaits author); both tickets stay needs-human/open, no implementation/science/plan/freeze or0010/1589 release. PR2574 closed as replaced, original sender branch retained.
+2026-11-30T09:06Z reviewer note received source-access cases 1 and 9 from incoming Toulouse findings 1614
 
 --- body ---
 ## Context and authority
@@ -160,3 +161,16 @@ No source discovery, paid API, foreign scientific access, or empirical run.
 This receipt settles only the first exit criterion. Later implementation and
 the exact resulting commit notification remain outstanding under receiver
 ownership; filing or merging this ticket cannot substitute for their delivery.
+
+## Source-access clarification received from 1614
+
+Toulouse intake 1614 items 1 and 9 extend the existing no-package/source
+access dispositions. In the inventory path, record the version of record,
+which pages were actually accessible, and whether an abstract or appendix
+supports only a provisional observation. Apply the existing null-main-result
+rule when the canonical claim-to-output link cannot be established. Preserve
+the batch author's restriction of working papers to paper choice. Record a
+supplied DOI that fails to resolve as an observed access outcome; request a
+corrected source or use a permitted route within the established blind
+boundary. Verification should cover these two source cases alongside the
+original thirteen findings. All original criteria remain in force.

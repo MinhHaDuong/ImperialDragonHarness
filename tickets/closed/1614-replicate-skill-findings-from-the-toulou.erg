@@ -1,0 +1,123 @@
+%erg 0.1
+Title: /replicate: skill findings from the Toulouse Games batch at the freeze be4b6c305 (replicator, five papers)
+Created: 2026-11-30
+Author: reviewer
+Closed: All 14 findings received and disposed; accepted work assigned to 1598, 1615 and 1616.
+
+--- log ---
+2026-11-30T09:00Z reviewer created
+2026-11-30T10:05Z reviewer filed from replicator 0010 criterion 7 (Toulouse batch, PRs replicator#19 and #22) at the author's request 2026-11-30; receiving Imagine pending; overlaps 1606, 1608, 1613
+2026-11-30T09:06Z reviewer closed — All 14 findings received and disposed; accepted work assigned to 1598, 1615 and 1616.
+
+--- body ---
+## Context and authority
+
+Filed from replicator at the author's request (2026-11-30). The Toulouse
+Replication Games batch ran /replicate on five candidate papers. Inventory
+and identify ran at the pre-freeze candidate `43faf258`; rerun and draft
+challenge plans at the batch freeze `be4b6c305` (reported on 1589, PR
+#2606). Record: replicator `replications/toulouse-games-2026/BATCH.md`
+(merged in replicator PR #19) and the paper 1 rerun (replicator PR #22).
+Replicator edited nothing here; the harness owns the skill and decides
+what, if anything, to change. Each item below is an observation from the
+executors at the frozen commit, deduplicated; none is a proposed rule.
+
+## Findings
+
+1. **Blocked article body, open abstract and appendix.** No rule covers a
+   provisional main result taken from the abstract and appendix while the
+   version of record is unreadable, nor a working paper used for design
+   only (author ruling 2026-11-30: working papers for paper choice only).
+2. **New challenge plan over an old shared record.** When
+   `robustness/plan.md` already holds a previous record, there is no path
+   for a new plan; four executors used three different workarounds.
+3. **Advisor session logs echo copyrighted text.** Raw advisor prompts and
+   outputs quote article and appendix text, which conflicts with "every
+   file shareable". The batch untracked them after the fact; they stay in
+   branch history.
+4. **Stage cuts when a stage is reopened or reached but cannot run.** No
+   convention; the paper 1 rerun after the challenge plan kept the earlier
+   "not run" stage PDF and added a new one.
+5. **Truncated versus rounded printed numbers.** No status for digits cut
+   off rather than rounded (paper 3: 19/28 strict, 24/24 read as
+   truncated; paper 1: one income row, 2 misses). Showing three digits
+   hides fourth-digit misses.
+6. **Approximate claims.** No status for "about three times" or "more than
+   threefold".
+7. **Robustness menus.** No outside-the-frame check for instrumental-variable
+   designs or observational sign tests.
+8. **Scope-question timing in an unattended batch.** The timing rule
+   assumes someone is there to answer; overnight it measures nothing.
+9. **A supplied package DOI that does not resolve.** The blind-source rule
+   is silent (paper 4: the organiser sent HOMED9; the deposit is HOMED8).
+10. **Two status vocabularies.** The skill and replicator's
+    `doc/identification-method.md` use different identification statuses.
+11. **The required rebase breaks freeze hashes.** "Rebase before every
+    gate" (`rules/git.md`) rewrites the freeze commits that freeze records
+    cite by hash; the batch and the paper 1 rerun merged `origin/main`
+    instead.
+12. **Which targets decide the run criterion.** Nothing says which frozen
+    targets count as the main result's statistics; paper 1 counted all 93,
+    including a summary table, which makes the outcome conservative.
+13. **Running the authors' own code without an interpreter inside the
+    untrusted package.** Paper 1 needed a path-only adapter; the skill
+    gives no guidance.
+14. **Large packages that a forge serves as an on-the-fly zip.** Paper 5's
+    openICPSR download broke twice at the same 2.29 GB offset; streamed
+    entries before the break were recoverable with CRC checks. No guidance
+    on partial or per-folder acquisition (operational, low priority).
+
+## Exit criteria
+
+- The receiver records, per item, accept / merge into an existing ticket /
+  decline, with the reason.
+- Accepted items get child tickets or land in an existing tracker.
+
+## Receiving Imagine, 2026-11-30
+
+**Evidence.** Harness PR 2615 head 2ec6628c39554779607bac99da377c6e5d6b9aaa
+merged at 55d5ac84356e9c09fe08ceb012c92c60e837d646. It adds the incoming
+ticket and its claim. The five-paper inventory and identify baseline was
+43faf258, with later work pinned to be4b6c305. Receiver PR 19 is the merged
+perimeter record for that date. Subsequent receiver PR 22 was **open** when
+read at 824d68d5210625ed2de2c82e3dfa142d2ed93030. Its paper 1 rerun README
+and freeze artifacts describe the coordinator's main-result scope for that
+draft and distinguish the team's pending Games scope. This reception verifies
+the source record and current Harness guidance. The scientific counts and
+causes in the incoming report remain the sender's observations.
+
+**Overlap and ownership.** The Harness owns generic skill contracts. The
+receiver owns its local terminology, package transport, sharing permissions
+and paper records. Compare the frozen observations with current Harness
+main at the above merge, including 1607/1608/1609/1610. Items 1 and 9
+extend 1598; none changes the temporal-extension option in 1613.
+
+**Standing decisions.** Keep the frozen batch revision, named grid, strict
+comparison, prospective target set, original evidence, and scientific
+delegation OFF. The sender reports an author restriction on working papers
+for this batch. Global rebase policy remains in force. The author requested
+intake; accepting a documentation gap creates no authority for additional
+paper calculations, new statuses, history rewriting or a new scientific plan.
+
+| Item | Receiving disposition, present evidence and owner |
+| --- | --- |
+| 1 | Merge into 1598. main-result.md (lines 13–29) requires original-paper support and a null main result when insufficient. Add provisional abstract/appendix and blocked-version examples within the batch restriction. |
+| 2 | Accept in 1615. probe-approval.md (lines 23–25, 59–64) preserves shared records and amendments. Add a worked independent new plan and approval alongside an older container. |
+| 3 | Accept in 1615. validation.md (lines 93–104) asks for prompt, source, versions and advice. Give a rights-cleared sharing path for that provenance. The receiver owns any remediation of its historical branches. |
+| 4 | Decline additional changes. Subsequent 1610 report-components/README.md (lines 117–124) specifies a separate versioned cut, hash, stage, and treatment of failed builds and stopped stages. Reopening a stage yields a new version. |
+| 5 | Decline a truncation status. assessment.md (lines 598–623) preserves full originals and strict comparison; discrepancies.md (lines 30, 121) permits separately evidenced diagnosis. The displayed digits do not revise the frozen result. |
+| 6 | Decline another status. main-result.md (lines 13–20) distinguishes targets and assertion bounds. A sourced inequality is verifiable; an approximate claim without a defined precision can be reported qualitatively. |
+| 7 | Accept in 1616. robustness-menus.md (lines 21–42) requires a justified fair proposal; identification-review.md (line 190) considers IV assumptions. Add worked examples for the two reported designs, with limits and the separate causal-strategy boundary. |
+| 8 | Decline a special overnight rule. SKILL.md (lines 387–421) records actual time precision and preserves the author stop without an effective mandate. The OFF batch gains no authority from elapsed time. |
+| 9 | Merge into 1598. Record failure of the supplied DOI and permitted correction or a source blocker. validation.md (lines 73–76) retains the blind lookup boundary. |
+| 10 | Decline a Harness vocabulary change. identification-review.md (lines 119–132) defines six threat statuses. Replicator's doc/identification-method.md at bf8bcc9 defines four. Receiver adoption and local presentation belong to the receiver. |
+| 11 | Accept preservation guidance in 1615. rules/git.md still requires rebase. A durable reference can preserve the original freeze commit while the active branch moves; distinguish commit identity and content integrity. No exception for the frozen batch is granted here. |
+| 12 | Decline a new run criterion. main-result.md (lines 13–20) and assessment.md (lines 150–185) link primary claim, required statistics and contextual outputs before computation. The sender's 93-target perimeter does not define a universal denominator. |
+| 13 | Accept in 1615. SKILL.md (lines 174, 513–524) preserves original files and distinguishes translated runs. Supply a path-only adapter and a missing-interpreter example within those rules. |
+| 14 | Decline a forge-specific downloader. acquisition.md and assessment.md (lines 840–863) cover receipt, representation and rights. Recovered entries have their own coverage and checksums; they cannot attest whole-package completeness or integrity. The transfer failure belongs with the data host or receiver. |
+
+**Receipt outcome.** This intake's fourteen decisions are recorded. Child
+1615 owns the plan, sharing, freeze and runner examples, child 1616 owns the
+two methodology examples, and the access cases are recorded on 1598.
+Their implementation remains open. The children await the author's plan-scope
+decision. This ticket closes the intake only.
