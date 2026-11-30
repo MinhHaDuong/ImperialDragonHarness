@@ -2,6 +2,7 @@
 Title: /replicate: findings and author rulings from the 0010 rehearsal (replicator, Leininger 2023), including a plain-language report template
 Created: 2026-11-29
 Author: reviewer
+Closed: All five child deliveries integrated against the original notes, ledger gaps and author rulings. Full after-merge verification passed at the E merge.
 
 --- log ---
 2026-11-29T22:12Z reviewer created
@@ -9,6 +10,7 @@ Author: reviewer
 
 2026-11-29T23:27Z reviewer replicator filed from replicator 0010 criterion 6 (PR replicator#13): two further skill gaps from the 1580 ledger audit, section appended below
 2026-11-29T23:29Z raid1606 note Explicit author raid1606 authorizes generic implementation; stale needs-human removed. Earlier reception-only authority statements remain historical. Decomposition, Blind-Spot and plan below; no science authority.
+2026-11-30T09:10Z reviewer closed — All five child deliveries integrated against the original notes, ledger gaps and author rulings. Full after-merge verification passed at the E merge.
 
 --- body ---
 ## Context and authority
@@ -106,10 +108,10 @@ parallel independent checks (1600). Notes 24-27 restate R1-R4.
 
 - [x] Receiver Imagine with the four premise checks; dispositions per
   finding and ruling, checking overlap with 1593 and 1598.
-- [ ] R1-R4 implemented in the skill and report template, with tests or
+- [x] R1-R4 implemented in the skill and report template, with tests or
   lints where mechanical (e.g. no bare percentage under a size threshold,
   no subjective probability in identify outputs, status vocabulary).
-- [ ] Remaining findings implemented or deferred with reasons.
+- [x] Remaining findings implemented or deferred with reasons.
 
 
 ## Receiving Imagine — harness, 2026-11-30
@@ -319,3 +321,49 @@ review; original23notes/R1-R4 and original criteria are preserved. R5/R6
 addenda currently reside on D's unpublished branch and must be retained with
 this R7 addendum during branch reconciliation. No parent acceptance is closed
 by this planning record.
+
+## Integration of the accepted findings
+
+The receiving table above preserves the disposition of each of the 23 notes
+and the two later ledger gaps. The integration reviewer compared A, B and C
+with their merged parents on main. The mappings below refer to the files
+under skills/replicate/ at those merges.
+
+| Notes | Landed evidence |
+| --- | --- |
+| 5, 7 | 2601, references/main-result.md lines 3–13. Paper selection, selection of the main result, and inspection of the package are distinct events. |
+| 8, 10, 11, 14, 20 | 2601, references/validation.md lines 70–88. Document-only checks, advisor inputs and exposure, the observed identity limit and the second pass have explicit conditions. |
+| 12, 13, 18, 21, 23 | 2601, SKILL.md lines 152 and 387, references/decision-delegation.md line 23 and references/probe-approval.md lines 11 and 59. These cover timing, the authority handoff, approved plan version, dispositions and amendments. |
+| 2, 3, 4, 16 and G1 | 2602, references/assessment.md lines 150 and 391. Contextual outputs, no matching grid rule, all six inventory rows, and the difference between partial execution and no execution remain visible. |
+| 15, 17 and G2 | 2602, references/assessment.md lines 636 and 657 and references/discrepancies.md line 130. Binary and normalized equality, the paper's thresholds, sign changes, and changes of statistical support are treated separately. |
+| 9 and R1–R3 | 2605, references/identification-review.md line 218. Recorded frequency has a stated source and denominator. Counts require valid units and arithmetic, including changes to the denominator when respondents are added. |
+| 19 and R4 | 2605, references/robustness-menus.md line 39 and references/identification-review.md lines 60, 115, 132 and 248. The pre-table weaknesses and six statuses relate to eleven risks and a separate later record. A different identification strategy requires a new plan. |
+| 1, 6, 22; R4–R6 | 2612, references/report-components/README.md and its TeX components, references/identification-review.md, cumulative-report.md and robustness-menus.md. In the five retained General LaTeX renders the page counts are 1, 9, 10, 10 and 10. The later checks appear as subsection 4.4, with Conclusion 5. The formal review rechecked the five PDF hashes and the six original template archives. The paper's early identification record, targeted primary-source checks and conditional challenge have distinct purposes. The fair outside-statistical-frame proposal remains within the same causal strategy. The separate causal-strategy proposal requires its own approval. Word and other preambles were not rendered. |
+| R7 | 2616, references/acquisition.md lines 45–108, and references/report-components/README.md. The executor checks read-only metadata and proposes an exact version and scope. The author's explicit reply is required before acquisition and checked again before estimation. A pending option leaves the main report free to complete. Changes to an existing vintage are classified separately from new observations. |
+
+The five child merge commits are 96ad3bc14 (A), 905578321 (B),
+682b058cb (C), 18a5af5f6 (D), and 0a125fe46 (E). All five child
+tickets are archived at E. The full after-merge check passed on
+0a125fe46ff97e339cbce28c32d0a2e2d750b284.
+
+The E fixture builds in closed ticket 1613 cover a default report (10
+pages), a written pending proposal (11), and hypothetical executed content
+(11). Only the latter two have an extension section between Identification
+and Conclusion. The proposal is labelled “Proposed, not executed.”
+These are General LaTeX fixtures. The manual Word transfer route and other
+template preambles have no rendering evidence here. All six original Word
+and LaTeX template blobs match the pre-A revision.
+
+For the integration sweep, the old design-change wording matched the C
+revision in references/robustness-menus.md. At E, a search across living
+repository files found no instance of that old wording, a top-level TeX
+heading for Identification after checks, or an instruction matching
+“Identification discussion ... before reproduction.” Positive anchors
+were the separate causal proposal at robustness-menus.md line 43 and
+the subsection at report-components/after-checks.tex line 2. The three
+component inputs of the staged fixture exist at E.
+references/identification-review.md lines 53–60 retain targeted primary-source checks
+and make a separate literature review conditional on an explicit request.
+The five-stage execution order, named assessment grid and historical batch
+version remain in force. This integration covers the generic contracts and
+synthetic report renders.
