@@ -1,0 +1,63 @@
+%erg 0.1
+Title: replicate: preserve plan and runner evidence across revisions and sharing
+Created: 2026-11-30
+Author: reviewer
+Closed: Documented independent plan approval, shareable advisor provenance, durable freeze objects, and path-only runner adaptation.
+
+--- log ---
+2026-11-30T09:05Z reviewer created
+2026-11-30T09:33Z reviewer unlabel needs-human
+2026-11-30T09:33Z reviewer Author reply « Oui, j autorise » to the Plan Zéro question covering the two documentation additions (1615 and 1616), relayed to the supervisor on 2026-11-30 about 09:29 UTC. Exact author timestamp and message ID unavailable to this worker. This decision covers this generic guidance only; approval of an empirical plan would require its own record.
+2026-11-30T09:33Z reviewer Worker used native Codex, with no per-launch model or effort override requested. Exact served model identifier and effort unavailable in worker instructions. No external advisor.
+2026-11-30T09:33Z reviewer closed — Documented independent plan approval, shareable advisor provenance, durable freeze objects, and path-only runner adaptation.
+
+--- body ---
+
+## Origin and authority
+
+Child of intake 1614, findings 2, 3, 11 and 13. The observations concern
+handoff between immutable evidence and evolving reports, public review
+artifacts and runner provenance. At intake, implementation awaited a decision to extend the approved plan.
+The relayed author decision in the log covers this documentation.
+
+## Exit criteria
+
+- [x] Show how to start a separate empirical plan when a legacy shared
+  plan/approval record exists. Retain the original and its dispositions,
+  name the new plan, version and evidence, and obtain its own approval.
+- [x] Explain what can be shared about advisor inputs, source versions,
+  exposure, opinions and disagreements when prompts or replies contain
+  restricted text. Preserve a rights-cleared record and source pointers
+  without committing raw prompts or unauthorized excerpts.
+- [x] Demonstrate with synthetic commits how a durable reference keeps an
+  original freeze commit resolvable through rebase and how to verify its
+  content hash. Preserve the global rebase rule and distinguish a rewritten
+  commit identifier from a changed payload. No remote history rewrite.
+- [x] Document a path-only adapter and a missing interpreter. Preserve the
+  original author's files and environment record, identify and hash the
+  adapter, and distinguish an exact-language run, translation, and blocked
+  execution. Do not run a real deposited package.
+- [x] Reconcile the examples with probe-approval.md, validation.md and the
+  existing rerun/freeze contract; retain the existing schemas and statuses.
+
+## Verification
+
+The published shell example ran in an empty local fixture. Rebase changed
+the active commit from 6a30b68a163a4779fd4d0d7928f74bf3e0979935 to
+2f7c5ea5f7414cb8a9609cb1ee1227fd1c3eae92. The retention tag and a second
+repository cloned from its tag-only bundle resolved the original OID. Both
+committed targets and the bundle copy reproduced SHA-256
+9111a4a898713ff9af76aa81ac5bcb984dc71afb3e9370428b502a8d6dcc4027.
+The deliberately edited working copy failed that check. These OIDs identify
+disposable synthetic commits, not objects in the Harness repository.
+
+A synthetic shell entry point read a sentinel through an external path
+mapping using the host shell. The original entry point and input passed their
+pre-run hashes, output matched the sentinel byte for byte, and lookup of a
+deliberately absent interpreter failed. The wrapper digest was
+5fb23edc6b86f1d6479debfcdd638cc7ab335f6bf6f4f5ecdd24fe2828764dcb.
+This exercised no deposited code and produced no scientific result.
+
+On the ticket branch, make check-fast passed 1992 tests and make lint
+passed 191. The final run allowed the suite's local-socket fixtures and
+used a worktree-local Ruff cache. ERG validation and store checks passed.

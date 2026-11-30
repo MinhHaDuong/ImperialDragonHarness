@@ -115,7 +115,7 @@ CSV stage labels remain contractual: `reproduce/`, `out/reproduce.csv`,
 contracts, not additional commands.
 
 **Teammates do not run this harness.** Every file in the folder must work
-without it. Put plain Markdown in `README.md` and `robustness/plan.md`, and
+without it. Put plain Markdown in `README.md` and the challenge plan, and
 put CSVs in `out/`. Scripts run with the paper's own software (Stata, R,
 Python) from a command written in `README.md`. Never put a harness path, a
 skill call or an agent instruction in the folder.
@@ -224,7 +224,8 @@ recording requested model/effort separately from observed runtime identity
 Workers return private per-check rows and evidence, never append canonical
 artifacts. Preserve all applicable prospective and first-output freezes; at
 completion freeze the outputs, logs, code/input/environment hashes, and timestamp
-before diagnosis. A later correction stays separate. Return every check's
+before diagnosis. When a record cites a Git freeze commit,
+retain its original object before rebasing under `references/runner-and-freeze.md`. A later correction stays separate. Return every check's
 completed, failed, blocked, or withdrawn disposition with reason and evidence,
 including checks producing no rows. The coordinator reconciles every planned ID
 against handoffs, retains failures/blocks/withdrawals and visible unexecuted
@@ -480,7 +481,8 @@ required scope and comparisons nor CRR eligibility.
 3. Run from the analysis data first (CRA), then from the raw data (CRR)
    where the package allows. A broken script is fixed in a new file. The fix
    and its reason are recorded. Ordinary faithful path/environment repairs may
-   proceed under these preservation rules. A correction changing the empirical
+   proceed under these preservation rules. For a missing interpreter or a
+   path-only wrapper, follow [runner provenance](references/runner-and-freeze.md#runner-provenance). A correction changing the empirical
    specification, sample, or estimate is a challenge proposal under existing
    approval, not an authorized repair (rule 7).
 4. Write `out/reproduce.csv`: one row per compared statistic, at full
@@ -602,7 +604,8 @@ approved plan precedes execution.
    including applicable empirical footnotes, appendices, and supplied code.
    Apply `references/assessment.md` § Empirical footnote applicability to
    distinguish printed results from unquantified asserted checks.
-   In `robustness/plan.md`, map each
+   In the plan (normally `robustness/plan.md`; for a new plan beside a legacy
+   record, see [challenge-plan approval](references/probe-approval.md#separate-plans)), map each
    already-run check to its source and list excluded candidates with reasons
    (already run, unfair, infeasible, or outside scope). Unavailable appendix or
    code coverage stays a named gap. Every code anomaly logged by `rerun`

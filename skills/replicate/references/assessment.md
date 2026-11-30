@@ -567,7 +567,7 @@ row per compared statistic. A coefficient and its SE are two rows: `t1.joint.ada
 | `se` | the reproduced estimate's SE, empty for a row that is itself an SE |
 | `p_value` | the reproduced estimate's p-value, where defined |
 | `status` | `match`, `discrepancy`, `missing_input` or `not_run` |
-| `spec` | `original` for reproduction rows, else the alteration's name from `robustness/plan.md` |
+| `spec` | `original` for reproduction rows, else the alteration's name from the approved plan (normally `robustness/plan.md`) |
 
 A row matches when the reproduced value lies within half a unit of the
 paper's last printed digit. The source (`analysis` or `raw`) is the
