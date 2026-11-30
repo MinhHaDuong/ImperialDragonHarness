@@ -3,6 +3,7 @@ Title: replicate parallel challenge receiver trial evidence
 Created: 2026-11-29
 Author: reviewer
 Label: needs-human
+Closed: completed — receiver operational evidence accepted, preserving scientific caveats
 
 --- log ---
 2026-11-29T20:45Z reviewer created
@@ -10,6 +11,8 @@ Label: needs-human
 2026-11-29T21:18Z raid-lead note read-only pinned assembly equality verified; process overlap/freeze ordering unresolved; no new scientific execution authorized
 
 2026-11-30T00:00Z receiver note Rechecked pinned08faf51: ten rows remain byte-identical to first outputs; field/order assembly equality and canonical SHA25625d3320d54d94519a79cf282198faabb12f4af7197c4f4872da31eb2757e5dab retained. C8/E1/E2 intervals, C1-C3 starts, C4 end, and C5-C7 no intervals do not prove required overlap. C6 post-freeze diagnostic commit544db06b follows first rows c08b463, but all-check freeze/diagnosis chronology remains unestablished; acceptance unchanged. See1589 receiving result review.
+2026-11-30T00:20Z reviewer receiver PR16 accepted recovered operational proof at770c64fa/head0f620549; actual overlap and10first-output records verified, C4/C8 reservations preserved, no new run or waiver
+2026-11-30T00:20Z reviewer closed — completed — receiver operational evidence accepted, preserving scientific caveats
 
 --- body ---
 ## Parent and receiver ownership
@@ -18,8 +21,8 @@ Child of1600; needs-human pending receiver-owned evidence. Blocked by harness de
 
 ## Acceptance
 
-- [ ] Receive verifiable replicator evidence of overlapping independent challenge checks, per-check first-output freeze timestamps before diagnosis, and single-writer assembly preserving frozen rows and unchanged results contract.
-- [ ] Record receiver authority, source revision, commands/intervals, frozen output hashes/timestamps, assembly equality/schema evidence, and limits; reconcile with1601 and parent1600 original acceptance.
+- [x] Receive verifiable replicator evidence of overlapping independent challenge checks, per-check first-output freeze timestamps before diagnosis, and single-writer assembly preserving frozen rows and unchanged results contract.
+- [x] Record receiver authority, source revision, commands/intervals, frozen output hashes/timestamps, assembly equality/schema evidence, and limits; reconcile with1601 and parent1600 original acceptance.
 
 ## Existing evidence, not yet a verdict
 
@@ -32,3 +35,30 @@ Pinned receiver source7d9688111aa183a2835507dc0bffd61a48e2a221, read through git
 First-output source commits: C1/C2/C3 at62ca8439bdb8157a0af0f5c6df40eb9ae9063217; C4 at6c3b0aa9d5eb4988fe6455db8d7359e9eb289cd7; C5/C6/C7 atc08b46308d9b9538d3b6123688b90549f99c89c0; C8 atb4a7bb0a34bbc2d14ac3f055ae8925eee5a231c8; E1/E2 at5fc2d3a4b01c70fe244729795988c7a474026e18.
 
 Missing evidence remains actual process execution intervals proving overlap, reconciled per-check first-output freeze timestamps/hashes and diagnosis ordering. Commit order and branch count alone do not measure overlap. The receiver reported an active owner on t0010-rehearsal atcd6b426e341d0069d23cecdf535006b8160919d1; its dirty prose and all receiver worktrees were left untouched. No rerun is requested or authorized here. Both acceptance boxes remain open pending that receiver-owned reconciliation.
+
+## Receiver reconciliation completed — 2026-11-30
+
+The preceding gap statement is historical. Receiver ticket0011 now records
+the recovered process evidence and explicit receiving-owner acceptance, merged
+through private receiver PR16 at head0f6205495aad87c6b497dcac5222ac15d1769b22
+into main770c64fa5f90ced64d4e18dae8b600dfa7bbc6f7. Harness read the committed
+packet and acceptance; the head is an ancestor of that integration tip.
+
+Actual running C4 overlapped successful E1/E2 and C8 executions. All ten
+first-output commits, timestamps and row hashes are recorded, with the prior
+byte preservation and single-writer CSV field/order comparison retained.
+C6 supplies the positive diagnosis control: first output20:29:45Z, separate
+diagnostic invocation20:29:54.076Z. The initial C8 crash and subsequent
+successful run remain visible rather than being relabeled first-attempt success.
+
+Keep the C4 qualifications: intermediate log monitoring occurred while the
+calculation was running, and its imputation interpretation still has a
+scientific author-confirmation caveat. Neither establishes a diagnostic
+alteration before the first completed-output freeze. This accepts the
+operational process/contract evidence, not a scientific endorsement or a
+claim that nobody read an intermediate result. No waiver or new run occurred.
+
+The source revision, authority, evidence boundaries and parent integration are
+recorded in tickets/reviews/t1602/receiver-acceptance.md. Both original exits
+are fulfilled without changing their meaning.1599/1605 and receiver0011's
+unanswered delegation decision remain separate and open.
