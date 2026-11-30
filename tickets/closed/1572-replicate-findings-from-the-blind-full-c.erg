@@ -2,6 +2,7 @@
 Title: /replicate: findings from the blind full-chain pilot (replicator 0003)
 Created: 2026-11-27
 Author: claude
+Closed: Bounded pilot findings integrated with actual receiver0009 pickup and explicit canonical audit-score non-adoption; no new science or validation claim
 
 --- log ---
 2026-11-27T01:51Z claude created
@@ -22,6 +23,8 @@ Author: claude
 2026-11-27T11:47Z reviewer note author interface /root completed finding5, dual-reproduction, and finding10 rulings; exact replies and children1586–1588 below; dialogue complete, implementation and receiver pickup not complete
 
 2026-11-27T16:46Z reviewer note local ruled children1584–1588 integrated under1590; receiver prompt implementation and separate audit-scoring disposition still pending; tracker remains open
+2026-11-30T00:57Z reviewer note actual receiver0009 pickup verified at928b7285 with prompt/overview/closed ticket; audit-score proposal explicitly not adopted under canonical assessment/data-audit rules; local-only integration preparation authorized by approved zero-queue plan
+2026-11-30T00:57Z reviewer closed — Bounded pilot findings integrated with actual receiver0009 pickup and explicit canonical audit-score non-adoption; no new science or validation claim
 
 --- body ---
 ## Context and authority
@@ -294,3 +297,55 @@ and the separately unadopted audit-based scoring proposal keep1572 open.
 Receiver0010's planning receipt is a distinct handoff; neither receipt
 establishes scientific execution or closes1552. Earlier dated observations
 above are retained as historical states.
+
+## Final bounded integration — 2026-11-30
+
+The author-approved zero-queue plan authorizes this remaining integration.
+The source-bearing receiver pickup is now delivered: private replicatorPR17,
+head85c47c0f4d9a31b46d814358235d99537a9c1765, merged into
+928b7285c0814309b6f8ee160bfe60010e41e80a. Its attribution wrap-upPR18 is
+integrated at63190ce3ed2dcc31b19d556683a87256db6bcc62. This receiving check
+read the actual committed prompt, overview link, and closed0009 ticket; it
+does not infer delivery from a handoff receipt.
+
+`doc/challenge-plan-review-prompt.md` lines21–24 contain the shared
+unsupported-assertion eligibility/proposal rule; lines30–34 distinguish an
+evidenced duplicate from another substantive rejection reason. The prompt
+retains signer authority and unavailable-source disclosure. The link in
+`plans/overview.plan` lines190–196 makes it discoverable at the current
+challenge stage. The source completion record reports239 quick tests,
+one slow container test excluded, Ruff and CLI smoke checks, a distinct
+native REVIEWED gaze and first-round APPROVED gate. These are receiver
+checks, not a new harness scientific run or an accuracy claim. Frozen pilot
+prompts and results were preserved; Toulouse scientific delegation remains OFF.
+
+The separately proposed audit-based scoring condition is explicitly **not
+adopted**. Current `references/data-audit.md` ends by requiring separate
+reporting of completed/unexamined audits and unresolved anomalies, while
+stating that audit coverage adds no category condition. Under
+`references/assessment.md`, the main-result execution criteria depend on
+the required statistic comparisons from the stated inputs; audit coverage
+does not independently change their canonical meaning. A missing comparison
+still blocks the corresponding completion claim. This disposition preserves
+the named grid, strict comparisons, scope, and uncertainty; it neither adds
+a new score exception nor silently downgrades existing evidence.
+
+Findings1/2 remain delivered by1573;3 now has both harness1574 delivery and
+actual receiver0009 pickup;4/5/10/12 and scientific/computational separation
+remain delivered by1584–1588 under the appended author rulings. Findings6–9
+and11 retain the explicit existing-contract/receiver-owner dispositions in
+the table above. No additional implementation gap remains in1572's bounded
+contract. Original logs, source qualifications, and historical holds remain
+intact. This closes1572 only after integration of this local record;1552,
+1589, the batch freeze, and the separately deferred held-out benchmark retain
+their own remaining conditions.
+
+Local-only preparation: no push, public PR, comment, or notes synchronization
+has been performed. Publication remains with the root coordinator's pending
+explicit public-destination authorization.
+
+Publication update: the author has now explicitly replied « Oui » to pushes
+for the approved plan, including this factual1572 closure, at the public
+destination https://github.com/MinhHaDuong/ImperialDragonHarness. The root
+coordinator relayed that grant on2026-11-30. It supersedes the local-only
+publication hold above and grants no scientific execution authority.
