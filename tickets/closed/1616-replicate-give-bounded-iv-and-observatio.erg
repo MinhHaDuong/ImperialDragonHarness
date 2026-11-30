@@ -1,0 +1,66 @@
+%erg 0.1
+Title: replicate: give bounded IV and observational sign-test challenge examples
+Created: 2026-11-30
+Author: reviewer
+Closed: Documented source-checked synthetic A7 examples for IV and observational paired signs, with their limits and approval boundary.
+
+--- log ---
+2026-11-30T09:05Z reviewer created
+2026-11-30T09:33Z reviewer Author approved the two Toulouse additions in the primary interface, relayed by the supervisor. This child covers synthetic methods guidance only. Empirical work, spending, scores, the frozen batch and Git policy are outside the grant.
+2026-11-30T09:33Z reviewer unlabel needs-human
+2026-11-30T09:35Z reviewer closed — Documented source-checked synthetic A7 examples for IV and observational paired signs, with their limits and approval boundary.
+
+--- body ---
+
+## Origin and authority
+
+Child of intake 1614, finding 7. The sourced robustness menu already requires
+a fair proposal under the same causal identification strategy. It covers
+randomized assignment and warns against permuting observational labels.
+The batch identified two designs for which a worked menu entry is missing.
+Implementation awaits an explicit decision to include this new work in the
+approved plan.
+
+## Exit criteria
+
+- [x] Supply a source-checked, synthetic instrumental-variables example for
+  a fair outside-statistical-frame proposal. State the claim, estimand/null,
+  retained causal assumptions, required inputs and a condition that would
+  make the example inapplicable.
+- [x] Do the same for an observational sign-test setting. Specify units,
+  independence/dependence and selection conditions relevant to validity.
+  Explain when design evidence fails to support the proposed test; do not
+  infer exchangeability from the word “nonparametric.”
+- [x] Relate both examples to A7 and separate a change of causal strategy.
+  Preserve the existing approval boundary, frozen outputs and computational
+  scoring. The deliverable is guidance; no empirical run is commissioned.
+
+## Implementation and verification
+
+The challenge-plan entry in skills/replicate/SKILL.md leads to the two
+synthetic examples in references/robustness-menus.md. The menu's local
+links resolve. The early identification record, scoring and frozen case
+outputs are outside this change.
+
+- Verified Imbens and Rosenbaum (2005), sections 3.1 and 3.2, including
+  equation (1). In the synthetic lottery, the sharp zero and exclusion
+  make each score invariant to offers. The protocol justifies enumerating
+  assignments within centers. Discretionary offers violate that protocol.
+  Under heterogeneous effects a rejection cannot establish positive LATE.
+- Verified Dixon and Mood (1946), pp. 558–559 and appendix A–C, including
+  the no-ties footnote. One independent sign per sampled office gives
+  the binomial count under the null. Two observations on the same office
+  form one pair. A shared staffing shock can defeat either causal
+  interpretation or cross-office independence. Screening on improvement
+  changes the sign distribution, and ties fall outside the example.
+- Both retain their comparison population and design. Changing the causal
+  strategy takes its own approval and leaves the ordinary A7 obligation
+  open. These checks used methodological passages and synthetic reasoning.
+
+## Writer provenance
+
+The supervisor requested a coder for this ticket. The native Codex
+delegated worker wrote and checked the examples. The launch specified
+no model or effort override. The worker observed no exact served model
+identifier or effort setting. Formal review and gate belong to their
+respective operators.

@@ -52,6 +52,58 @@ validity and does not discharge that conditional-robustness obligation. Put the
 actual design change and its evidence in a renewed plan for approval before
 execution; retain the original result and design.
 
+### Instrumental variables: a lottery for training offers
+
+Suppose a paper uses a lottery for training offers as an instrument for
+attendance. Its two-stage least-squares model posits that attending raises
+each applicant's test score by a common amount. For A7, keep that causal
+model and use the lottery to test its sharp null of zero effect for every
+applicant. Under exclusion (the offer affects scores only through attendance)
+and no interference between applicants, scores stay fixed across offers
+under this null.
+
+Use the original applicant roster, offer, attendance, and score records, and
+the lottery protocol. Suppose it assigned a fixed number of offers uniformly
+within each training center. Predeclare a weighted average of within-center
+offered-minus-unoffered score differences, with weights proportional to center
+size. Compare it with its distribution over all permitted offer assignments,
+holding scores fixed. Keep actual attendance for checking the first stage.
+A weak first stage can leave little power. If offers followed staff discretion
+or affected scores through other services, the proposed lottery test cannot
+support the training claim. With heterogeneous effects, rejection of this
+sharp null alone establishes neither the sign nor the size of a complier
+average effect. Imbens and Rosenbaum (2005), §§3.1–3.2, derive the test under
+a proportional treatment-effect model and a specified instrument assignment.
+[Primary text](https://scholar.harvard.edu/files/imbens/files/randomization_inference_with_an_instrumental_variable.pdf)
+
+### Observational sign test: paired measurements before and after a change
+
+Suppose a paper models the change in processing time in a random sample of
+independent offices after each adopts a new form. Its Gaussian model for paired changes
+implies that the median after-minus-before difference is negative. For A7,
+keep the original offices and measurement windows. Test that directional
+implication using one difference per office. Retain the paper's causal premise
+that, without adoption, the median change would have been zero. A concurrent
+staffing change could explain a decline under either statistical method.
+
+Use the sampling frame, eligibility and follow-up records, office IDs, and
+both times measured in the same units. For continuous differences with no
+ties, the null of zero median gives each sign probability one half.
+Independence across offices then gives the number of negative differences a
+binomial distribution with that probability and one trial per office. Use
+its upper tail for the prespecified decline. This checks direction at the
+median and gives no estimate of minutes saved. Within-office dependence is
+compatible with pairing. Shared shocks across offices, selection of offices
+because they improved, or rounded times with ties defeat this version of the
+test. Leave observational labels in place. Dixon and Mood (1946), pp. 558–559
+and mathematical appendix A–C, give the independent, tie-free sign model;
+symmetry of the magnitudes is unnecessary.
+[Primary text](https://webspace.ship.edu/pgmarr/Geo441/Readings/Dixon%20and%20Mood%201946%20-%20The%20Statistical%20Sign%20Test.pdf)
+
+Both synthetic examples change inference within the original design. If a
+credible comparison requires a new instrument or a different causal design,
+submit it separately for approval and continue seeking a fair A7 proposal.
+
 ## Meta-analysis
 
 | Candidate | Applicability and limit | Inspected methods support |
@@ -116,7 +168,8 @@ empirical RDD-check coverage. Inventory category labels do not support any
 menu item here; the named methods sources do. No heldout comparison report
 was inspected and no scientific computation was run for this reference.
 
-Sources were inspected on 2026-11-26. The Prasad et al. publisher full-text
+The IV and sign-test passages were inspected on 2026-11-30. Earlier source
+checks retain their dates (2026-11-26 unless noted). The Prasad et al. publisher full-text
 route returned an access error; its indexed primary-source §4.5/table 6 text
 was inspected. Its recommendations are candidates here, subject to the skill's
 scope and plan-approval rules. Record a source gap in the plan if the
