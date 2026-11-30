@@ -800,6 +800,29 @@ not copied or inferred from archive metadata; keep them null until inspected
 bytes exist. MD5 metadata alone proves no local download or integrity check.
 Record transformations as separate representations, preserving source metadata.
 
+### When no package is located
+
+Record the permitted search and its limits in `README.md`. Keep the package
+source, version, and receipt date null where unknown. With no listed or
+acquired files, `files` is empty. For a located but inaccessible deposit,
+keep its known URL and listed metadata with local measurements pending.
+Retain the host's `fetch.sh` contract. With nothing to acquire or verify,
+it exits non-zero and identifies the missing source or bytes.
+
+For each third-party input the article cites, record the original passage,
+its role in the raw-to-analysis pipeline, and the provider/version if known
+in the README inventory. Distinguish a citation, a located source, observed
+access conditions, bytes actually acquired, and checks actually performed.
+Record separately what the authors supply. Open access to a provider alone
+establishes neither author provision nor inaccessibility of the raw data.
+Use existing manifest file entries for actual listed or acquired
+representations. A citation creates no local file, hash, or acquisition right.
+
+Apply the named grid to the criterion dossier and derive the six rows. A
+search that located no package does not establish the inspected final-data
+boundary required by the from-raw impossibility exception. With neither
+run evidence nor that exception, both execution rows remain not yet assessed.
+
 ### Caller-supplied private packages
 
 `package.source_url` may be null when no downloadable source exists. A local
