@@ -90,15 +90,32 @@ prior execution to disclose and preserve; a later freeze cannot erase it.
 
 Choose the advisor's role and effort through route for the judgment at hand.
 Record the requested role, model/effort, actual served identity and observed
-effort (unavailable when hidden), prompt, actual inputs and versions, prior
+effort (unavailable when hidden), question and instructions, actual inputs and versions, prior
 exposure, and source exclusions. Requested settings are not observed settings.
 Preserve sourced advice, disagreements, limits, and the driver's disposition;
 advice grants no scientific approval or extra source access.
 
+Prepare a shareable record before staging any advisor material. When a prompt
+or reply contains restricted passages, paraphrase the instructions, opinions,
+reasons, disagreements, and final disposition in your own words. Identify
+each actual input by edition/revision or digest and page, table, or section.
+Record what each pass saw, when it saw it, and any exclusions. For example,
+a pass-one note can identify the appendix version and table read, describe a
+dispute about units, and say when the draft was disclosed in pass two.
+
+Record which parts were summarized or withheld and why. Where retention is
+permitted, keep restricted originals outside the shared repository and point
+authorized readers to the access-controlled record and its digest. Where
+retention is prohibited or the original is unavailable, identify the evidence
+gap. A digest alone does not make an inaccessible original independently
+reviewable. Freeze and identify the shareable summary as a summary in either
+case. Raw restricted prompts, replies, and extracts stay out of Git history.
+
 For a pivotal choice where anchoring matters and two passes are proportionate,
 use this sequential workflow. First supply only the permitted original sources
 and the question, withholding the driver's draft and comparison answers. Have
-the advisor make a sourced proposal; preserve its bytes/version/hash and
+the advisor make a sourced proposal; preserve the permitted first-pass record
+under the sharing terms above, with its version/hash and
 completion time before disclosing the draft. Then supply the draft, record its
 disclosure time and actual additional inputs, and ask for a critique of both
 proposals against the sources. Preserve both passes and unresolved differences.

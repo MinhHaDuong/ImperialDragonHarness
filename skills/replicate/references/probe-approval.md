@@ -56,6 +56,21 @@ vote has authority only when the author delegated that decision rule. Unresolved
 conditions block execution. The panel cannot extend its own perimeter, renew
 its mandate, or turn campaign approval into permanent authority.
 
+## Separate plans
+
+Suppose `robustness/plan.md` holds plan A with its historical approval and
+check dispositions. A new research question starts plan B. Leave A and its
+dispositions intact. Put B's inventory, rationale, target evidence, and
+proposed checks in `robustness/plans/B-v1.md`. In the paper README, identify
+B as a separate plan, cite A's path/version for context, and give B's path,
+version, and SHA-256. If the change instead revises a check under A's original
+question, record an amendment to A under the next section.
+
+Seek approval specifically for B-v1 under one of the modes above. In
+`robustness/approvals.md` bind the actual decision and source to B-v1's path
+and digest. Pending that decision, leave B pending. Key B's dispositions to
+its own version/hash and check IDs, even if A used the same check numbers.
+
 ## Amendments and boundaries
 
 Preserve each frozen empirical-plan version unchanged. Save amendments as a
