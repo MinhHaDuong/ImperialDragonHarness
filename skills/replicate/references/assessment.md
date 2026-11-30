@@ -147,6 +147,24 @@ statistic of the main result matches from the analysis data, and
 `cra_echouee` when one does not. `crr_*` is the same check from the raw data.
 The evidence is the path of the CSV and its rows' `outcome_key`.
 
+### Contextual and hand-compiled outputs
+
+Keep contextual tables, figures, and hand-compiled empirical summaries in the
+whole-paper coverage map. For each, cite the paper/SI location, its role in
+the claim, source inputs, and the documented production method. Assess
+computational applicability component by component: a manually assembled
+summary may require source data without a cleaning or analysis program.
+Explain any non-computational exclusion with that evidence. “Contextual”,
+small, or unrelated to the chosen main result alone supplies no exclusion.
+State materiality through the output's documented role in the paper, retaining
+uncertainty where that role or producer is unresolved. Do not silently remove
+empirical outputs or turn unknown production into complete provision.
+
+The named grid still determines the level. A nearly complete package before
+execution earns no invented intermediate grade: if no named rule matches,
+retain `non_etabli` and the established provision facts and remaining gaps.
+This clarification changes no grid criterion, score, or schema.
+
 ### Empirical footnote applicability
 
 Include applicable empirical results by meaning, regardless of whether they
@@ -369,6 +387,23 @@ if a fixed template offers only Fully/Partially/No columns, leave those
 columns unmarked for that row and state the unassessed status and reason
 beside it. The instruction to show only discrepancies applies to the
 detailed statistic comparisons, not to this six-row status table.
+
+At inventory alone, place this complete Reproducibility Table in the
+inventory report: all four provision rows with their derived evidence and
+both execution rows with explicit “not yet assessed — not yet run” and
+reasons, subject to the separately labelled provision-based impossibility
+exception. Do not postpone the table until rerun.
+
+After a main-result-only run, retain the derived whole-paper execution row
+and state its covered outcomes and remaining unexecuted or unexamined outputs
+beside it. A Partially row needs the evidence specified above; successful
+execution of a subset alone leaves unresolved coverage not yet assessed.
+Describe the not-run portion explicitly in prose even when the row already
+has an evidence-backed category. Use `?` only for an inspected but unresolved
+category choice under `report-style.md`; do not put it in a candidate column
+for the unexecuted portion or add comparison rows for unexamined outputs.
+Retain actual failed attempts and required not-run outcomes under the existing
+comparison rules.
 
 ## Selected-target assessment
 
@@ -598,6 +633,19 @@ Report display still follows the three-digit display rule. Apply this convention
 prospectively; preserve previous case records and disclose any explicitly
 requested reassessment separately, without silently rescoring them.
 
+### Optional output-file fidelity diagnostic
+
+A diagnostic comparing deposited author outputs with regenerated files is
+separate from numeric article comparisons and assessment scoring. Identify
+the source and regenerated artifacts, hashes, producer/run, and declared
+scope. Report exact byte equality separately from equality after a declared
+normalization, including any line-ending conversion. Retain original bytes;
+apply normalization only to diagnostic copies or read-time views, recording
+the operation and its rationale. Normalized equality is not byte equality
+or evidence that omitted content is immaterial. Disclose retrospective
+choices and unresolved differences. This diagnostic changes no frozen
+comparison, score, or category and supplies no execution authority.
+
 ## Published assertions
 
 Inventory [printed-paper arithmetic](published-arithmetic.md) checks internal
@@ -605,6 +653,18 @@ source consistency using printed inputs. Keep it in README/report evidence,
 separate from the executed-route assertion ledger below; it supplies no
 assertion confirmation, numeric match, or assessment promotion. Link shared
 source/target identifiers when relevant without combining denominators.
+
+Printed significance stars encode inequalities, not exact p-values. Before
+checking them, read and cite the actual table/figure legend and define each
+symbol's asserted interval, including strict or inclusive endpoints. State
+whether a symbol asserts only its printed bound or a mutually exclusive band
+supported by that legend; a blank cell alone does not imply the complementary
+interval without source support. For example, a legend stating `* p < 0.05`
+asserts an upper bound, while `p <= 0.05` includes its endpoint. Do not infer
+an exact p-value from either. Missing or ambiguous legends leave the predicate
+unresolved with a reason. Freeze this interpretation prospectively with the
+assertion's comparator; disclose any prior inspection under the existing
+freeze rules. Preserve required exact numeric comparisons separately.
 
 When the paper publishes a range or inequality, evaluate the actual sourced
 assertion separately from exact statistic comparison. Record it in

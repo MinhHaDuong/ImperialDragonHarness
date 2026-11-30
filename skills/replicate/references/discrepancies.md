@@ -127,7 +127,25 @@ No two-digit result widens the article tolerance or certifies port agreement.
 
 ## When a check overturns a key result
 
-State which declared claim changes and whether the change concerns sign,
+Name the trigger for the specification discussion below: a sign reversal,
+a change in statistical support, or another evidenced change to a key claim.
+A sign reversal means that comparable estimates for the same oriented effect
+have opposite signs; establish the estimand, units, coding, and comparison
+before using that term. Zero or an unavailable sign does not establish a
+reversal. Report both estimates and their uncertainty, including whether
+intervals span zero.
+
+A loss, gain, or other change in statistical support concerns the paper's
+own stated test, null, threshold, and inference convention. Cite those and
+report the estimates, uncertainty, and available p-values or sourced bounds
+on both sides. Do not substitute a universal 0.05 threshold, interpret
+nonsignificance as zero, or call a threshold crossing a sign reversal. If the
+paper's threshold or necessary inference evidence is unavailable, retain that
+limit rather than asserting a change in support. These distinctions change
+no comparison status, score, or category.
+
+For each such trigger, apply the existing specification discussion obligation:
+state which declared claim changes and whether the change concerns sign,
 magnitude, uncertainty, or interpretation. Discuss the competing specifications'
 estimands, sample, functional form, and inference. For count outcomes, address
 zeros, their treatment, and the model's assumptions when relevant; otherwise
