@@ -575,10 +575,12 @@ paper's last printed digit, boundary included: `abs(reproduced - printed) <=
 exact decimal from its printed string. A binary floating-point value can sit
 on the boundary yet compute just outside it: 0.1435 stored as a double is
 0.14349999999999999, so against a printed `.144` the difference exceeds
-0.0005 by about 1e-17. When the excess is within four units in the last
-place (ULPs) of the stored value, record `match` and name the boundary case
-in `reproduce/README.md`. This absorbs storage error only; it widens no
-tolerance and applies prospectively. The source (`analysis` or `raw`) is the
+0.0005 by about 1e-17. Treat the reproduced value as on the boundary only
+when it is the floating-point number nearest the exact boundary decimal
+(here `float(0.1435) == 0.1435` in the producing language): record `match`
+and name the boundary case in `reproduce/README.md`. Any other excess, however
+small, is a discrepancy. The tolerance is unchanged; this applies
+prospectively. The source (`analysis` or `raw`) is the
 `outcome_key` prefix `cra:` or `crr:` on reproduction rows. Keep every
 row, matches included. The detailed statistic-comparison list in the report
 shows only discrepancies and rounds to three digits; its six-row status

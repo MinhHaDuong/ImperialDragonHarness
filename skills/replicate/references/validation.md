@@ -21,17 +21,17 @@ before another evaluation. An output used to choose or revise a convention is
 no longer unused for that choice. If choices or targets were fixed only after
 seeing results, disclose that timing; a later freeze cannot make it prospective.
 These records use the existing printed-digit tolerance and scope declarations.
-
-Some conventions become known only once the deposited code is read: a
-covariate's scaling, a sample filter, a clustering choice. Record them in a
-dated conventions addendum, committed after the target freeze and before
-any estimate-producing run. Cite the code lines and the paper passages it
-settles. The addendum chooses how to run; it changes no frozen target and
-names no expected value.
 For faithful Stata-to-Python canonical CRA eligibility, also apply
 [assessment.md](assessment.md#faithful-stata-to-python-cra). Calibration and
 unused-target records alone do not verify model, sample, or standard-error
 equivalence. These records change no comparison rule and authorize no new challenge checks.
+
+Some conventions become known only once the deposited code is read: a
+covariate's scaling, a sample filter, a clustering choice. Record them in a
+dated conventions addendum, committed after the target freeze and before
+any estimate-producing run. Cite the code lines and the paper passages they
+settle. The addendum chooses how to run; it changes no frozen target and
+names no expected value.
 
 ## Fresh-paper validation
 

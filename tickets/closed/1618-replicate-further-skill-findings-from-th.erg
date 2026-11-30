@@ -2,12 +2,12 @@
 Title: /replicate: further skill findings from the Toulouse reruns and the paper 4 plan at be4b6c305 (replicator)
 Created: 2026-11-30
 Author: reviewer
-Closed: Findings 15-26 disposed: 7 accepted and implemented in replicate (fetch pieces, conventions addendum, documentation/code difference, inclusive boundary, Stata pca and RNG, question-anchored advisor pass), 5 declined as already covered.
+Closed: Findings 15-26 disposed: 6 accepted and implemented in replicate (fetch pieces, conventions addendum, documentation/code difference, inclusive boundary, Stata pca and RNG, question-anchored advisor pass), 6 declined as already covered.
 
 --- log ---
 2026-11-30T11:14Z reviewer created
 2026-11-30T11:20Z reviewer filed from replicator 0010 criterion 7 (Toulouse reruns, replicator PRs #22, #24, #25, #27) at the author's request 2026-11-30; follows closed 1614, whose findings 1-14 it does not reopen; receiving Imagine pending
-2026-11-30T11:20Z reviewer closed — Findings 15-26 disposed: 7 accepted and implemented in replicate (fetch pieces, conventions addendum, documentation/code difference, inclusive boundary, Stata pca and RNG, question-anchored advisor pass), 5 declined as already covered.
+2026-11-30T11:20Z reviewer closed — Findings 15-26 disposed: 6 accepted and implemented in replicate (fetch pieces, conventions addendum, documentation/code difference, inclusive boundary, Stata pca and RNG, question-anchored advisor pass), 6 declined as already covered.
 
 --- body ---
 ## Context and authority
@@ -88,10 +88,10 @@ rescores a frozen record or grants calculation authority.
 | 20 | Decline. Existing routes suffice: compared with the paper, the rebuild is a reproduction row from analysis data at the package's own boundary; compared with the package's file, it belongs in the cross-reproduction ledger, as paper 5 did. |
 | 21 | Decline. assessment.md: produced estimates without exact comparators stay auxiliary. When the version of record is readable, its targets are frozen prospectively. |
 | 22 | Decline. discrepancies.md § Monte Carlo mechanisms covers translated RNG streams; strict rule kept plus a declared envelope diagnostic is the contract working. Item 24's version-control fact helps name the generator. |
-| 23 | Accept. assessment.md now states the half-unit boundary is inclusive, the printed value an exact decimal, and a float excess within four ULPs counts as `match`, with the case named in the README. Storage error only; no tolerance widened. |
+| 23 | Accept. assessment.md now states the half-unit boundary is inclusive, the printed value an exact decimal, and a reproduced double that is the nearest double to the boundary decimal counts as `match`, with the case named in the README. Any other excess stays a discrepancy; the tolerance is unchanged. |
 | 24 | Accept. stata-caveats.md gains both facts with manual citations: `pca` signs components so `1'v > 0` (pca, p. 15); `set rng default` under version 13 or earlier selects `kiss32` (set rng, p. 1). |
 | 25 | Accept, one sentence. validation.md: when the question must name anomalies, state them as locations and values without the draft's explanation, and label pass one question-anchored. |
 | 26 | Decline. runner-and-freeze.md § Preserving a freeze through rebase (1615) landed after `be4b6c305`; the three PRs predate it. Merging instead of rebasing is the receiver's practice to correct, not a skill gap. |
 
-**Receipt outcome.** Seven items accepted and implemented in this merge
-request; five declined with reasons. No child tickets.
+**Receipt outcome.** Six items (15, 16, 17, 23, 24, 25) accepted and
+implemented in this merge request; six (18-22, 26) declined with reasons. No child tickets.
