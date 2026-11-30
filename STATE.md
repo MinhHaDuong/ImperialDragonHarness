@@ -1,11 +1,11 @@
 # Imperial Dragon Harness — State
 
-Last updated: 2026-11-10T15:45Z
+Last updated: 2026-11-30T10:20Z
 
 Live counts: `erg ready tickets/` · `erg list` · `/dashboard`.
 
 ## Handoff
-Structured review constraints: #1465 closed without implementation (author ruling 2026-11-10); re-file on a consumer need.
+The revised replication reports and missing-source guidance apply to future runs. The frozen batch keeps its recorded revision and scientific delegation stays OFF. The author waived the real delegation trial for that freeze alone. A future delegated decision requires a new mandate and a record of the decision when made. See closed tickets 1589 and 1599.
 Main-update guard (1045): enforce on padme and doudou since 2026-10-27 16:20Z (1268 whitelists git's pack-refs). Watch window closed 2026-11-03: no refused row on doudou; padme's journal not read. Back out with `git config --unset idh.mainGuard`.
 Merging: the before-merge record is the cheap set; the main-update hook starts the full after-merge run (1226, 1265).
 Review flows (design/2026-10-27-review-merge-flows.md): F1 default, gaze answers and verify-gate verdicts on `refs/notes/review`, pushed at landing, the PR comment a pointer; F2 (local gated merge) only for repositories with no origin remote. Web sessions read and relay-publish (outcome B).
