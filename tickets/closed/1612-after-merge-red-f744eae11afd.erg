@@ -1,0 +1,107 @@
+%erg 0.1
+Title: After-merge red on main f744eae11afd: pytest-guard
+Created: 2026-11-30
+Author: merge-gate
+Closed: Restored explicit masked evidence in consumer tests. All 103 consumer tests and the 3984-test candidate suite passed.
+
+--- log ---
+2026-11-30T08:23Z merge-gate created
+2026-11-30T08:35Z reviewer closed — Restored explicit masked evidence in consumer tests. All 103 consumer tests and the 3984-test candidate suite passed.
+
+--- body ---
+## Context
+
+Opened by `merge-gate.py run-after --open-ticket` (ticket 1251): the full
+declared set failed on main after a merge.
+
+Tip: f744eae11afda2d65772f4834220f4b3af2669d4
+Failing checks: pytest-guard
+Last green after-merge tip: 453f948b788cf55a609d10ca61d2061a6b99f509
+Merges since (first parent, newest first):
+- f744eae11afd Merge pull request #2607 from MinhHaDuong/t1611-observed-identity
+
+Failed tests (check, test id):
+- pytest-guard tests/test_gaze_close.py::test_seats_panel_needs_a_filed_non_self_report[panel-reports9-0]
+- pytest-guard tests/test_gaze_close.py::test_seats_panel_needs_a_filed_non_self_report[self-only-reports10-0]
+- pytest-guard tests/test_gaze_branch.py::test_branch_review_records_an_answer_in_the_notes
+- pytest-guard tests/test_gaze_branch.py::test_first_review_with_any_intent_admits_the_gate[intent: verify the measurement-only change because it touches the log\n]
+- pytest-guard tests/test_gaze_branch.py::test_first_review_with_any_intent_admits_the_gate[intent: default\n]
+- pytest-guard tests/test_gaze_close.py::test_pointer_holds_no_seat_line
+- pytest-guard tests/test_gaze_branch.py::test_first_review_with_any_intent_admits_the_gate[]
+- pytest-guard tests/test_gaze_close.py::test_close_from_foreign_cwd_records_the_real_panel
+- pytest-guard tests/test_gaze_branch.py::test_a_head_moved_past_bookkeeping_refuses_the_gate
+- pytest-guard tests/test_gaze_branch.py::test_a_late_gaze_answer_stays_bound_to_the_request_it_reviewed
+- pytest-guard tests/test_gaze_close.py::test_findings_follow_their_generated_reviewer_line
+- pytest-guard tests/test_gaze_close.py::test_gaze_close_derives_the_1853_seat
+- pytest-guard tests/test_gaze_branch.py::test_gaze_rebinds_a_request_whose_base_was_deleted
+- pytest-guard tests/test_gaze_close.py::test_subagent_seat_takes_the_pin_not_its_typed_header
+- pytest-guard tests/test_gaze_close.py::test_subagent_seat_forging_a_headless_header_takes_the_pin
+- pytest-guard tests/test_gaze_close.py::test_blocked_cleanup_still_records_attribution_on_notes
+- pytest-guard tests/test_gaze_close.py::test_failed_seat_still_captures_with_its_planned_pin
+- pytest-guard tests/test_gaze_close.py::test_clean_close_records_attribution_on_notes_and_leaves_the_body
+- pytest-guard tests/test_gaze_close.py::test_pi_any_provider_seat_keeps_its_exact_qualifier
+- pytest-guard tests/test_gaze_close.py::test_body_without_a_block_stays_without_one
+
+## Exit criteria
+
+- [x] The checks named above pass on the repairing request's candidate, or the
+      red is shown to be environmental, its cause quoted from the after-merge log.
+
+Monitor, not a criterion: the after-merge record on the tip that lands the repair.
+
+## Receiving plan — 2026-11-30
+
+The approved zero-queue supervisor owns this actual blocking red after1611.
+The source record names20 downstream failures in gaze close/branch tests;
+the61 identity tests and285 touched tests had passed before the merge. Read
+the real after-merge traceback before attributing a cause. Initial inspection
+shows consumers without explicit masked evidence and assertions promoting
+requested pins, while the actual native review successfully closed with a
+versioned masked-evidence anchor.
+
+Reproduce both affected consumer modules before editing. Migrate only false
+requested-pin assumptions and successful-close fixtures to explicit truthful
+masked evidence. Preserve the negative missing-evidence refusal and the
+explicit session-observation positive control. No production fallback,
+guard, selector, tolerance, or historical model reconstruction is in scope.
+Run both modules, then the full declared pytest check required by this ticket,
+plus adherence. A distinct actual review and the normal full-tier gate must
+precede an exact-head merge. The author explicitly authorized public approved
+plan delivery to ImperialDragonHarness; no scientific work follows.
+
+## Diagnosis and implementation
+
+The two affected consumer modules reproduced exactly20 failures and82 passes
+on the unmodified repairing branch. The close traceback explicitly refused
+unknown model capture without `--masked-evidence`. This is the required
+production behavior, demonstrated by1611's actual successful native review
+with a versioned evidence anchor; restoring requested model attribution would
+reintroduce the original defect.
+
+The tests now use `runtime.md:1`, a truthful synthetic provenance statement
+committed in the fixture repository before its feature branch. Successful
+close calls pass that anchor explicitly; the shared subprocess runner does
+not inject evidence. Old requested-model assertions now expect unknown model
+and masked attribution, preserving known door runtime, requested route where
+confirmed, and execution status. A failed-seat control runs with and without
+the evidence, so the refusal remains tested. Existing self-without-model
+refusals and explicit observed-session positive controls remain unchanged.
+The two modules now pass103 tests. No production source is modified.
+
+## Native provenance
+
+The plan and implementation writer is the native controller
+`/root/zero_remaining`. No verified provider-qualified served model or effort
+was supplied to this controller for this unit's native work; a requested route
+must remain distinct from that unavailable telemetry. Actual native review
+must report its own availability and retain this limitation rather than
+manufacturing an observed identity. No lineage independence is claimed.
+
+## Verification checkpoint
+
+The final tests-only repair passes both consumer modules:103 passed in5.27s.
+The full declared pytest guard passes3984 tests, with4 skipped, in45.20s;
+`make lint` passes191 adherence tests in8.40s. Locked Ruff and diff hygiene
+also pass. No production code, selector, guard, tolerance, or scientific
+artifact was changed. Formal review, merge gate, publication, and the actual
+after-merge monitor remain outstanding; this ticket is still open.

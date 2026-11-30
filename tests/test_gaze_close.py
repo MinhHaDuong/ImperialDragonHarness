@@ -5,7 +5,7 @@ import re
 from pathlib import Path
 
 import pytest
-from gaze_fixture import CLOSE, SETUP, fields, git, make_repo, run
+from gaze_fixture import CLOSE, MASKED, SETUP, fields, git, make_repo, run
 
 pytestmark = pytest.mark.integration
 
@@ -190,7 +190,7 @@ def test_blocked_cleanup_still_records_attribution_on_notes(tmp_path):
     before = body.read_text()
     one_seat(primary)
     (primary / ".claude" / "worktrees" / "review-7" / "f.txt").write_text("real wip\n")
-    r = run(CLOSE, ["7", "--branch", "feature", *ATTR(tmp_path)], primary, env)
+    r = run(CLOSE, ["7", "--branch", "feature", *MASKED, *ATTR(tmp_path)], primary, env)
     assert r.returncode == 1 and "blocked" in r.stderr
     assert "ESCALATE" in r.stderr
     assert "attribution: carried in the answer entry" in r.stdout
@@ -210,7 +210,7 @@ def test_clean_close_records_attribution_on_notes_and_leaves_the_body(tmp_path):
     comment = tmp_path / "c.md"
     comment.write_text("result: REVIEWED\n{{plan_check}}\n{{seats}}\n")
     one_seat(primary)
-    r = run(CLOSE, ["7", "--branch", "feature", *ATTR(tmp_path), "--comment-file", str(comment)],
+    r = run(CLOSE, ["7", "--branch", "feature", *MASKED, *ATTR(tmp_path), "--comment-file", str(comment)],
             primary, env)
     assert r.returncode == 0, r.stdout + r.stderr
     (line,) = answer_attr(primary, f)
@@ -231,7 +231,7 @@ def test_body_without_a_block_stays_without_one(tmp_path):
     body = forge_shim(tmp_path, env)
     body.write_text("Body without a block\n")
     one_seat(primary)
-    r = run(CLOSE, ["7", "--branch", "feature", *ATTR(tmp_path)], primary, env)
+    r = run(CLOSE, ["7", "--branch", "feature", *MASKED, *ATTR(tmp_path)], primary, env)
     assert r.returncode == 0, r.stdout + r.stderr
     assert body.read_text() == "Body without a block\n"
 
@@ -429,7 +429,7 @@ def test_findings_follow_their_generated_reviewer_line(tmp_path):
     comment = tmp_path / "c.md"
     comment.write_text("result: REVIEWED\n{{plan_check}}\n{{seats}}\n")
     finding = "finding: a · verifiable · scripts/x.py:3 · adopted: yes\n"
-    r = run(CLOSE, ["7", "--branch", "feature", *ATTR(tmp_path, finding), "--comment-file", str(comment)], primary, env)
+    r = run(CLOSE, ["7", "--branch", "feature", *MASKED, *ATTR(tmp_path, finding), "--comment-file", str(comment)], primary, env)
     assert r.returncode == 0, r.stdout + r.stderr
     lines = answer_attr(primary, f)
     assert [ln.split(" · ")[1] if ln.startswith("reviewer") else "finding" for ln in lines] == ["seat=a", "finding", "seat=b"]
@@ -451,17 +451,18 @@ def seat_lines_of(text):
 
 def test_gaze_close_derives_the_1853_seat(tmp_path):
     """Replay of PR #1853: plan item `consistency`, `--role code-reviewer`, bare pin `gpt-6-luna`.
-    One name, a provider-qualified model, and the capture then raises no failure."""
+    One name and an explicit masked-identity anchor let capture retain the actual unknown."""
     primary, env, f = opened(tmp_path)
     seats_shim(tmp_path, env)
     one_seat(primary, name="consistency", pin="gpt-6-luna", family="openai", runtime="codex")
-    r = seat_close(tmp_path, primary, env)
+    r = seat_close(tmp_path, primary, env, extra=MASKED)
     assert r.returncode == 0, r.stdout + r.stderr
     (line,) = seat_lines_of(answer_text(primary, f))
-    assert line.startswith("seat: consistency · runtime=codex") and "model=openai/gpt-6-luna" in line
+    assert line.startswith("seat: consistency · runtime=codex") and "model=not observed" in line
     assert "code-reviewer" not in answer_text(primary, f) and "FAILED" not in r.stdout
     reviewers = [ln for ln in answer_attr(primary, f) if ln.startswith("reviewer: ")]
-    assert len(reviewers) == 1 and "seat=consistency" in reviewers[0] and "model=openai/gpt-6-luna" in reviewers[0]
+    assert len(reviewers) == 1 and "seat=consistency" in reviewers[0] and "model-state=runtime-masked" in reviewers[0]
+    assert "model-evidence=runtime.md:1" in reviewers[0]
     import sys
     sys.path.insert(0, str(Path(CLOSE).parent))
     import attribution_record
@@ -503,60 +504,64 @@ def test_attribution_file_is_findings_of_seats_in_the_plan(tmp_path, attr, why):
     assert body.read_text() == before and not (tmp_path / "gh.log").exists()
 
 
-def test_subagent_seat_takes_the_pin_not_its_typed_header(tmp_path):
-    """Blind-Spot 1: a subagent types its own `worker:` header, so the line takes the manifest pin
-    and the session's runtime and says route=subagent, whatever the header claims."""
+def test_subagent_seat_masks_its_request_and_typed_header(tmp_path):
+    """A subagent's own header and requested pin establish no served identity."""
     primary, env, f = opened(tmp_path)
     seats_shim(tmp_path, env)
     panel(primary, "# budget: 10m\nscope\tclaude-x\tanthropic\tsubagent\n",
           {"scope": "worker: model=made-up-model · family=anthropic · runtime=elsewhere\nverdict: clear\n"})
-    r = seat_close(tmp_path, primary, env, extra=["--session-runtime", "claude-code"])
+    r = seat_close(tmp_path, primary, env, extra=[*MASKED, "--session-runtime", "claude-code"])
     assert r.returncode == 0, r.stdout + r.stderr
     (line,) = seat_lines_of(answer_text(primary, f))
-    assert "runtime=claude-code" in line and "route=subagent" in line and "model=anthropic/claude-x" in line
+    assert "runtime=claude-code" in line and "route=subagent" in line and "model=not observed" in line
     assert "made-up-model" not in line and "elsewhere" not in line
 
 
-def test_subagent_seat_forging_a_headless_header_takes_the_pin(tmp_path):
+def test_subagent_seat_forging_a_headless_header_stays_masked(tmp_path):
     """Blind-Spot 1: a header claiming door=headless is trusted only when a launch line records the
-    seat (ticket 1399); a subagent seat forging one still takes the pin and the session."""
+    seat (ticket 1399); a forged header cannot establish runtime or served model."""
     primary, env, f = opened(tmp_path)
     seats_shim(tmp_path, env)
     panel(primary, "# budget: 10m\nscope\tclaude-x\tanthropic\tsubagent\n",
           {"scope": "worker: model=made-up-model · family=anthropic · runtime=codex · door=headless\n"
                     "verdict: clear\n"})
-    r = seat_close(tmp_path, primary, env, extra=["--session-runtime", "claude-code"])
+    r = seat_close(tmp_path, primary, env, extra=[*MASKED, "--session-runtime", "claude-code"])
     assert r.returncode == 0, r.stdout + r.stderr
     (line,) = seat_lines_of(answer_text(primary, f))
-    assert "runtime=claude-code" in line and "route=subagent" in line and "model=anthropic/claude-x" in line
+    assert "runtime=claude-code" in line and "route=subagent" in line and "model=not observed" in line
     assert "made-up-model" not in line and "codex" not in line
 
 
-def test_failed_seat_still_captures_with_its_planned_pin(tmp_path):
-    """Blind-Spot 2: a seat that filed no report keeps its pin and the runtime its reason names
-    (status failed), so the capture is not blocked by `model=not observed`."""
+@pytest.mark.parametrize("masked", [False, True])
+def test_failed_seat_requires_explicit_masked_evidence(tmp_path, masked):
+    """A failed attempt keeps its requested route, but needs evidence to record an unknown model."""
     primary, env, f = opened(tmp_path)
     body = seats_shim(tmp_path, env)
     one_seat(primary, name="late", pin="gpt-6-luna", family="openai", runtime="codex", header=False)
-    r = seat_close(tmp_path, primary, env)
+    r = seat_close(tmp_path, primary, env, extra=MASKED if masked else ())
+    if not masked:
+        assert r.returncode == 2 and "model not observed" in r.stdout
+        assert answer_attr(primary, f) == []
+        return
     assert r.returncode == 0, r.stdout + r.stderr
     (line,) = seat_lines_of(answer_text(primary, f))
-    assert "runtime=codex" in line and "model=openai/gpt-6-luna" in line and line.endswith("status: failed")
+    assert "runtime=codex" in line and "model=not observed" in line and line.endswith("status: failed")
+    assert "route=gpt-6-luna" in line
     (reviewer,) = answer_attr(primary, f)
     assert "seat=late" in reviewer and reviewer.endswith("status: failed")
     assert "seat=late" not in body.read_text()
 
 
-def test_pi_any_provider_seat_keeps_its_exact_qualifier(tmp_path):
-    """Blind-Spot 5: pi's door serves any provider, so the qualifier is the pin's own prefix
-    (padme/...), not a family-string rule."""
+def test_pi_any_provider_seat_does_not_infer_identity_from_request(tmp_path):
+    """A multi-provider door supplies no observed identity from its requested qualifier."""
     primary, env, f = opened(tmp_path)
     seats_shim(tmp_path, env)
     one_seat(primary, name="local", pin="padme/qwen3.8-flash-next-iq3_s", family="qwen", runtime="pi")
-    r = seat_close(tmp_path, primary, env)
+    r = seat_close(tmp_path, primary, env, extra=MASKED)
     assert r.returncode == 0, r.stdout + r.stderr
     (line,) = seat_lines_of(answer_text(primary, f))
-    assert "runtime=pi" in line and "model=padme/qwen3.8-flash-next-iq3_s" in line
+    assert "runtime=pi" in line and "family=unconfirmed" in line and "model=not observed" in line
+    assert "route=unconfirmed" in line
 
 
 def test_self_seat_takes_the_session_identity(tmp_path):
@@ -601,7 +606,7 @@ def test_seats_panel_needs_a_filed_non_self_report(tmp_path, claim, reports, cod
     comment = tmp_path / "c.md"
     line = claim[len("<key>"):] if claim.startswith("<key>") else f"seats: {claim}"
     comment.write_text(f"result: REVIEWED\n{line}\n{{{{plan_check}}}}\n{{{{seats}}}}\n")
-    r = run(CLOSE, ["7", "--branch", "feature", *ATTR(tmp_path), "--comment-file", str(comment),
+    r = run(CLOSE, ["7", "--branch", "feature", *MASKED, *ATTR(tmp_path), "--comment-file", str(comment),
                     "--session-runtime", "claude-code", "--session-model", "claude-x"], primary, env)
     assert r.returncode == code, r.stdout + r.stderr
     if code:
@@ -786,7 +791,7 @@ def test_pointer_holds_no_seat_line(tmp_path):
     one_seat(primary)
     comment = tmp_path / "c.md"
     comment.write_text("result: REVIEWED\n{{plan_check}}\n{{seats}}\n")
-    r = run(CLOSE, ["7", "--branch", "feature", *ATTR(tmp_path), "--comment-file", str(comment)], primary, env)
+    r = run(CLOSE, ["7", "--branch", "feature", *MASKED, *ATTR(tmp_path), "--comment-file", str(comment)], primary, env)
     assert r.returncode == 0, r.stdout + r.stderr
     assert "seat=a" in answer_attr(primary, f)[0]
     assert "seat:" not in posted(tmp_path)
@@ -828,7 +833,7 @@ def test_close_from_foreign_cwd_records_the_real_panel(tmp_path):
     other = foreign_repo(tmp_path)
     comment = tmp_path / "c.md"
     comment.write_text("result: REVIEWED\nseats: panel\n{{plan_check}}\n{{seats}}\n")
-    r = run(CLOSE, ["7", "--branch", "feature", "--repo", str(primary), *ATTR(tmp_path), "--comment-file", str(comment)],
+    r = run(CLOSE, ["7", "--branch", "feature", "--repo", str(primary), *MASKED, *ATTR(tmp_path), "--comment-file", str(comment)],
             other, env)
     assert r.returncode == 0, r.stdout + r.stderr
     assert "self-only" not in r.stdout + r.stderr
