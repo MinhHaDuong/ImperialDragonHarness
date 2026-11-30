@@ -1,6 +1,10 @@
 # Unanswered decisions under bounded delegation
 
-This sequence applies only to rerun scope and challenge-plan decisions. Perform
+This sequence applies only to rerun scope and challenge-plan decisions.
+Optional temporal and population extensions require the author's own explicit
+reply to the versioned proposal under [acquisition](acquisition.md). Leave an
+unanswered extension pending throughout this sequence, including under an ON
+mandate. Perform
 it sequentially; consultation depends on verified authority, and computation
 depends on the recorded decision. The source-bearing approval/delegation
 record under `probe-approval.md` is the source of truth; keep new records

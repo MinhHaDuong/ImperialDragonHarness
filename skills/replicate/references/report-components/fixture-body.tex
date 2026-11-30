@@ -34,6 +34,10 @@ No analysis is authorized or represented by this fixture.
 \ifnum\fixturestage>3
 \input{after-checks.tex}
 \fi
+\ifdefined\fixtureextension
+\section{Temporal extension}
+\fixtureextension
+\fi
 \ifnum\fixturestage>4
 \section{Conclusion}
 This is the synthetic complete cut. Stage indices refer to execution order;
