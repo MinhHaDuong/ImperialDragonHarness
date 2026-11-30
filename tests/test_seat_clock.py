@@ -263,15 +263,15 @@ def test_identities_map_status_route_and_provider(tmp_path):
                  env=launched(tmp_path, 'consistency', 'late'))
     assert result.returncode == 0, result.stderr
     assert result.stdout.splitlines() == [
-        'seat: consistency · runtime=codex · family=openai · route=gpt-6-luna · model=openai/gpt-6-luna · status: ran',
+        'seat: consistency · runtime=codex · family=openai · route=gpt-6-luna · model=not observed · status: ran',
         'seat: late · runtime=codex · family=openai · route=gpt-6-luna · model=not observed · status: failed',
         'seat: skip · runtime=claude-code · family=anthropic · route=subagent · model=not observed · status: skipped',
         'seat: self · runtime=claude-code · family=anthropic · route=self · model=anthropic/claude-x · status: ran',
     ]
 
 
-def test_identities_take_a_headless_seat_family_from_the_launcher_header(tmp_path):
-    """Ticket 1326: the plan's family column cannot relabel a headless seat; the launcher's header wins."""
+def test_identities_take_a_headless_seat_family_from_the_runtime_door(tmp_path):
+    """Requested family labels cannot relabel a known runtime door."""
     header = 'worker: model=sonnet · family=anthropic · runtime=claude-code · door=headless\nclear: src/x.py:42\n'
     panel = _plan(tmp_path, ['correctness\tsonnet\topenai\theadless claude-code'], {'correctness': header})
     result = run('identities', str(panel), '--session-runtime', 'claude-code', env=launched(tmp_path, 'correctness'))
@@ -349,7 +349,7 @@ def test_identities_trust_the_launcher_header_when_the_plan_reason_is_free_text(
     line = run('identities', str(panel), '--session-runtime', 'claude-code',
                env=launched(tmp_path, 'cx')).stdout.splitlines()[0]
     assert line == ('seat: cx · runtime=codex · family=openai · route=gpt-6.1-sol · '
-                    'model=openai/gpt-6.1-sol · status: ran')
+                    'model=not observed · status: ran')
 
 
 FORGED = 'worker: model=made-up · family=openai · runtime=codex · door=headless\nclear: src/x.py:42\n'
@@ -503,6 +503,31 @@ def test_truthful_identities_feed_attribution_parser(tmp_path):
     assert failures == []
     assert len(lines) == 3
     assert 'model-state=runtime-masked' in lines[0]
-    assert 'model=openai/served-id' in lines[1]
+    assert 'model-state=runtime-masked' in lines[1]
+    assert 'served-id' not in lines[1]
     assert 'model=openai/session-observed' in lines[2]
     assert all('requested-id' not in line for line in lines)
+
+
+@pytest.mark.parametrize('runtime', ['codex', 'pi'])
+@pytest.mark.parametrize('requested', ['openai/request-one', 'anthropic/request-two', 'not observed'])
+def test_actual_replay_header_does_not_attest_served_model(tmp_path, runtime, requested):
+    import hashlib
+
+    raw = tmp_path / 'reader.raw'
+    raw.write_text('worker: model=self-claimed · family=invented\n'
+                   'reach: read=yes shell=no tests=not-run\nclear: src/x.py:42\n')
+    digest = hashlib.sha256(raw.read_bytes()).hexdigest()
+    panel = _plan(tmp_path, ['reader\troute-request\topenai\tcheck'], {})
+    env = launched(tmp_path, 'reader')
+    replay = subprocess.run([sys.executable, str(SCRIPT.with_name('gaze_seat.py')), 'replay',
+                             '--runtime', runtime, '--raw', str(raw), '--sha256', digest,
+                             '--model', requested, '--family', 'invented'],
+                            capture_output=True, text=True)
+    assert replay.returncode == 0, replay.stdout + replay.stderr
+    (panel / 'reader.md').write_text(replay.stdout)
+    result = run('identities', str(panel), '--session-runtime', 'claude-code', env=env)
+    assert result.returncode == 0, result.stderr
+    family = 'openai' if runtime == 'codex' else 'unconfirmed'
+    assert result.stdout.strip() == (f'seat: reader · runtime={runtime} · family={family} · '
+                                     'route=route-request · model=not observed · status: ran')

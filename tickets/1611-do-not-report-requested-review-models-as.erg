@@ -5,6 +5,7 @@ Author: codex
 
 --- log ---
 2026-11-30T00:28Z codex created
+2026-11-30T00:56Z reviewer Local distinct review FINDINGS relayed by lead zero_remaining: launch/replay stamp args.model and args.family, so vouched header origin does not attest served identity. Same raw bytes and matching launch with request-one/request-two produced those IDs; not observed produced openai/not. Manual served-id header positive control did not exercise actual launcher protocol. Reviewer identity unavailable to this implementer; this is not formal gaze. Initial local repair d14af0869410ca59089f8378b517e045ee7c0609 requires correction.
 
 --- body ---
 ## Context
@@ -47,8 +48,6 @@ the existing attribution parser accepts the truthful masked-model output.
 - [ ] Appropriate tests, adherence, review, and merge gate pass; no historical
   served model is invented.
 
-## Current authority
-
 ## Imagine and feasibility checkpoint — 2026-11-30
 
 Actual read-only Blind-Spot seat `/root/zero_blindspot` read this plan at
@@ -72,6 +71,28 @@ review_notes.sync_background(), even for a branch unit. Do not run formal
 gaze until an audited no-export route or the public grant is available.
 Local semantic review can be recorded without claiming a formal gaze verdict.
 
+## Current authority
+
 Local preparation only until the root session forwards the author's explicit
 public-publication grant. No push, PR, review-note sync, or public comment is
 authorized by this ticket's creation.
+
+## Local correction after distinct review — 2026-11-30
+
+The current `gaze_seat.launch()` and `replay()` stamp requested model and
+family values. Launch archive evidence attests runtime attribution, not the
+served model. The local `/models` check only establishes availability of the
+requested ID; no response execution identity reaches the header. There is no
+supported observed headless model field to preserve in this protocol.
+The correction masks headless model values and derives family only from a
+known runtime door; multi-provider doors remain unconfirmed. Explicit session
+observations for self remain supported. Request intent stays in the manifest
+and existing route token, with no new protocol or historical rewrite.
+
+Local reproduction against d14af0869410ca59089f8378b517e045ee7c0609:
+`test_actual_replay_header_does_not_attest_served_model` failed all six
+Codex/Pi and requested-ID/sentinel combinations with behavioral assertions.
+After correction, the complete `tests/test_seat_clock.py` suite passed
+61 tests, including attribution parsing with masked evidence and explicit
+session-observation positive control. Review and merge criteria remain open;
+this record claims neither a formal gaze verdict nor publication.
