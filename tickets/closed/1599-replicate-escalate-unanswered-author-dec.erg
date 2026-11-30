@@ -3,6 +3,7 @@ Title: /replicate: escalate unanswered author decisions to Fable after five minu
 Created: 2026-11-29
 Author: reviewer
 Label: needs-human
+Closed: Implementation delivered. Author maintained OFF and waived the trial only for this freeze.
 
 --- log ---
 2026-11-29T20:27Z reviewer created
@@ -11,6 +12,7 @@ Label: needs-human
 2026-11-29T20:36Z receiver note documentary reception from replicator PR2584 source head9ea53b27208ec68257892668e607fae8b4f2e382; four receiving-owner premise checks and disposition appended below; author ruling unresolved, needs-human and all acceptance boxes retained; no implementation or scientific resumption authorized
 
 2026-11-29T20:46Z raid-lead note author ruling conveyed by root: verify at the start whether delegation is ON/OFF/UNSPECIFIED and clarify early, before dependent work. This records an early authority check only; no Fable mandate, signature timeout, new execution authority, or automatic continuation granted; original acceptance and needs-human retained.
+2026-11-30T08:38Z reviewer closed — Implementation delivered. Author maintained OFF and waived the trial only for this freeze.
 
 --- body ---
 ## Context and authority
@@ -147,3 +149,17 @@ Receiving Imagine and the subsequent author ruling settle the original challenge
 The interface owner deposited one bounded1599/1604 notification in existing replicator thread01a216a0-1d97-77a2-9137-14509485661e and read the active thread back, giving exact8a81f488/42d63cb commits, tri-state START, prior grant before decision, fresh source checks, and trial1605 pending. Root then relayed a documentary receiver acknowledgment: local receive-1593-inventory head1c1a4a53b10ebf6202fb1f2bceceed86b4a237a3 verifies the references and source contract, appends a correction to former timeout defaults, and passes ERG; no push, science, or baseline switch. It rebases onto receiver main08faf51 after PR12; earlier1593 receipt b938181484fac3c1e911390c552989b5191b48b1 becomes78fa052008e77385adda38cbd33fa3eeb60bcb38, retained in that local head. This is documentary receipt, not scientific-owner adoption, a campaign mandate, or an executed Fable-decision trial. No additional notification or receiver action is requested here.
 
 Acceptance1 and2 are met. Acceptance3 remains unchanged and open under1605: an actual authorized replicator run must record a real delegated decision. needs-human now denotes that separately identified receiver proof, not an unresolved harness implementation decision. Parent1599 stays open;1600/1602 and1598 are unaffected.
+
+## Author decision for the frozen batch
+
+The author maintained scientific delegation OFF and waived the real-trial
+criterion for this freeze (« Oui : maintenir OFF et lever le critère d’essai
+réel pour ce gel »). The receiver recorded this decision in replicator ticket
+0011, closed in PR 21, merge bf8bcc9d88b26c25f5caddaaca26be8fc7fe3f4c.
+The frozen harness revision is be4b6c3059264879f9433dbf9e1032f0977db97a.
+
+The implementation is delivered. The trial and its dependent empirical
+verification remain unperformed. Their checkboxes stay open as a record
+of the limits of the evidence. Closure applies the author's exemption only
+to this freeze. A future decision under delegation requires its own valid
+mandate and contemporaneous evidence.
