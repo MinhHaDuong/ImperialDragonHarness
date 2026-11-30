@@ -201,3 +201,31 @@ a causal link. Association alone is not causal evidence or universal support.
 A saturated literature/state-of-the-art review of the causal model and ontology
 is an optional additional report section only on explicit request, not a
 default identify requirement, stage, or blocker.
+
+## Optional new-data section
+
+In a working report, insert written extension content after Identification
+(including its later-checks subsection) and before Conclusion. A requested
+account of a pending proposal is labelled *proposed, not executed*. Keep
+revision sensitivity for unchanged observations and period in the sensitivity
+discussion. See [acquisition](../acquisition.md) for feasibility and consent.
+
+For a synthetic complete-cut rendering, leave `\fixtureextension` undefined
+to exercise the default without an extension. To exercise the proposed-only
+case, prefix `\input{fixture.tex}` in a separate wrapper with:
+
+```tex
+\def\fixtureextension{Proposed, not executed. The synthetic proposal would
+compare two additional cohorts. It awaits an explicit author reply.}
+```
+
+For the executed layout, use a third wrapper with illustrative written content:
+
+```tex
+\def\fixtureextension{Synthetic example of an executed extension. The
+hypothetical comparison covers two later cohorts under a versioned approval.
+Changed coverage limits comparison with the original period.}
+```
+
+Compile each wrapper using the General fixture route above. These examples
+exercise the layout only.

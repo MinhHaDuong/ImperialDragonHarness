@@ -1,0 +1,111 @@
+%erg 0.1
+Title: replicate: optional new-data extension proposal and reply gate (1606 E)
+Created: 2026-11-30
+Author: raid1606
+Closed: Delivered the metadata-only extension proposal and explicit author-reply procedure, with three verified synthetic report layouts.
+
+--- log ---
+2026-11-30T08:26Z raid1606 created
+2026-11-30T08:46Z reviewer note blocker 1610 closed — Blocked-by removed.
+2026-11-30T09:00Z reviewer closed — Delivered the metadata-only extension proposal and explicit author-reply procedure, with three verified synthetic report layouts.
+
+--- body ---
+
+## Context and author override R7
+
+Child E of parent1606. New author intent, separate from D1610's R4-R6 report
+components and reading order. Author: « D’accord, crée l’option. Le skill
+examine faisabilité et propose, mais sans réponse il fait pas. » This generic
+feature mandate authorizes no case's data acquisition, access purchase, or
+empirical execution. Source: explicit author R7 relayed by root on2026-11-30.
+Original parent23notes/R1-R4 remain historical; R5/R6/R7 are addenda.
+
+## Receiving Imagine
+
+Facts: an explicit option is commissioned; no dataset, years/cohort, case
+proposal, or execution grant has been chosen. Existing A5 taxonomy and
+prospective scope/approval contracts are reused. D implements report layout,
+not this additional option. Ownership: harness owns generic guidance and
+optional report placement; each science project owns its actual feasibility,
+proposal, reply, frozen results, and execution. Standing rulings: no silence,
+elapsed-time or Fable fallback; no rescore or replacement of frozen originals,
+new canonical stage, CSV/schema, or scoring rule. Premise/disposition: implement
+a bounded optional proposal path after D, then review the full parent union.
+
+## Exit criteria
+
+- [x] Distinguish a same-observations/same-period corrected data vintage as explicitly labelled revision sensitivity from new years/cohorts/populations as an optional temporal/new-data extension; preserve original frozen outputs and comparisons.
+- [x] The skill may examine feasibility using existing evidence or read-only public metadata only: source/version, period/cohort, access, licence, cost, compute, and comparability; unknown facts remain unknown, with no new licensed access, spending, dataset acquisition, or empirical run authorized by feasibility.
+- [x] A source-bearing proposal states exact data/time/population scope, comparison and scientific limits, estimated time/cost, output filename/type and deliverables, and what explicit reply will authorize. Retain approval identity/source/version/conditions and revocation state before acquisition or computation.
+- [x] No response means no optional acquisition or run: silence, delay, and Fable/delegation fallback never grant this option. A pending proposal remains proposed/not executed and does not block the main report or complete stage.
+- [x] Report actual new-period/cohort extension evidence in an optional additional section after Identification and before Conclusion, only when real written content is available/requested; no empty stub or new canonical workflow stage/CSV/schema/scoring rule. Clearly distinguish proposal-only evidence from executed results, and revision sensitivity from this extension.
+- [x] Living-document propagation and meaningful semantic/available-section rendering checks pass; no empirical science, raw transcript publication, or historical/frozen record rewrite.
+
+## Plan
+
+Wait for D1610 to land and1612 repair to be green before executing E. Use a
+fresh owned E worktree from actual main under live hunt. Reuse the existing
+A5 taxonomy, scientific-appraisal/approval/report guidance and D's section
+composition; add a small reference only if it reduces duplicated policy.
+Search the whole logical unit for new-data, updated-data, temporal-extension,
+conditional-robustness, optional-section and unanswered-proposal statements.
+Keep metadata feasibility distinct from data acquisition. A small synthetic
+report with actual optional proposal prose and a default report without that
+section can verify placement/absence; retain build inputs, outcomes and limits.
+Use semantic review and appropriate lint/fast checks, not wording-pin tests or
+new guards. Actual formal gaze, caller gate (max2rounds same UUID), pinned
+landing/readback, fullafter, then parent's union review and one grouped roar.
+
+## Pending verification before execution
+
+The added E scope requires the raid's cross-ticket Blind-Spot pass on R7 and
+D's final landed contracts; it has not run in this local planning checkpoint.
+Check source paths and D/E overlap after actual D landing. No feasibility PASS,
+review verdict, proposal approval, data acquisition, or execution is claimed.
+
+## Implementation and verification
+
+Before editing, the executor checked the prior blind-spot review against
+the actual D merge 18a5af5f602019d163aa9a826677871466964c90. The acquisition
+guide referred to generic challenge-plan approval. The delegation sequence
+could refer an unanswered challenge question to a mandated role. The
+General template inventory placed new data under a combined robustness
+heading. Those paths needed an explicit distinction for this option.
+
+The manual route in references/acquisition.md classifies the changed
+observations and period, checks metadata and records unknowns, then asks
+about a versioned proposal with deliverables. The executor checks the scope of the author’s actual reply before
+acquisition and again before estimation.
+A pending proposal leaves the main report free to complete. The guide,
+decision and challenge references, menus, report instructions and template
+index carry consistent consent and placement. The examples illustrate
+separate outputs that preserve the original evidence and score.
+
+Three complete General LaTeX fixtures used the documented preamble, existing
+offline image d7a903aeecb727f24e5a5dfb5e13c58282ae403bf7c9b9ad39e3a93f39544bfe
+with pull disabled and no network. The wrappers use the README's two prose
+examples or leave the optional macro undefined. Each ran LuaLaTeX, Biber,
+then three further LuaLaTeX passes. The final logs showed no unresolved
+references, citations, Biber errors/warnings or overflowing boxes.
+
+| Written material | Pages | PDF SHA-256 |
+| --- | ---: | --- |
+| Main report only | 10 | 57f4dade159f1e801df084499f9b5f0983c036fbc539ab6bbceacd11f2d999f0 |
+| Requested proposal-only account | 11 | d5376fb858600c9b143d7d14f0df5d35024664e3aeda09b90420253b050c2a97 |
+| Illustrative executed account | 11 | fbd0fc951a287728c685830d5bfc91ad55cc4df5c3299f9caba0ea3bccbf637a |
+
+Text extraction checked section order in all three PDFs. Page 4 was rendered
+and inspected in each. The main report moves directly from Identification
+4.4 to Conclusion 5. In both optional accounts the written extension is
+section 5 and Conclusion is section 6. The pending account reads “Proposed,
+not executed.” The executed illustration names the hypothetical later cohorts
+and coverage limitation. The fixtures exercise layout without empirical data.
+Word and other template preambles were not rendered. Fast tests passed
+1,992 cases and lint passed 191. The six vendor binaries, computational
+contracts and historical cuts retain their original contents.
+
+## Authorship evidence
+
+The writer worked in a native Codex session. Its exact served model and effort
+were unavailable to the writer. Requested routing is separate from observed
+identity. A reviewing session must establish its own evidence.

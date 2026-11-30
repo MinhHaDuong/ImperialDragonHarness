@@ -40,7 +40,11 @@ only in a change of their own.
 Use these templates from inventory onward under `../cumulative-report.md`,
 compiling only available written sections in next-version reading order:
 opening/inventory, reproduction, conditional robustness, Identification
-discussion, and conclusion. Identify still executes early without estimates;
+discussion, and conclusion. When using the General or Phase 2 skeleton,
+split its combined robustness/new-data heading if there is written new-data
+content. Place the optional extension after Identification and before Conclusion.
+Omit an empty section. Follow the explicit-reply and reporting conditions in
+[`acquisition.md`](../acquisition.md). Identify still executes early without estimates;
 cut indices name execution stages, not fixed final section numbers. Preserve
 all historical cuts and freezes. Complete rewrites introduction/conclusion/disclosure.
 Template-specific sections remain where applicable; the staged report order

@@ -63,8 +63,12 @@ file presence alone does not prove a successful run.
 Keep the heading **Robustness Reproduction**. Open with: “Robustness
 Reproduction examines the same data under alternative analytical decisions.”
 Explain the actual alternatives and their relation to the main result.
-Separate any replication with new data under its own applicable template
-section. Existing signed-plan and execution boundaries remain binding.
+Report same-period, same-observation release corrections as revision sensitivity.
+Place an executed temporal or population extension in a separate section after
+Identification and before Conclusion, with its version, comparison and limits.
+Include a proposal-only section there only if requested and explicitly marked
+“proposed, not executed.” Omit the heading when there is no written content.
+The extension follows the explicit author-reply procedure in `acquisition.md`.
 
 A check omitted from the new challenge because the article or SI already
 reports it needs a label cross-reference to its reproduction evidence in

@@ -26,7 +26,8 @@ names are accepted; historical names are not aliases.
 Execution order remains inventory → identify → rerun → challenge → complete.
 The next-version report reading order is opening/inventory, Computational
 Reproducibility, conditional Robustness Reproduction, Identification discussion,
-and conclusion. A partial report includes only available written sections in
+and conclusion. An optional extension with written content fits between Identification
+and Conclusion. A partial report includes only available written sections in
 that order, with no empty chapters or forced holes. Stage/cut indices record
 execution stages, not immutable final section numbers.
 
@@ -36,6 +37,11 @@ Follow § Every stage and `references/cumulative-report.md` throughout.
 Apply `references/report-style.md` for report presentation and disclosure.
 Qualify discrepancies under `references/discrepancies.md`, retaining strict outcomes.
 Track acquisition producers and replay evidence under `references/acquisition.md`.
+To explore an updated release or later cohort, use its **Optional temporal or
+population extension** procedure. Inspect metadata, classify revised observations
+versus additional ones, and present a versioned proposal. Only the author's
+explicit reply for that version permits optional acquisition or estimation.
+Keep an unanswered proposal pending while completing the main report.
 
 The binding rules, written for teammates who are not economists, are in
 `references/rules.md`. Read them before starting the chain. The assessment and
@@ -617,7 +623,9 @@ approved plan precedes execution.
    only where an explicit prior bounded mandate covers this unanswered plan
    question. Obtain the routed role's actual decision under that mandate,
    retain it under `references/probe-approval.md`, and recheck before execution;
-   a covered decision requires no additional author signature. Otherwise report
+   a covered same-data challenge decision requires no additional author signature.
+   A new-period or population extension always requires the author’s explicit reply
+   under `references/acquisition.md`. For an unapproved required challenge, report
    the plan path and blocker, compile the local report/update the note, and stop.
    Silence supplies no authority. Refusal remains a blocker, including on
    resumed requests for complete.

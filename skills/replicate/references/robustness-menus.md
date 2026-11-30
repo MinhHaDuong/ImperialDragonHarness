@@ -9,7 +9,10 @@ The binding scope and fairness rules remain in `rules.md`, especially rules
 
 A check of the main model can be robustness; a new subgroup comparison is
 heterogeneity, and a new question or population is an extension. Label the
-latter two as extras even if a source calls them robustness. A sensitivity
+latter two as extras even if a source calls them robustness. Screen a later
+release by observations and period under [acquisition](acquisition.md): a
+correction within the same sample and period is revision sensitivity. A new
+period or population belongs in its own extension proposal. A sensitivity
 analysis that changes the estimand must explain the change rather than claim
 like-for-like confirmation. Diagnostic evidence alone does not prove an
 identifying assumption.

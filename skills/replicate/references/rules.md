@@ -118,7 +118,9 @@ selection by an executor alone supplies no approval.
 Robustness checks focus on the paper's main models. Heterogeneity
 analyses (does the effect differ by group?) and extensions (new questions)
 are not robustness. I4R does not feature them. They may go in the report as
-extras.
+extras. To repeat the original comparison for new years or cohorts, follow the
+[optional extension procedure](acquisition.md). The author decides on the
+exact proposal before acquisition or estimation.
 
 ## 6. The report is itself reproducible
 
