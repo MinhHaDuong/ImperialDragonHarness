@@ -117,3 +117,16 @@ After correction, the complete `tests/test_seat_clock.py` suite passed
 61 tests, including attribution parsing with masked evidence and explicit
 session-observation positive control. Review and merge criteria remain open;
 this record claims neither a formal gaze verdict nor publication.
+
+## Native provenance for PR2607
+
+The plan writer was `/root/zero_remaining`; implementation was delegated to
+`/root/zero_remaining/execute1611`, requested as Sol6.1/low. The implementation
+worker reported its model and family unavailable. The controller likewise has
+no verified provider-qualified served model or effort for either writer.
+Formal gaze owner `/root/zero_remaining/formal_gaze1611` was requested as
+Sol6.1/medium through the native door; its requested pin is not observed
+telemetry, and the controller receives no verified served identifier or effort
+for that launch. Identities stay runtime-masked rather than deriving models
+from these requested routes. The local reviewers' separately recorded findings
+and limitations remain intact; no lineage independence is claimed.
