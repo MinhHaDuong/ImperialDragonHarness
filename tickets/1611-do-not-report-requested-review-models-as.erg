@@ -1,0 +1,54 @@
+%erg 0.1
+Title: Do not report requested review models as observed identities
+Created: 2026-11-30
+Author: codex
+
+--- log ---
+2026-11-30T00:28Z codex created
+
+--- body ---
+## Context
+
+Filed during the author-approved harness zero-queue plan. The receiver owns
+this state-corruption repair; no scientific execution or historical model
+identity reconstruction is authorized.
+
+`scripts/seat_clock.py:identities()` uses a manifest's requested model pin as
+the native seat's reported model. A controlled call with the same substantive
+accepted report and unavailable observed identity emits
+`model=openai/gpt-6.1-sol` when the pin is `gpt-6.1-sol`, and `model=not observed`
+when the pin is `not observed`; both statuses are `ran`. This observation was
+isolated in the 1606 handoff at 92beab1570eb24a9479a3cbf8e32e47b7875a390.
+The requested route is not served-model telemetry. Closed ticket1360 handled
+the related family attribution; it did not settle this model attribution.
+
+## Scope and plan
+
+Keep requested identity available as a request, and emit an observed model
+only when existing trusted launcher/session evidence supplies it. Review the
+parallel native, unconfirmed headless, failed, and trusted headless paths as
+one logical unit. Preserve raw historical review attempts; make only factual
+corrections supported by available evidence. Do not trust worker self-report
+as launcher telemetry, add a guard, or launch external models for this repair.
+
+Before implementation, run the remaining-unit Blind-Spot/feasibility review.
+Regression first: exercise identities with identical actual evidence and
+different manifest pins; absence must stay absent. Positive control: a
+properly vouched launcher header still supplies the observed model. Verify
+the existing attribution parser accepts the truthful masked-model output.
+
+## Exit criteria
+
+- [ ] Requested pins cannot become observed model identities without trusted
+  observation; requested information remains available separately.
+- [ ] Trusted observed identities and report execution statuses remain intact.
+- [ ] Meaningful regression fails on the original implementation and passes
+  after the repair, including a trusted-observation positive control.
+- [ ] Appropriate tests, adherence, review, and merge gate pass; no historical
+  served model is invented.
+
+## Current authority
+
+Local preparation only until the root session forwards the author's explicit
+public-publication grant. No push, PR, review-note sync, or public comment is
+authorized by this ticket's creation.
