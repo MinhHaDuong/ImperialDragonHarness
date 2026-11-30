@@ -6,6 +6,8 @@ Author: raid1606
 --- log ---
 2026-11-29T23:29Z raid1606 created
 
+2026-11-30T00:10Z coder note Native review identity evidence: requested route gpt-6.1-sol@medium via Codex subagent; served model and effort are not observed in this runtime. Positive source: Codex collaboration spawn-agent tool returns a runtime agent ID; no served-model header is exposed. Plan model must be not observed, requested pin only in reason; same-family replication, no independence claim.
+
 --- body ---
 ## Context
 
