@@ -3,6 +3,7 @@ Title: /replicate: run independent checks in parallel by default (replicator aut
 Created: 2026-11-29
 Author: reviewer
 Label: needs-human
+Closed: completed — delivery1601 and accepted trial evidence1602 integrated
 
 --- log ---
 2026-11-29T20:34Z reviewer created
@@ -14,6 +15,8 @@ Label: needs-human
 
 2026-11-29T20:46Z raid-lead note explicit target override: author agreed to raid1600; needs-human discovery exclusion overridden for this named target only. Scheduling approved checks is authorized; no1599 implementation, scientific run, foreign write, timer or automatic resumption. MOE approved decomposition before implementation:1601 harness delivery and1602 receiver-owned trial evidence; original acceptance unchanged, parent stays open until union and integration review.
 2026-11-29T21:18Z raid-lead note harness child1601 merged by2589 with full after-merge PASS; parent remains open for receiver trial1602
+2026-11-30T00:20Z reviewer integration1601+1602 complete: reviewed harness delivery and owner-accepted historical process proof compose; actual trial criterion met without new science or scoring changes
+2026-11-30T00:20Z reviewer closed — completed — delivery1601 and accepted trial evidence1602 integrated
 
 --- body ---
 ## Context and authority
@@ -54,7 +57,7 @@ Safety rules:
 - [x] Receiver Imagine with the four premise checks.
 - [x] Skill text states the default, the single-writer rule and the cap;
   a test or lint guards the single-writer rule.
-- [ ] One replicator run shows parallel challenge execution with per-check
+- [x] One replicator run shows parallel challenge execution with per-check
   freeze timestamps and an unchanged results contract.
 
 ## Receiving Imagine — harness, 2026-11-29
@@ -121,7 +124,7 @@ test, model mandate, or new execution authority is adopted here.
 
 ## Children
 
-Author-authorized partition: [1601](closed/1601-replicate-parallel-execution-single-writ.erg) delivers the harness instructions and single-writer handoff lint; [1602](1602-replicate-parallel-challenge-receiver-tr.erg) retains receiver-owned trial evidence. This parent keeps the original acceptance above and stays open until both children and the integration review are evidenced. No scientific execution follows from this partition.
+Author-authorized partition: [1601](1601-replicate-parallel-execution-single-writ.erg) delivers the harness instructions and single-writer handoff lint; [1602](1602-replicate-parallel-challenge-receiver-tr.erg) retains receiver-owned trial evidence. This parent keeps the original acceptance above and stays open until both children and the integration review are evidenced. No scientific execution follows from this partition.
 
 Receiving premises remain valid at main15cabe99: the per-check append instruction still conflicts with concurrent writers. Existing source rulings and all acceptance criteria are preserved. Open merge request2516 changes memory only; no implementation overlap was observed. The existing receiving Imagine is reused.
 
@@ -134,3 +137,20 @@ Attribution: lead requested gpt-6.1-sol@medium, OpenAI; actual model/effort not 
 ## Delivery status, 2026-11-29
 
 1601 closed by merge request2589, merged at7d031ac5d73d96d6ad752f2ee1ea3088be9e7d5c into mainfd23a476828f6024dc4a0bfc8c463d6a3373d058. Gaze REVIEWED, verify-gate APPROVED round1; full after-merge record PASS on that main tip. The second original acceptance criterion is now fulfilled.1602 and the third original acceptance criterion stay open pending receiver evidence. No new scientific run or campaign authority was supplied.1599 remains a separate unresolved proposal.
+
+## Final integration — 2026-11-30
+
+The harness delivery1601 and receiver evidence1602 now compose: generic
+instructions require bounded, isolated parallel execution and one shared-output
+writer; the recovered existing Leininger process traces show actual overlapping
+independent checks, first-output preservation and the unchanged assembled CSV.
+Receiver PR16 accepts that operational evidence at pinned
+770c64fa5f90ced64d4e18dae8b600dfa7bbc6f7, preserving C4's monitoring and
+scientific-interpretation caveats and C8's pre-result crash. No new estimates,
+scoring changes, scientific endorsement, or execution authority are inferred.
+
+All three original acceptance criteria are fulfilled. Child1601's reviewed
+delivery is already integrated; child1602 closes with the source reconciliation
+in this same transaction. The detailed integration evidence is
+tickets/reviews/t1602/receiver-acceptance.md.1599/1605 remain independent:
+their real delegated-decision criterion is not established by this trial.
