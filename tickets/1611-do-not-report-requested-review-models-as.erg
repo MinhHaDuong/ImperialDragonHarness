@@ -49,6 +49,29 @@ the existing attribution parser accepts the truthful masked-model output.
 
 ## Current authority
 
+## Imagine and feasibility checkpoint — 2026-11-30
+
+Actual read-only Blind-Spot seat `/root/zero_blindspot` read this plan at
+39abf1d6e, original1552/1572/1598, and the approved global plan at056360e51.
+Verdict: BLIND-SPOT: CLEAN, relayed by the root coordinator. Requested route
+was Sol6.1/medium; served identity and effort were unavailable, so no lineage
+independence is claimed. The review included trusted-header and fallback
+counterexamples and cross-unit dependencies.
+
+Feasibility: identities(), its direct tests, and the attribution seat parser
+exist. The parser consumes the exact seat-line format; preserve it. The
+existing manifest retains requested intent, so no new output field or store
+is needed. Keep attested headless and explicit session identities; unknown
+models stay unknown, including failed/unconfirmed paths. Known runtime-door
+family evidence may remain, but a requested model prefix cannot establish
+family on a multi-provider door. No1606 source overlap. Implementation is
+local-only and does not depend on a new model call or scientific input.
+
+The actual local review route needs care: gaze_close.py always invokes
+review_notes.sync_background(), even for a branch unit. Do not run formal
+gaze until an audited no-export route or the public grant is available.
+Local semantic review can be recorded without claiming a formal gaze verdict.
+
 Local preparation only until the root session forwards the author's explicit
 public-publication grant. No push, PR, review-note sync, or public comment is
 authorized by this ticket's creation.
