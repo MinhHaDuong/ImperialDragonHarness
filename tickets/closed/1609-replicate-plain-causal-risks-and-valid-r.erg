@@ -2,11 +2,13 @@
 Title: replicate: plain causal risks and valid respondent sensitivities (1606 C)
 Created: 2026-11-29
 Author: raid1606
+Closed: autoclosed — PR #2605
 
 --- log ---
 2026-11-29T23:29Z raid1606 created
 
 2026-11-30T00:10Z coder note Native review identity evidence: requested route gpt-6.1-sol@medium via Codex subagent; served model and effort are not observed in this runtime. Positive source: Codex collaboration spawn-agent tool returns a runtime agent ID; no served-model header is exposed. Plan model must be not observed, requested pin only in reason; same-family replication, no independence claim.
+2026-11-30T00:43Z reviewer closed — autoclosed — PR #2605
 
 --- body ---
 ## Context
@@ -22,12 +24,12 @@ skills/replicate/references/identification-review.md, robustness-menus.md
 
 ## Exit criteria
 
-- [ ] R1 forbids model-invented subjective causal probabilities, permits traceable frequencies; R2 reports small samples as M / N (%) with denominator/source and no arbitrary numeric cutoff guard.
-- [ ] R3 requests absolute respondent counts for attrition/tipping only where estimator, effect units, denominator, bounded outcome and linearity support the conversion; label arithmetic derived, check it, retain limits and no invented count or universal effect-times-N rule.
-- [ ] R4 supplies eleven plain-language risk sentences with technical names, weakness paragraph before tables, then evidence of what checks found, and exactly the six author-defined threat statuses with a reasoned legend.
-- [ ] Identify record remains frozen; later checks use a separate dated after-checks note. Threat status, reviewer judgment and computational categories remain distinct.
-- [ ] A justified change of design is an out-of-frame menu candidate with explicit applicability and renewed plan approval, never automatic DiD-to-RD validity.
-- [ ] Prose/math review and appropriate checks pass, no empirical calculation.
+- [x] R1 forbids model-invented subjective causal probabilities, permits traceable frequencies; R2 reports small samples as M / N (%) with denominator/source and no arbitrary numeric cutoff guard.
+- [x] R3 requests absolute respondent counts for attrition/tipping only where estimator, effect units, denominator, bounded outcome and linearity support the conversion; label arithmetic derived, check it, retain limits and no invented count or universal effect-times-N rule.
+- [x] R4 supplies eleven plain-language risk sentences with technical names, weakness paragraph before tables, then evidence of what checks found, and exactly the six author-defined threat statuses with a reasoned legend.
+- [x] Identify record remains frozen; later checks use a separate dated after-checks note. Threat status, reviewer judgment and computational categories remain distinct.
+- [x] A justified change of design is an out-of-frame menu candidate with explicit applicability and renewed plan approval, never automatic DiD-to-RD validity.
+- [x] Prose/math review and appropriate checks pass, no empirical calculation.
 
 ## Plan and verification
 
