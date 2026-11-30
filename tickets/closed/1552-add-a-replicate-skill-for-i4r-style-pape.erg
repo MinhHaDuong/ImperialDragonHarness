@@ -2,6 +2,7 @@
 Title: Add a /replicate skill for I4R-style paper replication
 Created: 2026-11-25
 Author: claude
+Closed: Harness skill and integration review delivered under the author’s validation split
 
 --- log ---
 2026-11-25T13:30Z claude created
@@ -31,6 +32,7 @@ Author: claude
 2026-11-27T08:46Z reviewer 1572 received in PR2544/2545; accepted audit and eligibility children closed PR2546/2547; parent method decisions and receiver prompt pickup remain, integration tracker open
 
 2026-11-27T16:46Z reviewer note updated current child status after local policy union review;1552 remains open for receiver-owned and report-style evidence
+2026-11-30T09:56Z reviewer closed — Harness skill and integration review delivered under the author’s validation split
 
 --- body ---
 ## Context
@@ -221,3 +223,39 @@ scope.1580 report-style work, missing W15/W17 source remarks, receiver-owned
 execution/authority and the held-out validation are not delivered by these
 merges. This tracker stays open. Detailed coordinates and scope are recorded
 in memory/journal/2026/2026-11-27-roar-raid96ff36-cumulative-replication.md.
+
+## Validation evidence and remaining scientific decision
+
+Receiver ticket 0002 closed on a development cohort, with zero held-out
+post-cutoff cases. The deferred held-out benchmark belongs to receiver
+ticket 0004 under the author's split of harness 1554. No predictive accuracy
+or benchmark completion is inferred. The development result is recorded in
+replicator's replications/REVALIDATION-assess-2026-11-26.md.
+
+Receiver ticket 0003 documents the two-paper chain pilot and the mixed
+Gavard translation evidence, including missing inputs and exposure limits.
+The source is replications/chain-pilot-0003/RESULTS.md. These results were
+reviewed at receiver revision 63190ce3. Team paper selection and unfinished
+scientific analyses remain with the receiver.
+
+The reusable report rules in skills/replicate/references/rules.md cover
+the six-row table and discrepancy display, original-comparator precision
+and side-by-side benchmark, fair specification choice, the boundary between
+robustness and extensions, reproducible outputs, the supplied challenge menu
+and the team presentation. The assessment and discrepancies references
+supply the strict comparison and coverage evidence. The conditional
+extension option follows the current report order and preserves the original
+comparators and reporting obligations.
+
+The closed 1572 disposition in PR 2608 and accepted receiver 0009 settle the
+outstanding prompt and audit-score entry in this tracker. Parent 1606 closed
+in PR 2618 after an A–E union review covering 23 notes, R1–R7 and G1/G2.
+
+Tracker 1589 records the five-stage rehearsal, signed checks, 1580 ledger,
+and the batch's independent freeze. Tracker 1598 records receipt of the
+landed no-package guidance. The author also accepted the two follow-ups
+from 1614. PR #2621 delivered 1615 and PR #2622 delivered 1616. Both
+post-merge checks passed. The existing assessment grid, published comparison
+tolerance, scope distinctions, and approval requirements still apply.
+This closes the harness skill and its integration review. Replicator owns
+the deferred held-out benchmark under 0004.

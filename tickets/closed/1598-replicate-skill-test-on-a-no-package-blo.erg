@@ -2,6 +2,7 @@
 Title: /replicate: skill test on a no-package, blocked-rerun paper (replicator, de Soyres IMF WP/26/128)
 Created: 2026-11-27
 Author: reviewer
+Closed: Generic guidance landed and replicator acknowledged the exact revision
 
 --- log ---
 2026-11-27T21:26Z reviewer created
@@ -11,6 +12,7 @@ Author: reviewer
 
 2026-11-29T16:57Z receiver note 1593 substantive receiving Imagine integrated via PR2582 head53fd867dece41db971be84c267f974e5109315dc, merge23af4ed36dde7738513496c9548f6721bf10717b; five dispositions and overlap with finding10 recorded. Earlier pending statements below are historical. Original placement criterion still open (lesson1 stage authority awaits author); both tickets stay needs-human/open, no implementation/science/plan/freeze or0010/1589 release. PR2574 closed as replaced, original sender branch retained.
 2026-11-30T09:06Z reviewer note received source-access cases 1 and 9 from incoming Toulouse findings 1614
+2026-11-30T09:56Z reviewer closed — Generic guidance landed and replicator acknowledged the exact revision
 
 --- body ---
 ## Context and authority
@@ -82,9 +84,9 @@ reference files (about 17,000 words).
 
 - [x] Receiving Imagine decides each finding (accept with placement, merge
   into IDH1593, or reject with a reason).
-- [ ] Accepted findings land in the skill or its references, without
+- [x] Accepted findings land in the skill or its references, without
   paper-specific content.
-- [ ] Replicator is told the landed commit.
+- [x] Replicator is told the landed commit.
 
 
 ## Receiving Imagine — harness, 2026-11-27
@@ -180,3 +182,12 @@ The author's approved Plan Zero resolves the planning hold. Child 1617
 implements the accepted gaps after the merged 1606 integration. The
 thirteen dispositions and the two source-access cases above remain in scope.
 This parent closes after the receiver has been told the actual landed revision.
+
+## Delivery and receiver acknowledgment, 2026-11-30
+
+Child 1617 records the outcome of each of the thirteen findings and both
+source-access cases from 1614. PR #2620 merged the reviewed head
+6673a5200fc4428b9f8af52747ea4328b27e8c51 at
+8a748c6d30316f7974a0bb45cfdfe5c193279076. Replicator acknowledged the
+notification and verified both revisions and their ancestry. The harness
+ran the post-merge checks. The receiver checked the revision only.

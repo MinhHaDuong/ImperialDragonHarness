@@ -2,8 +2,7 @@
 Title: /replicate: cumulative stages aligned with report sections (inventory, identify, rerun, challenge, complete) — author design, replicator
 Created: 2026-11-27
 Author: reviewer
-Blocked-by: ../CNRS/projets/actifs/replicator/0010
-Label: deferred
+Closed: Signed rehearsal, ledger, and subsequent frozen batch reconciled
 
 --- log ---
 2026-11-27T12:31Z reviewer created
@@ -21,6 +20,7 @@ Label: deferred
 2026-11-29T23:51Z reviewer replicator filed from replicator 0010: final return, 0010 closed by replicator PR #15 (merge 8c160a30, main e52f7aa); section appended below
 2026-11-30T00:03Z reviewer final receiver return verified at e52f7aad/closure8c160a30; receive source PR2603, ledger20 applied4NA; freeze remains pending, no trial evidence or scientific execution inferred
 2026-11-30T02:29Z reviewer filed from replicator 0010: batch freeze SHA be4b6c3059264879f9433dbf9e1032f0977db97a (harness origin/main read 2026-11-30T01:59:57Z). Inventory+identify on 5 papers ran at pre-freeze candidate 43faf258; rerun (paper 3 main result only) and draft challenge plans (papers 1,2,3,5; unsigned, unexecuted) ran at be4b6c305. Disclosure/perimeter record: replicator PR #19 (draft), replications/toulouse-games-2026/BATCH.md, per-folder AI Disclosures. Skill findings at the frozen commit listed in BATCH.md; filed separately on request.
+2026-11-30T09:56Z reviewer closed — Signed rehearsal, ledger, and subsequent frozen batch reconciled
 
 --- body ---
 ## Context and authority
@@ -119,7 +119,7 @@ its section. 3. Status quo with renamed execution depths. The author chose
 - [x] Receiving Imagine records facts, overlap with 1572-1588 (notably 1580),
   ownership and standing rulings.
 - [x] SKILL.md and references implement Decisions 1-6, without aliases.
-- [ ] One rehearsal run produces a compiled report at each stage; its
+- [x] One rehearsal run produces a compiled report at each stage; its
   version is recorded for the Brodeur batch.
 
 ## Receiving Imagine — harness, 2026-11-27
@@ -402,3 +402,42 @@ Outstanding for1589: finish the authorized generic work, receive the actual
 batch freeze SHA and disclosure/perimeter record, reconcile the full integration,
 then close this tracker. The historical relative-reference warning in erg is
 not treated as evidence that any of these obligations has been completed.
+
+## Final reconciliation of the receiver rehearsal and the frozen batch
+
+Replicator ticket 0010 closed in PR 15. Its five staged PDFs and compiled
+report record cover the rehearsal criterion. The receiver's 1580 ledger
+accounts for all 24 items (20 applied, four inapplicable). The subsequent
+freeze is evidenced separately by replicator PR 19, merged at
+7a6f784a06935946f2f4d2d2926ab3740f9732b8, and wrap-up PR 20 at
+bc882af046058f9c3841926af0d2e4717aa82041. BATCH.md at the PR 19 head
+has blob 5cbdcce9fee7ff7132b9f2c676b2ba143ce8fe31. It records the harness
+freeze be4b6c3059264879f9433dbf9e1032f0977db97a, read at
+2026-11-30T01:59:57Z.
+
+BATCH.md and the five paper disclosures identify inventory and identification
+at 43faf25837a1ff687df1d08a80e26355c0e89031. The subsequent paper 3
+main-result rerun and the unsigned, unexecuted challenge plans for papers
+1, 2, 3 and 5 use the frozen revision. Paper 4 stopped after identification.
+Scientific delegation remained OFF. The receiver closed ticket 0011 under
+the explicit trial waiver in PR 21, merge
+bf8bcc9d88b26c25f5caddaaca26be8fc7fe3f4c. The author kept the frozen
+batch on that revision. The current report-reading order applies to future
+uses. The scope here is the version and disclosure record.
+
+That inventory of activity is dated to the PR 19 snapshot. A later incoming
+report (harness PR 2615, merge 55d5ac84356e9c09fe08ceb012c92c60e837d646)
+also describes a paper 1 rerun in receiver PR 22. At receiving review its
+head was 824d68d5210625ed2de2c82e3dfa142d2ed93030 and the PR was open.
+A later branch report does not alter the already recorded harness freeze.
+
+Replicator PR 15 merged at 8c160a3015966601b6fe7864a0e1df570677914a.
+The closed 0010 record at e52f7aad cites stage1-inventory.pdf through
+stage5-complete-r3.pdf and the author's signature for C1–C8 and E1–E2 in
+robustness/approval.md. These were the rehearsal's ten checks. The later
+OFF-only batch waiver applies solely to the delegated-decision trial.
+The closed receiver ticket and the subsequent freeze record together
+satisfy the former relative dependency on replicator/0010. PRs #2613 and
+#2614 record the chronology evidence and the waiver respectively.
+The harness integrated the report changes in #2618 and received the final
+no-package delivery in 1598.
