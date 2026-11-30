@@ -2,10 +2,13 @@
 Title: Do not report requested review models as observed identities
 Created: 2026-11-30
 Author: codex
+Closed: Requested review identities no longer become observed models; actual replay and parser regressions verified, local distinct rereview clean; formal review/gate required before merge
 
 --- log ---
 2026-11-30T00:28Z codex created
 2026-11-30T00:56Z reviewer Local distinct review FINDINGS relayed by lead zero_remaining: launch/replay stamp args.model and args.family, so vouched header origin does not attest served identity. Same raw bytes and matching launch with request-one/request-two produced those IDs; not observed produced openai/not. Manual served-id header positive control did not exercise actual launcher protocol. Reviewer identity unavailable to this implementer; this is not formal gaze. Initial local repair d14af0869410ca59089f8378b517e045ee7c0609 requires correction.
+2026-11-30T08:02Z reviewer note author explicitly replied Oui to publication of the approved plan at PUBLIC https://github.com/MinhHaDuong/ImperialDragonHarness, relayed by root on2026-11-30; destination isPrivate=false verified, scoped helper/tests/ticket payload reviewed; earlier local-only authority is superseded for this plan publication, no scientific authority added
+2026-11-30T08:02Z reviewer closed — Requested review identities no longer become observed models; actual replay and parser regressions verified, local distinct rereview clean; formal review/gate required before merge
 
 --- body ---
 ## Context
