@@ -1,0 +1,50 @@
+%erg 0.1
+Title: replicate: bounded author mandate may pre-approve an optional new-data extension
+Created: 2026-11-30
+Author: replicator-session
+
+--- log ---
+2026-11-30T14:38Z replicator-session created
+
+--- body ---
+
+## Context
+
+Filed from replicator (project: AI agent for replicating economics papers), clean-room
+redo of the Toulouse batch; no replicator ticket number. The author's mandate
+sits at replicator branch `cleanroom-redo`, `replications/cleanroom-2026-11-30/MANDATE.md`.
+Severity: not a defect; a requested change. Reporter stops at this ticket PR.
+
+Facts: the replicate skill (`references/decision-delegation.md`, `references/acquisition.md`
+section "Optional temporal or population extension", and the optional new-data section of
+`SKILL.md`), delivered by closed ticket 1613, forbids any pre-approval of an optional
+new-data/temporal/population extension: only the author's explicit reply to the versioned
+proposal counts, and no ON mandate can cover it. Silence means no run.
+
+Author's words (2026-11-30, replicator session): "pre-approved autonomy everything: ...
+the redo if new data if you find it", then chose to "ask the harness to allow pre-approval".
+
+## Request
+
+Add an option by which a bounded, prior author mandate pre-approves such an extension, so
+autonomous overnight runs can execute it. Proposed limits the mandate must state: public
+data only, no spending or new licensed access, maximum size/compute, named sources or
+classes of sources, same estimator as the frozen original. Keep unchanged: the versioned
+proposal, the disposition record (approval identity/source/version/conditions/revocation),
+the separation of frozen originals from extension paths, and "no mandate means no run"
+(silence, delay and delegation fallback still never grant it). An extension outside the
+mandate's limits stays pending. 1613's current rule is the default when no such mandate exists.
+
+Receiver owns the design (Imagine, premise checks per cross-project procedure; a conflict
+with the 1613 author ruling "sans reponse il fait pas" is for the author to confirm, as the
+new mandate is itself an explicit prior reply).
+
+## Exit criteria
+
+- [ ] decision-delegation.md, acquisition.md and the SKILL.md optional new-data section agree on one rule: default unchanged; a bounded prior author mandate with the listed limits may pre-approve an extension.
+- [ ] The proposal and disposition records are still written, citing the mandate as approval source; out-of-limit extensions stay pending.
+- [ ] Living-document propagation passes; no change to frozen-record or scoring rules.
+
+## Related
+
+Closed 1613 (current rule), 1605 (decision delegation record).
