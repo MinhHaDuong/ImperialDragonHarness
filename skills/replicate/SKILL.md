@@ -96,8 +96,8 @@ git -C "$D" rev-parse --show-toplevel || { echo "refused: not in any project"; e
 ```
 
 A folder in a project other than the assigned one is reached only through
-that project's tickets (`rules/guards.md`). Inner layout, as
-ruled with replicator. `<citekey>` is the Zotero Better BibTeX key, ASCII
+that project's tickets (`rules/guards.md`). Inner layout:
+`<citekey>` is the Zotero Better BibTeX key, ASCII
 lowercase:
 
 ```
@@ -438,7 +438,7 @@ For an explicit I4R choice, resolve the perimeter from primary assignment
 instructions/pre-games slides and the named template: record source/version,
 exact target inventory, and coverage gaps before execution. The committed
 General template defines main claims and reporting/category coverage; it does
-not establish a universal Games table subset. Pilot Tables1–3 are not authority.
+not establish a universal Games table subset. A pilot's table subset is not authority.
 If the assignment-specific perimeter is unavailable or conflicting, report that
 I4R scope remains unresolved and request the missing source/clarification;
 never convert an explicit I4R choice to main-only by timeout. A delegated

@@ -1,11 +1,9 @@
 # Independent recomputation of published statistics
 
-This prospective evidence route implements A6 in
-[ticket 1580](../../../tickets/closed/1580-replicate-author-review-of-the-two-pilot.erg),
-with the original-source qualification in
-[the recovered crosswalk](../../../tickets/reviews/t1580/recovered-source.md#additional-original-source-constraints).
-When author code for a published statistic is missing, an independently written
-producer can still recompute a trivial quantity from existing analysis inputs.
+This is a prospective evidence route. Missing author code alone should not
+leave an easily recomputed published statistic reported as not run: an
+independently written producer can still recompute a trivial quantity from
+existing analysis inputs.
 Record that work separately from author-code reproduction. This reference
 changes no assessment schema, canonical comparison status, category, or score.
 

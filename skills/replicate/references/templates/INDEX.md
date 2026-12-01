@@ -58,7 +58,7 @@ The existing assessment, selected-target, and printed-tolerance contracts remain
 
 ## Owned Identification supplement
 
-The author-requested R4 components in [`../report-components/`](../report-components/README.md)
+The author-requested components in [`../report-components/`](../report-components/README.md)
 add a report-body skeleton, six-status legend, illustrated reference appendix,
 and separately dated after-checks note to whichever I4R template is selected.
 They are owned additions, not new upstream templates or changes to these six

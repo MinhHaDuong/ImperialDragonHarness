@@ -17,7 +17,7 @@ counts, and truthful signature/disclosure. Reuse valid computations; a coherence
    explain the uncertainty. Copy the chosen Word or
    LaTeX files into `report/` if absent and record in `manifest.json`
    `template{name, record, version, reason}`; the reason is one sentence naming
-   the evidence. The template governs the format, with the author's R5 next-version reading
+   the evidence. The template governs the format, with the author's next-version reading
    order: opening/inventory, Computational Reproducibility, conditional
    Robustness Reproduction, Identification discussion, any written optional
    extension, and conclusion. Where it is silent, follow
@@ -26,7 +26,7 @@ counts, and truthful signature/disclosure. Reuse valid computations; a coherence
    and propose an adapted structure for this replication in
    `report/structure.md`, starting from the closest template and naming each
    section changed. Record the closest template with `"adapted": true`. Do not add a replacement generic I4R template. The explicitly requested
-   R4 supplement in `report-components/README.md` supplies owned Identification
+   owned supplement in `report-components/README.md` supplies owned Identification
    components alongside the selected template; it is already authorized and
    needs no renewed confirmation. It changes no archived template or assessment
    row. Other format adaptations retain the confirmation requirement below. A person confirms the adapted
@@ -121,7 +121,7 @@ counts, and truthful signature/disclosure. Reuse valid computations; a coherence
    second-digit counts, and sourced specification-selection discussion after
    a key-result reversal.
 
-The R5 reading order applies to the next report version; historical stage
+This reading order applies to the next report version; historical stage
 cuts and the existing frozen batch remain unchanged. Identification is still
 source-based, early, and runs no new estimates; its threats lead to approved challenge checks. Deep
 literature review of the causal model and ontology is an optional additional

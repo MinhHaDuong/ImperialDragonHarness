@@ -46,9 +46,7 @@ Unknown or newly discovered exposure limits the validation claim; preserve the
 results as disclosed reproduction/development evidence instead.
 
 Weschle- and Atanasov-derived development evidence is excluded from fresh
-validation of the resulting rules, as required by Replicator ticket 0004
-(`tickets/0004-held-out-benchmark-of-replicate-on-about.erg` at commit
-`a0bac78e9a8dac4647786822f2395cfcfad6d2b0`). The Gavard mapping is likewise
+validation of the resulting rules. The Gavard mapping is likewise
 exposed calibration evidence. These cases remain usable for ordinary
 reproduction or appraisal with disclosure. Paper/cohort eligibility and
 exposure are separate from a within-paper unused-table split; report both.

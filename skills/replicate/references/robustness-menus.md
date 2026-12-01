@@ -158,10 +158,8 @@ assumptions and methods. All five entries use Cattaneo, Idrobo, and Titiunik,
 
 ## Evidence boundary
 
-Development input: replicator commit `ec32d2c`,
-`replications/chain-pilot-0003/i4r-robustness-inventory.{md,json}`,
-`i4r-robustness-sample.json`, and `PROTOCOL.md`. Read-only inspection of those
-files informed the requested topics. Their extracted counts are approximate,
+Read-only inspection of a development I4R robustness-check inventory informed
+the requested topics. Its extracted counts are approximate,
 mix reproduction operations with sensitivity checks, and include
 non-replication papers. They establish neither certified frequencies nor
 empirical RDD-check coverage. Inventory category labels do not support any

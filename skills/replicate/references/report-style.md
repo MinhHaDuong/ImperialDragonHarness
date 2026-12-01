@@ -136,7 +136,7 @@ written sections only, in that reading order; per-stage compilation/coherence
 and frozen pre-output records remain mandatory.
 
 Use the owned `report-components/` body skeleton and reference appendix as the
-explicit R4 supplement to the chosen I4R template. The body heading is
+explicit owned supplement to the chosen I4R template. The body heading is
 “How the causal claim could be wrong”: write the weakness paragraph before
 appraisal tables, then explain what the available checks found. The appendix
 supplies eleven hypothetical examples and minimal DAGs, not assessments or
