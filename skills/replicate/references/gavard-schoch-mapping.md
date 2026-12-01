@@ -1,4 +1,4 @@
-# Worked example: the Gavard Scotch reproduction, mapped to the stages
+# Worked example: the Gavard and Schoch reproduction, mapped to the stages
 
 Gavard and Schoch (2026), "International climate finance and emission
 reductions", *Environment and Development Economics*, was reproduced by hand

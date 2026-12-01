@@ -47,7 +47,7 @@ The binding rules, written for teammates who are not economists, are in
 `references/rules.md`. Read them before starting the chain. The assessment and
 comparison/auxiliary/assertion CSV contracts are in `references/assessment.md`.
 Before retrieving worked examples or case answers, apply § Validation exposure
-and calibration. `references/gavard-scotch-mapping.md` routes historical
+and calibration. `references/gavard-schoch-mapping.md` routes historical
 exposed development evidence to the current stages without changing its records.
 
 For helper commands, set `IDH_ROOT="${IDH_ROOT:-$(p="<loaded-SKILL.md>"; [ -d "$p" ] || p=$(dirname "$p"); cd -P "$p/../.." && pwd -P)}"` in the same shell call. Replace `<loaded-SKILL.md>` with the absolute path the runtime supplied for this skill, its SKILL.md or its directory. A pre-set `IDH_ROOT` wins.
