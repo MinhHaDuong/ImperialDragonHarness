@@ -206,7 +206,7 @@ In a working report, insert written extension content after Identification
 (including its later-checks subsection) and before Conclusion. A requested
 account of a pending proposal is labelled *proposed, not executed*. Keep
 revision sensitivity for unchanged observations and period in the sensitivity
-discussion. See [acquisition](../acquisition.md) for feasibility and consent.
+discussion. See [acquisition](../acquisition.md) for feasibility and authority.
 
 For a synthetic complete-cut rendering, leave `\fixtureextension` undefined
 to exercise the default without an extension. To exercise the proposed-only
