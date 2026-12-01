@@ -2,7 +2,7 @@
 metadata:
   category: research
 name: replicate
-description: "Replicate a paper through inventory, identification, rerun, approved challenges, and a cumulative I4R report."
+description: "Reproducibility check of a replication package: inventory, identify, rerun, approved challenges, I4R report."
 disable-model-invocation: false
 user-invocable: true
 argument-hint: "<inventory|identify|rerun|challenge|complete> <replication folder> [paper: DOI | citekey | Zotero item]"
