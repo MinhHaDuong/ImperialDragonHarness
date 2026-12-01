@@ -78,24 +78,15 @@ default location. Examples of hosts: replicator keeps its own replications in
 `replications/<citekey>/`; a paper folder may hold `replication/`; the CIRED
 reproducible-science project may host one per graded publication.
 
-Before writing, resolve the folder. Refuse it inside the harness or
-outside any project; otherwise check it is the assigned project:
-
-```bash
-F=$(realpath -m "$FOLDER")
-C=$(git -C "${IDH_ROOT:?}" rev-parse --path-format=absolute --git-common-dir) ||
-  { echo "refused: harness root unresolved"; exit 1; }
-H=$(dirname "$C")   # the primary checkout; harness worktrees sit inside it
-[ -f "$H/rules/guards.md" ] || { echo "refused: IDH_ROOT is not the harness"; exit 1; }
-case "$F/" in "$H"/*) echo "refused: folder inside the harness"; exit 1;; esac
-D=$F; while [ ! -d "$D" ]; do D=$(dirname "$D"); done   # nearest existing parent
-git -C "$D" rev-parse --show-toplevel || { echo "refused: not in any project"; exit 1; }
-```
+Before writing, resolve the folder to an absolute path. Refuse it when
+`IDH_ROOT` does not resolve to the harness, when the folder lies inside the
+harness's primary checkout (harness worktrees sit inside it), or when neither
+it nor its nearest existing parent is in a git project. Otherwise check it is
+the assigned project (`rules/guards.md`).
 
 A folder in a project other than the assigned one is reached only through
-that project's tickets (`rules/guards.md`). Inner layout:
-`<citekey>` is the Zotero Better BibTeX key, ASCII
-lowercase:
+that project's tickets (`rules/guards.md`). Inner layout (`<citekey>` is
+the Zotero Better BibTeX key, ASCII lowercase):
 
 ```
 README.md        paper, method, status per check, effort and cost, next blocker
