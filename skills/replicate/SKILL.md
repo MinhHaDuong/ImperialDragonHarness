@@ -509,8 +509,8 @@ required scope and comparisons nor CRR eligibility.
    evidence, including failed/not-run reasons; missing author code stays recorded.
    Independent evidence supplies no canonical or selected scoring success.
    When comparing two reproductions, use equality after the common deterministic
-   three-significant-digit rounding rule in § Comparing two reproductions of
-   that reference. Retain both full originals, rounded values, difference, and
+   three-significant-digit rounding rule in `references/assessment.md`
+   § Comparing two reproductions. Retain both full originals, rounded values, difference, and
    source/protocol/scope evidence in a separate ledger; missing or nonfinite
    inputs leave agreement unresolved. This supplies no article match or category
    promotion and does not rescore prior cases.

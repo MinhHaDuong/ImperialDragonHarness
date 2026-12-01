@@ -86,7 +86,7 @@ counts, and truthful signature/disclosure. Reuse valid computations; a coherence
    include unresolved assertions even when detailed statistic lists show only
    discrepancies. Retain applicable empirical footnote evidence and explain
    bibliographic exclusions, unquantified assertions, and unresolved coverage
-   under § Empirical footnote applicability in that reference, with declared
+   under `assessment.md` § Empirical footnote applicability, with declared
    whole-paper/selected scope visible. Put each robustness result beside its original estimate.
    Disclose AI assistance. If selected-target work was requested, also show its
    separately labelled six-row table and target declaration. Keep any reference
