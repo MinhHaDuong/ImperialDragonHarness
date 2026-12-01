@@ -78,7 +78,8 @@ default location. Examples of hosts: replicator keeps its own replications in
 `replications/<citekey>/`; a paper folder may hold `replication/`; the CIRED
 reproducible-science project may host one per graded publication.
 
-Before writing, resolve the folder to an absolute path. Refuse it when
+Before writing, resolve the folder to its canonical absolute path (symlinks
+and `..` resolved, missing components allowed). Refuse it when
 `IDH_ROOT` does not resolve to the harness, when the folder lies inside the
 harness's primary checkout (the parent of its git common directory, holding
 `rules/guards.md`; harness worktrees sit inside it), or when neither

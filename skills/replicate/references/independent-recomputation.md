@@ -1,9 +1,9 @@
 # Independent recomputation of published statistics
 
-This is a prospective evidence route. Missing author code alone should not
-leave an easily recomputed published statistic reported as not run: an
-independently written producer can still recompute a trivial quantity from
-existing analysis inputs.
+This is a prospective evidence route. When author code for a published
+statistic is missing, an independently written producer can still recompute
+a trivial quantity from existing analysis inputs; the report then shows that
+recomputation beside the canonical comparison status, which stays as it is.
 Record that work separately from author-code reproduction. This reference
 changes no assessment schema, canonical comparison status, category, or score.
 
