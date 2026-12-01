@@ -15,9 +15,11 @@ question, and approval records go there (rerun-scope records may live beside
 the scope proposal in README). Check dispositions go in a separate append-only
 record such as `robustness/dispositions.md`, keyed by plan version/hash and
 check ID. Never append these records to the frozen empirical-plan bytes.
-An optional extension to new years, cohorts, or populations has its own
-[proposal and explicit author reply](acquisition.md). Neither approval mode
-below can substitute for that reply. Approval covers that identified challenge plan; a driver supplies scope and provenance and cannot grant itself authority. Use one of these two modes.
+An optional extension to new years, cohorts, or populations, and revision
+sensitivity on a corrected release, have their own
+[proposal and authority route](acquisition.md): the author's explicit reply or
+an in-limits extension mandate. Neither approval mode below can substitute for
+that route. Approval covers that identified challenge plan; a driver supplies scope and provenance and cannot grant itself authority. Use one of these two modes.
 
 ## Author approval
 

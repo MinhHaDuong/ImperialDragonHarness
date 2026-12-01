@@ -1,10 +1,13 @@
 # Unanswered decisions under bounded delegation
 
 This sequence applies only to rerun scope and challenge-plan decisions.
-Optional temporal and population extensions require the author's own explicit
-reply to the versioned proposal under [acquisition](acquisition.md). Leave an
-unanswered extension pending throughout this sequence, including under an ON
-mandate. Perform
+Optional temporal and population extensions, and revision sensitivity on a
+corrected release, require the author's explicit reply to the versioned
+proposal or an extension mandate confirmed in limits, both under
+[acquisition](acquisition.md) § Extension mandate. This sequence's five-minute
+fallback never decides them: an ON grant for rerun scope or challenge plans
+leaves an unanswered extension pending unless it also meets that section.
+Perform
 it sequentially; consultation depends on verified authority, and computation
 depends on the recorded decision. The source-bearing approval/delegation
 record under `probe-approval.md` is the source of truth; keep new records
