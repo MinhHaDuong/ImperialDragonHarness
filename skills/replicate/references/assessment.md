@@ -22,21 +22,21 @@ the I4R study (<https://doi.org/10.1038/s41586-026-10251-x>).
 {
   "schema": "replicate-assessment-1",
   "grid": "acre-i4r-1",
-  "citekey": "gavard2026climate",
-  "main_result": "Table 1, joint model, six-lag sums (chosen before any run)",
+  "citekey": "<citekey>",
+  "main_result": "<main-result table, model and statistic> (chosen before any run)",
   "criteres": {
-    "analyse_partiellement_accessible": "Table 1 code and variables are present; appendix Tables A2-A3 lack sector inputs",
-    "chaine_brute_incomplete": "the raw chain stops at the panel: neither CRS records nor cleaning code",
+    "analyse_partiellement_accessible": "<main-result table> code and variables are present; <appendix tables> lack <named> inputs",
+    "chaine_brute_incomplete": "the raw chain stops at <the last provided stage>: neither <raw records> nor cleaning code",
     "code_nettoyage_inaccessible": "package inventory and script inspection found no cleaning transformations for any applicable path"
   },
-  "non_etabli": {"donnees_brutes_completes": "CRS activity records not in the deposit"},
+  "non_etabli": {"donnees_brutes_completes": "<raw records> not in the deposit"},
   "a_evaluer": ["cra_reussie", "cra_echouee", "crr_reussie", "crr_echouee"]
 }
 ```
 
 This excerpt illustrates evidence fields; expand the criterion dossier from
 the named grid before saving an actual assessment. It records partial analysis inputs for the paper, even though
-Table 1 can be attempted. Derive its level with the grid; Table 1 evidence
+the main-result table can be attempted. Derive its level with the grid; that table's evidence
 alone establishes neither whole-package completeness nor a successful run.
 The derived `level` and `history` fields are omitted from this illustration;
 fill them only after computing the level with the grid.
@@ -422,13 +422,13 @@ separate from every canonical grid criterion. A minimal declaration is:
 ```json
 {
   "selected_target": {
-    "scope_id": "fig5a-5d-numerical-v1",
+    "scope_id": "fig2a-2b-numerical-v1",
     "mode": "selected",
     "declared_before": "dependency inspection and execution",
     "paper_evidence": "<original paper passage and exact version>",
-    "outputs": ["Figure 5a", "Figure 5d"],
+    "outputs": ["Figure 2a", "Figure 2b"],
     "target_kind": "numerical",
-    "required_outcomes": ["cra:fig5a.estimate", "cra:fig5d.estimate"],
+    "required_outcomes": ["cra:fig2a.estimate", "cra:fig2b.estimate"],
     "exclusions": ["<other published outputs, with scope reason>"],
     "coverage_map": "README.md#selected-target-inputs",
     "provision": {},
@@ -555,8 +555,8 @@ Report reference comparisons with those same qualifications.
 ## Comparison CSVs: out/reproduce.csv and out/robustness.csv
 
 These columns map onto replicator's `replication_results` table. Write one
-row per compared statistic. A coefficient and its SE are two rows: `cra:t1.joint.adapt_l5` and
-`cra:t1.joint.adapt_l5.se`.
+row per compared statistic. A coefficient and its SE are two rows: `cra:t2.col3.treat` and
+`cra:t2.col3.treat.se`.
 
 | Column | Content |
 |---|---|
@@ -783,18 +783,18 @@ The identity and provenance fields are shared with replicator's Phase B
 
 ```json
 {
-  "doi": "10.1017/S1355770X26100679", "citekey": "gavard2026climate",
+  "doi": "<paper DOI>", "citekey": "<citekey>",
   "zotero_item": "<item key>", "family_id": null,
-  "package": {"source_url": "https://zenodo.org/records/7149667", "version": "1",
-              "retrieved": "2026-12-01", "language": "Stata"},
-  "files": [{"path": "data/Final_panel_v6.dta",
+  "package": {"source_url": "<deposit URL>", "version": "1",
+              "retrieved": "<YYYY-MM-DD>", "language": "Stata"},
+  "files": [{"path": "data/<analysis file>.dta",
              "representation": "original .dta",
              "archive_checksum": {"algorithm": "md5", "digest": "<listed digest>",
                                   "source": "<archive metadata URL>",
                                   "representation": "original .dta"},
              "sha256": null, "bytes": null,
              "license": "CC-BY-4.0", "redistributable": true}],
-  "environment": {"interpreter": "Stata 18 MP", "lockfile": "reproduce/requirements.lock"},
+  "environment": {"interpreter": "<software and version>", "lockfile": "reproduce/requirements.lock"},
   "template": {"name": "I4R Template: Reproduction Report – General", "record": "23226406",
                "version": "1", "reason": "no template named in the assignment; field fits none specific"}
 }

@@ -48,7 +48,8 @@ The binding rules, written for teammates who are not economists, are in
 comparison/auxiliary/assertion CSV contracts are in `references/assessment.md`.
 Before retrieving worked examples or case answers, apply § Validation exposure
 and calibration. `references/gavard-schoch-mapping.md` routes historical
-exposed development evidence to the current stages without changing its records.
+exposed development evidence to the current stages without changing its records,
+and lists the other exposed worked examples.
 
 For helper commands, set `IDH_ROOT="${IDH_ROOT:-$(p="<loaded-SKILL.md>"; [ -d "$p" ] || p=$(dirname "$p"); cd -P "$p/../.." && pwd -P)}"` in the same shell call. Replace `<loaded-SKILL.md>` with the absolute path the runtime supplied for this skill, its SKILL.md or its directory. A pre-set `IDH_ROOT` wins.
 
@@ -577,13 +578,6 @@ freeze precedes the execution or diagnosis it governs.
    and variance, as well as model family. Disclose supplied production values,
    windows, or source-derived recipes and later corrections; agreement after
    supplying a recipe is an implementation cross-check with those limits.
-
-Worked example: replicator's
-`replications/carter2024-mainclaim-cra/` at commit
-`eded45754c76bd3d1822703e2cd0923a9237b8a4`, especially
-`prospective-freeze.json`, `first-run-freeze.json`, `REPORT.md`, and
-`reproduce/review.md`. It illustrates the workflow and its checker limits;
-it supplies no required dependency or universal validation result.
 
 ## challenge
 

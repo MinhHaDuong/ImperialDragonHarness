@@ -56,3 +56,28 @@ inside `rerun` as a record of the translated work, subject to the current
 translation and scoring boundaries. Third, the September work ran no signed robustness plan:
 the CPI sensitivity was chosen by the analyst. The current skill would require
 [plan approval](probe-approval.md) before running it.
+
+## Other exposed worked examples
+
+These cases are answer-bearing like the one above: reading them creates prior
+exposure for a validation run on the same paper.
+
+- **Selected-claim confirmation.** Replicator's
+  `replications/carter2024-mainclaim-cra/` at commit
+  `eded45754c76bd3d1822703e2cd0923a9237b8a4`, especially
+  `prospective-freeze.json`, `first-run-freeze.json`, `REPORT.md`, and
+  `reproduce/review.md`. It illustrates the skill's
+  selected-claim confirmation workflow and its checker limits; it supplies no
+  required dependency or universal validation result.
+- **Identification review.** `identification-review.md` adapts replicator's
+  `doc/identification-method.md` at commit
+  `eded45754c76bd3d1822703e2cd0923a9237b8a4` (2026-11-26), developed for
+  Carter (2024), Figure 5. Its causal judgment of that case supplies no verdict
+  for another paper.
+- **Case values kept out of `assessment.md`.** Its illustrative
+  `assessment.json` and `manifest.json` examples use placeholders; the Gavard
+  and Schoch values they stand for are: main result "Table 1, joint model, six-lag sums";
+  partial analysis data (appendix Tables A2-A3 lack sector inputs); a raw chain
+  stopping at the panel, without CRS records or cleaning code; DOI
+  `10.1017/S1355770X26100679`, package `https://zenodo.org/records/7149667`,
+  analysis file `data/Final_panel_v6.dta`, Stata 18 MP.
