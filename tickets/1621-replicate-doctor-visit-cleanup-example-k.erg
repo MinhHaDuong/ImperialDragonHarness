@@ -1,0 +1,59 @@
+%erg 0.1
+Title: replicate: doctor visit cleanup (example keys, pointers, ownership restatements, residue, SKILL.md split)
+Created: 2026-12-01
+Author: claude
+
+--- log ---
+2026-12-01T10:34Z claude created
+
+--- body ---
+
+## Context
+
+Harness-doctor visit of 2026-12-01 on `skills/replicate`
+(`memory/journal/2026/2026-12-01-harness-doctor-replicate.md`). The author chose
+to land the visit's cleanup options B and C together. The revision-approval
+contradiction (`SKILL.md:40-43` vs `references/acquisition.md:53-55`) is not here:
+it belongs to ticket 1619, which rewrites that text.
+
+## Scope
+
+B, small corrections:
+- `references/assessment.md:556-559` example `outcome_key`s lack the `cra:`/`crr:`
+  prefix that `:582-584` makes the source of truth; prefix them.
+- `SKILL.md:511-513` and `references/cumulative-report.md:89` cite sections
+  ("Comparing two reproductions", "Empirical footnote applicability") as if in
+  `independent-recomputation.md`; they are in `assessment.md`. Name the file.
+- `SKILL.md:710-717` restates the zotero skill's `publish-notes` command; replace
+  with a pointer to `skills/zotero` (its `references/publish-notes.md`).
+- Rename `references/gavard-scotch-mapping.md` to the author's spelling (Schoch)
+  and update every link.
+
+C, restructure:
+- Case answers out of required reading: `assessment.md:25-30` and the Gavard
+  values elsewhere in `assessment.md`, and the Carter worked example
+  (`SKILL.md:581-586`, `identification-review.md:3-5`), become neutral
+  placeholders; any case-specific material moves to the mapping file read after
+  § Validation exposure and calibration.
+- Instance residue out of general text: run labels (R4, R5), "Pilot Tables1-3",
+  "as ruled with replicator", ticket numbers, commit SHAs and dated provenance
+  notes (`cumulative-report.md`, `decision-delegation.md:58,61`,
+  `independent-recomputation.md:3-5`, `robustness-menus.md:161-176`, `SKILL.md`).
+  State the rule; history stays in git. Source retrieval dates that a reader needs
+  to judge a citation may stay.
+- Split SKILL.md by exclusivity (`skills/harness-doctor/references/authoring-skills.md`):
+  selected-claim confirmation, the handoff lint and manual route, the temporary
+  historical-name mapping and Zotero publishing move to `references/`, each with
+  a one-line pointer. The report reading order is stated once and pointed to.
+- `SKILL.md:86-95` shell guard restating `rules/guards.md`: a pointer, or a
+  helper under `scripts/`.
+- Description: add the words a user would search ("reproducibility",
+  "replication package"), keeping it quoted; then `make skills-catalog`.
+
+## Exit criteria
+
+- [ ] Each B item fixed; no link to the old mapping file name remains (`rg`).
+- [ ] No Gavard or Carter case value remains in `SKILL.md`, `assessment.md` or `identification-review.md`.
+- [ ] Lint on `skills/replicate` shows no `ticket_word` hit and fewer `date` hits; SKILL.md body lines reduced.
+- [ ] No rule changed in meaning: every moved or reworded rule is listed in the PR body against its old location.
+- [ ] `make check-skills-drift` and the replicate tests pass.
