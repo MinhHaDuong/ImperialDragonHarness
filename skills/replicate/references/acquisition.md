@@ -97,8 +97,10 @@ keep classification provisional.
    permissions. Contacting a provider or publishing results requires its own
    authority. A metadata-only or acquisition-only answer covers only that
    activity. Stop at any unmet condition or material scope change and ask
-   about the revised proposal. Preserve the reply or confirmation separately
-   from the plan.
+   about the revised proposal. Under a mandate, also stop when actual bytes
+   acquired or CPU-hours used would exceed a cap, even mid-run; keep the
+   partial outputs, record the stop in the disposition record, and ask the
+   author. Preserve the reply or confirmation separately from the plan.
 5. **Report the comparison.** Keep new inputs and results separately
    versioned. Cite the executed scope, logs, output paths and comparison
    limitations, including null or adverse results. Preserve the original
