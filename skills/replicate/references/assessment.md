@@ -555,8 +555,8 @@ Report reference comparisons with those same qualifications.
 ## Comparison CSVs: out/reproduce.csv and out/robustness.csv
 
 These columns map onto replicator's `replication_results` table. Write one
-row per compared statistic. A coefficient and its SE are two rows: `t1.joint.adapt_l5` and
-`t1.joint.adapt_l5.se`.
+row per compared statistic. A coefficient and its SE are two rows: `cra:t1.joint.adapt_l5` and
+`cra:t1.joint.adapt_l5.se`.
 
 | Column | Content |
 |---|---|
