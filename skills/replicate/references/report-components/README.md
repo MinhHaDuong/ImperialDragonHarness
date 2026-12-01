@@ -1,6 +1,6 @@
 # Identification report components
 
-Owned R4 supplement to the selected Institute for Replication (I4R) template,
+Owned supplement to the selected Institute for Replication (I4R) template,
 not a replacement template. The six upstream archives in `../templates/` and
 their provenance remain unchanged. This supplement is explicitly authorized;
 other format adaptations retain `../cumulative-report.md`'s confirmation rule.
@@ -28,9 +28,7 @@ The body starts with the exact claim and sourced DAG, uses the heading
 “How the causal claim could be wrong,” and places the weakness paragraph
 before appraisal tables. Eleven plain risks and the six-status legend precede
 what the available checks found. Apply `../identification-review.md` to actual
-sources, count conversions, and judgments. Its interface was read at frozen
-commit `6e90d65573ad5bb77c4ccbf1f51f88f76213120c` during local preparation;
-the current landed contract governs subsequent use. Threat statuses, overall
+sources, count conversions, and judgments; its current text governs. Threat statuses, overall
 reviewer judgments, and computational categories are distinct.
 
 The appendix's examples and graph arrows are hypothetical assumptions, never
@@ -132,7 +130,7 @@ for observed versus requested identity, work-share denominators, and source
 boundaries.
 
 
-## Original R4 verification before the R5 order change
+## Original fixture verification, before the reading-order change
 
 On 2026-11-30 the exact offline command above completed using image ID
 `d7a903aeecb727f24e5a5dfb5e13c58282ae403bf7c9b9ad39e3a93f39544bfe`,
@@ -163,7 +161,7 @@ checksum/provenance table in `../templates/INDEX.md` was retained, with the
 owned supplement documented separately.
 
 
-## R5 available-stage fixture cuts
+## Available-stage fixture cuts
 
 The fixture uses execution-stage index `\fixturestage` (default 5) solely to
 select available written sections. It never treats that index as a fixed final
@@ -185,7 +183,7 @@ headings and the PDFs for available-section order, missing references,
 overflow, and preserved diagram meaning. This is manual product verification,
 not a wording test or a new report framework.
 
-R5 changes next-version reading order only. Execution stages, mandatory
+The reading order changes the next report version only. Execution stages, mandatory
 per-stage compilation/coherence, dated pre-output objections, the identify
 freeze, separate append-only later evidence, and existing frozen batches stay
 intact. Conditional robustness retains causal identification assumptions;
@@ -195,7 +193,7 @@ own approved plan before computation. Sensitivity is evidence of dependence
 on assumptions rather than a newly identified effect.
 
 
-R6 retains targeted primary-study spot checks in the Identification discussion:
+The Identification discussion retains targeted primary-study spot checks:
 inspect the actual claim, context, and limits before saying a study supports
 a causal link. Association alone is not causal evidence or universal support.
 A saturated literature/state-of-the-art review of the causal model and ontology

@@ -129,14 +129,12 @@ history. Local disclosure supplies no authority to publish or contact anyone.
 
 ## Identification supplement
 
-For the next report version, place the Identification discussion after available
-reproduction and conditional robustness, before the conclusion. Execution
-identify remains early and source-based. Partial reports include available
-written sections only, in that reading order; per-stage compilation/coherence
-and frozen pre-output records remain mandatory.
+Place the Identification discussion as `cumulative-report.md` § Reading order
+states. Execution identify remains early and source-based; per-stage
+compilation/coherence and frozen pre-output records remain mandatory.
 
 Use the owned `report-components/` body skeleton and reference appendix as the
-explicit R4 supplement to the chosen I4R template. The body heading is
+explicit owned supplement to the chosen I4R template. The body heading is
 “How the causal claim could be wrong”: write the weakness paragraph before
 appraisal tables, then explain what the available checks found. The appendix
 supplies eleven hypothetical examples and minimal DAGs, not assessments or

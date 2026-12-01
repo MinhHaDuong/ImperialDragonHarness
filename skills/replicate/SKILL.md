@@ -2,7 +2,7 @@
 metadata:
   category: research
 name: replicate
-description: "Replicate a paper through inventory, identification, rerun, approved challenges, and a cumulative I4R report."
+description: "Reproducibility check of a replication package: inventory, identify, rerun, approved challenges, I4R report."
 disable-model-invocation: false
 user-invocable: true
 argument-hint: "<inventory|identify|rerun|challenge|complete> <replication folder> [paper: DOI | citekey | Zotero item]"
@@ -13,23 +13,20 @@ argument-hint: "<inventory|identify|rerun|challenge|complete> <replication folde
 `/replicate <stage> <folder> [paper]` works one paper's replication in one
 folder. Requesting stage k performs stages 1..k in this order, reusing valid
 computations while rereading every written section. Only these five command
-names are accepted; historical names are not aliases.
+names are accepted; historical names are not aliases
+(the temporary `references/historical-names.md` reads them in still-open tickets).
 
 | # | Stage | Adds to the local report | Execution and stop |
 |---|---|---|---|
 | 1 | `inventory` | Opening, original claim, package and four provision rows | Printed-paper arithmetic; no empirical estimates; unattended, batchable |
-| 2 | `identify` | Source-based Identification draft, placed in the reading order below | No estimates; unattended targeted source appraisal |
+| 2 | `identify` | Source-based Identification draft, placed in the report's reading order | No estimates; unattended targeted source appraisal |
 | 3 | `rerun` | Computational Reproducibility and two execution rows | Scope choice before computation unless supplied by caller |
 | 4 | `challenge` | Robustness Reproduction | Only checks approved under `references/probe-approval.md`; bounded decision delegation where granted |
 | 5 | `complete` | Conclusion, rewritten introduction, AI Disclosure | No new estimates; outward acts remain the author's |
 
 Execution order remains inventory → identify → rerun → challenge → complete.
-The next-version report reading order is opening/inventory, Computational
-Reproducibility, conditional Robustness Reproduction, Identification discussion,
-and conclusion. An optional extension with written content fits between Identification
-and Conclusion. A partial report includes only available written sections in
-that order, with no empty chapters or forced holes. Stage/cut indices record
-execution stages, not immutable final section numbers.
+The report's reading order differs; `references/cumulative-report.md`
+§ Reading order states it, partial reports and cut indices included.
 
 Every stage compiles those available sections and updates one local Zotero-note draft. A blocked stage compiles available evidence and states
 what has not run; it cannot claim completion or bypass its prerequisite.
@@ -47,8 +44,9 @@ The binding rules, written for teammates who are not economists, are in
 `references/rules.md`. Read them before starting the chain. The assessment and
 comparison/auxiliary/assertion CSV contracts are in `references/assessment.md`.
 Before retrieving worked examples or case answers, apply § Validation exposure
-and calibration. `references/gavard-scotch-mapping.md` routes historical
-exposed development evidence to the current stages without changing its records.
+and calibration. `references/gavard-schoch-mapping.md` routes historical
+exposed development evidence to the current stages without changing its records,
+and lists the other exposed worked examples.
 
 For helper commands, set `IDH_ROOT="${IDH_ROOT:-$(p="<loaded-SKILL.md>"; [ -d "$p" ] || p=$(dirname "$p"); cd -P "$p/../.." && pwd -P)}"` in the same shell call. Replace `<loaded-SKILL.md>` with the absolute path the runtime supplied for this skill, its SKILL.md or its directory. A pre-set `IDH_ROOT` wins.
 
@@ -80,24 +78,17 @@ default location. Examples of hosts: replicator keeps its own replications in
 `replications/<citekey>/`; a paper folder may hold `replication/`; the CIRED
 reproducible-science project may host one per graded publication.
 
-Before writing, resolve the folder. Refuse it inside the harness or
-outside any project; otherwise check it is the assigned project:
-
-```bash
-F=$(realpath -m "$FOLDER")
-C=$(git -C "${IDH_ROOT:?}" rev-parse --path-format=absolute --git-common-dir) ||
-  { echo "refused: harness root unresolved"; exit 1; }
-H=$(dirname "$C")   # the primary checkout; harness worktrees sit inside it
-[ -f "$H/rules/guards.md" ] || { echo "refused: IDH_ROOT is not the harness"; exit 1; }
-case "$F/" in "$H"/*) echo "refused: folder inside the harness"; exit 1;; esac
-D=$F; while [ ! -d "$D" ]; do D=$(dirname "$D"); done   # nearest existing parent
-git -C "$D" rev-parse --show-toplevel || { echo "refused: not in any project"; exit 1; }
-```
+Before writing, resolve the folder to its canonical absolute path (symlinks
+and `..` resolved, missing components allowed). Refuse it when
+`IDH_ROOT` does not resolve to the harness, when the folder lies inside the
+harness's primary checkout (the parent of its git common directory, holding
+`rules/guards.md`; harness worktrees sit inside it), or when neither
+it nor its nearest existing parent is in a git project. Otherwise check it is
+the assigned project (`rules/guards.md`).
 
 A folder in a project other than the assigned one is reached only through
-that project's tickets (`rules/guards.md`). Inner layout, as
-ruled with replicator. `<citekey>` is the Zotero Better BibTeX key, ASCII
-lowercase:
+that project's tickets (`rules/guards.md`). Inner layout (`<citekey>` is
+the Zotero Better BibTeX key, ASCII lowercase):
 
 ```
 README.md        paper, method, status per check, effort and cost, next blocker
@@ -233,24 +224,9 @@ checks, and integrates valid frozen rows once under the existing schemas,
 precision, tolerances, and assessment rules. Missing rows cannot imply success
 or authorize a retry or changed check.
 
-Before integration, stop the worker and inspect its actual Git-visible changes:
-
-```bash
-python3 "$IDH_ROOT/scripts/replicate_handoff.py" --repo "$WORKER_TREE" --base "$DISPATCH_COMMIT" --folder "$REPO_RELATIVE_FOLDER"
-```
-
-A rejection requires correcting the handoff; unavailable inspection blocks
-integration. Private frozen rows such as `robustness/<check>/rows.csv` are
-allowed. This lint measures committed, staged, unstaged, and nonignored untracked
-paths, including deletion and both rename endpoints. It checks canonical
-destinations and folder containment; it cannot observe ignored files, writes
-outside Git, discarded runtime writes, or changing files after inspection.
-Actual isolation and destination review before dispatch remain required.
-Manual alternative: at additional review cost, enumerate those same change sets
-against the dispatch commit, with rename detection disabled; inspect nonignored
-untracked paths and symlink targets, verify folder containment, and reject any
-canonical destination change or unreadable evidence. Preserve the reviewed path
-list and disposition before the coordinator integrates private evidence.
+Before integration, stop the worker and inspect its actual Git-visible changes
+under `references/worker-handoff.md` (helper or manual route); a rejection or
+unavailable inspection blocks integration.
 
 ## inventory
 
@@ -437,7 +413,7 @@ For an explicit I4R choice, resolve the perimeter from primary assignment
 instructions/pre-games slides and the named template: record source/version,
 exact target inventory, and coverage gaps before execution. The committed
 General template defines main claims and reporting/category coverage; it does
-not establish a universal Games table subset. Pilot Tables1–3 are not authority.
+not establish a universal Games table subset. A pilot's table subset is not authority.
 If the assignment-specific perimeter is unavailable or conflicting, report that
 I4R scope remains unresolved and request the missing source/clarification;
 never convert an explicit I4R choice to main-only by timeout. A delegated
@@ -509,8 +485,8 @@ required scope and comparisons nor CRR eligibility.
    evidence, including failed/not-run reasons; missing author code stays recorded.
    Independent evidence supplies no canonical or selected scoring success.
    When comparing two reproductions, use equality after the common deterministic
-   three-significant-digit rounding rule in § Comparing two reproductions of
-   that reference. Retain both full originals, rounded values, difference, and
+   three-significant-digit rounding rule in `references/assessment.md`
+   § Comparing two reproductions. Retain both full originals, rounded values, difference, and
    source/protocol/scope evidence in a separate ledger; missing or nonfinite
    inputs leave agreement unresolved. This supplies no article match or category
    promotion and does not rescore prior cases.
@@ -537,53 +513,8 @@ required scope and comparisons nor CRR eligibility.
 
 ### Selected-claim confirmation
 
-On an explicit caller request, confirm a selected claim using the existing
-`selected_target` declaration and scope ID (`references/assessment.md`).
-Whole-paper assessment remains the default; the execution-scope choice above
-does not replace this selected-target contract or the canonical ACRe criteria. Follow these steps sequentially: each
-freeze precedes the execution or diagnosis it governs.
-
-1. Before estimate-producing execution, commit a dated, hashed freeze of the
-   authoritative paper targets, every required statistic and analysis/raw route, tolerance
-   under the existing printed-digit rule, and comparison rules (including
-   rounding and exact counts where applicable). Freeze any sourced assertion,
-   target/quantifier, and boundary semantics separately from exact numeric
-   comparisons under the assertion ledger contract. Bind the scope ID to the input
-   representations, code, and locked environment. Retain the earlier target
-   declaration made before dependency inspection. Record any pre-result crash
-   and amendment with its reason and changed hashes before retrying; a changed
-   target requires the existing scope-revision procedure.
-2. When the request permits translation, name the method actually executed
-   and distinguish translated confirmation from rerunning the authors' code.
-   Record source and port versions, known differences, inspected equivalence
-   evidence, and remaining uncertainty; an unknown historical estimator version
-   stays unknown. A contemporaneous port or an interpreter version alone proves
-   no estimator equivalence. Lock the executed environment. Language preferences
-   remain project-local; changes to model, sample, SE, pooling, tolerance, or
-   robustness still require the author's ruling.
-3. Preserve the first outputs, logs, comparisons, code/input/environment
-   identifiers, and their hashes before diagnosis. Keep its frozen match or
-   discrepancy classifications under the declared rules. Diagnose residuals
-   separately; a corrected run is a separately labelled result and cannot
-   rewrite the first outcome or widen its tolerance.
-   For a separate scientific-impact conclusion, establish the cause and its
-   claim-specific consequences from actual evidence under
-   `references/scientific-appraisal.md` § Diagnose a discrepancy and its scientific
-   impact. A documented typo or demonstrated numerical variation may support
-   scientific confirmation beside the retained miss; small size alone cannot.
-4. An optional checker follows the route skill's independence rules. Preserve
-   its prompt, supplied information, first output, and any disagreement. State
-   independence separately for inputs, bandwidth selection, point estimates,
-   and variance, as well as model family. Disclose supplied production values,
-   windows, or source-derived recipes and later corrections; agreement after
-   supplying a recipe is an implementation cross-check with those limits.
-
-Worked example: replicator's
-`replications/carter2024-mainclaim-cra/` at commit
-`eded45754c76bd3d1822703e2cd0923a9237b8a4`, especially
-`prospective-freeze.json`, `first-run-freeze.json`, `REPORT.md`, and
-`reproduce/review.md`. It illustrates the workflow and its checker limits;
-it supplies no required dependency or universal validation result.
+On an explicit caller request to confirm a selected claim, follow
+`references/selected-claim-confirmation.md`.
 
 ## challenge
 
@@ -705,31 +636,8 @@ same file; resume does not create another note or publish intermediate drafts.
 Historical preliminary/reproduction notes and frozen folders stay untouched;
 no automatic migration, deletion, duplicate publication, or rescore.
 
-After host review and merge, publish only through the existing host route:
-
-```bash
-python3 "$IDH_ROOT/scripts/zotero.py" publish-notes --project <host project> \
-  --collection "<collection>" --dry-run <draft>.html   # then without --dry-run
-```
-
-Retain an existing child-note identity where the host publisher supports an
-update; unresolved destination/identity stays pending rather than creating
-duplicates. Publishing blocked or not authorized? Keep the local draft and
-report the blocker.
-
-## Temporary historical-name mapping
-
-This table interprets still-open tickets only; it grants no aliases. Delete
-it from current skills/docs once all old-name tickets close, with a final
-search and recorded disposition. Git keeps history; frozen artifacts retain
-the names/version that produced them, without migration or rescore.
-
-| Historical ticket wording | Current stage meaning |
-|---|---|
-| assess | inventory; its scientific identification part is identify |
-| reproduce | rerun |
-| probe | challenge |
-| report | output compiled at every stage; complete finishes it |
+After host review and merge, publish only through the existing host route,
+under `references/zotero-publishing.md`.
 
 ## Output to the user
 

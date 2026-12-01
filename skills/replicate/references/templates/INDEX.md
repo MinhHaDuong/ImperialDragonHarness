@@ -38,9 +38,8 @@ only in a change of their own.
 ## Cumulative use and execution scope
 
 Use these templates from inventory onward under `../cumulative-report.md`,
-compiling only available written sections in next-version reading order:
-opening/inventory, reproduction, conditional robustness, Identification
-discussion, and conclusion. When using the General or Phase 2 skeleton,
+compiling only available written sections in the reading order of
+`../cumulative-report.md` § Reading order. When using the General or Phase 2 skeleton,
 split its combined robustness/new-data heading if there is written new-data
 content. Place the optional extension after Identification and before Conclusion.
 Omit an empty section. Follow the explicit-reply and reporting conditions in
@@ -58,7 +57,7 @@ The existing assessment, selected-target, and printed-tolerance contracts remain
 
 ## Owned Identification supplement
 
-The author-requested R4 components in [`../report-components/`](../report-components/README.md)
+The author-requested components in [`../report-components/`](../report-components/README.md)
 add a report-body skeleton, six-status legend, illustrated reference appendix,
 and separately dated after-checks note to whichever I4R template is selected.
 They are owned additions, not new upstream templates or changes to these six

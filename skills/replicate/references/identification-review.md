@@ -1,8 +1,9 @@
 # Causal identification review
 
-Adapted from replicator's `doc/identification-method.md` at commit
-`eded45754c76bd3d1822703e2cd0923a9237b8a4` (2026-11-26), developed for
-Carter (2024), Figure 5. The source note attributes its prompts to Pearl
+Adapted from replicator's `doc/identification-method.md`, developed on one
+exposed case (`gavard-schoch-mapping.md` § Other exposed worked examples, read
+only after the skill's § Validation exposure and calibration). The source note
+attributes its prompts to Pearl
 (2009), *Causality*; Pearl, Glymour, and Jewell (2016), *Causal Inference in
 Statistics: A Primer*; and Cinelli, Forney, and Pearl (2022), “A crash course
 in good and bad controls.” This adaptation retains its DAG conventions and
@@ -13,10 +14,8 @@ another paper.
 ## Scope and evidence
 
 Draft an **Identification** section within `report/` during identify, before
-rerun and without empirical estimates. In the next-version final reading order
-it follows Computational Reproducibility and conditional Robustness Reproduction;
-a partial report includes only available written sections, sorted in that
-order. Compile and reread them after every stage. Preserve dated pre-output
+rerun and without empirical estimates. Its place in the report, partial
+reports included, follows `cumulative-report.md` § Reading order. Compile and reread them after every stage. Preserve dated pre-output
 questions and objections, the original identify freeze, and a separate
 append-only after-checks note; later placement changes no execution stage
 or historical frozen record. Declare the exact causal claim and estimand: the

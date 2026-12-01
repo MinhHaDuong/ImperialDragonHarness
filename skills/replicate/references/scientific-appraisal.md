@@ -157,10 +157,8 @@ outward communication, publication, or plan-approval authority follows.
 
 ## Separate execution order from report reading order
 
-The next-version report reads opening/inventory, reproduction, conditional
-robustness, Identification discussion, and conclusion. Include only available
-written sections in partial reports, with no empty chapters or forced holes.
-Execution remains inventory → identify → rerun → challenge → complete:
+The report's reading order, partial reports included, is stated in
+`cumulative-report.md` § Reading order. Execution remains inventory → identify → rerun → challenge → complete:
 inventory records the factual baseline and gaps, not the full scientific
 review; identify appraises sources early, without empirical estimates.
 Preserve dated pre-output questions/objections and the original identify
