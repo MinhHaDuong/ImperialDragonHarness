@@ -706,11 +706,8 @@ Historical preliminary/reproduction notes and frozen folders stay untouched;
 no automatic migration, deletion, duplicate publication, or rescore.
 
 After host review and merge, publish only through the existing host route:
-
-```bash
-python3 "$IDH_ROOT/scripts/zotero.py" publish-notes --project <host project> \
-  --collection "<collection>" --dry-run <draft>.html   # then without --dry-run
-```
+the zotero skill's `publish-notes` for the host project and its collection,
+a dry run first (`skills/zotero/references/publish-notes.md`).
 
 Retain an existing child-note identity where the host publisher supports an
 update; unresolved destination/identity stays pending rather than creating
