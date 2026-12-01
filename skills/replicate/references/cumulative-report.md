@@ -23,7 +23,7 @@ counts, and truthful signature/disclosure. Reuse valid computations; a coherence
    and propose an adapted structure for this replication in
    `report/structure.md`, starting from the closest template and naming each
    section changed. Record the closest template with `"adapted": true`. Do not add a replacement generic I4R template. The explicitly requested
-   owned supplement in `report-components/README.md` supplies owned Identification
+   supplement in `report-components/README.md` supplies owned Identification
    components alongside the selected template; it is already authorized and
    needs no renewed confirmation. It changes no archived template or assessment
    row. Other format adaptations retain the confirmation requirement below. A person confirms the adapted

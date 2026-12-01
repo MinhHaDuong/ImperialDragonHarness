@@ -58,7 +58,7 @@ local mandate and are resolved through route, not fixed by this generic skill.
 Merges, outward acts, spending, and batch freeze are excluded even when ON.
 No silence can create, renew, or extend a mandate. OFF, UNSPECIFIED, incomplete,
 expired, revoked, or out-of-perimeter grants retain the author decision route.
-Without a valid grant, neither a main-result default nor a challenge
+Without a valid grant, no default main-result scope and no challenge
 signature timeout applies.
 
 ## Optional consultation check and manual route

@@ -14,7 +14,7 @@ argument-hint: "<inventory|identify|rerun|challenge|complete> <replication folde
 folder. Requesting stage k performs stages 1..k in this order, reusing valid
 computations while rereading every written section. Only these five command
 names are accepted; historical names are not aliases
-(`references/historical-names.md` reads them in still-open tickets).
+(the temporary `references/historical-names.md` reads them in still-open tickets).
 
 | # | Stage | Adds to the local report | Execution and stop |
 |---|---|---|---|
@@ -80,7 +80,8 @@ reproducible-science project may host one per graded publication.
 
 Before writing, resolve the folder to an absolute path. Refuse it when
 `IDH_ROOT` does not resolve to the harness, when the folder lies inside the
-harness's primary checkout (harness worktrees sit inside it), or when neither
+harness's primary checkout (the parent of its git common directory, holding
+`rules/guards.md`; harness worktrees sit inside it), or when neither
 it nor its nearest existing parent is in a git project. Otherwise check it is
 the assigned project (`rules/guards.md`).
 
