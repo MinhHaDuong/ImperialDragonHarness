@@ -66,8 +66,8 @@ exposure for a validation run on the same paper.
   `replications/carter2024-mainclaim-cra/` at commit
   `eded45754c76bd3d1822703e2cd0923a9237b8a4`, especially
   `prospective-freeze.json`, `first-run-freeze.json`, `REPORT.md`, and
-  `reproduce/review.md`. It illustrates the skill's
-  selected-claim confirmation workflow and its checker limits; it supplies no
+  `reproduce/review.md`. It illustrates the workflow of
+  `selected-claim-confirmation.md` and its checker limits; it supplies no
   required dependency or universal validation result.
 - **Identification review.** `identification-review.md` adapts replicator's
   `doc/identification-method.md` at commit

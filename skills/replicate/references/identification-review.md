@@ -14,10 +14,8 @@ another paper.
 ## Scope and evidence
 
 Draft an **Identification** section within `report/` during identify, before
-rerun and without empirical estimates. In the next-version final reading order
-it follows Computational Reproducibility and conditional Robustness Reproduction;
-a partial report includes only available written sections, sorted in that
-order. Compile and reread them after every stage. Preserve dated pre-output
+rerun and without empirical estimates. Its place in the report, partial
+reports included, follows `cumulative-report.md` § Reading order. Compile and reread them after every stage. Preserve dated pre-output
 questions and objections, the original identify freeze, and a separate
 append-only after-checks note; later placement changes no execution stage
 or historical frozen record. Declare the exact causal claim and estimand: the
