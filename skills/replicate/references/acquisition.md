@@ -100,7 +100,8 @@ keep classification provisional.
    about the revised proposal. Under a mandate, also stop when actual bytes
    acquired or CPU-hours used would exceed a cap, even mid-run; keep the
    partial outputs, record the stop in the disposition record, and ask the
-   author. Preserve the reply or confirmation separately from the plan.
+   author. After a cap stop only the author's reply authorizes any further
+   run under that mandate, re-estimated versions included. Preserve the reply or confirmation separately from the plan.
 5. **Report the comparison.** Keep new inputs and results separately
    versioned. Cite the executed scope, logs, output paths and comparison
    limitations, including null or adverse results. Preserve the original
@@ -139,7 +140,9 @@ mandate: only the author's explicit reply to the version then authorizes it.
   under a licence that permits this use. New licensed access and spending
   stay excluded.
 - **Caps in units:** maximum acquired size in bytes and maximum compute in
-  CPU-hours.
+  CPU-hours. Caps bound the whole campaign, not each version: measure actual
+  use, sum it across every version run under the mandate, and confirm a new
+  version only if its estimate fits the remainder.
 - **Same estimator and specification** as the frozen original. A coverage
   restriction or specification change is outside the limits unless the mandate
   names it.
