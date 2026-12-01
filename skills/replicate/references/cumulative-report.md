@@ -95,8 +95,9 @@ counts, and truthful signature/disclosure. Reuse valid computations; a coherence
    records to finalize AI Disclosure; missing historical evidence stays missing.
 5. Carry `acquisition.md` producer inventory and actual replay evidence into
    the report, including unreplayed reasons and separately proposed temporal
-   extensions. An unanswered extension remains proposed, not executed, and allows
-   the main report to reach complete. Include an optional section between
+   extensions. An extension without an author reply or a mandate confirmed in
+   limits by an independent routed role remains proposed, not executed, and
+   allows the main report to reach complete. Include an optional section between
    Identification and Conclusion for written results, or for a requested and
    labelled proposal-only account. Omit empty headings. Distinguish in-frame/out-of-frame checks and their original
    estimates, applicability, approval, and actual dispositions under

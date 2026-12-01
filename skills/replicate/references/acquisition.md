@@ -52,9 +52,12 @@ candidate while inspecting the package. Start with the original frozen sample,
 period, source release, estimand, specification, and comparison. Classify by
 what observations change. A corrected release for the same observations and
 period is **revision sensitivity**. Label it separately from the historical
-replay and follow the applicable sensitivity-plan approval. Additional years,
-cohorts, or populations are an **extension**. If one release both revises
-old observations and adds years, propose the two comparisons separately.
+replay. It needs new bytes, so it follows this procedure and its authority
+route (step 3); challenge-plan approval and a delegated challenge decision never
+cover it. Additional years, cohorts, or populations are an **extension**. If
+one release both revises old observations and adds years, propose the two
+comparisons separately. One extension mandate may cover both parts when each is
+within its limits; otherwise each part follows its own route.
 If the metadata leave sample membership unclear, record that uncertainty and
 keep classification provisional.
 
@@ -75,26 +78,39 @@ keep classification provisional.
    and types. Identify the original frozen paths and separate extension paths.
    Ask the author to approve that version and say exactly which acquisition
    and estimation steps, if any, the reply would authorize.
-3. **Wait for the author's explicit reply.** Keep the proposal **proposed,
-   not executed** while unanswered. Elapsed time, a delegated role's decision,
-   and approval of a challenge plan cannot authorize this option. Continue the
+3. **Obtain authority for that version.** Two sources qualify: the author's
+   explicit reply approving it, or a bounded prior **extension mandate** whose
+   limits cover it, confirmed under § Extension mandate. A valid mandate is the
+   author's explicit prior reply. Without either, keep the proposal **proposed,
+   not executed**. Silence, elapsed time, the five-minute delegated decision
+   under [decision-delegation](decision-delegation.md), and approval of a
+   challenge plan cannot authorize this option. Continue the
    main report through complete when its own prerequisites are met. Record a
    refusal or withdrawal in the existing decision record and leave the original
    outputs in place.
-4. **Before acquisition and again before estimation**, verify the author's
-   identity, the reply's source and date, the exact version it approves, its
-   conditions, current revocation status, and applicable access and spending
+4. **Before acquisition and again before estimation**, verify the authority
+   against its source: for a reply, the author's identity, the reply's source
+   and date, and the exact version it approves; under a mandate, the mandate's
+   source, validity and end condition, and the recorded in-limits confirmation
+   for this exact version. In both cases check conditions, current revocation
+   status, any later author reply, and applicable access and spending
    permissions. Contacting a provider or publishing results requires its own
    authority. A metadata-only or acquisition-only answer covers only that
    activity. Stop at any unmet condition or material scope change and ask
-   about the revised proposal. Preserve the reply separately from the plan.
+   about the revised proposal. Under a mandate, also stop when actual bytes
+   acquired or CPU-hours used would exceed a cap, even mid-run; keep the
+   partial outputs, record the stop in the disposition record, and ask the
+   author. Preserve the reply or confirmation separately from the plan.
 5. **Report the comparison.** Keep new inputs and results separately
    versioned. Cite the executed scope, logs, output paths and comparison
    limitations, including null or adverse results. Preserve the original
    frozen evidence and its score. Place written extension results after
    Identification and before Conclusion. A requested account of the proposal
    may occupy that position if labelled **proposed, not executed**. Otherwise
-   a brief status in the existing scope record suffices.
+   a brief status in the existing scope record suffices. Name the authority
+   that ran it in that section and in AI Disclosure: under a mandate, a
+   **decision under author delegation of <mandate date>**, never as the
+   author's direct reply.
 
 For example, after a catalog lists a possible later annual wave, the executor
 can write: “Can I acquire release R2 for the two additional years Y3–Y4 and
@@ -104,5 +120,48 @@ in coverage in Y4; I would report coverage by year and restrict the comparison
 to common coverage. The proposal identifies time, cost, access conditions, and
 the planned comparison in `extension/v1/comparison.csv` plus a written account
 in `extension/v1/report.md`.” Fill in the actual source, version, years, costs,
-and deliverables before asking. An unanswered example or proposal triggers no
-acquisition or computation.
+and deliverables before asking. An example, or a proposal with neither an
+author reply nor an in-limits mandate confirmation, triggers no acquisition or
+computation. Under an extension mandate, that common-coverage restriction is outside the
+limits unless the mandate names it.
+
+### Extension mandate
+
+The author may pre-approve optional extensions and revision sensitivity in a
+prior written mandate, retained as the actual grant or a truthful
+source-bearing transcription under [probe-approval](probe-approval.md). It is
+valid only when it states every element below. A missing element means no
+mandate: only the author's explicit reply to the version then authorizes it.
+
+- **Delegation fields:** campaign and scope (papers or batch covered),
+  duration or end condition, and revocation route.
+- **Public data only:** obtainable without account, credential, or payment,
+  under a licence that permits this use. New licensed access and spending
+  stay excluded.
+- **Caps in units:** maximum acquired size in bytes and maximum compute in
+  CPU-hours.
+- **Same estimator and specification** as the frozen original. A coverage
+  restriction or specification change is outside the limits unless the mandate
+  names it.
+- **Named sources or source classes.**
+
+A mandate for rerun scope or challenge plans under
+[decision-delegation](decision-delegation.md) does not cover extensions
+unless it also states these elements; both may share one document.
+
+The executor never certifies its own proposal as within limits. Write and
+present proposal vN to the author first, as in steps 1–2. A decision role
+resolved through route, independent of the executor (the mandate's named role
+or selection rule if any), then compares vN with each limit and the metadata
+evidence, and decides within limits, outside limits, or unclear. Retain that
+decision in the approval/delegation record as a decision under author delegation
+of <mandate date>: mandate source, exact proposal path and version or hash,
+each limit with its evidence, the role's requested alias and served identity,
+time, rationale, and conditions. Outside, unclear, or with the route
+unavailable, the proposal stays pending for the author's reply. No five-minute
+wait applies: the mandate covers an in-limits version once presented. A later
+author reply or revocation always overrides it; if execution preceded it,
+preserve that history and reconcile affected work. A changed proposal is a new
+version and needs its own confirmation. `replicate_decision.py` does not model
+this question; use the manual route. Record each execution outcome in the
+disposition record, citing the mandate as approval source.

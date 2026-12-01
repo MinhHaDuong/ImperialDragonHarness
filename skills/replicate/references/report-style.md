@@ -68,7 +68,9 @@ Place an executed temporal or population extension in a separate section after
 Identification and before Conclusion, with its version, comparison and limits.
 Include a proposal-only section there only if requested and explicitly marked
 “proposed, not executed.” Omit the heading when there is no written content.
-The extension follows the explicit author-reply procedure in `acquisition.md`.
+The extension follows the authority route in `acquisition.md`. A run under
+an extension mandate is labelled a decision under author delegation, here and
+in AI Disclosure, never as the author's direct reply.
 
 A check omitted from the new challenge because the article or SI already
 reports it needs a label cross-reference to its reproduction evidence in
@@ -125,6 +127,8 @@ shares as unavailable, never zero or invented percentages. Preserve masked
 identity, partial logging, reviewer independence limits, and source/exposure
 boundaries. Stage updates retain gaps rather than reconstructing fictitious
 history. Local disclosure supplies no authority to publish or contact anyone.
+State whether an optional extension or revision sensitivity ran on the author's
+reply or as a decision under author delegation of a named extension mandate.
 
 
 ## Identification supplement

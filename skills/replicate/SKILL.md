@@ -37,8 +37,10 @@ Track acquisition producers and replay evidence under `references/acquisition.md
 To explore an updated release or later cohort, use its **Optional temporal or
 population extension** procedure. Inspect metadata, classify revised observations
 versus additional ones, and present a versioned proposal. Only the author's
-explicit reply for that version permits optional acquisition or estimation.
-Keep an unanswered proposal pending while completing the main report.
+explicit reply for that version, or a bounded prior extension mandate whose
+limits an independent routed role confirms cover it, permits optional
+acquisition or estimation. Without either, keep the proposal pending while
+completing the main report.
 
 The binding rules, written for teammates who are not economists, are in
 `references/rules.md`. Read them before starting the chain. The assessment and
@@ -589,8 +591,9 @@ approved plan precedes execution.
    question. Obtain the routed role's actual decision under that mandate,
    retain it under `references/probe-approval.md`, and recheck before execution;
    a covered same-data challenge decision requires no additional author signature.
-   A new-period or population extension always requires the author’s explicit reply
-   under `references/acquisition.md`. For an unapproved required challenge, report
+   A new-period or population extension, or revision sensitivity on a corrected
+   release, requires the author’s explicit reply or an in-limits extension mandate
+   under `references/acquisition.md`; challenge approval never covers it. For an unapproved required challenge, report
    the plan path and blocker, compile the local report/update the note, and stop.
    Silence supplies no authority. Refusal remains a blocker, including on
    resumed requests for complete.

@@ -120,7 +120,8 @@ analyses (does the effect differ by group?) and extensions (new questions)
 are not robustness. I4R does not feature them. They may go in the report as
 extras. To repeat the original comparison for new years or cohorts, follow the
 [optional extension procedure](acquisition.md). The author decides on the
-exact proposal before acquisition or estimation.
+exact proposal before acquisition or estimation, by a reply or by a bounded
+prior mandate whose limits an independent routed role confirms cover it.
 
 ## 6. The report is itself reproducible
 
