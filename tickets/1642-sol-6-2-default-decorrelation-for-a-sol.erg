@@ -1,0 +1,30 @@
+%erg 0.1
+Title: Sol 6.2 default: decorrelation for a Sol producer
+Created: 2026-12-02
+Author: Claude
+
+--- log ---
+2026-12-02T15:29Z Claude created
+
+--- body ---
+Tracker: 1627.
+
+## Goal
+
+`skills/route/references/decorrelation.md` says which other family takes
+the independent seat when Sol 6.2 produces (implementation) and also does
+ordinary review (same family: replication).
+
+## Exit criteria
+
+- [ ] An explicit answer for a Sol producer, including AI-related work,
+      where the ruling judged Opus and Fable unsuitable as producers and a
+      Claude Code subagent may fall back to Opus 5 silently (1638): say
+      whether an Anthropic seat still counts as independent there, and name
+      the other reachable families (GLM, Qwen, Mistral via vibe, local Pi
+      seats) with what is reachable from each runtime.
+- [ ] Stated as a rule of lineage, not a model pin.
+
+## Imagine notes (raid adb67b, Blind-Spot pass)
+
+Independent of 1640's edits (different file); it can land first.

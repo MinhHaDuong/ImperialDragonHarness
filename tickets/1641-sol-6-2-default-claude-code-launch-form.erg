@@ -1,0 +1,35 @@
+%erg 0.1
+Title: Sol 6.2 default: Claude Code launch form for a Sol worker
+Created: 2026-12-02
+Author: Claude
+Blocked-by: 1640
+--- log ---
+2026-12-02T15:29Z Claude created
+
+--- body ---
+Tracker: 1627.
+
+## Goal
+
+A Claude Code session can launch a Sol worker. The launch form (`codex exec
+-m gpt-6.2-sol`, effort named, served model read from the session header) is
+in `routes-recommendations-claude-code.md` (and `routes.json`
+`launch_doors.claude-code` if the form lives there). Hunt, raid and gaze
+learn it through route, never by naming a model.
+
+## Exit criteria
+
+- [ ] The launch form is documented, with its effort syntax and the way to
+      read the served model.
+- [ ] Hunt, raid and gaze reach it through route; no skill names a model.
+- [ ] What a Sol worker started by `codex exec` does not inherit from the
+      `Agent` tool is stated, and covered or named as a gap: the coder
+      profile's tool grants, the worktree guard, nesting, attribution lines,
+      the gh-agent credential (only the `codex` shell wrapper sets it, 1284)
+      and the model-transmission authorization (untested for Codex, STATE).
+
+## Test
+
+One end-to-end smoke run from Claude Code on padme: a `codex exec` Sol
+worker on a trivial ticket in a throwaway worktree, its served model read
+back, before the skills are taught the form.
