@@ -57,6 +57,7 @@
     },
     "e2": {
       "family": "OpenAI",
+      "measured_as": "gpt-6.1-sol, arena cycles to 2026-10-19. Relabelled gpt-6.2-sol by author ruling 2026-12-02 (ticket 1626): Sol 6.2 is the Codex default and is unbenched; the numbers are 6.1's until an arena cycle re-measures. An arena --grid refresh writes back the id it measured.",
       "role": "Paired quality vs @medium: 5 wins, 5 losses; median difference zero. Faster 9/10, cheaper 10/10; no per-ticket quality dominance.",
       "coverage": {
         "expected": 10,
@@ -75,6 +76,7 @@
     },
     "e3": {
       "family": "OpenAI",
+      "measured_as": "gpt-6.1-sol, arena cycles to 2026-10-19. Relabelled gpt-6.2-sol by author ruling 2026-12-02 (ticket 1626): Sol 6.2 is the Codex default and is unbenched; the numbers are 6.1's until an arena cycle re-measures. An arena --grid refresh writes back the id it measured.",
       "role": "Complete-coverage hosted quality reference.",
       "coverage": {
         "expected": 10,

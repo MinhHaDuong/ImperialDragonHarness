@@ -7,6 +7,8 @@ Author: Claude
 2026-12-02T12:03Z Claude created
 2026-12-02T12:03Z Minh-Ha-Duong filed from padme (no padme ticket; author request in the padme 0113 raid session)
 2026-12-02T12:30Z Claude received on doudou: accepted; premise checks in body
+2026-12-02T13:20Z Claude raid 5930f3: exit criterion 1 conflicts with route § Update discipline (6.2 unbenched); author ruled: relabel the grid to 6.2
+2026-12-02T13:40Z Claude blind-spot pass (Sonnet): add a dated exception to route § Update discipline; 6.2 has no price row in trace_events (cost stays unknown, out of scope)
 
 --- body ---
 ## Observation
@@ -24,9 +26,9 @@ release is visible from padme.
 
 ## Exit criteria
 
-- [ ] The route grid and routes.json name Sol 6.2 where they name the current
+- [x] The route grid and routes.json name Sol 6.2 where they name the current
       Codex parent, with the 6.1 evidence kept as dated history or re-measured.
-- [ ] Skills that launch `codex exec` say whether they pin `-m` or rely on the
+- [x] Skills that launch `codex exec` say whether they pin `-m` or rely on the
       machine config, so a stale config cannot silently pick the model.
 
 ## Receiver premise checks (doudou, 2026-12-02)
