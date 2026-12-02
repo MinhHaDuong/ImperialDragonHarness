@@ -1,0 +1,28 @@
+%erg 0.1
+Title: Fable 5.2 unbenched; route does not document the frontier-LLM fallback
+Created: 2026-12-02
+Author: Claude
+
+--- log ---
+2026-12-02T14:48Z Claude created
+
+--- body ---
+## Observation
+
+The Claude Code recommendations use `fable` for one-shot deep problems and
+adversarial judgment (`routes-recommendations-claude-code.md`), and LOCAL
+routing in Arena sends reviews to Fable. Fable 5.2 (2026-11-09, $8/$40 per
+M) has never been benched. Opus 5.5 and Fable 5.x run a frontier-LLM-
+development classifier that falls back to Opus 5, silently in a Claude Code
+subagent (Anthropic's Opus 5.5 page; third-party summary of its help
+articles). The route skill does not mention it.
+
+## Exit criteria
+
+- [ ] The route skill states the fallback: which work triggers it, what the
+      fallback model is, and that the served model must be read from the
+      transcript, not the request (ties to 1630).
+- [ ] An Arena bench request for Fable 5.2 is filed, or the reason not to
+      is recorded.
+
+Source: release check of 2026-12-02 (aggregator timelines, not verified against the provider unless stated); author asked for one ticket per gap.

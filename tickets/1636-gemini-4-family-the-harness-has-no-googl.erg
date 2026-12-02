@@ -1,0 +1,30 @@
+%erg 0.1
+Title: Gemini 4 family: the harness has no Google door
+Created: 2026-12-02
+Author: Claude
+Label: needs-human
+
+--- log ---
+2026-12-02T14:48Z Claude created
+
+--- body ---
+## Observation
+
+Google released the Gemini 4 family in November 2026 (Carbon 11-10,
+Hydrogen 11-12, Neon 11-18, per aggregators). The harness has no Google
+door: routes.json has no Google route and no runtime launches Gemini. Since
+the Sol workhorse ruling (1627), a third hosted family would widen review
+decorrelation beyond OpenAI and Anthropic.
+
+## Decision needed (author)
+
+Adding a door means an account, a key, spend and a data policy: scope and
+money, the author's call by right.
+
+## Exit criteria
+
+- [ ] Author decision recorded: add a Google door, or not, with the reason.
+- [ ] If added: a launch door in routes.json (verified with a nonce) and an
+      Arena bench request.
+
+Source: release check of 2026-12-02 (aggregator timelines, not verified against the provider unless stated); author asked for one ticket per gap.

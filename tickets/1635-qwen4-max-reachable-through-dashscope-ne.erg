@@ -1,0 +1,24 @@
+%erg 0.1
+Title: Qwen4-Max reachable through DashScope, never benched
+Created: 2026-12-02
+Author: Claude
+
+--- log ---
+2026-12-02T14:48Z Claude created
+
+--- body ---
+## Observation
+
+Qwen4-Max is reported generally available 2026-11-16 (2.4T parameters,
+1M context, weights not public). The local Qwen 3.8 rows are unaffected:
+no weights. routes.json lists a `dashscope-intl` door, so the hosted model
+may be reachable; it is unbenched and absent from the grid.
+
+## Exit criteria
+
+- [ ] The dashscope-intl door's model list says whether Qwen4-Max is
+      served (id, price), with a date in routes.json.
+- [ ] A decision recorded: request an Arena bench, or leave it out with the
+      reason (cost, family overlap, data policy).
+
+Source: release check of 2026-12-02 (aggregator timelines, not verified against the provider unless stated); author asked for one ticket per gap.
