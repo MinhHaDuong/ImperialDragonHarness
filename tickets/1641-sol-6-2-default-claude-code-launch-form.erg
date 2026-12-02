@@ -2,9 +2,9 @@
 Title: Sol 6.2 default: Claude Code launch form for a Sol worker
 Created: 2026-12-02
 Author: Claude
-Blocked-by: 1640
 --- log ---
 2026-12-02T15:29Z Claude created
+2026-12-02T15:51Z reviewer Claude note raid adb67b: runs before 1640 (advisor); a failed smoke test holds 1640.
 
 --- body ---
 Tracker: 1627.

@@ -8,6 +8,7 @@ Author: Claude
 2026-12-02T14:05Z Claude note Arena hand-off filed over ssh on padme, landed on Arena main 0ef3593: arena 1224 (bench Sol 6.2 @low/@medium, Astra 6.2, GLM-5.4; Blocked-by arena 1221, queued after the running DQ6 qualification at the author's request) and arena 1225 (apply this ruling to Arena's routing; pin every launcher's model)
 2026-12-02T14:20Z Claude note author: may be a monster ticket; the main conversation session is out of the routing question (body updated)
 2026-12-02T15:30Z reviewer Claude note raid adb67b: monster confirmed (route data, three runtimes, launch paths, decorrelation); decomposed into 1640, 1641, 1642. Blind-Spot: the default stands on Sol 6.1 numbers (1626) and needs a revisit trigger at Arena 1224; the classifier claim is third-party until 1638 reads it first-hand.
+2026-12-02T15:51Z reviewer Claude note raid adb67b evidence (Anthropic Opus 5.5 page, dated 2026-09-22, read first-hand by 1638): CONFIRMED the transparent fallback covers cybersecurity (to Opus 4.8), biology and distillation; AMBIGUOUS 'frontier LLM development' appears only in a benchmark footnote (tasks completed by Opus 5), no trigger described; UNVERIFIED Fable 5.x running it, silent fallback in a Claude Code subagent. Advisor (Fable 5.2, discount: demoted by the ruling) agreed to proceed as ruled with changes: 1641's smoke test before 1640's default switch, 1640 one revertible change, cite the ruling not the classifier. Author question queued.
 
 --- body ---
 ## Ruling
