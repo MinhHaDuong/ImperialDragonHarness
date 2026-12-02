@@ -2,9 +2,14 @@
 Title: Fix tests: isolate the Pi installer fixture from host skill links
 Created: 2026-12-02
 Author: codex
+Closed: autoclosed — PR #2644
 
 --- log ---
 2026-12-02T09:12Z codex created
+2026-12-02T09:22Z Minh-Ha-Duong note Imagine: reproduced installer ownership conflict in the primary checkout; Blind-Spot found the existing tracked checkout fixture.
+2026-12-02T09:22Z Minh-Ha-Duong note Plan: run the Pi installer and resolve the gate-seat target from tracked_checkout(); check clean and installed checkouts.
+2026-12-02T09:22Z Minh-Ha-Duong note Feasibility PASS: both installer and projected agent are tracked; private links are untracked; no shared registry.
+2026-12-02T09:26Z Minh Ha-Duong closed — autoclosed — PR #2644
 
 --- body ---
 
