@@ -2,10 +2,13 @@
 Title: Route names GLM-5.3; GLM-5.4 is out
 Created: 2026-12-02
 Author: Claude
+Closed: criteria met on branch t1637-routes-reverify
 
 --- log ---
 2026-12-02T14:48Z Claude created
 2026-12-02T15:30Z reviewer Claude note raid adb67b: bundled with 1637 into one merge request (all edit routes.json; door re-probe once).
+2026-12-02T15:35Z reviewer door: OpenRouter lists and serves z-ai/glm-5.4 (smoke 200) at 1.40/4.40 per M, same as z.ai pricing page read 2026-12-02; z.ai coding-plan door not probed (no z.ai key), so plan availability is unverified. Recorded in routes.json openrouter; grid unmoved, Arena 1224 benches it
+2026-12-02T15:35Z reviewer closed — criteria met on branch t1637-routes-reverify
 
 --- body ---
 ## Observation
@@ -16,9 +19,9 @@ coding-plan users first. Arena 1224 already asks for a GLM-5.4 bench.
 
 ## Exit criteria
 
-- [ ] The door's model list says whether GLM-5.4 is served to this account
+- [x] The door's model list says whether GLM-5.4 is served to this account
       (id, plan, price), read from the door, not from news.
-- [ ] routes.json records it with a date; the grid moves only when Arena
+- [x] routes.json records it with a date; the grid moves only when Arena
       1224 reports.
 
 Source: release check of 2026-12-02 (aggregator timelines, not verified against the provider unless stated); author asked for one ticket per gap.

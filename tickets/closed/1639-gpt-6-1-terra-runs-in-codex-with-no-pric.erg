@@ -2,10 +2,13 @@
 Title: gpt-6.1-terra runs in Codex with no price row; routes.json says no GPT-6 Terra exists
 Created: 2026-12-02
 Author: Claude
+Closed: criteria met on branch t1637-routes-reverify
 
 --- log ---
 2026-12-02T14:48Z Claude created
 2026-12-02T15:30Z reviewer Claude note raid adb67b: bundled with 1637 into one merge request (all edit routes.json; door re-probe once).
+2026-12-02T15:35Z reviewer OpenAI pricing page 2026-12-02: gpt-6.1-terra 1.00/5.00 (long 2.00/7.50) row added to OPENAI_PRICING with test; gpt-5.3-codex-spark and gpt-5.2-codex are not on the page, so they stay cost unknown; routes.json openai note corrected
+2026-12-02T15:35Z reviewer closed — criteria met on branch t1637-routes-reverify
 
 --- body ---
 ## Observation
@@ -20,9 +23,9 @@ the Codex model cache. Also seen: `gpt-5.3-codex-spark` (73) and
 
 ## Exit criteria
 
-- [ ] The OpenAI pricing page read for gpt-6.1-terra (short and long
+- [x] The OpenAI pricing page read for gpt-6.1-terra (short and long
       context) and the two codex ids; rows added for those the page lists,
       the rest left `cost unknown` with the reason.
-- [ ] The routes.json openai note corrected: GPT-6.1 Terra exists.
+- [x] The routes.json openai note corrected: GPT-6.1 Terra exists.
 
 Source: release check of 2026-12-02 (aggregator timelines, not verified against the provider unless stated); author asked for one ticket per gap.

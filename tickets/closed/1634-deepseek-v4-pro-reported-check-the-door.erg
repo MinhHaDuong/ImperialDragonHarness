@@ -2,10 +2,13 @@
 Title: DeepSeek V4 Pro reported; check the door and the route
 Created: 2026-12-02
 Author: Claude
+Closed: criteria met on branch t1637-routes-reverify
 
 --- log ---
 2026-12-02T14:48Z Claude created
 2026-12-02T15:30Z reviewer Claude note raid adb67b: bundled with 1637 into one merge request (all edit routes.json; door re-probe once).
+2026-12-02T15:35Z reviewer door: DeepSeek /models lists deepseek-v4-pro (DeepSeek-V4-Pro-0813), smoke 200; pricing page 2026-12-02 peak 1.32/3.96 per M. Recorded in routes.json; Arena bench request filed as arena ticket 1227 (branch deepseek-v4-pro-bench-request, unmerged)
+2026-12-02T15:35Z reviewer closed — criteria met on branch t1637-routes-reverify
 
 --- body ---
 ## Observation
@@ -17,9 +20,9 @@ deepseek-flash. The release is unverified.
 
 ## Exit criteria
 
-- [ ] DeepSeek's `/models` through the door, and its pricing page, say
+- [x] DeepSeek's `/models` through the door, and its pricing page, say
       whether a V4 Pro id exists, at what price.
-- [ ] If it exists: routes.json records it with a date and an Arena bench
+- [x] If it exists: routes.json records it with a date and an Arena bench
       request is filed; if not: close as not released.
 
 Source: release check of 2026-12-02 (aggregator timelines, not verified against the provider unless stated); author asked for one ticket per gap.

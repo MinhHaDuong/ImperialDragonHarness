@@ -2,10 +2,13 @@
 Title: Qwen4-Max reachable through DashScope, never benched
 Created: 2026-12-02
 Author: Claude
+Closed: criteria met on branch t1637-routes-reverify
 
 --- log ---
 2026-12-02T14:48Z Claude created
 2026-12-02T15:30Z reviewer Claude note raid adb67b: bundled with 1637 into one merge request (all edit routes.json; door re-probe once).
+2026-12-02T15:35Z reviewer door: dashscope-intl lists qwen4-max, smoke 200, 1.50/4.50 per M (Alibaba pricing page 2026-12-02). Decision: no Arena bench for now (hosted-only, Qwen family overlap, price at GLM-5.4 level already benched in 1224); reason in routes.json dashscope-intl
+2026-12-02T15:35Z reviewer closed — criteria met on branch t1637-routes-reverify
 
 --- body ---
 ## Observation
@@ -17,9 +20,9 @@ may be reachable; it is unbenched and absent from the grid.
 
 ## Exit criteria
 
-- [ ] The dashscope-intl door's model list says whether Qwen4-Max is
+- [x] The dashscope-intl door's model list says whether Qwen4-Max is
       served (id, price), with a date in routes.json.
-- [ ] A decision recorded: request an Arena bench, or leave it out with the
+- [x] A decision recorded: request an Arena bench, or leave it out with the
       reason (cost, family overlap, data policy).
 
 Source: release check of 2026-12-02 (aggregator timelines, not verified against the provider unless stated); author asked for one ticket per gap.
