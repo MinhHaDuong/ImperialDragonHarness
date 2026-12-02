@@ -303,6 +303,10 @@ def test_claude_price_follows_the_version_not_the_family():
     assert te.resolve_pricing("claude-fable-5-2")["output"] == 40.0
     assert te.resolve_pricing("claude-mythos-5-1") is te.resolve_pricing("claude-fable-5-1")
     assert te.resolve_pricing("claude-opus-6") is None  # a version the table lacks is unpriced, never guessed
+    for unparsed in ("claude-opus-4.5", "claude-opus-5.5", "claude-opus-5-10", "claude-mythos-preview", "mythos"):
+        assert te.resolve_pricing(unparsed) is None, unparsed  # dotted, two-digit minor, versionless Mythos
+    assert te.resolve_pricing("claude-sonnet-4-5-20250929[1m]")["input"] == 3.0
+    assert te.resolve_pricing("opus") is te.PRICING["opus"]
 
 
 def test_haiku_55_prompt_over_100k_pays_the_long_tier():

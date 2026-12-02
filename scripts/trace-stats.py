@@ -48,6 +48,7 @@ _te = importlib.util.module_from_spec(_spec)
 sys.modules.setdefault("trace_events", _te)
 _spec.loader.exec_module(_te)
 PRICING = _te.PRICING
+CLAUDE_PRICING = _te.CLAUDE_PRICING
 resolve_pricing = _te.resolve_pricing
 _cspec = importlib.util.spec_from_file_location("trace_corpora", Path(__file__).resolve().parent / "trace_corpora.py")
 corpora = importlib.util.module_from_spec(_cspec)

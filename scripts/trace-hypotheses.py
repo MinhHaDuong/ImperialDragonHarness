@@ -67,7 +67,7 @@ _TS_SPEC = importlib.util.spec_from_file_location(
 )
 _TS = importlib.util.module_from_spec(_TS_SPEC)
 _TS_SPEC.loader.exec_module(_TS)
-_MAX_PRICING = max(_TS.PRICING.values(), key=lambda p: p["cache_write_5m"])
+_MAX_PRICING = max(_TS.CLAUDE_PRICING.values(), key=lambda p: p["cache_write_5m"])  # every version, not only current
 
 _TPJ_SPEC = importlib.util.spec_from_file_location(
     "trace_pr_join", Path(__file__).resolve().parent / "trace-pr-join.py"
@@ -135,7 +135,7 @@ def compute_all(all_rows: list[dict]) -> dict:
     )
     ts = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(ts)
-    max_5m_pricing = max(ts.PRICING.values(), key=lambda p: p["cache_write_5m"])
+    max_5m_pricing = max(ts.CLAUDE_PRICING.values(), key=lambda p: p["cache_write_5m"])
     for r in rows:
         p = ts.resolve_pricing(r.get("model") or "")
         if p is None:

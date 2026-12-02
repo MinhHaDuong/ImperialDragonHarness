@@ -321,6 +321,7 @@ def codex_command(payload: dict) -> str | None:
 
 
 CLAUDE_ID = re.compile(r"(fable|mythos|opus|sonnet|haiku)(?:-(\d+)(?:-(\d)(?!\d))?)?")
+CLAUDE_UNPARSED = re.compile(r"\.\d|-\d{1,7}(?!\d)")  # left after the version: not a date suffix
 
 
 def resolve_pricing(model_id: str) -> dict | None:
@@ -330,8 +331,10 @@ def resolve_pricing(model_id: str) -> dict | None:
     if found is None:
         return None
     family, major, minor = found.groups()
+    if CLAUDE_UNPARSED.match(model_id[found.end():]):
+        return None  # a dotted or multi-digit version (`opus-4.5`, `opus-5-10`) is not guessed at
     if major is None:
-        return PRICING.get(family) or PRICING["fable"]  # mythos aliases price as Fable
+        return PRICING.get(family)  # a bare alias takes the current row; Mythos has no versionless row
     return CLAUDE_PRICING.get((family, f"{major}.{minor}" if minor else major))
 
 
