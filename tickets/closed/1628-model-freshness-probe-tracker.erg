@@ -2,9 +2,12 @@
 Title: Model freshness probe (tracker)
 Created: 2026-12-02
 Author: Claude
+Closed: children 1629-1631 merged; integration review on main eeb645d
 
 --- log ---
 2026-12-02T13:47Z Claude created
+2026-12-02T16:09Z reviewer Claude note raid adb67b integration review on main eeb645d (full after-merge set passed): model_freshness.py flags Astra 6.2 unbenched (priced, by 1632), Mistral Large 4 (named not served, no price row), 0 stale last_verified (after 1637); GLM-5.4 not visible because the openrouter door read as UNREAD, reported not clean. launch_model_probe.py, 1 day: 11 match, 1 codex launch requested none and was served gpt-6.2-sol.
+2026-12-02T16:09Z reviewer closed — children 1629-1631 merged; integration review on main eeb645d
 
 --- body ---
 ## Why
@@ -22,9 +25,9 @@ against latest releases. Imagine a harness doctor skill." The doctor exists
 
 ## Children
 
-- [ ] 1629 Freshness probe: door model lists against model-keyed tables
-- [ ] 1630 Freshness probe: requested model against served model per launch
-- [ ] 1631 Freshness probe: wire into harness-doctor and molt (after 1629, 1630)
+- [x] 1629 Freshness probe: door model lists against model-keyed tables
+- [x] 1630 Freshness probe: requested model against served model per launch
+- [x] 1631 Freshness probe: wire into harness-doctor and molt (after 1629, 1630)
 
 ## Up-front decisions
 
@@ -38,7 +41,7 @@ against latest releases. Imagine a harness doctor skill." The doctor exists
 
 ## Exit criteria
 
-- [ ] Every child closed, then an integration review: the probe run on
+- [x] Every child closed, then an integration review: the probe run on
       current main flags at least the 2026-12-02 audit gaps that are still
       open (Astra 6.2 unpriced, GLM-5.4 unbenched, Mistral Large 4 note) or
       shows them fixed.

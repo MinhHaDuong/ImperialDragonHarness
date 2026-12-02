@@ -61,8 +61,8 @@ interface session's model is not this ticket's concern.
 ## Children (raid adb67b, 2026-12-02)
 
 - [ ] 1640 Sol 6.2 default: grid clusters and per-runtime recommendations (after the door bundle 1633/1639)
-- [ ] 1641 Sol 6.2 default: Claude Code launch form for a Sol worker (after 1640)
-- [ ] 1642 Sol 6.2 default: decorrelation for a Sol producer
+- [x] 1641 Sol 6.2 default: Claude Code launch form for a Sol worker (after 1640)
+- [x] 1642 Sol 6.2 default: decorrelation for a Sol producer
 
 The Arena hand-off criterion above is done (arena 1224, 1225). This tracker
 closes after every child and an integration review.
