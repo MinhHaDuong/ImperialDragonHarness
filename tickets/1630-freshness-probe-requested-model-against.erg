@@ -6,6 +6,7 @@ Author: Claude
 --- log ---
 2026-12-02T13:47Z Claude created
 2026-12-02T14:09Z Minh-Ha-Duong Claude note second instance 2026-12-02, PR 2654 gaze round 2: the headless claude-code seat requested sonnet, but its seat line records model=not observed, route=unconfirmed; the door never reports the served model
+2026-12-02T15:30Z reviewer Claude note raid adb67b Blind-Spot: sample real transcripts of each runtime first for what is observable (Claude Code headless seats report model=not observed) before writing fixtures.
 
 --- body ---
 Tracker: 1628 (model freshness probe).

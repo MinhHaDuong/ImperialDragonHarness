@@ -5,6 +5,7 @@ Author: Claude
 
 --- log ---
 2026-12-02T14:48Z Claude created
+2026-12-02T15:30Z reviewer Claude note raid adb67b: bundle lead for 1633, 1634, 1635, 1639 (one door re-probe, one routes.json merge request); lands before 1640.
 
 --- body ---
 ## Observation

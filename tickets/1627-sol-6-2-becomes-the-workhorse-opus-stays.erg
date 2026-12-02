@@ -7,6 +7,7 @@ Author: Claude
 2026-12-02T13:47Z Claude created
 2026-12-02T14:05Z Claude note Arena hand-off filed over ssh on padme, landed on Arena main 0ef3593: arena 1224 (bench Sol 6.2 @low/@medium, Astra 6.2, GLM-5.4; Blocked-by arena 1221, queued after the running DQ6 qualification at the author's request) and arena 1225 (apply this ruling to Arena's routing; pin every launcher's model)
 2026-12-02T14:20Z Claude note author: may be a monster ticket; the main conversation session is out of the routing question (body updated)
+2026-12-02T15:30Z reviewer Claude note raid adb67b: monster confirmed (route data, three runtimes, launch paths, decorrelation); decomposed into 1640, 1641, 1642. Blind-Spot: the default stands on Sol 6.1 numbers (1626) and needs a revisit trigger at Arena 1224; the classifier claim is third-party until 1638 reads it first-hand.
 
 --- body ---
 ## Ruling
@@ -55,3 +56,12 @@ children (`rules/workflow.md` § Ticket discipline,
 Scope (author, 2026-12-02): the main conversation session is out of the
 routing question. Only launched workers and seats move to Sol; the
 interface session's model is not this ticket's concern.
+
+## Children (raid adb67b, 2026-12-02)
+
+- [ ] 1640 Sol 6.2 default: grid clusters and per-runtime recommendations (after the door bundle 1633/1639)
+- [ ] 1641 Sol 6.2 default: Claude Code launch form for a Sol worker (after 1640)
+- [ ] 1642 Sol 6.2 default: decorrelation for a Sol producer
+
+The Arena hand-off criterion above is done (arena 1224, 1225). This tracker
+closes after every child and an integration review.

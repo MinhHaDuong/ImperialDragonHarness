@@ -1,0 +1,36 @@
+%erg 0.1
+Title: Sol 6.2 default: grid clusters and per-runtime recommendations
+Created: 2026-12-02
+Author: Claude
+Blocked-by: 1633
+Blocked-by: 1639
+--- log ---
+2026-12-02T15:29Z Claude created
+
+--- body ---
+Tracker: 1627 (Sol 6.2 becomes the workhorse; author ruling 2026-12-02).
+
+## Goal
+
+The route skill names Sol 6.2 (`gpt-6.2-sol`) as the default worker for
+implementation and ordinary review of AI-related work (harness and Arena,
+which is all this harness's own work), in `grid.json`'s clusters and in every
+`routes-recommendations-*.md` (Claude Code, Codex, Pi). Opus stays listed
+with its measured rows. The ruling is cited. The interface session's own
+model is out of scope.
+
+## Exit criteria
+
+- [ ] Grid clusters and each per-runtime recommendations file name Sol 6.2
+      as that default, citing ticket 1627's ruling; Opus rows unchanged.
+- [ ] The default states its basis: Sol 6.1 numbers under the dated
+      exception of 1626 (`measured_as`), and a revisit trigger: when Arena
+      1224 reports, the default is re-confirmed or lapses. Only efforts the
+      grid carries are routed (route § "Never route to a pair not in the grid").
+- [ ] Schema additive only: Arena (arena 1225) reads grid.json and routes.json.
+
+## Imagine notes (raid adb67b, Blind-Spot pass)
+
+Blocked by the door bundle (1633, 1639 land 1639's Terra correction and the
+door model lists first). Edits the same Claude Code recommendations file as
+1641: 1641 follows.
