@@ -2,12 +2,14 @@
 Title: Freshness probe: requested model against served model per launch
 Created: 2026-12-02
 Author: Claude
+Closed: scripts/launch_model_probe.py reports requested vs served model per launch (claude, codex, pi) with anchors; unread runtimes and headless seats named
 
 --- log ---
 2026-12-02T13:47Z Claude created
 2026-12-02T14:09Z Minh-Ha-Duong Claude note second instance 2026-12-02, PR 2654 gaze round 2: the headless claude-code seat requested sonnet, but its seat line records model=not observed, route=unconfirmed; the door never reports the served model
 2026-12-02T15:30Z reviewer Claude note raid adb67b Blind-Spot: sample real transcripts of each runtime first for what is observable (Claude Code headless seats report model=not observed) before writing fixtures.
 2026-12-02T15:34Z reviewer scripts/launch_model_probe.py reads claude (Agent calls + subagents/ transcripts), codex (spawn_agent + child rollouts), pi (subagent calls); names headless seats as unread; served-unobserved reported when a child transcript is absent (103/262 codex launches in the last 3 days); synthetic fixtures; helper only, 1631 wires it
+2026-12-02T15:36Z reviewer closed — scripts/launch_model_probe.py reports requested vs served model per launch (claude, codex, pi) with anchors; unread runtimes and headless seats named
 
 --- body ---
 Tracker: 1628 (model freshness probe).
@@ -27,7 +29,7 @@ the wrong model.
 
 ## Exit criteria
 
-- [ ] Reports each launch whose served model differs from the requested one,
+- [x] Reports each launch whose served model differs from the requested one,
       and each launch that requested none, with the transcript anchor.
-- [ ] Positive control: a fixture transcript with a mismatch is flagged.
-- [ ] States which runtimes it read; an unread runtime is named.
+- [x] Positive control: a fixture transcript with a mismatch is flagged.
+- [x] States which runtimes it read; an unread runtime is named.
