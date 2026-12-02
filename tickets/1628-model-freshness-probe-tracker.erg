@@ -1,0 +1,44 @@
+%erg 0.1
+Title: Model freshness probe (tracker)
+Created: 2026-12-02
+Author: Claude
+
+--- log ---
+2026-12-02T13:47Z Claude created
+
+--- body ---
+## Why
+
+Ticket 1626 found the route data still naming Sol 6.1 after the Codex
+default had moved to 6.2. A Claude Code subagent can also rerun on Opus 5
+after a safeguard flag while its seat line says Opus 5.5. Both are the same
+class of defect: model-keyed facts (bench rows, prices, ceilings, verified
+dates, launch identities) drift from what the providers serve and what a
+launch actually ran on. Nothing checks that today.
+
+Author request, 2026-12-02: "Class shaped bug. Check all recommendations
+against latest releases. Imagine a harness doctor skill." The doctor exists
+(`skills/harness-doctor/`), so the check lands as one of its probes.
+
+## Children
+
+- [ ] 1629 Freshness probe: door model lists against model-keyed tables
+- [ ] 1630 Freshness probe: requested model against served model per launch
+- [ ] 1631 Freshness probe: wire into harness-doctor and molt (after 1629, 1630)
+
+## Up-front decisions
+
+- Read only. Model lists come from the doors themselves (Codex model cache,
+  provider `/v1/models` through the routes.json doors, `claude` aliases),
+  never from release news on aggregator sites: noisy and not verifiable.
+- Standard library helpers, a documented manual route
+  (`rules/authoring-skills.md`, toolkit principles).
+- A finding is reported, never auto-fixed: the grid changes only from arena
+  data or an author ruling (route § Update discipline).
+
+## Exit criteria
+
+- [ ] Every child closed, then an integration review: the probe run on
+      current main flags at least the 2026-12-02 audit gaps that are still
+      open (Astra 6.2 unpriced, GLM-5.4 unbenched, Mistral Large 4 note) or
+      shows them fixed.
