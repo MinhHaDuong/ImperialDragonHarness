@@ -1,0 +1,23 @@
+%erg 0.1
+Title: Route names GLM-5.3; GLM-5.4 is out
+Created: 2026-12-02
+Author: Claude
+
+--- log ---
+2026-12-02T14:48Z Claude created
+
+--- body ---
+## Observation
+
+The grid and routes name `zai-glm-5-3` (MILIEU SOLIDE @high) and
+`glm-5.3-flash` (ECONOMIQUES). GLM-5.4 was reported released 2026-11-23,
+coding-plan users first. Arena 1224 already asks for a GLM-5.4 bench.
+
+## Exit criteria
+
+- [ ] The door's model list says whether GLM-5.4 is served to this account
+      (id, plan, price), read from the door, not from news.
+- [ ] routes.json records it with a date; the grid moves only when Arena
+      1224 reports.
+
+Source: release check of 2026-12-02 (aggregator timelines, not verified against the provider unless stated); author asked for one ticket per gap.

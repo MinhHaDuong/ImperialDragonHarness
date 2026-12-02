@@ -1,0 +1,27 @@
+%erg 0.1
+Title: gpt-6.1-terra runs in Codex with no price row; routes.json says no GPT-6 Terra exists
+Created: 2026-12-02
+Author: Claude
+
+--- log ---
+2026-12-02T14:48Z Claude created
+
+--- body ---
+## Observation
+
+Local Codex logs on doudou hold 1320 turns with `"model":"gpt-6.1-terra"`
+(and 61 with `gpt-6.2-astra`, now priced by 1632). `gpt-6.1-terra` has no
+row in `scripts/trace_events.py` OPENAI_PRICING, so those turns show
+`cost unknown`. routes.json's openai note says "No GPT-6 Terra exists; the
+GPT-6 lineup was Astra / Sol 6.1 / Luna", contradicted by these logs and by
+the Codex model cache. Also seen: `gpt-5.3-codex-spark` (73) and
+`gpt-5.2-codex` (20), unpriced.
+
+## Exit criteria
+
+- [ ] The OpenAI pricing page read for gpt-6.1-terra (short and long
+      context) and the two codex ids; rows added for those the page lists,
+      the rest left `cost unknown` with the reason.
+- [ ] The routes.json openai note corrected: GPT-6.1 Terra exists.
+
+Source: release check of 2026-12-02 (aggregator timelines, not verified against the provider unless stated); author asked for one ticket per gap.

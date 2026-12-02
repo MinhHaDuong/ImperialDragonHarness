@@ -1,0 +1,25 @@
+%erg 0.1
+Title: routes.json: every door last verified in October
+Created: 2026-12-02
+Author: Claude
+
+--- log ---
+2026-12-02T14:48Z Claude created
+
+--- body ---
+## Observation
+
+Every route in `skills/route/routes.json` carries a `last_verified` between
+2026-10-06 and 2026-10-28; none was re-probed since. The 2026-12-02 checks
+corrected prices and model lists by reading provider pages, not the doors.
+
+## Exit criteria
+
+- [ ] Each route re-probed through its door (status, models served, caps),
+      its `last_verified` set to the probe date, failures recorded as such.
+- [ ] Prices in route notes match the provider pages on the probe date.
+
+Overlaps 1629 (the freshness probe flags >30-day dates); this ticket is the
+one-off re-verification, 1629 the standing check.
+
+Source: release check of 2026-12-02 (aggregator timelines, not verified against the provider unless stated); author asked for one ticket per gap.
