@@ -121,7 +121,7 @@ def test_recoverable_usd_upper_bound():
     turn pays for the compaction, the remaining 30 each save 380K cache_read."""
     turns = [{"kind": "turn", "cache_read": 400_000, "model": "claude-opus-4-8"}] * 31
     usd = tca.run_recoverable_usd(turns, median_post=20_000)
-    expected = 30 * 380_000 * tca.ts.PRICING["opus"]["cache_read"] / 1_000_000
+    expected = 30 * 380_000 * tca.ts.resolve_pricing("claude-opus-4-8")["cache_read"] / 1_000_000
     assert abs(usd - expected) < 1e-9
 
 

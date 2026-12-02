@@ -84,7 +84,7 @@ def test_synthetic_excluded_from_cost_but_counted(tmp_path):
     stats = ts.parse_trace_file(_write_fixture(tmp_path))
     assert stats["synthetic_messages"] == 1
     # Cost equals the single Opus message priced once.
-    p = ts.PRICING["opus"]
+    p = ts.resolve_pricing("claude-opus-4-8")
     expected = (
         100 * p["input"]
         + 50 * p["output"]
@@ -135,7 +135,7 @@ def test_per_message_pricing_uses_each_models_rate(tmp_path):
             + 200 * p["cache_write_5m"]
         ) / 1_000_000
 
-    expected = cost(ts.PRICING["opus"]) + cost(ts.PRICING["sonnet"])
+    expected = cost(ts.resolve_pricing("claude-opus-4-8")) + cost(ts.resolve_pricing("claude-sonnet-4-6"))
     assert abs(stats["cost_usd"] - expected) < 1e-12
 
 
@@ -146,7 +146,7 @@ def test_cache_write_split_with_only_1h_key(tmp_path):
     row = _assistant_row("msg_H", "claude-opus-4-8", usage, {"type": "text", "text": "x"})
     f.write_text(json.dumps(row) + "\n")
     stats = ts.parse_trace_file(f)
-    p = ts.PRICING["opus"]
+    p = ts.resolve_pricing("claude-opus-4-8")
     expected = (
         100 * p["input"]
         + 50 * p["output"]

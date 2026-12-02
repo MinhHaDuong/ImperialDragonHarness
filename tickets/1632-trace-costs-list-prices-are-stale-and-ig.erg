@@ -1,0 +1,36 @@
+%erg 0.1
+Title: Trace costs: list prices are stale and ignore long-context tiers
+Created: 2026-12-02
+Author: Claude
+
+--- log ---
+2026-12-02T13:56Z Claude created
+
+--- body ---
+## Observation
+
+`scripts/trace_events.py` prices Claude by family and OpenAI by id, from
+tables read 2026-06 and 2026-10-31. On 2026-12-02 the providers' pages show:
+
+- Claude rows changed: Opus 5.5 $4/$20 (table $5/$25), Sonnet 5.5 $2/$10
+  ($3/$15), Haiku 5.5 $0.10/$0.50 ($1/$5), Fable 5.2 $8/$40 ($10/$50), with
+  older versions at older prices. The family key cannot tell 5.5 from 5.
+  `routes.json` already carried the Haiku 5.5 price on 2026-10-08.
+- Haiku 5.5 has a long-context tier above 100K prompt tokens; every OpenAI row
+  has one above 272K. The table priced every turn at the short tier.
+- gpt-6.2-sol and gpt-6.2-astra had no row; gpt-5.6-sol was $4/$20 against
+  $5/$30 on the page.
+
+Also asked by the author with this fix: annotate Mistral Large 4 in
+`routes.json`, whose 2026-10-06 note called it a preview with weights due.
+
+## Exit criteria
+
+- [ ] Claude prices resolve by family and version from the 2026-12-02 page;
+      a version the table lacks is `cost unknown`, never a guess.
+- [ ] Each call pays its tier: Haiku 5.5 above 100K prompt tokens, OpenAI
+      rows above 272K, with tests on both sides of each threshold.
+- [ ] OpenAI rows re-read, gpt-6.2-sol and gpt-6.2-astra added.
+- [ ] The Mistral Large 4 note in `routes.json` states what the docs show on
+      2026-12-02, with the conflicts between pages named.
+

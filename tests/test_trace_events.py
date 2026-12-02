@@ -122,7 +122,7 @@ def test_claude_events_tokens_once_per_message_and_background_end():
     assert len(turns) == 1  # three rows repeat one message.id
     assert turns[0].tokens == {"input": 10, "output": 20, "cache_read": 100, "cache_write": 1000}
     assert turns[0].pointer == ("proj/s1.jsonl", "m1")
-    assert abs(turns[0].shadow_usd - (10 * 3 + 20 * 15 + 100 * 0.3 + 1000 * 3.75) / 1e6) < 1e-12
+    assert abs(turns[0].shadow_usd - (10 * 2 + 20 * 10 + 100 * 0.1 + 1000 * 2.5) / 1e6) < 1e-12  # Sonnet 5.5 list price
     tools = {t.pointer[1]: t for t in by_kind(events, "tool")}
     assert tools["tu1"].end - tools["tu1"].start == pytest.approx(2.9)
     assert tools["tu2"].end - tools["tu2"].start == pytest.approx(57.8)  # ends at the completion notification
@@ -185,7 +185,7 @@ def test_trace_stats_reexports_the_moved_table():
     spec.loader.exec_module(stats)
     assert set(stats.PRICING) == {"fable", "opus", "sonnet", "haiku"}
     assert all("cache_write_5m" in row for row in stats.PRICING.values())  # trace-hypotheses reads it
-    assert stats.resolve_pricing("claude-opus-5") is stats.PRICING["opus"]
+    assert stats.resolve_pricing("claude-opus-5-5") is stats.PRICING["opus"]
     assert stats.resolve_pricing("gpt-6-luna") is None
     assert stats._message_cost("gpt-6-luna", {"input_tokens": 9}) == 0.0
 
@@ -291,3 +291,32 @@ def test_a_zst_copy_splits_on_newlines_only(tmp_path):
     rows = _separator_rows(tmp_path / "t.jsonl")
     subprocess.run(["zstd", "-q", "-o", str(tmp_path / "t.jsonl.zst"), str(tmp_path / "t.jsonl")], check=True)
     assert list(te._rows(te.open_lines(tmp_path / "t.jsonl.zst"))) == rows
+
+
+# ---- list prices by version, long-context tiers (ticket 1632) ---------------------------------------
+
+def test_claude_price_follows_the_version_not_the_family():
+    assert te.resolve_pricing("claude-opus-5-5")["input"] == 4.0
+    assert te.resolve_pricing("claude-opus-5")["input"] == 5.0
+    assert te.resolve_pricing("claude-haiku-4-5-20251001")["input"] == 1.0  # a date suffix is no minor version
+    assert te.resolve_pricing("claude-haiku-5-5")["input"] == 0.1
+    assert te.resolve_pricing("claude-fable-5-2")["output"] == 40.0
+    assert te.resolve_pricing("claude-mythos-5-1") is te.resolve_pricing("claude-fable-5-1")
+    assert te.resolve_pricing("claude-opus-6") is None  # a version the table lacks is unpriced, never guessed
+
+
+def test_haiku_55_prompt_over_100k_pays_the_long_tier():
+    short = {"input_tokens": 50_000, "cache_read_input_tokens": 50_000, "output_tokens": 1_000}
+    long = {"input_tokens": 50_000, "cache_read_input_tokens": 50_001, "output_tokens": 1_000}
+    assert abs(te.claude_cost("claude-haiku-5-5", short) - (50_000 * 0.1 + 50_000 * 0.01 + 1_000 * 0.5) / 1e6) < 1e-12
+    assert abs(te.claude_cost("claude-haiku-5-5", long) - (50_000 * 0.5 + 50_001 * 0.05 + 1_000 * 2.5) / 1e6) < 1e-12
+    assert te.claude_cost("claude-opus-5-5", long) == (50_000 * 4.0 + 50_001 * 0.2 + 1_000 * 20.0) / 1e6  # no tier
+
+
+def test_openai_prompt_over_272k_pays_the_long_tier():
+    short = {"input": 72_000, "cache_read": 200_000, "output": 100}
+    long = {"input": 72_001, "cache_read": 200_000, "output": 100}
+    assert abs(te.openai_cost("gpt-6.2-sol", short) - (72_000 * 2.0 + 200_000 * 0.1 + 100 * 10.0) / 1e6) < 1e-12
+    assert abs(te.openai_cost("gpt-6.2-sol", long) - (72_001 * 4.0 + 200_000 * 0.2 + 100 * 15.0) / 1e6) < 1e-12
+    assert te.openai_cost("gpt-6.2-astra", {"input": 1}) == 8.0 / 1e6
+

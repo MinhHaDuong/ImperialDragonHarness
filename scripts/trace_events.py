@@ -32,56 +32,77 @@ from datetime import datetime
 from pathlib import Path
 from typing import Iterable
 
-# $/MTok, per category. Source: claude-api skill pricing tables (2026-06).
-# Cache read = 0.1x input; 5m cache write = 1.25x; 1h cache write = 2x.
+def _row(i, o, cache_read, write_5m, write_1h, long=None):
+    row = {"input": i, "output": o, "cache_read": cache_read, "cache_write_5m": write_5m, "cache_write_1h": write_1h}
+    if long is not None:
+        row["long"] = long
+    return row
+
+
+# $/MTok, Anthropic API list prices, keyed by (family, version). Source:
+# https://platform.claude.com/docs/en/about-claude/pricing (redirected from docs.claude.com), "Model pricing"
+# table, read 2026-12-02. Columns: base input, output, cache hit/read, 5m cache write, 1h cache write. Mythos
+# rows equal their Fable version. Only Haiku 5.5 has a long-context tier: a prompt over 100,000 tokens
+# (input + cache read + cache write, as the page counts it) pays the `long` row. Never price from memory:
+# a version not listed here is `cost unknown`.
+_LONG_HAIKU_55 = {"above": 100_000, **_row(0.5, 2.5, 0.05, 0.625, 1.0)}
+CLAUDE_PRICING = {
+    ("fable", "5.2"): _row(8.0, 40.0, 0.2, 10.0, 16.0),
+    ("fable", "5.1"): _row(10.0, 50.0, 0.25, 12.5, 20.0),
+    ("fable", "5"): _row(10.0, 50.0, 1.0, 12.5, 20.0),
+    ("opus", "5.5"): _row(4.0, 20.0, 0.2, 5.0, 8.0),
+    **{("opus", v): _row(5.0, 25.0, 0.5, 6.25, 10.0) for v in ("5", "4.8", "4.7", "4.6", "4.5")},
+    **{("opus", v): _row(15.0, 75.0, 1.5, 18.75, 30.0) for v in ("4.1", "4")},
+    ("sonnet", "5.5"): _row(2.0, 10.0, 0.1, 2.5, 4.0),
+    ("sonnet", "5"): _row(2.0, 10.0, 0.2, 2.5, 4.0),
+    **{("sonnet", v): _row(3.0, 15.0, 0.3, 3.75, 6.0) for v in ("4.6", "4.5", "4")},
+    ("haiku", "5.5"): _row(0.1, 0.5, 0.01, 0.125, 0.2, long=_LONG_HAIKU_55),
+    ("haiku", "4.5"): _row(1.0, 5.0, 0.1, 1.25, 2.0),
+}
+CLAUDE_PRICING.update({("mythos", v): CLAUDE_PRICING[("fable", v)] for v in ("5.2", "5.1", "5")})
+
+# The current version of each family, for an id that names no version (e.g. a bare alias).
 # trace-stats.py re-exports this table and resolve_pricing (four scripts spec-load it); its keys, notably
 # `cache_write_5m`, are read by trace-hypotheses.py, so OpenAI rows live in their own table below.
 PRICING = {
-    "fable": {
-        "input": 10.0,
-        "output": 50.0,
-        "cache_read": 1.0,
-        "cache_write_5m": 12.5,
-        "cache_write_1h": 20.0,
-    },
-    "opus": {
-        "input": 5.0,
-        "output": 25.0,
-        "cache_read": 0.5,
-        "cache_write_5m": 6.25,
-        "cache_write_1h": 10.0,
-    },
-    "sonnet": {
-        "input": 3.0,
-        "output": 15.0,
-        "cache_read": 0.3,
-        "cache_write_5m": 3.75,
-        "cache_write_1h": 6.0,
-    },
-    "haiku": {
-        "input": 1.0,
-        "output": 5.0,
-        "cache_read": 0.1,
-        "cache_write_5m": 1.25,
-        "cache_write_1h": 2.0,
-    },
+    "fable": CLAUDE_PRICING[("fable", "5.2")],
+    "opus": CLAUDE_PRICING[("opus", "5.5")],
+    "sonnet": CLAUDE_PRICING[("sonnet", "5.5")],
+    "haiku": CLAUDE_PRICING[("haiku", "5.5")],
 }
 
-# $/MTok, OpenAI standard tier, text tokens. Source: https://platform.openai.com/docs/pricing
-# (same page as https://developers.openai.com/api/docs/pricing), "Standard" pane, "Prompt caching" table
-# (columns Input, Output, Cached input, 30m write, 12h write), fetched 2026-10-31. Only models seen in the
-# local Codex rollouts (~/.codex/sessions) are listed; `cache_write` is the 30m-write column. Not listed,
-# hence `cost unknown`: codex-auto-review (no page row), gpt-5.5 (page rows depend on a 272K context tier and
-# list no cache write), and any other id. Never price a model from memory.
+# $/MTok, OpenAI standard tier, text tokens. Source: https://developers.openai.com/api/docs/pricing
+# (platform.openai.com/docs/pricing redirects there), "Standard" table, read 2026-12-02. Each row has a short-
+# context price and a `long` price for a prompt over 272K input tokens (input + cached input + cache write:
+# the uncached `input` of these rows excludes the cached part); `cache_write` is the 30m-write column. Not
+# listed, hence `cost unknown`: codex-auto-review (no page row), gpt-5.5 (the page shows no cache write), and
+# any other id. Never price a model from memory.
+_OPENAI_LONG_ABOVE = 272_000
+
+
+def _openai(i, o, cache_read, cache_write, li, lo, lcache_read, lcache_write):
+    return {"input": i, "output": o, "cache_read": cache_read, "cache_write": cache_write,
+            "long": {"above": _OPENAI_LONG_ABOVE, "input": li, "output": lo, "cache_read": lcache_read,
+                     "cache_write": lcache_write}}
+
+
 OPENAI_PRICING = {
-    "gpt-6-astra": {"input": 10.0, "output": 50.0, "cache_read": 1.0, "cache_write": 12.5},
-    "gpt-6.1-sol": {"input": 2.0, "output": 10.0, "cache_read": 0.1, "cache_write": 2.5},
-    "gpt-6-sol": {"input": 2.0, "output": 10.0, "cache_read": 0.2, "cache_write": 2.5},
-    "gpt-6-luna": {"input": 0.1, "output": 0.5, "cache_read": 0.01, "cache_write": 0.125},
-    "gpt-5.6-sol": {"input": 4.0, "output": 20.0, "cache_read": 0.4, "cache_write": 5.0},
-    "gpt-5.6-terra": {"input": 2.0, "output": 12.0, "cache_read": 0.2, "cache_write": 2.5},
-    "gpt-5.6-luna": {"input": 0.2, "output": 1.2, "cache_read": 0.02, "cache_write": 0.25},
+    "gpt-6.2-astra": _openai(8.0, 40.0, 0.4, 10.0, 16.0, 60.0, 0.8, 20.0),
+    "gpt-6.2-sol": _openai(2.0, 10.0, 0.1, 2.5, 4.0, 15.0, 0.2, 5.0),
+    "gpt-6.1-sol": _openai(2.0, 10.0, 0.1, 2.5, 4.0, 15.0, 0.2, 5.0),
+    "gpt-6-astra": _openai(10.0, 50.0, 1.0, 12.5, 20.0, 75.0, 2.0, 25.0),
+    "gpt-6-sol": _openai(2.0, 10.0, 0.2, 2.5, 4.0, 15.0, 0.4, 5.0),
+    "gpt-6-luna": _openai(0.1, 0.5, 0.01, 0.125, 0.2, 0.75, 0.02, 0.25),
+    "gpt-5.6-sol": _openai(5.0, 30.0, 0.5, 6.25, 10.0, 45.0, 1.0, 12.5),
+    "gpt-5.6-terra": _openai(2.0, 12.0, 0.2, 2.5, 4.0, 18.0, 0.4, 5.0),
+    "gpt-5.6-luna": _openai(0.2, 1.2, 0.02, 0.25, 0.4, 1.8, 0.04, 0.5),
 }
+
+
+def _tier(row: dict, prompt: int) -> dict:
+    """The row that prices a call whose prompt is `prompt` tokens: its `long` tier above the threshold."""
+    long = row.get("long")
+    return long if long is not None and prompt > long["above"] else row
 
 
 @dataclass(frozen=True)
@@ -299,12 +320,19 @@ def codex_command(payload: dict) -> str | None:
     return None
 
 
+CLAUDE_ID = re.compile(r"(fable|mythos|opus|sonnet|haiku)(?:-(\d+)(?:-(\d)(?!\d))?)?")
+
+
 def resolve_pricing(model_id: str) -> dict | None:
-    """Map a Claude model id to its pricing family; None for unknown models."""
-    for family in ("fable", "opus", "sonnet", "haiku"):
-        if family in model_id:
-            return PRICING[family]
-    return None
+    """The price row of a Claude model id, by family and version (`claude-opus-5-5`, `claude-haiku-4-5-2025…`).
+    An id with no version takes its family's current row; a version the table lacks, or a non-Claude id, None."""
+    found = CLAUDE_ID.search(model_id or "")
+    if found is None:
+        return None
+    family, major, minor = found.groups()
+    if major is None:
+        return PRICING.get(family) or PRICING["fable"]  # mythos aliases price as Fable
+    return CLAUDE_PRICING.get((family, f"{major}.{minor}" if minor else major))
 
 
 def claude_cost(model: str, usage: dict) -> float | None:
@@ -314,6 +342,7 @@ def claude_cost(model: str, usage: dict) -> float | None:
         return None
     cache_creation = usage.get("cache_creation") or {}
     total_write = usage.get("cache_creation_input_tokens", 0) or 0
+    p = _tier(p, (usage.get("input_tokens", 0) or 0) + (usage.get("cache_read_input_tokens", 0) or 0) + total_write)
     write_1h = cache_creation.get("ephemeral_1h_input_tokens", 0) or 0
     write_5m = cache_creation.get("ephemeral_5m_input_tokens")
     if write_5m is None:
@@ -334,6 +363,7 @@ def openai_cost(model: str, tokens: dict) -> float | None:
     row = OPENAI_PRICING.get((model or "").removeprefix("openai/"))
     if row is None:
         return None
+    row = _tier(row, tokens.get("input", 0) + tokens.get("cache_read", 0) + tokens.get("cache_write", 0))
     return (
         tokens.get("input", 0) * row["input"]
         + tokens.get("output", 0) * row["output"]
