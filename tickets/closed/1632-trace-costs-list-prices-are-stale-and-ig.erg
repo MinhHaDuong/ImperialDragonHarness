@@ -2,9 +2,11 @@
 Title: Trace costs: list prices are stale and ignore long-context tiers
 Created: 2026-12-02
 Author: Claude
+Closed: autoclosed — PR #2654
 
 --- log ---
 2026-12-02T13:56Z Claude created
+2026-12-02T13:59Z Minh Ha-Duong closed — autoclosed — PR #2654
 
 --- body ---
 ## Observation
