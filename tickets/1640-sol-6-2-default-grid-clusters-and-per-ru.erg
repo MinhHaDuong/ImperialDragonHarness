@@ -2,10 +2,13 @@
 Title: Sol 6.2 default: grid clusters and per-runtime recommendations
 Created: 2026-12-02
 Author: Claude
+Blocked-by: 1641
+
 --- log ---
 2026-12-02T15:29Z Claude created
 2026-12-02T15:35Z reviewer note blocker 1633 closed — Blocked-by removed.
 2026-12-02T15:35Z reviewer note blocker 1639 closed — Blocked-by removed.
+2026-12-02T15:51Z reviewer Claude note raid adb67b: now after 1641 (advisor): no default switch before the codex exec launch form passes its smoke test; land as one revertible change; cite ruling 1627, never the classifier, as justification.
 
 --- body ---
 Tracker: 1627 (Sol 6.2 becomes the workhorse; author ruling 2026-12-02).
