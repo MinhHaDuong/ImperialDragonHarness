@@ -31,7 +31,8 @@ if sys.argv[1:2] != ["run-after"]:
 with open({record!r}, "a") as fh:
     fh.write(json.dumps({{"argv": sys.argv[1:], "cwd": os.getcwd(),
                          "leader": os.getsid(0) == os.getpid(),
-                         "git_dir": os.environ.get("GIT_DIR")}}) + "\\n")
+                         "git_dir": os.environ.get("GIT_DIR"),
+                         "path": os.environ.get("PATH")}}) + "\\n")
 time.sleep({sleep})
 """
 
@@ -125,6 +126,19 @@ def test_a_committed_move_of_main_starts_the_runner_once_detached(repo):
     if shutil.which("setsid"):
         assert start["leader"], "runner not in a session of its own"
     assert (repo["common"] / "idh" / "after-merge.log").exists()
+
+
+def test_a_move_from_a_minimal_path_gives_the_runner_the_user_tool_dir(repo):
+    """Ticket 1625: a non-interactive shell (ssh command, `~/.bashrc` guard) lacks
+    `~/.local/bin`, where uv lives; the runner then recorded `uv absent` and a false red."""
+    tools = Path(repo["env"]["HOME"]) / ".local" / "bin"
+    tools.mkdir(parents=True)
+    minimal = os.pathsep.join(d for d in os.environ["PATH"].split(os.pathsep)
+                              if d.startswith(("/usr", "/bin")))
+    repo["env"]["PATH"] = minimal
+    proc, _ = timed(repo, "update-ref", "refs/heads/main", repo["side"])
+    assert proc.returncode == 0, proc.stderr
+    assert str(tools) in one_start(repo)["path"].split(os.pathsep)
 
 
 def test_a_move_from_a_linked_worktree_runs_from_the_shared_git_dir(repo):
