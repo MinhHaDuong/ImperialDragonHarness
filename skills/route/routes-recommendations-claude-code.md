@@ -19,6 +19,7 @@ oversize context, uncleared content, or a cross-family need).
 | Hard implementation, cross-cutting judgment | `opus` | Anthropic | |
 | One-shot deep problem, adversarial judgment | `fable` | Anthropic | never orchestration or bulk |
 | Independent review of a risky change | `codex exec -m` (OpenAI), `vibe` (Mistral) | other | headless seat from bash; on padme `pi -p` serves only the local seats and huggingface |
+| Implementation by a Sol worker (other family from the session) | `codex exec -m gpt-6.2-sol` @low or @medium | OpenAI | headless worker from bash; see Launching a Sol worker; not the default until 1640 |
 | Cheap work, different family wanted | `codex exec -m gpt-6-luna` | OpenAI | headless seat |
 | Uncleared content | local model via `pi -p`, or Albert via `pi-albert` | local; Albert: Qwen (`openweight-code`), OpenAI lineage (`openweight-large`), DINUM-hosted | Albert is PRIVÉ by author ruling 2026-10-28, not yet in the grid: smoke and spot check (arena) before routing work to it; never another hosted door |
 | Context over 230K | none | n/a | split the work |
@@ -38,6 +39,50 @@ oversize context, uncleared content, or a cross-family need).
   `can launch.headless.<door>` (a `launch_doors` key in `routes.json`). Exit 0
   means configured (the door is declared and its program is on PATH), not
   that a launch will succeed; exit 1 prints the NOOP reason (ticket 1313).
+
+## Launching a Sol worker
+
+A Sol worker is a headless `codex exec` run, not an `Agent` child. Author
+ruling 1627 (2026-12-02: "Sol becomes the new workhorse, Opus remains on the
+list") makes it routable; the default switch itself is ticket 1640. Smoke test
+2026-12-02 on padme (ticket 1641): `codex exec -m gpt-6.2-sol -c
+'model_reasoning_effort="low"' -s workspace-write -C <worktree> -o <outfile> -
+< <promptfile>` exited 0, the header read `model: gpt-6.2-sol`, `reasoning
+effort: low`, and the worker wrote the requested file.
+
+- Form: `codex exec -m gpt-6.2-sol -c 'model_reasoning_effort="<low|medium>"'
+  -s workspace-write -C <worktree> -o <outfile> - < <promptfile>`. Effort is
+  the `-c model_reasoning_effort` override; there is no `--effort` flag.
+  Name the effort on every launch: an unpinned run takes the host
+  `~/.codex/config.toml` value. Review seats keep the sealed form of
+  `launch_doors.codex.headless` (`-s read-only`, `--ignore-user-config`).
+- Read the served model from the `model:` and `reasoning effort:` lines of
+  the session header (top of the run output), never from the model's own
+  words: a self-report has been wrong. Record the header model in the launch
+  line.
+- What the worker does not inherit from an `Agent` child:
+  - Tool grants: the coder profile's `tools:` grant does not apply. The
+    worker has Codex's sandbox (`workspace-write` here), its own shell and
+    edit tools. Covered by the sandbox; the brief states what it must not
+    touch.
+  - Worktree guard: the Claude Code hook that refuses git aimed at another
+    worktree is not active. Gap: the brief names the one worktree and
+    forbids git elsewhere.
+  - Nesting: no `Agent` spawn depth; the worker may start Codex's own
+    `spawn_agent`, not Claude subagents. Gap: a Sol worker cannot run hunt's
+    detach or a gaze fork through Claude Code.
+  - Attribution lines: the Claude Code commit and PR attribution reminder is
+    not injected. Gap: the launcher records writer lines
+    (`attribution_record.py --record-writer`) from the header model.
+  - gh-agent credential: only the `codex` shell wrapper
+    (shell-init, ticket 1284) sets `GH_CONFIG_DIR`. The smoke run
+    used the plain binary, so push and PR rights of the worker are untested.
+    Launch through the wrapper, or keep pushes with the launcher.
+  - Model-transmission authorization: printed in Claude Code session start
+    context (STATE.md); whether Codex's approval reviewer reads it is
+    untested. Gap, open.
+  - Sandbox and TMPDIR: `workspace-write` allows the workdir, `/tmp` and
+    `$TMPDIR` only; the worker cannot write the primary checkout.
 
 ## Which model for which work
 
