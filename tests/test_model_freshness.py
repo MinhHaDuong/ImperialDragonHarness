@@ -72,5 +72,7 @@ def test_model_served_by_another_door_is_not_unserved(tmp_path):
     (root / "skills/route/routes-recommendations-pi.md").write_text("`gpt-oss-120b` and `claude-opus-5-5`.\n")
     res = run(root, {"anthropic": ["claude-opus-5-5"], "openai": ["gpt-6.2-sol"], "albert": ["gpt-oss-120b"]})
     assert not any("gpt-oss-120b" in x for x in res["flags"]["b"])
+    (root / "skills/route/routes-recommendations-pi.md").write_text("`gpt-6.9` and `claude-opus-5-5`.\n")
     res = run(root, {"anthropic": ["claude-opus-5-5"], "openai": ["gpt-6.2-sol"]})
-    assert any("gpt-oss-120b" in x for x in res["flags"]["b"])
+    assert any("gpt-6.9" in x for x in res["flags"]["b"])
+    assert mf.door_of("gpt-oss-120b") is None

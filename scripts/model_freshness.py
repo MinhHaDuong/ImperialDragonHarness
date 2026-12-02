@@ -34,6 +34,8 @@ def norm(model: str) -> str:
 
 
 def door_of(model: str) -> str | None:
+    if model.startswith("gpt-oss"):  # open weights, served by other doors under aliases
+        return None
     return FAMILY_DOOR.get(re.split(r"[-.\d]", model, 1)[0])
 
 
