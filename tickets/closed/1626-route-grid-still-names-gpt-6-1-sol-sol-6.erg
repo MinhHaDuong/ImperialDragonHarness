@@ -8,8 +8,8 @@ Closed: autoclosed — PR #2650
 2026-12-02T12:03Z Claude created
 2026-12-02T12:03Z Minh-Ha-Duong filed from padme (no padme ticket; author request in the padme 0113 raid session)
 2026-12-02T12:30Z Claude received on doudou: accepted; premise checks in body
-2026-12-02T13:20Z Claude raid 5930f3: exit criterion 1 conflicts with route § Update discipline (6.2 unbenched); author ruled: relabel the grid to 6.2
-2026-12-02T13:40Z Claude blind-spot pass (Sonnet): add a dated exception to route § Update discipline; 6.2 has no price row in trace_events (cost stays unknown, out of scope)
+2026-12-02T13:05Z Claude raid 5930f3: exit criterion 1 conflicts with route § Update discipline (6.2 unbenched); author ruled: relabel the grid to 6.2
+2026-12-02T13:10Z Claude blind-spot pass (Sonnet): add a dated exception to route § Update discipline; 6.2 has no price row in trace_events (cost stays unknown, out of scope)
 2026-12-02T13:17Z Minh Ha-Duong closed — autoclosed — PR #2650
 
 --- body ---
