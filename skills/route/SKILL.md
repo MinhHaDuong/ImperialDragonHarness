@@ -166,6 +166,29 @@ executing, new tickets in the same project. Irreversible calls always wait.
    evidence (a cross-family seat if stakes are high); keep the loser
    until the author sees the report.
 
+## Safeguard fallback (Opus 5.5, Fable 5.x)
+
+Read first-hand on 2026-12-02: Anthropic's Opus 5.5 page
+(https://www.anthropic.com/news/claude-opus-5-5, dated 2026-09-22).
+
+- It says Opus 5.5 launches with safeguards like Fable 5.1's, for
+  cybersecurity, biology and distillation, "all of which fall back to another
+  model transparently". Cybersecurity work (routine bug-fixing exempt) is
+  re-routed to Opus 4.8.
+- Its only mention of frontier LLM development is a benchmark footnote:
+  when safeguards intervened, "biology and frontier LLM development tasks
+  were completed by Claude Opus 5". The page defines no trigger for that
+  category and says nothing about telling the user.
+- Not read: the help articles and any Fable 5.2 page. That Fable 5.x runs the
+  same classifier, and that a Claude Code subagent falls back silently, are
+  unverified here (third-party summary only).
+
+Consequence: work on LLM development (training, evaluation or serving of
+frontier models, as in Arena) may be served by Opus 5, or Opus 4.8 for security
+work, while the request names `fable` or `opus`. The served model is read from
+the transcript or session header, never from the request (ticket 1630). A seat
+whose served model cannot be observed records `model=not observed`.
+
 ## routes.json
 
 Cache of the doors: provider, endpoint, key name (names only, never values),
