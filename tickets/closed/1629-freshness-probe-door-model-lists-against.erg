@@ -2,11 +2,13 @@
 Title: Freshness probe: door model lists against model-keyed tables
 Created: 2026-12-02
 Author: Claude
+Closed: scripts/model_freshness.py flags the four axes with sources; unread doors reported as not clean; positive control in tests
 
 --- log ---
 2026-12-02T13:47Z Claude created
 2026-12-02T15:30Z reviewer Claude note raid adb67b Blind-Spot: tests on fixtures only, never live routes.json (the door bundle 1633-1639 rewrites it; >30-day dates stay red until 1637 lands).
 2026-12-02T15:33Z reviewer helper scripts/model_freshness.py + tests/test_model_freshness.py (fixtures only); wiring is 1631
+2026-12-02T15:36Z reviewer closed — scripts/model_freshness.py flags the four axes with sources; unread doors reported as not clean; positive control in tests
 
 --- body ---
 Tracker: 1628 (model freshness probe).
@@ -23,10 +25,10 @@ Tables: `skills/route/grid.json`, `grid-coverage.json`, `routes.json`
 
 ## Exit criteria
 
-- [ ] Flags, each with its source line: (a) served but not benched, (b) named
+- [x] Flags, each with its source line: (a) served but not benched, (b) named
       but no longer served, (c) served or named without a price row, (d) a
       `last_verified` older than 30 days.
-- [ ] A door it cannot read is reported as unread, never as clean (an
+- [x] A door it cannot read is reported as unread, never as clean (an
       all-clear indistinguishable from "could not look" is not a check).
-- [ ] Positive control in its tests: a fixture with a known stale entry is
+- [x] Positive control in its tests: a fixture with a known stale entry is
       flagged.
