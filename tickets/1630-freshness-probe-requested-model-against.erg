@@ -1,0 +1,30 @@
+%erg 0.1
+Title: Freshness probe: requested model against served model per launch
+Created: 2026-12-02
+Author: Claude
+
+--- log ---
+2026-12-02T13:47Z Claude created
+
+--- body ---
+Tracker: 1628 (model freshness probe).
+
+## Goal
+
+For each worker launch, compare the model the launcher requested with the
+model the transcript says served it, across Claude Code, Codex and Pi
+transcripts (`scripts/trace_events.py`, `scripts/transcript_spool.py`).
+
+## Why
+
+Arena's delegation ran on Sol 6.1 because the launcher named no model
+(ticket 1626). A Claude Code subagent flagged by the frontier-LLM classifier
+reruns on Opus 5 (ticket 1627 context). Seat and attribution lines then name
+the wrong model.
+
+## Exit criteria
+
+- [ ] Reports each launch whose served model differs from the requested one,
+      and each launch that requested none, with the transcript anchor.
+- [ ] Positive control: a fixture transcript with a mismatch is flagged.
+- [ ] States which runtimes it read; an unread runtime is named.

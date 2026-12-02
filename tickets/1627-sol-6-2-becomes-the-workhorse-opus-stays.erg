@@ -1,0 +1,50 @@
+%erg 0.1
+Title: Sol 6.2 becomes the workhorse; Opus stays on the list
+Created: 2026-12-02
+Author: Claude
+
+--- log ---
+2026-12-02T13:47Z Claude created
+
+--- body ---
+## Ruling
+
+Author, 2026-12-02, interactive session on doudou: "B. Sol becomes the new
+workhorse, Opus remains on the list." Option B as offered was to move all
+AI-related work, harness and Arena, to Sol 6.2. Opus stays routable.
+
+## Context
+
+Opus 5.5 and Fable 5.x run a "frontier LLM development" classifier: kernels
+for non-standard chips, distributed training infrastructure, ML accelerator
+design. A flagged request falls back to Opus 5, and a Claude Code subagent
+reruns on the fallback silently (Anthropic's Opus 5.5 launch page; third-party
+summary of its help articles, enjoy.dev, 2026-10-31; not read first-hand).
+The author judged Fable and Opus not suitable for the AI-related R&D that the
+harness and Arena carry. Sol 6.2 is unbenched: the grid rows carry Sol 6.1
+numbers (ticket 1626, `measured_as`).
+
+## Exit criteria
+
+- [ ] The route skill names Sol 6.2 as the default worker for implementation
+      and ordinary review, in the grid's clusters and every per-runtime
+      recommendation file. Opus stays listed with its measured rows. The
+      ruling is cited.
+- [ ] A Claude Code session can launch a Sol worker: the launch form
+      (`codex exec -m gpt-6.2-sol`, effort named, served model read from the
+      session header) is in `routes-recommendations-claude-code.md`. The
+      launching skills (hunt, raid, gaze) are taught it through route, never
+      by naming a model.
+- [ ] Review decorrelation is restated for a Sol producer: which other
+      family takes the independent seat (`references/decorrelation.md`).
+- [ ] Arena is asked, through a ticket in its own store, to bench Sol 6.2
+      @low/@medium (and Astra 6.2, GLM-5.4). Arena lives only on padme, so a
+      padme session or the author files it; this ticket records that
+      hand-off.
+
+## Imagine notes
+
+Probably a monster: route data, the coder profile's runtime, three launching
+skills and decorrelation. Expect a tracker and children at pickup
+(`rules/workflow.md` § Ticket discipline). Open question for the author at
+Plan: does the interface session stay on Opus, with only workers moving?
