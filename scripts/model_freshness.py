@@ -3,7 +3,7 @@
 
 Flags, each with its source line:
   (a) served but not benched (no grid.json row)
-  (b) named but no longer served (its door was read and does not list it)
+  (b) named but no longer served (guessed door read, and no read door lists it; ids with no guessable door never fire)
   (c) served or named without a price row
   (d) routes.json last_verified older than 30 days
 A door that cannot be read is listed as unread, never as clean: the exit code is
@@ -34,6 +34,8 @@ def norm(model: str) -> str:
 
 
 def door_of(model: str) -> str | None:
+    if model.startswith("gpt-oss"):  # open weights, served by other doors under aliases
+        return None
     return FAMILY_DOOR.get(re.split(r"[-.\d]", model, 1)[0])
 
 
@@ -142,8 +144,9 @@ def probe(root: Path, served: dict[str, set[str] | None], today: dt.date) -> dic
             flags["c"].append(f"{door}/{m} served, no price row")
     for m, (src, n) in sorted(named.items()):
         door = door_of(m)
-        if door in read and m not in read[door]:
-            flags["b"].append(f"{m} named at {src}:{n}, not served by {door}")
+        # a model's door is guessed from its name; any read door serving it clears it
+        if door in read and not any(m in ids for ids in read.values()):
+            flags["b"].append(f"{m} named at {src}:{n}, not served by {door} or any other read door")
         if m not in priced and door is not None:
             flags["c"].append(f"{m} named at {src}:{n}, no price row")
     for door, why, n in stale_doors(root, today):
