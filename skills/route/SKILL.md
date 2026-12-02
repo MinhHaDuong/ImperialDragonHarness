@@ -26,6 +26,10 @@ work.
   `provisional`; they are not routing-grade until the cycle closes.
 - After each cycle: refresh the grid AND `routes.json` (status, prices, caps,
   `last_verified`), in the same pass as the cycle verdict.
+- Standing exception (author ruling 2026-12-02, ticket 1626): the Sol rows
+  carry `gpt-6.2-sol` on Sol 6.1 measurements, recorded per arm as
+  `measured_as` in `grid-coverage.json`. An arena `--grid` refresh rewrites
+  both: the refresher re-applies them until an arena cycle measures 6.2.
 
 Arena protocol, runner, analysis and reports live in the independent repository.
 See [the integration contract](../../design/arena-integration.md) for locations,

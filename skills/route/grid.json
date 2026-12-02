@@ -30,7 +30,7 @@
       "family": "Qwen"
     },
     {
-      "model": "gpt-6.1-sol",
+      "model": "gpt-6.2-sol",
       "effort": "low",
       "quality": "23.25 (final, failures=0/10)",
       "time": "5.10 min",
@@ -39,7 +39,7 @@
       "family": "OpenAI"
     },
     {
-      "model": "gpt-6.1-sol",
+      "model": "gpt-6.2-sol",
       "effort": "medium",
       "quality": "25.00 (final, failures=0/10)",
       "time": "9.40 min",
@@ -196,7 +196,7 @@
     },
     "MILIEU SOLIDE": {
       "members": [
-        "gpt-6.1-sol @low/@medium",
+        "gpt-6.2-sol @low/@medium",
         "claude-sonnet-5-5 @medium",
         "zai-glm-5-3 @high"
       ],

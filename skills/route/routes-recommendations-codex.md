@@ -23,6 +23,15 @@ Launch forms are in `routes.json` under `launch_doors.codex`.
 - Search, extraction, triage, mechanical checks, bulk reading: Luna
   (`gpt-6-luna`), the default of the cheap cluster. Quality tied with
   Haiku 5.5 on the arena sample (n = 10, not a ranking).
-- Real implementation and ordinary review: Sol 6.1 at low or medium effort.
-- Judgment-heavy work: Sol 6.1, and say that the reviewer shares the
+- Real implementation and ordinary review: Sol 6.2 at low or medium effort
+  (grid rows measured on Sol 6.1; `grid-coverage.json`, `measured_as`).
+- Judgment-heavy work: Sol 6.2, and say that the reviewer shares the
   producer's family when it does.
+
+## Which model a launch gets
+
+The harness's `codex exec` launchers name the model: the review-seat door
+passes `-m` with `--ignore-user-config` (`routes.json`, `launch_doors.codex`).
+The machine config (`~/.codex/config.toml`) picks only the interactive parent
+and any launcher that omits `-m`, so a stale config silently picks the model
+there.
