@@ -567,6 +567,22 @@ row per compared statistic. A coefficient and its SE are two rows: `cra:t2.col3.
 | `status` | `match`, `discrepancy`, `missing_input` or `not_run` |
 | `spec` | `original` for reproduction rows, else the alteration's name from the approved plan (normally `robustness/plan.md`) |
 
+For placebo outcomes, use the same test statistic as the reproduced original
+when its scale is comparable across outcomes, or compare the corresponding
+p-values from the same test. Preserve the observed statistic as the
+`original_value` for treatment permutations. Interpret placebo checks from
+the planned null diagnostic, including the rejection rate or randomisation
+tail probability retained with the check, independently of CSV comparison
+status. Use the check and draw IDs to link the rows to that evidence.
+
+For a robustness comparison without a printed counterpart for the row
+statistic, specify an absolute comparison tolerance for that statistic in
+the approved plan. Record `match` when the difference from the reproduced
+`original_value` is at most that tolerance and `discrepancy` otherwise.
+This status describes numerical agreement with the comparator. A placebo
+rejection or randomisation tail probability follows its separately planned
+test, and robustness statuses do not enter reproduction counts.
+
 A row matches when the reproduced value lies within half a unit of the
 paper's last printed digit, boundary included: `abs(reproduced - printed) <=
 0.5 * 10^-k` for `k` printed decimals, with the printed value read as an

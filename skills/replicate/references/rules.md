@@ -138,12 +138,34 @@ the main result; the authorized approver may reject it for another explicit reas
 Proposal does not authorize execution. Examples:
 
 - undisclosed deviations from a pre-analysis plan;
-- fixing coding errors (a fix counts as a robustness check);
+- fixing coding or data errors (a fix counts as a robustness check). Verify
+  country identifiers and merge keys, for example when labels confuse the
+  Republic of the Congo with the Democratic Republic of the Congo, Niger
+  with Nigeria, Guinea with Guinea-Bissau or Equatorial Guinea, or Sudan
+  with South Sudan. Corrections to the supplied inputs belong here. A
+  corrected upstream release follows the extension approval rule in
+  [acquisition](acquisition.md);
 - other clustering, weighting of observations, or computation of standard
   errors or indices;
 - parametric against non-parametric approaches;
-- outliers and other sample restrictions;
-- redefining variables (treatment intensity instead of a yes/no indicator);
+- a multiverse or specification curve for outlier handling and other sample
+  restrictions, or for variable definitions. Predefine defensible choices
+  such as winsorisation thresholds, sample cuts, and alternative proxies or
+  treatment measures. Run every approved compatible combination and display
+  the distribution of estimates by comparable estimand and scale. Record
+  incompatible combinations and explain which choices drive the results
+  ([Simonsohn, Simmons & Nelson, 2020](https://doi.org/10.1038/s41562-020-0912-z));
+- placebo outcomes. Generate synthetic or random outcomes with a known zero
+  treatment effect, preserve the dependence and other outcome features relevant
+  to the proposed test under the null, and rerun the original specification.
+  Compare the rejection rate with the planned nominal rate and state which
+  null-generating conditions the calibration covers;
+- placebo treatment. When the assignment mechanism justifies randomisation
+  inference, draw placebo assignments at the original assignment unit, respecting
+  strata, clusters, and other design restrictions. Enumerate assignments when
+  feasible or predefine a draw count (roughly 1,000 as a starting point) and a
+  seed. Rerun the same statistic and locate its observed value in the resulting
+  null distribution;
 - re-coding the analysis in other software (from Stata to R, say).
 
 If the paper does not reproduce or its data are badly flawed, robustness may

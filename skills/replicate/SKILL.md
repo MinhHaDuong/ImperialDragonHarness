@@ -573,6 +573,12 @@ approved plan precedes execution.
    extras (rule 5). Choose any drop-one unit from the design, assignment, and
    clustering structure; justify it rather than defaulting to observations.
    Keep case variables, thresholds, and unit choices in the paper folder.
+   In the plan, fix the multiverse choices, compatibility rules, and comparison
+   groups, or the exact coding or data correction and its evidence. For placebo
+   outcomes record the null generator and rejection rule. For placebo treatment
+   record the assignment mechanism, test statistic, and tail rule. For random
+   checks record the seed and draw count before approval. Set a comparison
+   tolerance in the plan for any row statistic without a printed counterpart.
 3. **Fix reporting before execution.** Give each planned check an identifier
    and require a reported disposition: completed, failed, blocked, or withdrawn,
    with a reason and evidence in a separate append-only disposition record
@@ -600,9 +606,15 @@ approved plan precedes execution.
 5. **After approval**, write one script per check under `robustness/`. Apply
    § Within-stage execution: each script returns private frozen rows; the sole
    coordinator appends them to `out/robustness.csv` with `stage=robustness` and
-   `spec` naming the alteration. A resumed challenge runs only checks with no valid results yet; inspect
-   the disposition ledger first so a failure, block, or withdrawal is not
-   mistaken for an unattempted check. Record every planned check's disposition
+   `spec` naming the alteration. Use the approved check ID for a coding or data
+   correction and append a stable cell or draw ID for the multiverse and placebo
+   checks. Follow the [comparison CSV rules](references/assessment.md#comparison-csvs-outreproducecsv-and-outrobustnesscsv)
+   for the row statistic. Retain null distributions and calibration or
+   randomisation summaries under `robustness/` and link them in the report.
+   On resumption, inspect the disposition ledger before running unfinished
+   checks. Use the approved cell or draw IDs to retain valid rows and run
+   only unfinished work. A recorded failure, block, or withdrawal still
+   requires its recorded disposition. Record every planned check's disposition
    in the separate append-only disposition record, bound to the exact
    plan/version and check ID, including checks that produce no CSV rows.
 
