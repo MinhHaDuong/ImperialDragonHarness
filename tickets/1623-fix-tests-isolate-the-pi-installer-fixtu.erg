@@ -1,0 +1,28 @@
+%erg 0.1
+Title: Fix tests: isolate the Pi installer fixture from host skill links
+Created: 2026-12-02
+Author: codex
+
+--- log ---
+2026-12-02T09:12Z codex created
+
+--- body ---
+
+## Observation
+
+On doudou, `make check` in the installed harness's primary checkout failed
+`tests/test_pi_agents.py::test_install_in_a_temp_home_lets_pi_resolve_gate_seat`
+(3,982 passed, 5 skipped). A focused run reproduced exit 1. The test
+supplies a temporary HOME but invokes the primary checkout's installer.
+The installer reports the primary checkout's private skill links as
+foreign to that temporary home. The detached after-merge checkout passed
+the full pytest suite (3,983 passed, 5 skipped).
+
+## Exit criteria
+
+- [ ] The focused installer test passes from an installed primary checkout
+      with private skill links and from a clean checkout.
+- [ ] The test still verifies Pi's gate-seat projection and preserves an
+      existing user agent.
+- [ ] The test never rewrites live private skill links or relaxes the
+      installer's ownership checks.
