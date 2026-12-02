@@ -1,0 +1,56 @@
+%erg 0.1
+Title: /replicate: widen the robustness menu (multiverse, placebos, data errors)
+Created: 2026-12-02
+Author: haduong
+
+--- log ---
+2026-12-02T07:55Z haduong created
+2026-12-02T07:56Z claude note filed from replicator (author's Imagine session), child of 1552
+
+2026-12-02T08:05Z codex note receiving Imagine accepted from replicator: current rule 7 lists separate sample and variable checks and coding-error fixes; probe already records approved plans and robustness rows. No duplicate found in current tickets, recent skill changes, or open PRs. Harness owns the session skill; replicator owns its automated pipeline. Preserve existing approval rules and use treatment permutations only where the assignment mechanism justifies them. Assess placebo calibration in light of the study's outcome structure. Tracker 1552 remains closed; link this follow-up when delivering it. The requested date is 2026-12-08.
+
+--- body ---
+## Context
+
+Filed from the replicator project on 2026-12-02 at the author's request.
+Child of tracker 1552. The author asked for random "fuzz" checks on
+a paper's results (reading A: robustness of the paper, not of the agent).
+
+`skills/replicate/references/rules.md` § 7 (the robustness menu) lists seven
+example checks; `probe` drafts `robustness/plan.md` from it. Pure-noise
+covariates were considered and left out: an independent noise regressor
+leaves OLS unbiased, so a fragile result survives it and the check gives
+false comfort.
+
+## Request
+
+1. **Generalise items 5 and 6 into a specification curve / multiverse.**
+   Outliers, sample restrictions and variable redefinitions stop being
+   one-off alterations: enumerate the defensible choices for building the
+   variables and the sample (thresholds, winsorisation, sample cuts,
+   alternative proxies), run every combination, and report the distribution
+   of estimates (Simonsohn, Simmons & Nelson 2020, Nature Human Behaviour).
+   The signed plan fixes the choice set before any run (rule 4,
+   anti-cherry-picking).
+2. **Add placebo outcomes.** Synthetic or random outcomes with a known
+   zero effect, run through the exact specification, to calibrate its
+   false-positive rate.
+3. **Add placebo treatment (randomisation inference).** Permute the
+   treatment within the design's strata or clusters (on the order of 1000
+   draws, seed recorded) and place the real estimate in the permutation
+   distribution.
+4. **Widen item 2 from coding errors to coding and data errors.** Example
+   to name: labelling confusion between homonymous or near-homonymous
+   countries (Congo / DR Congo, Niger / Nigeria, Guinea / Guinea-Bissau /
+   Equatorial Guinea, Sudan / South Sudan) and bad country-code merges.
+   A data-error fix counts as a robustness check like a coding-error fix.
+
+## Exit criteria
+
+- [ ] `rules.md` § 7 carries the four changes above
+- [ ] `SKILL.md` § probe: each new check records its seed / choice set in
+      `robustness/plan.md` and writes rows to `out/robustness.csv`
+      (`spec` names the draw or the multiverse cell, or one summary row
+      per check, as the implementer decides and documents)
+- [ ] 1552 tracker lists this child
+- [ ] Wanted before the Toulouse Replication Games, 2026-12-08
