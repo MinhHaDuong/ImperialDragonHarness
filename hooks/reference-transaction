@@ -279,6 +279,16 @@ start_after_merge() {
         # shellcheck disable=SC2046  # one word per variable name is the intent
         unset $(git rev-parse --local-env-vars 2>/dev/null)
         GIT_TERMINAL_PROMPT=0; export GIT_TERMINAL_PROMPT
+        # The runner inherits the mover's PATH. A non-interactive shell (an ssh
+        # command; ~/.bashrc returns early) lacks ~/.local/bin, where uv is
+        # installed, and the run then records `uv absent` as a red (ticket 1625).
+        # Add it as ~/.profile does for a login shell.
+        if [ -d "$HOME/.local/bin" ]; then
+            case ":$PATH:" in
+                *":$HOME/.local/bin:"*) ;;
+                *) PATH="$HOME/.local/bin:$PATH"; export PATH ;;
+            esac
+        fi
         cd "$common" || exit 0
         $detach nohup python3 "$runner" run-after --open-ticket --ref main \
             </dev/null >>"$common/idh/after-merge.log" 2>&1 &
