@@ -58,5 +58,19 @@ def test_unread_door_is_reported_never_clean(tmp_path):
     assert res["unread"] == ["anthropic"]
     # named-but-unserved cannot be claimed for an unread door
     assert not any("claude-old-1" in x for x in res["flags"]["b"])
-    code = mf.main(["--root", str(root), "--served", str(served), "--today", "2026-11-25"])
-    assert code != 0
+    # flag-free tree, so the exit code is the unread path alone
+    (root / "skills/route/routes.json").write_text(
+        '{\n "routes": {\n  "anthropic": {\n   "last_verified": "2026-11-20"\n  }\n }\n}\n')
+    (root / "skills/route/routes-recommendations-pi.md").write_text("")
+    (root / "skills/route/grid.json").write_text(json.dumps({"grid": [{"model": "gpt-6.2-sol", "cost": "1"}]}))
+    served.write_text(json.dumps({"anthropic": None}))
+    assert mf.main(["--root", str(root), "--served", str(served), "--today", "2026-11-25"]) == 3
+
+
+def test_model_served_by_another_door_is_not_unserved(tmp_path):
+    root = tree(tmp_path)
+    (root / "skills/route/routes-recommendations-pi.md").write_text("`gpt-oss-120b` and `claude-opus-5-5`.\n")
+    res = run(root, {"anthropic": ["claude-opus-5-5"], "openai": ["gpt-6.2-sol"], "albert": ["gpt-oss-120b"]})
+    assert not any("gpt-oss-120b" in x for x in res["flags"]["b"])
+    res = run(root, {"anthropic": ["claude-opus-5-5"], "openai": ["gpt-6.2-sol"]})
+    assert any("gpt-oss-120b" in x for x in res["flags"]["b"])

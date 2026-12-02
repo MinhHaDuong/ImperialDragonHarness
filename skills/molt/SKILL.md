@@ -286,6 +286,7 @@ Run full repo housekeeping and act on every finding.
    - Apply the severity floor (rules/workflow.md § Autonomous action), in every repo — findings that don't block a merge, corrupt state, or bite the science are reported in the run summary, not ticketed.
 
 5. **Log `skip` items.** One line each, no action.
+   - **Model freshness (read-only).** Run `python3 "$IDH_ROOT/scripts/model_freshness.py"` (local reads, seconds). Its flags and unread doors go in the run summary as `skip` lines and are never ticketed: a stale or unbenched model id blocks no merge and corrupts no state. Flag (b) guesses a door from the id prefix, so it is advisory.
 
 6. **Open merge request.** Skip this step in a repository without a remote: step 7 case 2 keeps the branch for the author. Otherwise, if the run created commits: push the branch (`git push -u origin HEAD`), open a merge request titled `chore: housekeeping sweep <date>`, include a `**Ticket:**` line only if a ticket tracks the run, and land it: on a gated base write the gate record and merge by the recipe (`skills/merge/SKILL.md` § Gated base), as one background command (a record missing after the base moved: record again on the same head); elsewhere land it by `skills/merge/SKILL.md` step 6 (a direct merge or `--auto`, by what the repo allows). If no commits were created, skip the merge request; step 7 removes the worktree.
 
