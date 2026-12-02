@@ -211,7 +211,8 @@ paper's own threshold). Received for existing1606 scope in child B. Four
 premises: facts bounded to reported ledger audit; duplicate G1→16, G2→existing
 discrepancies reporting; harness owns generic guidance, replicator owns audit;
 standing grid, strict match, no nonsignificance-as-zero, authority and freezes
-preserved. No additional empirical work follows. Source branch is retained.
+preserved. No additional empirical work follows. The source branch was pruned.
+The original commit remains reachable through GitHub ref `refs/pull/2599/head`.
 
 ## Raid decomposition and Imagine/Plan
 
