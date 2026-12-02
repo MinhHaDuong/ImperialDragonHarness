@@ -2,9 +2,12 @@
 Title: Sol 6.2 default: Claude Code launch form for a Sol worker
 Created: 2026-12-02
 Author: Claude
+Closed: launch form documented in routes-recommendations-claude-code.md
 --- log ---
 2026-12-02T15:29Z Claude created
 2026-12-02T15:51Z reviewer Claude note raid adb67b: runs before 1640 (advisor); a failed smoke test holds 1640.
+2026-12-02T15:53Z reviewer smoke 2026-12-02 padme: codex exec -m gpt-6.2-sol effort low, workspace-write, throwaway worktree: exit 0, header model gpt-6.2-sol, wrote file, 12459 tokens. Plain binary used, so gh-agent credential and model-transmission authorization untested (named as gaps). Hunt/raid/gaze already launch through route; no skill names a model. Cites ruling 1627.
+2026-12-02T15:53Z reviewer closed — launch form documented in routes-recommendations-claude-code.md
 
 --- body ---
 Tracker: 1627.
@@ -19,10 +22,10 @@ learn it through route, never by naming a model.
 
 ## Exit criteria
 
-- [ ] The launch form is documented, with its effort syntax and the way to
+- [x] The launch form is documented, with its effort syntax and the way to
       read the served model.
-- [ ] Hunt, raid and gaze reach it through route; no skill names a model.
-- [ ] What a Sol worker started by `codex exec` does not inherit from the
+- [x] Hunt, raid and gaze reach it through route; no skill names a model.
+- [x] What a Sol worker started by `codex exec` does not inherit from the
       `Agent` tool is stated, and covered or named as a gap: the coder
       profile's tool grants, the worktree guard, nesting, attribution lines,
       the gh-agent credential (only the `codex` shell wrapper sets it, 1284)
