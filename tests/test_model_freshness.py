@@ -1,0 +1,62 @@
+"""Freshness probe on fixture trees only; never the live routes.json."""
+import datetime as dt
+import importlib.util
+import json
+from pathlib import Path
+
+spec = importlib.util.spec_from_file_location(
+    "model_freshness", Path(__file__).parents[1] / "scripts" / "model_freshness.py")
+mf = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(mf)
+
+TODAY = dt.date(2026, 12, 2)
+
+
+def tree(tmp_path, verified="2026-11-20"):
+    route = tmp_path / "skills" / "route"
+    route.mkdir(parents=True)
+    (tmp_path / "scripts").mkdir()
+    (route / "grid.json").write_text(json.dumps({"grid": [
+        {"model": "claude-opus-5-5", "cost": "0.8 USD"},
+        {"model": "gpt-6.2-sol", "cost": "0.2 USD"}]}))
+    (route / "routes.json").write_text(
+        '{\n "routes": {\n  "anthropic": {\n   "note": "claude-opus-5-5, claude-old-1",\n'
+        f'   "last_verified": "{verified}"\n  }}\n }}\n}}\n')
+    (route / "routes-recommendations-pi.md").write_text("Use `claude-opus-5-5`.\n")
+    (tmp_path / "scripts" / "trace_events.py").write_text(
+        'OPENAI_PRICING = {\n    "gpt-6.2-sol": 1,\n}\n')
+    return tmp_path
+
+
+def run(root, served, today=TODAY):
+    return mf.probe(root, {d: (None if s is None else set(s)) for d, s in served.items()}, today)
+
+
+def test_stale_entry_is_flagged_on_every_axis(tmp_path):  # positive control
+    res = run(tree(tmp_path, verified="2026-09-01"),
+              {"anthropic": ["claude-opus-5-5", "claude-new-9"], "openai": ["gpt-6.2-sol"]})
+    f = res["flags"]
+    assert any("claude-new-9 served, not benched" in x for x in f["a"])
+    assert any("claude-old-1" in x and "routes.json:" in x and "not served" in x for x in f["b"])
+    assert any("claude-new-9" in x for x in f["c"])
+    assert any("anthropic" in x and "routes.json:5" in x for x in f["d"])
+
+
+def test_fresh_consistent_tree_with_read_doors_is_clean_of_flags(tmp_path):
+    root = tree(tmp_path)
+    (root / "skills/route/routes.json").write_text(
+        '{\n "routes": {\n  "anthropic": {\n   "last_verified": "2026-11-20"\n  }\n }\n}\n')
+    res = run(root, {"anthropic": ["claude-opus-5-5"], "openai": ["gpt-6.2-sol"]})
+    assert not any(res["flags"].values()) and res["unread"] == []
+
+
+def test_unread_door_is_reported_never_clean(tmp_path):
+    root = tree(tmp_path)
+    served = tmp_path / "served.json"
+    served.write_text(json.dumps({"anthropic": None}))
+    res = run(root, {"anthropic": None})
+    assert res["unread"] == ["anthropic"]
+    # named-but-unserved cannot be claimed for an unread door
+    assert not any("claude-old-1" in x for x in res["flags"]["b"])
+    code = mf.main(["--root", str(root), "--served", str(served), "--today", "2026-11-25"])
+    assert code != 0
