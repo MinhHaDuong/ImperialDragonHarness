@@ -2,10 +2,13 @@
 Title: routes.json: every door last verified in October
 Created: 2026-12-02
 Author: Claude
+Closed: criteria met on branch t1637-routes-reverify
 
 --- log ---
 2026-12-02T14:48Z Claude created
 2026-12-02T15:30Z reviewer Claude note raid adb67b: bundle lead for 1633, 1634, 1635, 1639 (one door re-probe, one routes.json merge request); lands before 1640.
+2026-12-02T15:35Z reviewer all seven routes re-probed 2026-12-02 through their doors (models list 200 each; chat smokes on deepseek, albert, dashscope, openrouter-pi, mistral; anthropic and openai list only, credit untested); last_verified set; prices re-read from provider pages. No failures. Changes: albert ids, dashscope 172->105 models, OpenRouter IDH cap 60->120
+2026-12-02T15:35Z reviewer closed — criteria met on branch t1637-routes-reverify
 
 --- body ---
 ## Observation
@@ -16,9 +19,9 @@ corrected prices and model lists by reading provider pages, not the doors.
 
 ## Exit criteria
 
-- [ ] Each route re-probed through its door (status, models served, caps),
+- [x] Each route re-probed through its door (status, models served, caps),
       its `last_verified` set to the probe date, failures recorded as such.
-- [ ] Prices in route notes match the provider pages on the probe date.
+- [x] Prices in route notes match the provider pages on the probe date.
 
 Overlaps 1629 (the freshness probe flags >30-day dates); this ticket is the
 one-off re-verification, 1629 the standing check.

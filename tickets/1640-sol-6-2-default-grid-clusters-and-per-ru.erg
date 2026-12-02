@@ -2,10 +2,10 @@
 Title: Sol 6.2 default: grid clusters and per-runtime recommendations
 Created: 2026-12-02
 Author: Claude
-Blocked-by: 1633
-Blocked-by: 1639
 --- log ---
 2026-12-02T15:29Z Claude created
+2026-12-02T15:35Z reviewer note blocker 1633 closed — Blocked-by removed.
+2026-12-02T15:35Z reviewer note blocker 1639 closed — Blocked-by removed.
 
 --- body ---
 Tracker: 1627 (Sol 6.2 becomes the workhorse; author ruling 2026-12-02).
