@@ -2,9 +2,13 @@
 Title: zotero check-staging takes ~25 min on 373 files; publish-notes refuses a note published from another host
 Created: 2026-12-02
 Author: Minh Ha-Duong
+Label: needs-human
 
 --- log ---
 2026-12-02T10:35Z Minh Ha-Duong created
+2026-12-02T10:47Z HDMX-coding-agent received filed from climate-finance-het (no asker ticket). Accepted, harness-owned (scripts/zotero.py, skills/lair triggers); the asker owns its .zotero-reconcile.json. Facts: symptoms 1-5 hold against the code. Corrections: the md5 listing runs once per run (~63 s on 2026-11-10), not per file; per-file cost comes from up to 25 children requests per title search and up to 3 lookup passes (derived from the code, cause not isolated); symptom 3 is already fixed by bib_paths in .zotero-reconcile.json; the publish-notes adoption path exists but needs byte equality, which Zotero's editor markup defeats; padme's state file confirms cpi2026-global-landscape was published from padme on 2026-11-19 (note REE88ULC). Duplicates: none open (related closed: 1112, 1113, 1527). Ruling: an incremental cache reverses ticket 1113's stateless-helper ruling, so it is the author's call. Padme check: Zotero launch timed out after 90 s, no latency measured, nothing written.
+2026-12-02T10:47Z HDMX-coding-agent imagine in the ticket body, section Imagine (proposed). Recommended default: request diet + exclude globs + extension-aware trigger + markup-tolerant adoption in one MR, then measure on doudou; incremental record only on an author ruling
+2026-12-02T10:47Z HDMX-coding-agent label needs-human
 
 --- body ---
 ## Context
@@ -30,6 +34,153 @@ A faster check-staging workflow, and a publish-notes trigger that does not nag a
 - deeper `.bib` discovery or a project config;
 - a trigger that fires only on file types check-staging reads;
 - treating text-equal notes as in sync across hosts.
+
+## Imagine (2026-12-02, proposed)
+
+Drafted unattended by an agent (raid's Imagine phase). Every judgment is the agent's, not the author's. `needs-human` until the author accepts this default or picks another option. Nothing is implemented.
+
+### 1. Problem
+
+On doudou, a report-only `check-staging` over climate-finance-het took about
+25 min for 373 files. The helper sat near 1% CPU. About 90 of the 196
+`unidentified` rows cannot be literature: screenshots, diagrams, build copies
+and saved e-mails. The project's bibliography was not found
+(`bib_files: 0`). Lair offered the sweep because a Markdown file changed, and
+check-staging never reads Markdown. `publish-notes` refuses a note that padme
+published, and doudou's lair trigger offers it at every run.
+
+### 2. Situation
+
+Read from `scripts/zotero.py`, `skills/lair/zotero-*-trigger` and padme's
+state file on 2026-12-02.
+
+**Request count per file (read from the code, not measured).**
+`audit_sources` builds the md5 index once per run (`hash_index`). The last
+measurement was 2026-11-10: 8,850 attachments listed in 63 s. So the listing
+is about one minute per run, not a per-file cost. Per file, `find_work`
+sends:
+
+- one `works_by_key` request when the md5 hits;
+- one or two quick searches (`qmode=everything`, which includes full text)
+  per given identifier, plus one per receipt URL;
+- one title search, capped at `CANDIDATES = 25` hits;
+- **one `children` request (`file_evidence`) for every work found,
+  title-only candidates included.**
+
+`audit_one` can repeat `find_work` up to three times on a file with no match:
+the first title, then identifiers read from the PDF's text (with the same
+title searched again), then the filename title. An unidentified PDF can
+therefore cost up to about 3 × (1 + 25) ≈ 78 requests. A file that matches
+costs about 3 to 5.
+
+When the index is built, the `children` calls on title-only candidates add
+nothing to the verdict. A stored copy is already found through the index, and
+`_staging_verdict` reads `has_file` only from a match, never from a candidate.
+
+Derived, not measured: 25 min / 373 files ≈ 4.0 s per file. With a mix of
+about 30 requests per file, that would be roughly 130 ms per request. Two
+causes fit these numbers: the number of requests, or a slow full-text quick
+search inside Zotero. The ticket recorded the helper's 1% CPU, but not
+Zotero's. **The cause is not isolated.**
+
+**Attempted check on padme.** The climate-finance-het checkout lives on
+doudou. Padme has only its data directory, so the same tree could not be
+rerun here. As the smallest substitute, a report-only `check-staging --dir
+docs` ran on the harness's own two staged PDFs. Zotero was not running. The
+helper launched it (`DISPLAY=:0`), got no answer within 90 s, stopped it and
+did nothing (`zotero_unavailable`, wall clock 90.9 s). So no per-request
+latency was measured on padme.
+
+**Bibliography discovery.** `reconcile_bib_files` reads `*.bib` at the
+repository root and one directory below. It also reads the files a project
+names in `.zotero-reconcile.json` under `bib_paths`, a mechanism that already
+exists. climate-finance-het's `deliverables/literature-review/references.bib`
+sits two directories deep and is not named there. Symptom 3 is therefore
+fixed by one line of the asker's own configuration.
+
+**Staged extensions.** `STAGING_EXTENSIONS` is pdf, html, htm, jpg, jpeg,
+png, djvu and epub. Images are included on purpose (scans). There is no
+exclude list. `--skip-underscore-dirs` skips directories whose names start
+with `_`.
+
+**Reconcile trigger.** `zotero-reconcile-trigger` fires on any file under
+`docs/` with an mtime from today, whatever its extension.
+
+**publish-notes.** `plan_note` already adopts a tagged note that has no local
+record, but only when `note["data"]["note"] == text` holds byte for byte.
+Zotero 7's note editor rewrites the markup when a note is opened, for
+instance with a wrapper `<div data-schema-version=…>`, so the byte equality
+fails. padme's `~/.local/state/idh/zotero/publish-notes.json` holds
+`climate-finance-het/cpi2026-global-landscape` (note REE88ULC, item CK63UH4P,
+published 2026-11-19). That confirms the note was published from padme. The
+publish trigger reads only local files. Once a record exists on doudou, it
+goes quiet.
+
+**Standing ruling.** `design/zotero-integration.md`, under the ticket 1113
+decision of 2026-10-15: the helper "keeps no cache, index or record between
+runs". `publish-notes`' record is the one stated exception. Any incremental
+option conflicts with this ruling.
+
+### 3. State of the art
+
+- Zotero Web API v3, basics (`zotero.org/support/dev/web_api/v3/basics`): the
+  `qmode` parameter is `titleCreatorYear` (the default) or `everything`, which
+  includes full-text content. A `since=<version>` parameter returns the
+  objects changed since a library version. The local API mirrors both.
+- Zotero desktop serves its local API from the client's main JavaScript
+  thread. The benefit of parallel requests is therefore uncertain until
+  measured. No benchmark was found. Not searched further: diminishing returns
+  before instrumentation.
+
+### 4. Alternative solutions
+
+| | Option | Family | Fixes | P(meets its exit criterion) | Agent cost | Author time | Undo |
+|---|---|---|---|---|---|---|---|
+| A | **Request diet, stateless**: per-run time and request counts per lookup kind in the report; skip `children` for title-only candidates when the index is built; memoize `search_works` and `file_evidence` within a run | fewer calls | symptom 1 | 0.5 for "minutes" (depends on the unisolated cause); 0.95 for unchanged verdicts | 1 PR, ≈ $15–30 | 0.5 h (before/after run on doudou) | revert |
+| B | **Incremental record**: per project, a file md5 → verdict record plus Zotero's library version; on a rerun, `since=<version>` reads only changed items, and unchanged files with no relevant library change keep their verdicts | state | symptom 1, strongly | 0.85 | 1–2 PRs, ≈ $40–80 | 0.25 h ruling + 0.5 h measuring | revert; **reverses ruling 1113** |
+| C | **Parallel lookups** (thread pool, 4 workers) | concurrency | symptom 1 | 0.3 (Zotero main thread) | ≈ $10 after A | 0.25 h | flag off |
+| D | **Scope**: an `exclude` glob list in `.zotero-reconcile.json`; the asker adds `bib_paths` and its excludes (screenshots, `docs/verification/`, e-mails) | configuration | symptoms 2, 3 | 0.9 | ≈ $5–10 (harness side) | asker-side, minutes | delete keys |
+| E | **Trigger by extension**: the reconcile trigger counts only `STAGING_EXTENSIONS` files and `.bib` | trigger | symptom 4 | 0.95 | ≈ $5 | none | revert |
+| F | **Markup-tolerant adoption**: compare draft and note after canonicalizing Zotero's editor markup (wrapper div, whitespace); on equality report `in sync (markup differs)` and adopt the record | comparison | symptom 5 | 0.85 | ≈ $10–15 | one publish-notes run on doudou | revert |
+| F′ | Shared record (in the project repository or a synced directory) | state location | symptom 5 | 0.7 | ≈ $15 | commit churn per publish | move file back |
+
+The A and B rows rest on derived numbers. The probabilities are the agent's
+estimates, not measurements. USD is model-API spend per coding and review
+round, order of magnitude.
+
+Rejected without pricing: skipping images by default (scans are literature,
+and D lets each project say so); deeper `*.bib` globbing (`bib_paths` already
+covers it explicitly; a deeper glob picks up stray build copies).
+
+### 5. Synthesis and recommendation
+
+**Recommended default: A + D + E + F as one merge request, then measure.**
+All four stay inside the stateless ruling and keep verdicts unchanged for the
+files still checked. A also isolates the cause: its counters show whether
+requests or per-query latency dominate. The author's cost is one timed
+`check-staging` run on doudou before the change (or reuse of the ticket's 25
+min run) and one after.
+
+B is the only option likely to deliver "minutes" in every case. It reverses
+ticket 1113's stateless ruling, so it is the author's decision and is not
+started. Open it only if A's measurement still shows more than about 5 min.
+C stays behind A's counters.
+
+Correction to the exit criteria: once D lands, a rerun checks fewer files,
+so the comparison is "same verdicts on the files still checked". Exit
+criterion 3 holds after one non-dry `publish-notes` run on doudou, which adopts
+the record without a Zotero write.
+
+### 6. Implementation plan
+
+1. One merge request on the harness: A (instrumentation, candidate-children
+   skip, per-run memo), D (`exclude` key), E (trigger), F (canonical
+   comparison and adoption). Tests first, per `rules/coding-python.md`.
+2. Asker side, in climate-finance-het: `.zotero-reconcile.json` with
+   `bib_paths` and `exclude`. Ticket-only message there once step 1 lands.
+3. Measure on doudou, same tree, before and after; record it in the ticket.
+4. Only if it stays above about 5 min: author question on reversing the
+   stateless ruling (B), with A's counters as evidence.
 
 ## Exit criteria
 
