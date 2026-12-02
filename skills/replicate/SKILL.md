@@ -577,7 +577,8 @@ approved plan precedes execution.
    groups, or the exact coding or data correction and its evidence. For placebo
    outcomes record the null generator and rejection rule. For placebo treatment
    record the assignment mechanism, test statistic, and tail rule. For random
-   checks record the seed and draw count before approval.
+   checks record the seed and draw count before approval. Set a comparison
+   tolerance in the plan for any row statistic without a printed counterpart.
 3. **Fix reporting before execution.** Give each planned check an identifier
    and require a reported disposition: completed, failed, blocked, or withdrawn,
    with a reason and evidence in a separate append-only disposition record
@@ -610,9 +611,10 @@ approved plan precedes execution.
    checks. Follow the [comparison CSV rules](references/assessment.md#comparison-csvs-outreproducecsv-and-outrobustnesscsv)
    for the row statistic. Retain null distributions and calibration or
    randomisation summaries under `robustness/` and link them in the report.
-   A resumed challenge runs only checks with no valid results yet; inspect
-   the disposition ledger first so a failure, block, or withdrawal is not
-   mistaken for an unattempted check. Record every planned check's disposition
+   On resumption, inspect the disposition ledger before running unfinished
+   checks. Use the approved cell or draw IDs to retain valid rows and run
+   only unfinished work. A recorded failure, block, or withdrawal still
+   requires its recorded disposition. Record every planned check's disposition
    in the separate append-only disposition record, bound to the exact
    plan/version and check ID, including checks that produce no CSV rows.
 
