@@ -28,8 +28,14 @@ The body starts with the exact claim and sourced DAG, uses the heading
 “How the causal claim could be wrong,” and places the weakness paragraph
 before appraisal tables. Eleven plain risks and the six-status legend precede
 what the available checks found. Apply `../identification-review.md` to actual
-sources, count conversions, and judgments; its current text governs. Threat statuses, overall
-reviewer judgments, and computational categories are distinct.
+sources, count conversions, and the canonical qualitative judgment scale.
+The body includes an effect verdict and a separate mechanism appraisal
+(*not claimed* if the paper makes no mechanism claim). For IV and
+shift-share designs, list exclusion paths with their evidence disposition
+alongside the separate threat status. The
+[exposed worked example](../berkes-gaetani-identification-example.md) shows
+how to write those entries. Apply the skill's exposure check before reading
+it.
 
 The appendix's examples and graph arrows are hypothetical assumptions, never
 empirical findings, automatic applicability, or authorization for estimates.
@@ -45,8 +51,10 @@ scientific links, estimator specification, or any paper's identification.
 
 Keep the chosen archived Word file untouched and work on a report copy.
 Manually transfer the heading, weakness-paragraph instructions, eleven plain
-risks, six legend entries, and after-checks columns. Recreate captioned tables
-in Word and compare every status and meaning against `threat-legend.tex`.
+risks, six legend entries, and after-checks columns. Include the effect
+verdict and a separate mechanism appraisal (*not claimed* if applicable).
+For IV and shift-share designs, transfer each exclusion path and its
+evidence disposition. Recreate captioned tables in Word and compare every status and meaning against `threat-legend.tex`.
 Retain the same identify freeze and source/check IDs. For diagrams, compile
 the LaTeX appendix, export the relevant PDF page or crop each graph to a PNG
 (for example, `pdftoppm -f PAGE -l PAGE -r 200 -png fixture.pdf graph`), and insert

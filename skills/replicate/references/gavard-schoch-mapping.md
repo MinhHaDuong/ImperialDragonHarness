@@ -74,6 +74,10 @@ exposure for a validation run on the same paper.
   `eded45754c76bd3d1822703e2cd0923a9237b8a4` (2026-11-26), developed for
   Carter (2024), Figure 5. Its causal judgment of that case supplies no verdict
   for another paper.
+- **Mechanism appraisal and IV exclusion.** The
+  [Berkes and Gaetani example](berkes-gaetani-identification-example.md)
+  applies separate judgments to effect and channel claims and works through
+  candidate exclusion paths.
 - **Case values kept out of `assessment.md`.** Its illustrative
   `assessment.json` and `manifest.json` examples use placeholders; the Gavard
   and Schoch values they stand for are: main result "Table 1, joint model, six-lag sums";

@@ -48,7 +48,9 @@ comparison/auxiliary/assertion CSV contracts are in `references/assessment.md`.
 Before retrieving worked examples or case answers, apply § Validation exposure
 and calibration. `references/gavard-schoch-mapping.md` routes historical
 exposed development evidence to the current stages without changing its records,
-and lists the other exposed worked examples.
+and lists the other exposed worked examples. For the sorting-mechanism and
+patent-citation instrument example, read
+`references/berkes-gaetani-identification-example.md` only after that exposure check.
 
 For helper commands, set `IDH_ROOT="${IDH_ROOT:-$(p="<loaded-SKILL.md>"; [ -d "$p" ] || p=$(dirname "$p"); cd -P "$p/../.." && pwd -P)}"` in the same shell call. Replace `<loaded-SKILL.md>` with the absolute path the runtime supplied for this skill, its SKILL.md or its directory. A pre-set `IDH_ROOT` wins.
 

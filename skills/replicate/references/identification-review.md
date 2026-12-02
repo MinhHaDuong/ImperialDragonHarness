@@ -192,6 +192,53 @@ in an instrumental-variables design. Cite any existing sensitivity evidence,
 state what it bounds under which assumptions, and leave a proposed new
 calculation to the approved `challenge` plan.
 
+## Trace IV exclusion paths
+
+For instrumental-variable and shift-share designs, state the intended
+instrument-to-treatment-to-outcome path. Enumerate credible paths from the
+instrument to the outcome that bypass the treatment as defined by the
+estimand. For shift-share instruments, state which variation the design
+claims as exogenous and examine the relevant shares, shocks, and links to
+the outcome. Use the existing threat table to record each bypass, the
+evidence bearing on it, and what remains unresolved. Record one of these
+evidence dispositions alongside its separate threat status:
+
+- **Tested** — cite the diagnostic, explain the implication it tests, and
+  give its result and limits.
+- **Argued** — cite the design restriction or substantive argument and state
+  which assumptions it needs.
+- **Open** — name the unresolved bypass and what evidence could resolve it.
+
+A path can remain a material threat after a reported test or argument.
+Appraise instrument relevance, shared causes of the instrument and outcome
+(exogeneity), and possible mechanical dependence from a shared input as
+distinct issues. Where one also creates a bypass, specify the path.
+Propose new diagnostics through the approved challenge workflow.
+
+## Appraise claimed mechanisms
+
+Record the **effect verdict** on the declared effect. Separately, record a
+**mechanism appraisal** for each claimed channel, including claims that a
+channel accounts for most of the effect. Identify the source wording, the
+intermediate variable or process, and the strength and scope of the claim.
+Trace the source evidence for each link and ask whether the design identifies
+the channel or its contribution, including any assumptions required for
+mediation or decomposition. Compare the wording with what the evidence can
+support. Evidence of treatment effects on both an intermediate variable and
+the outcome leaves the causal link between them to be established.
+
+Use the same [reviewer judgment scale](#give-an-argued-reviewer-judgment)
+separately for each causal claim. Record **not claimed** when the paper makes
+no causal mechanism claim. Use **underdetermined** when the paper claims a
+mechanism but evidence is insufficient to judge it. The effect verdict
+follows the design and assumptions for the effect, independently of the
+mechanism appraisal. Freeze both assessments before rerun and put later
+evidence in the separate after-checks note.
+
+For a worked application, consult the
+[exposed mechanism and IV example](berkes-gaetani-identification-example.md)
+only after applying § Validation exposure and calibration in the skill.
+
 ## Give an argued reviewer judgment
 
 Before the judgment, explain which unresolved assumptions and threats matter
@@ -201,7 +248,9 @@ substantive causal reasoning through the route skill. Preserve disagreements
 and disclose an unavailable perspective; another same-family pass provides
 replication of review, not lineage independence.
 
-Use the following labels only with a claim-specific argument:
+This table is the canonical definition of the qualitative labels for the skill's
+effect verdicts and mechanism appraisals. Apply each label only with a
+claim-specific argument. Reports and components refer here for definitions.
 
 | Reviewer judgment | Meaning |
 |---|---|
