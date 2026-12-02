@@ -2,6 +2,7 @@
 Title: replicate: separate mechanism appraisal and IV exclusion-channel enumeration in the identification review
 Created: 2026-11-30
 Author: reviewer
+Closed: autoclosed — PR #2641
 
 --- log ---
 2026-11-30T22:30Z reviewer created
@@ -12,6 +13,7 @@ Author: reviewer
 2026-12-02T08:39Z codex note raid Imagine pickup: the receiving disposition stands. AEA abstract verifies the citation-network instrument and broad sorting claim. The scope of the reported lower bound and its clean-room computation require separate evidence. Blind-Spot pass distinguishes a direct bypass from common shocks and shared baseline, and checks Word and LaTeX paths.
 2026-12-02T08:39Z codex note raid Plan: keep the canonical qualitative definitions in references/identification-review.md for both verdicts. Add claim-specific mechanism appraisal, instrument channel accounting, and a bounded worked example. Carry the fields through report components and applicable stage instructions; leave replicator alignment under that project's ownership.
 2026-12-02T08:39Z codex note raid feasibility PASS: existing references, example policy and report components house the change; verify the LaTeX fixture and anchored report requirements. No new runtime or external project changes are needed.
+2026-12-02T08:42Z Minh Ha-Duong closed — autoclosed — PR #2641
 
 --- body ---
 ## Context
