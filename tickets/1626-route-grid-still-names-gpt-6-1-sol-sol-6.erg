@@ -1,0 +1,49 @@
+%erg 0.1
+Title: Route grid still names gpt-6.1-sol; Sol 6.2 is the current Codex default
+Created: 2026-12-02
+Author: Claude
+
+--- log ---
+2026-12-02T12:03Z Claude created
+2026-12-02T12:03Z Minh-Ha-Duong filed from padme (no padme ticket; author request in the padme 0113 raid session)
+2026-12-02T12:30Z Claude received on doudou: accepted; premise checks in body
+
+--- body ---
+## Observation
+
+`skills/route/grid.json` (lines 33, 42, 199) and `skills/route/routes.json`
+(notes at lines 16 and 118-119) name `gpt-6.1-sol` as the Codex parent model.
+On 2026-12-02 doudou's `~/.codex/config.toml` already pins `gpt-6.2-sol`;
+padme's still pinned 6.1 (edited 2026-11-26) until the author asked for it to
+be moved to 6.2 the same day, after an Arena delegation (Arena ticket 1221)
+silently ran on Sol 6.1 because the launcher named no model. Codex's model
+cache on padme lists gpt-6.2-sol, so the account serves it.
+
+Cause of the grid lag not established: no grid refresh after the Sol 6.2
+release is visible from padme.
+
+## Exit criteria
+
+- [ ] The route grid and routes.json name Sol 6.2 where they name the current
+      Codex parent, with the 6.1 evidence kept as dated history or re-measured.
+- [ ] Skills that launch `codex exec` say whether they pin `-m` or rely on the
+      machine config, so a stale config cannot silently pick the model.
+
+## Receiver premise checks (doudou, 2026-12-02)
+
+1. Facts: reproduced on origin/main db0dcc575. `grid.json` lines 33, 42, 199
+   and `routes.json` notes at 16, 118-119 name gpt-6.1-sol; doudou's
+   `~/.codex/config.toml` pins `model = "gpt-6.2-sol"`. Cause of the lag:
+   not established; route § cycle asks for a grid and routes.json refresh,
+   and none touched the Codex parent after the Sol 6.2 release.
+2. Duplicates: no open or closed ticket names gpt-6.1 or Sol 6.2 for the grid;
+   no route commit in flight. None to amend.
+3. Ownership: the harness (`skills/route/`, and the skills or scripts that run
+   `codex exec`: route recommendations, `scripts/gaze_seat.py`).
+4. Standing rulings: `skills/route/SKILL.md` is the only home of model choice;
+   the fix stays there, and launcher skills point to it, never name a model.
+   The 2026-10-09 spawn_agent evidence was measured on 6.1: keep it dated,
+   do not rewrite it as 6.2.
+
+Disposition: accepted as framed. Priority is set by the receiver's normal
+planning.
