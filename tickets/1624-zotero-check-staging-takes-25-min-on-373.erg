@@ -1,0 +1,38 @@
+%erg 0.1
+Title: zotero check-staging takes ~25 min on 373 files; publish-notes refuses a note published from another host
+Created: 2026-12-02
+Author: Minh Ha-Duong
+
+--- log ---
+2026-12-02T10:35Z Minh Ha-Duong created
+
+--- body ---
+## Context
+
+Filed from climate-finance-het (REL sprint wrap-up, 2026-12-02, no asker ticket). The author asked for a faster workflow, to be imagined and implemented by the harness; not urgent ("not today").
+
+Lair step 11 offered `/zotero check-staging` and `/zotero publish-notes` because `docs/` changed and one merged note was unpublished. Both were run on doudou with Zotero 7 desktop running locally.
+
+## Symptoms observed
+
+1. **check-staging is slow.** `zotero.py check-staging . --out ...` (report-only, default discovery) over climate-finance-het took about 25 min of wall-clock (it overran a 600 s tool call and was backgrounded). 373 files, verdicts: 155 identical, 8 work_present_with_file, 14 candidates, 196 unidentified. The helper process ran at about 1% CPU the whole time: the time is spent waiting on sequential local-API requests (per-file searches, plus an attachment listing for md5), not on computation. Cause of the per-request latency not isolated.
+2. **The run checked files that cannot be literature.** About 90 of the 196 unidentified rows were screenshots and diagram PNGs under `docs/reports/` and `docs/rel-causal-diagram-pilot-*/`, sample PDFs, build copies of the manuscript under `docs/verification/`, and two personal e-mails saved as PDFs. Each still cost lookups.
+3. **Default discovery found no bibliography.** `bib_files: 0`: the project's bibliography is `deliverables/literature-review/references.bib` (two levels deep), so about 100 article PDFs came back `unidentified` by file name alone. A useful rerun needs `--bib`, that is another ~25 min.
+4. **The trigger fires on a change that check-staging cannot see.** The reconcile trigger fired on `docs/reports/rel-review-*.md` (Markdown, which check-staging never reads), so the 25-min sweep answered a change it does not cover.
+5. **publish-notes refuses a note published from another host, and the lair trigger keeps offering it.** `publish-notes --dry-run` on `wiki/works/cpi2026-global-landscape.html` returned `refused`: "the tagged note has no publish record on this machine". The note in Zotero has the same text once tags are stripped (only editor markup differs), so nothing needs publishing. The state file is per-host (`$XDG_STATE_HOME/idh/zotero/publish-notes.json`), the note was presumably published from padme, and `zotero-publish-trigger` on doudou will offer it at every lair.
+
+## What the author wants
+
+A faster check-staging workflow, and a publish-notes trigger that does not nag about notes already in sync. The design is the harness's call. Directions seen from here, not prescriptions:
+- incremental runs: check only files changed since the last run;
+- batching or parallel lookups;
+- skipping non-literature paths and images by default;
+- deeper `.bib` discovery or a project config;
+- a trigger that fires only on file types check-staging reads;
+- treating text-equal notes as in sync across hosts.
+
+## Exit criteria
+
+- [ ] A re-run of check-staging on an unchanged climate-finance-het `docs/` finishes in minutes, not tens of minutes, with the same verdicts (measured before and after on the same tree).
+- [ ] Lair's reconcile offer is not made when no file check-staging reads has changed.
+- [ ] A note already in Zotero with the draft's text, published from another host, is no longer offered by `zotero-publish-trigger` and is not reported `refused`.
