@@ -5,6 +5,8 @@ Author: Claude
 
 --- log ---
 2026-12-02T13:47Z Claude created
+2026-12-02T14:05Z Claude note Arena hand-off filed over ssh on padme, landed on Arena main 0ef3593: arena 1224 (bench Sol 6.2 @low/@medium, Astra 6.2, GLM-5.4; Blocked-by arena 1221, queued after the running DQ6 qualification at the author's request) and arena 1225 (apply this ruling to Arena's routing; pin every launcher's model)
+2026-12-02T14:20Z Claude note author: may be a monster ticket; the main conversation session is out of the routing question (body updated)
 
 --- body ---
 ## Ruling
@@ -37,14 +39,19 @@ numbers (ticket 1626, `measured_as`).
       by naming a model.
 - [ ] Review decorrelation is restated for a Sol producer: which other
       family takes the independent seat (`references/decorrelation.md`).
-- [ ] Arena is asked, through a ticket in its own store, to bench Sol 6.2
+- [x] Arena is asked, through a ticket in its own store, to bench Sol 6.2
       @low/@medium (and Astra 6.2, GLM-5.4). Arena lives only on padme, so a
       padme session or the author files it; this ticket records that
       hand-off.
 
 ## Imagine notes
 
-Probably a monster: route data, the coder profile's runtime, three launching
-skills and decorrelation. Expect a tracker and children at pickup
-(`rules/workflow.md` § Ticket discipline). Open question for the author at
-Plan: does the interface session stay on Opus, with only workers moving?
+May be a monster ticket (author, 2026-12-02): route data, the coder
+profile's runtime, the launch paths of hunt, raid and gaze, and
+decorrelation. Apply the monster checklist at pickup and expect a tracker and
+children (`rules/workflow.md` § Ticket discipline,
+`skills/hunt/references/decomposition.md`).
+
+Scope (author, 2026-12-02): the main conversation session is out of the
+routing question. Only launched workers and seats move to Sol; the
+interface session's model is not this ticket's concern.
