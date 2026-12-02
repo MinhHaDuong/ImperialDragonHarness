@@ -2,11 +2,13 @@
 Title: Fable 5.2 unbenched; route does not document the frontier-LLM fallback
 Created: 2026-12-02
 Author: Claude
+Closed: route skill states the Opus 5.5 safeguard fallback as read first-hand 2026-12-02, Fable 5.x and silent subagent fallback marked unverified; Arena bench request filed as arena 1226 (branch fable-5-2-bench-request)
 
 --- log ---
 2026-12-02T14:48Z Claude created
 2026-12-02T15:32Z reviewer route skill states the fallback (first-hand read of Anthropic Opus 5.5 page 2026-12-02; Fable 5.x claim marked unverified). Arena bench request filed in Arena tickets (arena 1224 covers Sol/Astra/GLM only); hand-off logged here
 2026-12-02T15:33Z reviewer hand-off: Arena request 1226 on arena branch fable-5-2-bench-request (787b973, local repo, not merged; 1224 does not cover Fable)
+2026-12-02T15:36Z reviewer closed — route skill states the Opus 5.5 safeguard fallback as read first-hand 2026-12-02, Fable 5.x and silent subagent fallback marked unverified; Arena bench request filed as arena 1226 (branch fable-5-2-bench-request)
 
 --- body ---
 ## Observation
@@ -21,10 +23,10 @@ articles). The route skill does not mention it.
 
 ## Exit criteria
 
-- [ ] The route skill states the fallback: which work triggers it, what the
+- [x] The route skill states the fallback: which work triggers it, what the
       fallback model is, and that the served model must be read from the
       transcript, not the request (ties to 1630).
-- [ ] An Arena bench request for Fable 5.2 is filed, or the reason not to
+- [x] An Arena bench request for Fable 5.2 is filed, or the reason not to
       is recorded.
 
 Source: release check of 2026-12-02 (aggregator timelines, not verified against the provider unless stated); author asked for one ticket per gap.
