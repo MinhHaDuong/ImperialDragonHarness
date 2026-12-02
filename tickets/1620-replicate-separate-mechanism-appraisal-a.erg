@@ -1,0 +1,69 @@
+%erg 0.1
+Title: replicate: separate mechanism appraisal and IV exclusion-channel enumeration in the identification review
+Created: 2026-11-30
+Author: reviewer
+
+--- log ---
+2026-11-30T22:30Z reviewer created
+2026-11-30T22:30Z reviewer filed from replicator (no replicator ticket number) at the author's request ("yes", 2026-11-30 ~21:10Z, replicator session, answering "want me to file it?"); evidence: replicator PR #30, replications/cleanroom-2026-11-30/berkes2023income/; receiving Imagine pending
+
+2026-12-02T08:36Z codex note receiving Imagine accepted from replicator: the harness identification reference already asks for IV exclusion appraisal and distinguishes mechanism from related estimates, but prescribes neither a separate mechanism appraisal nor a channel-by-channel record. The clean-room example and its numerical result are reporter evidence pending source verification at pickup. No duplicate found in current tickets, recent identification-reference commits, or open PRs; 1569, 1609, 1610 and 1616 cover adjacent work. The harness owns its skill and report components; replicator owns its method document. Retain the 1569 ruling against invented causal probabilities. Any shared table or change to the scale remains a design question for pickup. Accept into the store.
+
+--- body ---
+## Context
+
+A requested change to `skills/replicate`, mainly `references/identification-review.md`
+and the report components. Severity: a requested change, not a defect.
+
+Evidence: the replicator clean-room run (replicator PR #30, folder
+`replications/cleanroom-2026-11-30/berkes2023income/`). Berkes and Gaetani (2023)
+say the effect "mainly arises from" income sorting, while the body's own bound is
+"at least 30 percent" (reproduces at 29.99%). The identify stage caught this
+ad hoc, not through a structured requirement. For the instrument, exclusion
+channels left open there: shared industries, shared firms (Giroud et al. 2026),
+common demand shocks among citation-linked zones; the 1985-94 baseline enters
+both treatment and instrument.
+
+## Request
+
+1. **Separate mechanism verdict.** Keep the effect verdict (well / plausibly /
+   weakly / not identified, or underdetermined) as now. Add a separate mechanism
+   appraisal, on the same scale, whenever the paper claims a channel ("mainly
+   arises from", "through", "driven by"); "not claimed" is a valid entry. A
+   mechanism is never a precondition for the effect verdict. Rationale:
+   identifying an effect does not require its mechanism (RCT/IV logic); mediation
+   needs stronger assumptions (sequential ignorability); but a paper's own
+   mechanism claims need their own appraisal, and the paper's wording must not
+   outrun the mechanism evidence.
+2. **IV exclusion as an enumeration of channels.** For instrumental-variable and
+   shift-share designs, the exclusion argument must list the instrument-to-outcome
+   channels and say how each is closed (tested, argued, open).
+3. **Worked example**: the Berkes and Gaetani case above, as the example in the
+   reference and, where it fits, in the report components.
+
+## Related observation for the receiver to weigh: scale wording divergence
+
+Replicator's `doc/identification-method.md` (ticket 0008 lineage) defines the same
+four labels with likelihood language ("more likely than not", "about as likely as
+the causal one"), while the skill's table defines them by argued gaps and forbids
+model-invented probabilities (see 1569 author ruling). Neither has an empirical
+calibration (no check that labels track replication outcomes such as I4R reports).
+The receiver may decide whether one canonical definition table should exist and
+where; replicator would align its doc to it.
+
+## Duplicate check (reporter)
+
+Searched open and closed tickets for identification verdict, mechanism, mediation
+and exclusion channels. No ticket requests a mechanism appraisal or an
+exclusion-channel enumeration. Related, closed: 1569 (identification review,
+argued verdict, no subjective probabilities, from replicator 0007/0008), 1609
+(plain causal risks), 1610 (report components), 1616 (bounded IV and observational
+challenge examples), 1594 (A3 identification presentation), 1606 (parent of the
+0010 rehearsal findings). Open: 1619 (replicate, unrelated mandate topic).
+
+## Exit criteria
+
+- [ ] Receiver records the four premise checks and a disposition on this ticket
+- [ ] If accepted: `identification-review.md` carries a mechanism appraisal separate from the effect verdict, and an IV/shift-share exclusion channel enumeration
+- [ ] If accepted: the report components show the mechanism line and "not claimed" entry
+- [ ] Receiver rules on a single canonical definition table for the four labels and its location
