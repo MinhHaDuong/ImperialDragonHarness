@@ -324,3 +324,12 @@ def test_openai_prompt_over_272k_pays_the_long_tier():
     assert abs(te.openai_cost("gpt-6.2-sol", long) - (72_001 * 4.0 + 200_000 * 0.2 + 100 * 15.0) / 1e6) < 1e-12
     assert te.openai_cost("gpt-6.2-astra", {"input": 1}) == 8.0 / 1e6
 
+
+
+def test_openai_terra_is_priced_and_unlisted_codex_ids_stay_unknown():
+    short = {"input": 72_000, "cache_read": 200_000, "output": 100}
+    long = {"input": 72_001, "cache_read": 200_000, "output": 100}
+    assert abs(te.openai_cost("gpt-6.1-terra", short) - (72_000 * 1.0 + 200_000 * 0.05 + 100 * 5.0) / 1e6) < 1e-12
+    assert abs(te.openai_cost("gpt-6.1-terra", long) - (72_001 * 2.0 + 200_000 * 0.1 + 100 * 7.5) / 1e6) < 1e-12
+    for unlisted in ("gpt-5.3-codex-spark", "gpt-5.2-codex"):
+        assert te.openai_cost(unlisted, {"input": 1}) is None

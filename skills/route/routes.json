@@ -1,56 +1,56 @@
 {
   "_comment": "Route-state cache owned by skills/route. Key NAMES only, never values. Update on every route state change; stale cache burns attempts and money.",
-  "updated": "2026-10-28",
+  "updated": "2026-12-02",
   "routes": {
     "anthropic": {
       "endpoint": "api.anthropic.com (pi built-in)",
       "key_env": "ANTHROPIC_API_KEY",
       "status": "live where the host's Pi declares this provider; not on padme, whose Pi serves its local seats and huggingface only (pi --list-models, 2026-10-28): launch this family through its own CLI door",
-      "note": "opus-5-5, sonnet-5-5, haiku-5-5 (arm N, added 2026-10-08, effort medium; 0.10/0.50 per M in/out up to 100K prompt tokens, 0.50/2.50 above, so the price multiplies by 5 past 100K). @low vs @medium: paired median quality difference -0.5; measured cost and latency lower. See corrected cumulative grid.",
-      "last_verified": "2026-10-08"
+      "note": "opus-5-5, sonnet-5-5, haiku-5-5 (arm N, added 2026-10-08, effort medium; 0.10/0.50 per M in/out up to 100K prompt tokens, 0.50/2.50 above, so the price multiplies by 5 past 100K). @low vs @medium: paired median quality difference -0.5; measured cost and latency lower. See corrected cumulative grid. Door re-probe 2026-12-02: /v1/models answered 200 with 14 ids (claude-fable-5, -5-1, -5-2; claude-opus-5, -5-5, 4-5..4-8; claude-sonnet-5, -5-5, -4-6; claude-haiku-5-5, -4-5), account credit not tested. Pricing page read 2026-12-02, per M in/out: Fable 5.2 8/40, Opus 5.5 4/20, Sonnet 5.5 2/10, Haiku 5.5 as above.",
+      "last_verified": "2026-12-02"
     },
     "openai": {
       "endpoint": "api.openai.com (pi built-in)",
       "key_env": "OPENAI_API_KEY",
       "status": "live where the host's Pi declares this provider; not on padme, whose Pi serves its local seats and huggingface only (pi --list-models, 2026-10-28): launch this family through its own CLI door",
-      "note": "gpt-6.2-sol (Codex default since 2026-12; gpt-6.1-sol still served), gpt-6-luna. Hit 'no credits remaining' wall 2026-10-06 03:00Z, topped up same morning. No GPT-6 Terra exists; the GPT-6 lineup was Astra / Sol 6.1 / Luna, and 6.2 adds Astra and Sol (Codex model cache, 2026-12-02).",
-      "last_verified": "2026-10-06"
+      "note": "gpt-6.2-sol (Codex default since 2026-12; gpt-6.1-sol still served), gpt-6-luna. Hit 'no credits remaining' wall 2026-10-06 03:00Z, topped up same morning. GPT-6.1 Terra exists (ticket 1639): the door lists gpt-6.1-terra, and the OpenAI pricing page read 2026-12-02 prices it at 1.00/5.00 per M in/out up to 272K input tokens (cached 0.05), 2.00/7.50 above. Door re-probe 2026-12-02: /v1/models answered 200 with 43 gpt-5/6 and codex ids, among them gpt-6.2-astra, gpt-6.2-sol, gpt-6.1-sol, gpt-6.1-terra, gpt-6-luna (0.10/0.50), gpt-6-astra, gpt-6-sol and the 5.6 trio; account credit not tested. Codex ids gpt-5.3-codex-spark and gpt-5.2-codex are not on the pricing page (only gpt-5.3-codex, 1.75/14.00), so they stay cost unknown.",
+      "last_verified": "2026-12-02"
     },
     "mistral": {
       "endpoint": "api.mistral.ai (pi built-in)",
       "key_env": "MISTRAL_API_KEY",
       "status": "live where the host's Pi declares this provider; not on padme, whose Pi serves its local seats and huggingface only (pi --list-models, 2026-10-28): launch this family through its own CLI door",
-      "note": "Vibe (2.26.0) reaches Mistral through the Le Chat plan login in the OS keyring, default model mistral-vibe-cli-latest (mistral-medium-3.5 alias); the earlier note naming zai-glm-5-3 here was stale (ticket 1279). Mistral Large 4 (docs.mistral.ai read 2026-12-02): model card mistral-large-4-0 (v26.10, also named mistral-large) carries a GA badge, while the 2026-10-06 release note and the changelog still say public preview and list no GA entry (an aggregator dates GA 2026-11-05, unverified); open weights on Hugging Face as mistralai/Mistral-Large-4-1T-A52B under the Mistral Ecosystem Open Weight License; card price 0.7/2.1 per M in/out, 0.07 cached input, and whether the launch -50% (two weeks from 2026-10-06) is still in it is not shown; context 1M on the card vs ~524K evaluator-side (2026-10-06), max output not shown. Superseded 2026-10-06 note: preview at 0.68/2.09, weights due Oct 27; pi's generic custom provider sends the OpenAI 'store' param (422) — use the NATIVE mistral provider, which accepts unknown model ids; pi resolves catalog-unknown mistral models at thinking OFF.",
-      "last_verified": "2026-10-06"
+      "note": "Vibe (2.26.0) reaches Mistral through the Le Chat plan login in the OS keyring, default model mistral-vibe-cli-latest (mistral-medium-3.5 alias); the earlier note naming zai-glm-5-3 here was stale (ticket 1279). Mistral Large 4 (model card read 2026-12-02): mistral-large-4-0 (v26.10, also mistral-large) carries a GA badge; open weights mistralai/Mistral-Large-4-1T-A52B (1050B total, 52B active) under the Mistral Ecosystem Open Weight License; card price 0.7/2.1 per M in/out, 0.07 cached input; context 1M. Door re-probe 2026-12-02: /v1/models 200 with 62 ids, mistral-large-4-0 and mistral-vibe-cli-latest each answered a chat smoke (200, served id as requested); mistral-medium-3.5 is served too. Superseded 2026-10-06 note: preview at 0.68/2.09, weights due Oct 27; pi's generic custom provider sends the OpenAI 'store' param (422) — use the NATIVE mistral provider, which accepts unknown model ids; pi resolves catalog-unknown mistral models at thinking OFF.",
+      "last_verified": "2026-12-02"
     },
     "deepseek": {
       "endpoint": "api.deepseek.com (pi built-in)",
       "key_env": "DEEPSEEK_API_KEY",
       "status": "live where the host's Pi declares this provider; not on padme, whose Pi serves its local seats and huggingface only (pi --list-models, 2026-10-28): on padme DeepSeek runs through Pi's huggingface provider (deepseek-ai/DeepSeek-V4.1-Flash-1017)",
-      "note": "deepseek-flash. pi catalog bills flat PEAK; real time-of-use halves it off-peak (01-04 & 06-10 UTC weekdays). pi catalog default thinking is HIGH, not pi's default medium.",
-      "last_verified": "2026-10-06"
+      "note": "deepseek-flash. pi catalog bills flat PEAK; real time-of-use halves it off-peak (01-04 & 06-10 UTC weekdays). pi catalog default thinking is HIGH, not pi's default medium. Door re-probe 2026-12-02 (ticket 1634): /models answers 200 with two ids, deepseek-flash (DeepSeek-V4.1-Flash-1017) and deepseek-v4-pro (DeepSeek-V4-Pro-0813), each answered a chat smoke (200, served id as requested). Pricing page read 2026-12-02, per M, peak/off-peak (off-peak is half; peak 01-04 and 06-10 UTC weekdays): flash input cache-miss 0.30/0.15, cache-hit 0.006/0.003, output 1.20/0.60; V4 Pro input 1.32/0.66, cache-hit 0.044/0.022, output 3.96/1.98; both 1M context, 384K max output. Pi's catalog does not list V4 Pro.",
+      "last_verified": "2026-12-02"
     },
     "albert": {
       "endpoint": "https://albert.api.etalab.gouv.fr/v1 (pi custom provider `albert`, DINUM)",
       "key_env": "ALBERT_API_KEY",
       "status": "live on padme through scripts/pi-albert, which loads the key into the Pi process only (verified 2026-10-28: both seats answered)",
-      "note": "Seats by alias, which follow Albert's upgrades: albert/openweight-code (Qwen3-Coder-30B-A3B-Instruct, 262K, soon DeepSeek 4) and albert/openweight-large (gpt-oss-120b, 131K). Albert also serves deepseek-v4-flash-0731, mistral-small-3.2-24b, ministral-3-8b and gemma-4-31b. Author ruling 2026-10-28: Albert counts as cleared (LOCAL/PRIVÉ) for uncleared content; its seats are not yet in the grid (smoke and spot check first). pi-albert pins --provider albert and a non-empty --model (openweight-code by default; only the ids declared under albert in Pi's models.json: openweight-code, openweight-large), refusing any other, per adapters/pi/README.md § Rule; callers still assert the served provider. Plain `pi` has no Albert access; gaze seats launch plain `pi`, so a seat on Albert needs the launcher to use pi-albert.",
-      "last_verified": "2026-10-28"
+      "note": "Seats by alias, which follow Albert's upgrades: albert/openweight-code (Qwen3-Coder-30B-A3B-Instruct, 262K, soon DeepSeek 4) and albert/openweight-large (gpt-oss-120b, 131K). Door re-probe 2026-12-02: /v1/models 200 with 8 ids (deepseek-v4-flash-0731, gemma-4-31b-it, gpt-oss-120b, ministral-3-8b-instruct-2512, bge-m3, bge-reranker-v2-m3, lightonocr-3-4b, whisper-large-v3); the aliases openweight-code and openweight-large are not listed but each answered a chat smoke (200); mistral-small-3.2-24b and a Qwen3-Coder id are no longer listed. Author ruling 2026-10-28: Albert counts as cleared (LOCAL/PRIVÉ) for uncleared content; its seats are not yet in the grid (smoke and spot check first). pi-albert pins --provider albert and a non-empty --model (openweight-code by default; only the ids declared under albert in Pi's models.json: openweight-code, openweight-large), refusing any other, per adapters/pi/README.md § Rule; callers still assert the served provider. Plain `pi` has no Albert access; gaze seats launch plain `pi`, so a seat on Albert needs the launcher to use pi-albert.",
+      "last_verified": "2026-12-02"
     },
     "openrouter": {
       "endpoint": "openrouter.ai (pi custom provider)",
       "key_env": "OPENROUTER_API_KEY_PI",
       "status": "live on padme through scripts/pi-openrouter, billed to OPENROUTER_API_KEY_PI (author 2026-10-28); openrouter-deepseek (deepseek/deepseek-v4.1-flash-1017) and openrouter-minimax (minimax/minimax-m3.1-flash) each answered a smoke prompt served by the requested provider (openrouter-minimax1p declared, not smoke-tested); plain pi has no OpenRouter access; hosted, never for uncleared content",
-      "cap_monthly_usd": 60,
-      "note": "Pi seats bill OPENROUTER_API_KEY_PI (its cap is not recorded here). cap_monthly_usd and what follows concern OPENROUTER_API_KEY_IDH, the arena's key: monthly key cap 60 USD; author reported 45.18/60 before replay. Seven GLM Flash/Mimo failures were 403 key-limit errors, not model abandonment; targeted replay underway. Candidate and judge calls share this cap.",
-      "last_verified": "2026-10-28"
+      "cap_monthly_usd": 120,
+      "note": "Pi seats bill OPENROUTER_API_KEY_PI: /key read 2026-12-02 shows no limit and 21.55 USD lifetime usage. cap_monthly_usd and what follows concern OPENROUTER_API_KEY_IDH, the arena's key: /key read 2026-12-02 shows a monthly limit of 120 USD (it was 60 on 2026-10-28), monthly usage 0. Seven GLM Flash/Mimo failures were 403 key-limit errors, not model abandonment; targeted replay underway. Candidate and judge calls share this cap. Door re-probe 2026-12-02: /models 200 with 465 ids; chat smokes with the Pi key answered 200 with the requested served id for z-ai/glm-5.4, z-ai/glm-5.3, z-ai/glm-5.3-flash, deepseek/deepseek-v4.1-flash-1017 and minimax/minimax-m3.1-flash. GLM-5.4 (ticket 1633) is served here at 1.40/4.40 per M in/out, 1M context, the same price as the z.ai pricing page read 2026-12-02 (GLM-5.4 and 5.3 1.40/4.40, 5.3-Flash 0.15/0.50, 5.3-FlashX 0.37/1.25); the z.ai coding-plan door itself is not probed (no z.ai key on this host), so plan availability is unverified. The grid keeps zai-glm-5-3 until Arena 1224 reports on GLM-5.4. Also listed: deepseek/deepseek-v4-pro (0.81/1.56 here, below the 1.32/3.96 peak on DeepSeek's own page, so not a like price) and qwen/qwen4-max.",
+      "last_verified": "2026-12-02"
     },
     "dashscope-intl": {
       "endpoint": "dashscope-intl.aliyuncs.com/compatible-mode/v1 (NOT the .cn host)",
       "key_env": "QWEN_API_KEY_AEDIST",
       "status": "live",
-      "note": "172 models incl. qwen3.8-flash (lineage twin of local flash-next, NOT the same weights: served production vs open-weights preview) and qwen3.8-27b. qwen3.8-flash-next is NOT served anywhere as of 2026-10-06 — weights-only release. No z.ai metered key; pi z.ai doors are subscription-credit channels.",
-      "last_verified": "2026-10-06"
+      "note": "Door re-probe 2026-12-02 (tickets 1635, 1637): /v1/models 200 with 105 ids (172 on 2026-10-06); qwen4-max (ticket 1635), qwen3.8-max, qwen3.8-max-0902, qwen3.8-2.4t-a95b, qwen3.8-flash and qwen3.8-27b are served, and qwen4-max, qwen3.8-flash and qwen3.8-27b each answered a chat smoke (200, served id as requested). Alibaba Cloud pricing page read 2026-12-02, International deployment, per M in/out up to 1M tokens: qwen4-max 1.50/4.50, qwen3.8-max 2.00/6.00. Qwen4-Max decision: no Arena bench request for now. The weights are closed so the model is hosted-only and never for uncleared content, it shares the Qwen family with the local rows, and its price sits at the GLM-5.4 level that Arena 1224 already benches; reopen if a grid cell needs a hosted Qwen seat. Earlier note: qwen3.8-flash (lineage twin of local flash-next, NOT the same weights: served production vs open-weights preview) and qwen3.8-27b. qwen3.8-flash-next is NOT served anywhere as of 2026-10-06 — weights-only release. No z.ai metered key; pi z.ai doors are subscription-credit channels.",
+      "last_verified": "2026-12-02"
     }
   },
   "local": {
