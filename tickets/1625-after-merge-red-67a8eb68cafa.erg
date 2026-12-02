@@ -5,6 +5,7 @@ Author: merge-gate
 
 --- log ---
 2026-12-02T10:43Z merge-gate created
+2026-12-02T15:19Z Minh-Ha-Duong Claude note molt on doudou: same tip passed the full set on doudou at 10:37Z (python 3.13.14, uv 0.11.28); the red record came from padme at 10:42Z, whose versions line reads 'python absent · uv absent · age absent' (merge-gate notes on 67a8eb68). Every later doudou tip passed. Likely environmental on padme's runner; not yet isolated. Check padme's runner PATH before the padme raid relies on its gate.
 
 --- body ---
 ## Context
