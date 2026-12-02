@@ -2,10 +2,13 @@
 Title: After-merge red on main 67a8eb68cafa: pytest-guard, lint
 Created: 2026-12-02
 Author: merge-gate
+Closed: environmental (uv off PATH in a non-interactive shell); hook adds ~/.local/bin
 
 --- log ---
 2026-12-02T10:43Z merge-gate created
 2026-12-02T15:19Z Minh-Ha-Duong Claude note molt on doudou: same tip passed the full set on doudou at 10:37Z (python 3.13.14, uv 0.11.28); the red record came from padme at 10:42Z, whose versions line reads 'python absent · uv absent · age absent' (merge-gate notes on 67a8eb68). Every later doudou tip passed. Likely environmental on padme's runner; not yet isolated. Check padme's runner PATH before the padme raid relies on its gate.
+2026-12-02T15:28Z reviewer Claude note raid adb67b on padme: environmental. The runner inherits the mover's PATH; padme's ~/.bashrc returns before '. ~/.local/bin/env' in a non-interactive shell, so uv was off PATH (record: 'python absent · uv absent'; lint env-problem bibtexparser httpx2 pyzotero, collection errors). Positive control: on 67a8eb68 with uv 0.12.7 on PATH, make check-tests and make lint both exit 0 on padme. Hook now adds ~/.local/bin before starting the runner.
+2026-12-02T15:28Z reviewer closed — environmental (uv off PATH in a non-interactive shell); hook adds ~/.local/bin
 
 --- body ---
 ## Context
@@ -30,7 +33,7 @@ Failed tests (check, test id):
 
 ## Exit criteria
 
-- [ ] The checks named above pass on the repairing request's candidate, or the
+- [x] The checks named above pass on the repairing request's candidate, or the
       red is shown to be environmental, its cause quoted from the after-merge log.
 
 Monitor, not a criterion: the after-merge record on the tip that lands the repair.
