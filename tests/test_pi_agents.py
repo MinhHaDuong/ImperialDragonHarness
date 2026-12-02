@@ -19,6 +19,7 @@ from pathlib import Path
 
 import pytest
 import yaml
+from tracked_tree import tracked_checkout
 
 REPO = Path(__file__).resolve().parents[1]
 
@@ -97,13 +98,14 @@ def test_manifest_projects_the_pi_renderings():
 
 @pytest.mark.integration
 def test_install_in_a_temp_home_lets_pi_resolve_gate_seat(tmp_path):
+    checkout = tracked_checkout()
     home = tmp_path / "home"
     (home / ".pi" / "agent" / "agents").mkdir(parents=True)
     user_agent = home / ".pi" / "agent" / "agents" / "scout.md"
     user_agent.write_text("---\nname: scout\ndescription: user agent\n---\n")
     # The live ~/.local/bin stays off PATH: its commands would collide with install's.
     env = {"HOME": str(home), "XDG_STATE_HOME": str(tmp_path / "state"), "PATH": f"{home}/.local/bin:/usr/bin:/bin"}
-    run = subprocess.run([sys.executable, str(REPO / "bin" / "idh"), "install"], env=env,
+    run = subprocess.run([sys.executable, str(checkout / "bin" / "idh"), "install"], env=env,
                          capture_output=True, text=True, timeout=120)
     assert run.returncode == 0, run.stdout + run.stderr
     agents_dir = home / ".pi" / "agent" / "agents"
@@ -114,5 +116,5 @@ def test_install_in_a_temp_home_lets_pi_resolve_gate_seat(tmp_path):
             names[fm["name"]] = Path(entry.path)
     assert {p.stem for p in SOURCES} | {"scout"} <= set(names), sorted(names)
     assert user_agent.read_text().startswith("---\nname: scout"), "a user agent must survive install"
-    assert names["gate-seat"].resolve() == (PI_DIR / "gate-seat.md").resolve()
+    assert names["gate-seat"].resolve() == (checkout / "adapters" / "pi" / "agents" / "gate-seat.md").resolve()
     assert _pi_tools_flag(names["gate-seat"]) == "read,grep,find,ls,bash,write"
