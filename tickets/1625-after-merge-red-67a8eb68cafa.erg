@@ -1,0 +1,35 @@
+%erg 0.1
+Title: After-merge red on main 67a8eb68cafa: pytest-guard, lint
+Created: 2026-12-02
+Author: merge-gate
+
+--- log ---
+2026-12-02T10:43Z merge-gate created
+
+--- body ---
+## Context
+
+Opened by `merge-gate.py run-after --open-ticket` (ticket 1251): the full
+declared set failed on main after a merge.
+
+Tip: 67a8eb68cafaf7c20753d415945dae0db70e1b92
+Failing checks: pytest-guard, lint
+Last green after-merge tip: 8507900b3d8d684d1102581cbc5d10ae8f9fb7ed
+Merges since (first parent, newest first):
+- 67a8eb68cafa Merge pull request #2646 from MinhHaDuong/t1624-zotero-staging-speed
+
+Failed tests (check, test id):
+- pytest-guard tests/test_fulltext_cascade.py::test_cli_reports_the_actual_open_source
+- pytest-guard tests/test_fulltext_cascade.py::test_cli_reports_unknown_source_for_existing_file
+- pytest-guard tests/test_fulltext_cascade.py::test_hal_receives_metadata_name_for_bare_title
+- pytest-guard tests/test_fulltext_cascade.py::test_keep_title_preserves_filename_but_supplies_hal_metadata
+- pytest-guard tests/test_fulltext_cascade.py::test_unavailable_hal_query_stops_before_shadow
+- pytest-guard tests/test_ruff.py::test_ruff_version_satisfies_pinned_range
+- pytest-guard tests/test_ruff.py::test_ruff
+
+## Exit criteria
+
+- [ ] The checks named above pass on the repairing request's candidate, or the
+      red is shown to be environmental, its cause quoted from the after-merge log.
+
+Monitor, not a criterion: the after-merge record on the tip that lands the repair.
