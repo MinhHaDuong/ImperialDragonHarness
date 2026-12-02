@@ -38,3 +38,18 @@ A runtime's own subagents stay in its family, so a cross-family seat starts as a
 ## The launch line
 
 Before launching a worker, write one line: `worker | family | effort | risk row | reason`. Example: `haiku | Anthropic | medium | trivial | ticket bookkeeping, cheapest adequate`. The reason is the point: writing it forces the proportionate choice.
+
+## When the producer is Sol
+
+Ruling 1627 (author, 2026-12-02) makes Sol 6.2 (family OpenAI) the default worker for implementation and ordinary review, with Opus kept routable. A Sol producer who also does the ordinary review gives replication only: same family, not independent. The rule is lineage, so no model is pinned here.
+
+- **The independent seat is any family other than OpenAI**, taken from the grid `family` of the model actually served. Where the risk row asks for one, take the cheapest reachable seat of another family; the choice among them is the grid's and `routes.json`'s, not this file's.
+- **An Anthropic seat still counts as independent for a Sol producer**: it is a different lineage. Ruling 1627 judged Fable and Opus unsuitable as *producers* of AI-related work (harness, Arena); it did not bar them as reviewers. For AI-related work, though, an Anthropic seat may be served by a different Anthropic model than the one requested, so read the served model from the transcript or session header (`skills/route/SKILL.md` § Safeguard fallback; the evidence there is partial, and this file asserts no trigger). It is still Anthropic lineage, so it stays independent; a seat that returns no report or an unobserved model is recorded `no report` or `model=not observed`, never counted.
+- **For AI-related work, prefer a non-Anthropic, non-OpenAI seat when one is reachable**, so the seat does not depend on that open question. Otherwise take the Anthropic seat and record what was served.
+- **Reachable families, by door** (`routes.json` `launch_doors` and `routes`, re-probed 2026-12-02; a seat is launched from bash as in § Independent means another family, whatever the runtime's own subagents):
+  - Claude Code: its subagents are Anthropic only. Every other family is a headless CLI through bash: `pi` (any provider the host's Pi declares), `vibe` (Mistral), `codex exec` (OpenAI, so never for a Sol producer).
+  - Codex: its subagents are OpenAI, the producer's family. Anthropic through `claude -p`, Mistral through `vibe`, the rest through `pi`.
+  - Pi: any provider the host's Pi declares. On padme that is the local seats (Qwen) and huggingface, plus GLM, DeepSeek, MiniMax through `scripts/pi-openrouter` and Qwen through DashScope where the key is held; Anthropic, OpenAI and Mistral are not declared there, so those go through their own CLIs.
+  - Vibe: Mistral natively; the rest by bash as for Codex.
+  - GLM (via OpenRouter or z.ai), Qwen (DashScope or the local padme arms), Mistral (`vibe`) and DeepSeek are other-family seats from any runtime that has the door and the key; a local Pi seat costs no provider spend but needs padme's GPUs.
+- **Spend and consent are unchanged**: a paid cross-family seat launches only on a provider the host's `cross_family_spend` key lists. With no consenting door reachable, say "same family, not independent", never simulate.
