@@ -98,7 +98,7 @@ the Zotero Better BibTeX key, ASCII lowercase):
 README.md        paper, method, status per check, effort and cost, next blocker
 manifest.json    identity and provenance (fields in references/assessment.md)
 fetch.sh         downloads or accepts supplied inputs into data/, checks exact-representation hashes
-Makefile         entry point: help, fetch, all, one target per check (references/makefile.md)
+Makefile         entry point: lists targets by default, fetch, all, one target per check
 assessment.json  ACRe level, per-criterion evidence, grid id
 data/            fetched inputs, git-ignored
 reproduce/  robustness/  report/
@@ -113,10 +113,15 @@ contracts, not additional commands.
 **Teammates do not run this harness.** Every file in the folder must work
 without it. Put plain Markdown in `README.md` and the challenge plan, and
 put CSVs in `out/`. Scripts run with the paper's own software (Stata, R,
-Python) through the `Makefile`, which `README.md` names as the entry point
-([makefile.md](references/makefile.md)): `make help` lists one target per
-check, `make all` runs them. Never put a harness path, a skill call or an
-agent instruction in the folder.
+Python) through the `Makefile`, which `README.md` names as the entry point.
+Its default target lists the targets; `fetch` fills `data/`; each check has
+one target named by its check ID, and `all` runs every check. A check target
+reads only `data/` and the folder's scripts, reruns the check with the
+paper's own software, and fails (non-zero) when its results differ from the
+committed `out/` rows under the existing tolerance. The README notes that on
+Windows Rtools ships make and Git Bash needs it added. Existing folders are
+not migrated; a folder gains its `Makefile` when a stage next writes rows.
+Never put a harness path, a skill call or an agent instruction in the folder.
 
 ## Validation exposure and calibration
 
@@ -501,8 +506,8 @@ required scope and comparisons nor CRR eligibility.
    inputs leave agreement unresolved. This supplies no article match or category
    promotion and does not rescore prior cases.
    Once `out/reproduce.csv` holds a comparison group's rows, add its `Makefile`
-   target under `references/makefile.md`, run it once, and list any group
-   without one as a gap in README and the report.
+   target (§ The folder) and run it once; a group without one is a listed gap
+   in README and the report.
 5. Update `assessment.json`. Set `cra_reussie` or `cra_echouee`, and
    `crr_*`, only when the main result's actual run/comparison evidence permits,
    with the CSV path as evidence. Missing execution stays unassessed; an
@@ -629,9 +634,9 @@ approved plan precedes execution.
    requires its recorded disposition. Record every planned check's disposition
    in the separate append-only disposition record, bound to the exact
    plan/version and check ID, including checks that produce no CSV rows.
-   Once a check's rows exist, add a `Makefile` target named by its check ID
-   under `references/makefile.md`; a check with rows and no target is a listed
-   gap in README and the report.
+   Once a check's rows exist, add its `Makefile` target named by its check ID
+   (§ The folder); a check with rows and no target is a listed gap in README
+   and the report.
 
 For validation against a held-out replication report, apply § Validation
 exposure and calibration before reading it or preparing the plan. The executor
