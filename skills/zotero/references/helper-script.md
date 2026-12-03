@@ -65,6 +65,13 @@ A local edit can leave the recorded hash out of date, an unsynced file can
 lack a hash, and a recorded hash can outlast the local file. For an imported attachment with no hash, the helper can still
 check for the file and obtain its size from the filesystem. The table
 has no size column, and `storageModTime` alone supplies no file evidence.
+A row the snapshot may have got wrong carries `snapshot_unverified`:
+`wal_nonempty` on a positive (a write still in the WAL, such as a trashed
+attachment, is invisible), `attachments_without_hash` on a miss while stored
+attachments have no recorded hash. `sqlite.unverified_rows` counts them and
+`sqlite.attachments_without_hash` gives the unhashed total. Rerun with the
+API path (stop Zotero's WAL from lingering, or `--edit`-free API run) to settle
+flagged rows.
 
 Staging reports name the library source. The `sqlite` section records
 read attempts, errors, whole-run fallback reasons, WAL state, items and

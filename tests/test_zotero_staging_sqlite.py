@@ -189,7 +189,9 @@ def test_sqlite_and_api_staging_verdicts_agree(library, monkeypatch, capsys):
         client.queries.clear()
     actual = run_check(docs, capsys, library="all")
     assert actual["library"]["source"] == zi.SQLITE_SOURCE
-    assert actual["rows"] == baseline["rows"]
+    # The flag is the one thing a snapshot row carries that an API row cannot.
+    assert [{k: v for k, v in r.items() if k != "snapshot_unverified"}
+            for r in actual["rows"]] == baseline["rows"]
     rows = {r["file"]: r for r in actual["rows"]}
     assert rows["BYHASH.html"]["verdict"] == "identical"
     assert rows["STANDALONE.html"]["standalone"]
@@ -367,3 +369,24 @@ def test_data_dir_resolution(tmp_path, monkeypatch):
     assert zi.zotero_data_dir() == tmp_path / "user"
     monkeypatch.setenv("ZOTERO_DATA_DIR", str(tmp_path / "override"))
     assert zi.zotero_data_dir() == tmp_path / "override"
+
+
+def test_snapshot_positives_are_flagged_when_wal_or_hash_may_be_stale(library, capsys):
+    """Positives from a snapshot that may lag the library say so, and a miss
+    is flagged when some stored attachment has no recorded hash."""
+    db, docs, _clients = library
+    (docs / "copy.html").write_text("exact copy")
+    (docs / "unseen.html").write_text("a file nobody holds")
+    with closing(sqlite3.connect(db)) as writer:
+        assert writer.execute("PRAGMA journal_mode=WAL").fetchone()[0] == "wal"
+        with writer:
+            writer.execute("UPDATE itemAttachments SET storageHash = NULL "
+                           "WHERE storageHash IS NOT NULL AND storageHash != "
+                           "(SELECT storageHash FROM itemAttachments LIMIT 1)")
+        actual = run_check(docs, capsys)
+    rows = {r["file"]: r for r in actual["rows"]}
+    assert rows["copy.html"]["verdict"] != "unidentified"
+    assert rows["copy.html"]["snapshot_unverified"] == "wal_nonempty"
+    assert rows["unseen.html"]["snapshot_unverified"] == "attachments_without_hash"
+    assert actual["sqlite"]["unverified_rows"] >= 2
+    assert actual["sqlite"]["attachments_without_hash"] > 0

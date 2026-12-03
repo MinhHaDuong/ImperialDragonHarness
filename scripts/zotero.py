@@ -3515,6 +3515,7 @@ class SQLiteStagingLookups(StagingLookups):
         self.lookups = 0
         self.items_read = 0
         self.attachments_read = 0
+        self.unhashed = 0
         self.search = cache(self._search)
 
     def _search(self, _z, lib_id: str, query: str, limit: int | None = None
@@ -3630,6 +3631,10 @@ def read_sqlite_staging(db: Path, library: str,
                     snapshot.children.setdefault((lib_id, att["parent"]), []).append(att)
                 if digest := att["md5"]:
                     snapshot.by_md5.setdefault(digest, []).append(att)
+                elif att["linkMode"].startswith("imported"):
+                    # Zotero records a stored file's hash lazily: a copy of
+                    # this one cannot be found by md5 here.
+                    snapshot.unhashed += 1
             elif row["typeName"] not in NOT_WORKS:
                 if date := data.get("date"):
                     # Zotero stores a sortable YYYY-MM-DD prefix and the display value.
@@ -3855,6 +3860,8 @@ def audit_sources(root: Path, found: dict[str, Any],
                             md5_index=index, staging_lookups=lookups)
             if snapshot is not None and row["verdict"] in ("unidentified", "absent"):
                 row = live_recheck(path, source.get("entry"), row)
+            if snapshot is not None:
+                flag_unverified(row, stale, snapshot, sqlite_info)
         except (ZoteroUnavailable, ZoteroSlow, LocalAPIError):
             raise
         except Exception as exc:
@@ -3870,7 +3877,26 @@ def audit_sources(root: Path, found: dict[str, Any],
         rows.append(row)
     if snapshot is not None:
         sqlite_info["lookups"] = snapshot.lookups
+        sqlite_info["attachments_without_hash"] = snapshot.unhashed
+        sqlite_info.setdefault("unverified_rows", 0)
     return rows, errors, index
+
+
+def flag_unverified(row: dict[str, Any], stale: bool,
+                    snapshot: SQLiteStagingLookups,
+                    sqlite_info: dict[str, Any]) -> None:
+    """Mark a row the snapshot may have got wrong, so a reader can tell it
+    from a live one: a positive read from a database whose WAL holds writes
+    it cannot see (a trashed or edited item still counts), and a miss while
+    stored attachments have no recorded hash (a copy of one is unseen)."""
+    if row["verdict"] in ("unidentified", "absent", "unchecked"):
+        reason = ("attachments_without_hash" if snapshot.unhashed
+                  and "storageHash" in row["consulted"] else None)
+    else:
+        reason = "wal_nonempty" if stale else None
+    if reason:
+        row["snapshot_unverified"] = reason
+        sqlite_info["unverified_rows"] = sqlite_info.get("unverified_rows", 0) + 1
 
 
 def index_refusal(index: dict[str, Any]) -> Exception:
