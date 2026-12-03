@@ -69,9 +69,8 @@ A row the snapshot may have got wrong carries `snapshot_unverified`:
 `wal_nonempty` on a positive (a write still in the WAL, such as a trashed
 attachment, is invisible), `attachments_without_hash` on a miss while stored
 attachments have no recorded hash. `sqlite.unverified_rows` counts them and
-`sqlite.attachments_without_hash` gives the unhashed total. Rerun with the
-API path (stop Zotero's WAL from lingering, or `--edit`-free API run) to settle
-flagged rows.
+`sqlite.attachments_without_hash` gives the unhashed total. Check a flagged
+row with `find-work --pdf`, which uses the live API.
 
 Staging reports name the library source. The `sqlite` section records
 read attempts, errors, whole-run fallback reasons, WAL state, items and
