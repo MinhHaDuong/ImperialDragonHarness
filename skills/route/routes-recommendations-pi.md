@@ -13,7 +13,11 @@ Run `pi --list-models` first: Pi only reaches the providers configured on the ho
 
 ## Which model for which work
 
-Follow the general recommendations in `SKILL.md` and the grid. For cheap
+Follow the general recommendations in `SKILL.md` and the grid. The default
+worker for implementation and ordinary review of AI-related work (harness and
+Arena) is Sol 6.2 at low or medium (author ruling 1627; Sol 6.1 numbers under
+ticket 1626's exception; revisit when Arena 1224 reports), where the host's
+Pi reaches an OpenAI door; otherwise Codex launches it. For cheap
 work prefer the cluster default, Luna, or Haiku 5.5 when the Anthropic
 credentials are loaded. When a review of Claude-produced work must be
 independent (high risk, `references/decorrelation.md`), choose a non-Anthropic

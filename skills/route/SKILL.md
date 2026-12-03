@@ -101,6 +101,11 @@ maps a level to a model. Inputs:
 
 General recommendations:
 
+- Default worker for implementation and ordinary review of AI-related work
+  (harness and Arena): Sol 6.2 at @low or @medium, the MILIEU SOLIDE
+  `default` in the grid (author ruling, ticket 1627). Basis: Sol 6.1 numbers
+  under the dated exception above; revisit when Arena 1224 reports. Opus
+  stays listed with its measured rows.
 - Spend the least that the task tolerates. Smoke, routine, bulk and
   cheap-to-verify work goes to the ÉCONOMIQUES cluster; Luna is the default
   absent a reason, and Haiku 5.5 is its peer inside Claude Code. Keep a

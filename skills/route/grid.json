@@ -200,7 +200,10 @@
         "claude-sonnet-5-5 @medium",
         "zai-glm-5-3 @high"
       ],
-      "when": "real implementation work; hosted is fine"
+      "when": "real implementation work; hosted is fine",
+      "default": "gpt-6.2-sol @low/@medium: default worker for implementation and ordinary review of AI-related work (harness and Arena). Author ruling, ticket 1627, 2026-12-02. Opus and its rows stay listed, unchanged.",
+      "default_basis": "Sol 6.1 measurements under the dated exception of ticket 1626 (`measured_as` in grid-coverage.json); only efforts the grid carries are routed.",
+      "default_revisit": "When Arena 1224 reports, the default is re-confirmed or lapses."
     },
     "ECONOMIQUES": {
       "members": [

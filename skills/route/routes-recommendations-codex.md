@@ -23,8 +23,11 @@ Launch forms are in `routes.json` under `launch_doors.codex`.
 - Search, extraction, triage, mechanical checks, bulk reading: Luna
   (`gpt-6-luna`), the default of the cheap cluster. Quality tied with
   Haiku 5.5 on the arena sample (n = 10, not a ranking).
-- Real implementation and ordinary review: Sol 6.2 at low or medium effort
-  (grid rows measured on Sol 6.1; `grid-coverage.json`, `measured_as`).
+- Real implementation and ordinary review: Sol 6.2 at low or medium effort,
+  the default for AI-related work (harness and Arena) by author ruling 1627.
+  Basis: grid rows measured on Sol 6.1 (`grid-coverage.json`, `measured_as`,
+  ticket 1626). Revisit: when Arena 1224 reports, re-confirm or lapse.
+  Opus rows stay listed.
 - Judgment-heavy work: Sol 6.2, and say that the reviewer shares the
   producer's family when it does.
 
