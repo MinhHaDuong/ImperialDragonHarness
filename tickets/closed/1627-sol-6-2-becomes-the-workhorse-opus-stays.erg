@@ -2,6 +2,7 @@
 Title: Sol 6.2 becomes the workhorse; Opus stays on the list
 Created: 2026-12-02
 Author: Claude
+Closed: autoclosed — PR #2671
 
 --- log ---
 2026-12-02T13:47Z Claude created
@@ -10,6 +11,7 @@ Author: Claude
 2026-12-02T15:30Z reviewer Claude note raid adb67b: monster confirmed (route data, three runtimes, launch paths, decorrelation); decomposed into 1640, 1641, 1642. Blind-Spot: the default stands on Sol 6.1 numbers (1626) and needs a revisit trigger at Arena 1224; the classifier claim is third-party until 1638 reads it first-hand.
 2026-12-02T15:51Z reviewer Claude note raid adb67b evidence (Anthropic Opus 5.5 page, dated 2026-09-22, read first-hand by 1638): CONFIRMED the transparent fallback covers cybersecurity (to Opus 4.8), biology and distillation; AMBIGUOUS 'frontier LLM development' appears only in a benchmark footnote (tasks completed by Opus 5), no trigger described; UNVERIFIED Fable 5.x running it, silent fallback in a Claude Code subagent. Advisor (Fable 5.2, discount: demoted by the ruling) agreed to proceed as ruled with changes: 1641's smoke test before 1640's default switch, 1640 one revertible change, cite the ruling not the classifier. Author question queued.
 2026-12-03T11:19Z reviewer integration review 2026-12-03: children 1640 (#2670), 1641 (#2666), 1642 (#2667) merged; exit criteria re-read against main b234390a; union sweep for stale 'until 1640'/'default coder' references clean; Arena 1224 revisit stays open on the route default
+2026-12-03T11:20Z reviewer closed — autoclosed — PR #2671
 
 --- body ---
 ## Ruling
