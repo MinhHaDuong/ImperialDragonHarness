@@ -9,6 +9,7 @@ Author: Claude
 2026-12-02T14:20Z Claude note author: may be a monster ticket; the main conversation session is out of the routing question (body updated)
 2026-12-02T15:30Z reviewer Claude note raid adb67b: monster confirmed (route data, three runtimes, launch paths, decorrelation); decomposed into 1640, 1641, 1642. Blind-Spot: the default stands on Sol 6.1 numbers (1626) and needs a revisit trigger at Arena 1224; the classifier claim is third-party until 1638 reads it first-hand.
 2026-12-02T15:51Z reviewer Claude note raid adb67b evidence (Anthropic Opus 5.5 page, dated 2026-09-22, read first-hand by 1638): CONFIRMED the transparent fallback covers cybersecurity (to Opus 4.8), biology and distillation; AMBIGUOUS 'frontier LLM development' appears only in a benchmark footnote (tasks completed by Opus 5), no trigger described; UNVERIFIED Fable 5.x running it, silent fallback in a Claude Code subagent. Advisor (Fable 5.2, discount: demoted by the ruling) agreed to proceed as ruled with changes: 1641's smoke test before 1640's default switch, 1640 one revertible change, cite the ruling not the classifier. Author question queued.
+2026-12-03T11:19Z reviewer integration review 2026-12-03: children 1640 (#2670), 1641 (#2666), 1642 (#2667) merged; exit criteria re-read against main b234390a; union sweep for stale 'until 1640'/'default coder' references clean; Arena 1224 revisit stays open on the route default
 
 --- body ---
 ## Ruling
@@ -30,16 +31,16 @@ numbers (ticket 1626, `measured_as`).
 
 ## Exit criteria
 
-- [ ] The route skill names Sol 6.2 as the default worker for implementation
+- [x] The route skill names Sol 6.2 as the default worker for implementation
       and ordinary review, in the grid's clusters and every per-runtime
       recommendation file. Opus stays listed with its measured rows. The
       ruling is cited.
-- [ ] A Claude Code session can launch a Sol worker: the launch form
+- [x] A Claude Code session can launch a Sol worker: the launch form
       (`codex exec -m gpt-6.2-sol`, effort named, served model read from the
       session header) is in `routes-recommendations-claude-code.md`. The
       launching skills (hunt, raid, gaze) are taught it through route, never
       by naming a model.
-- [ ] Review decorrelation is restated for a Sol producer: which other
+- [x] Review decorrelation is restated for a Sol producer: which other
       family takes the independent seat (`references/decorrelation.md`).
 - [x] Arena is asked, through a ticket in its own store, to bench Sol 6.2
       @low/@medium (and Astra 6.2, GLM-5.4). Arena lives only on padme, so a
@@ -60,7 +61,7 @@ interface session's model is not this ticket's concern.
 
 ## Children (raid adb67b, 2026-12-02)
 
-- [ ] 1640 Sol 6.2 default: grid clusters and per-runtime recommendations (after the door bundle 1633/1639)
+- [x] 1640 Sol 6.2 default: grid clusters and per-runtime recommendations (after the door bundle 1633/1639)
 - [x] 1641 Sol 6.2 default: Claude Code launch form for a Sol worker (after 1640)
 - [x] 1642 Sol 6.2 default: decorrelation for a Sol producer
 
