@@ -13,13 +13,13 @@ oversize context, uncleared content, or a cross-family need).
 |---|---|---|---|
 | Search, extraction, triage, bulk reading | `haiku` | Anthropic | under 100K prompt tokens |
 | Mechanical checks, smoke runs | `haiku` | Anthropic | cheap to verify |
-| Ordinary implementation, interactive | `sonnet` @high | Anthropic | default coder; never @medium for code |
-| Implementation run unattended | `haiku` @high | Anthropic | provisional (arena 1098): Opus-level, ~1/8 cost, slow |
-| Ordinary review | `sonnet` | Anthropic | same family: replication, not independence |
+| Ordinary implementation, interactive | `sonnet` @high | Anthropic | the `Agent`-child coder when a Sol worker is not launched; never @medium for code |
+| Implementation run unattended | `haiku` @high | Anthropic | when a Sol worker is not launched; provisional (arena 1098): Opus-level, ~1/8 cost, slow |
+| Ordinary review | `sonnet` | Anthropic | when a Sol worker is not launched; same family: replication, not independence |
 | Hard implementation, cross-cutting judgment | `opus` | Anthropic | |
 | One-shot deep problem, adversarial judgment | `fable` | Anthropic | never orchestration or bulk |
 | Independent review of a risky change | `codex exec -m` (OpenAI), `vibe` (Mistral) | other | headless seat from bash; on padme `pi -p` serves only the local seats and huggingface |
-| Implementation by a Sol worker (other family from the session) | `codex exec -m gpt-6.2-sol` @low or @medium | OpenAI | headless worker from bash; see Launching a Sol worker; not the default until 1640 |
+| Implementation by a Sol worker (other family from the session) | `codex exec -m gpt-6.2-sol` @low or @medium | OpenAI | headless worker from bash; see Launching a Sol worker; default worker for AI-related work (harness, Arena) by ruling 1627; basis and revisit below |
 | Cheap work, different family wanted | `codex exec -m gpt-6-luna` | OpenAI | headless seat |
 | Uncleared content | local model via `pi -p`, or Albert via `pi-albert` | local; Albert: Qwen (`openweight-code`), OpenAI lineage (`openweight-large`), DINUM-hosted | Albert is PRIVÉ by author ruling 2026-10-28, not yet in the grid: smoke and spot check (arena) before routing work to it; never another hosted door |
 | Context over 230K | none | n/a | split the work |
@@ -44,7 +44,11 @@ oversize context, uncleared content, or a cross-family need).
 
 A Sol worker is a headless `codex exec` run, not an `Agent` child. Author
 ruling 1627 (2026-12-02: "Sol becomes the new workhorse, Opus remains on the
-list") makes it routable; the default switch itself is ticket 1640. Smoke test
+list") makes it the default worker for implementation and ordinary review of
+AI-related work (harness and Arena); Opus stays listed with its rows. Basis:
+Sol 6.1 numbers under the dated exception of ticket 1626 (`measured_as`).
+Revisit: when Arena 1224 reports, the default is re-confirmed or lapses.
+Only @low and @medium are routed, the efforts the grid carries. Smoke test
 2026-12-02 on padme (ticket 1641): `codex exec -m gpt-6.2-sol -c
 'model_reasoning_effort="low"' -s workspace-write -C <worktree> -o <outfile> -
 < <promptfile>` exited 0, the header read `model: gpt-6.2-sol`, `reasoning
@@ -91,8 +95,10 @@ effort: low`, and the worker wrote the requested file.
   multiplies by 5 above that. Quality tied with Luna on the arena sample
   (10 of 10 tickets, n = 10, not a ranking). If the task exceeds 100K prompt
   tokens, split it, or promote to `sonnet` and state why in the launch line.
-- Ordinary implementation and review: `sonnet` at effort high.
-- Unattended implementation (batches, overnight): `haiku` at effort high.
+- Ordinary implementation and review: a Sol worker by default (ruling 1627,
+  above); as an `Agent` child, `sonnet` at effort high.
+- Unattended implementation (batches, overnight), as an `Agent` child:
+  `haiku` at effort high.
   On the arena 1098 sweep (ten coding tickets, one run per cell) it matched
   `opus` @medium (mean 22.6 vs 24.5/30, paired median difference 0) at
   about one eighth of the cost, but took about 6 minutes per ticket, half of
