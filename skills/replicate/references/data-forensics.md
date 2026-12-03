@@ -10,8 +10,7 @@ original outputs; it fits no new model.
 
 Source. Adapted from items 1, 2, 4, 6 and 7 (§§ 1, 2, 4, 5, 6 here) of the Institute for
 Replication's audit checklist, `skill/i4r-audit/reference/checklist.md` in
-<!-- harness-extension-point: licence attribution link (CC BY 4.0 asks for a URI to the licensed material), not a forge dependency -->
-[I4Replication/AI-audit-protocol](https://github.com/I4Replication/AI-audit-protocol)
+the GitHub repository `I4Replication/AI-audit-protocol`
 at commit `00501a7`, licensed
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); described in
 Barbarioli, Aparicio, Brodeur, Abdul Baki, Fazio and Valenta, *Multi-agent
