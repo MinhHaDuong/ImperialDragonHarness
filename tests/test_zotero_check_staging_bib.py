@@ -336,3 +336,34 @@ def test_staging_report_includes_time_and_request_counts(tmp_path, monkeypatch, 
     assert artifact["wall_seconds"] == report["wall_seconds"]
     with zi.http_client() as client:
         assert client.event_hooks["request"] == []
+
+
+def test_default_discovery_scans_docs_beside_a_bib_without_file_links(tmp_path):
+    (tmp_path / "refs.bib").write_text("@article{r, title={T}}\n")
+    (tmp_path / "docs" / "sub").mkdir(parents=True)
+    (tmp_path / "docs" / "a.pdf").write_bytes(b"%PDF-1.4")
+    (tmp_path / "docs" / "sub" / "_old").mkdir()
+    (tmp_path / "docs" / "sub" / "_old" / "b.pdf").write_bytes(b"%PDF-1.4")
+    found = zi.discover_reconcile_files(tmp_path)
+    assert found["errors"] == []
+    assert names(found) == ["a.pdf", "b.pdf"]
+    assert names(zi.discover_reconcile_files(tmp_path, None, True)) == ["a.pdf"]
+    assert names(zi.discover_reconcile_files(
+        tmp_path, None, False, (("docs", "a.pdf"),))) == ["b.pdf"]
+
+
+def test_default_discovery_adds_docs_to_dirs_inferred_from_links(tmp_path):
+    (tmp_path / "refs.bib").write_text(
+        "@article{r, title={T}, file={papers/r.pdf}}\n")
+    (tmp_path / "papers").mkdir()
+    (tmp_path / "papers" / "r.pdf").write_bytes(b"%PDF-1.4")
+    (tmp_path / "docs").mkdir()
+    (tmp_path / "docs" / "loose.pdf").write_bytes(b"%PDF-1.4")
+    found = zi.discover_reconcile_files(tmp_path)
+    assert names(found) == ["loose.pdf"]
+    assert (tmp_path.resolve() / "docs") in found["staging_dirs"]
+
+
+def test_a_bib_with_nothing_to_scan_is_still_an_error(tmp_path):
+    (tmp_path / "refs.bib").write_text("@article{r, title={T}}\n")
+    assert zi.discover_reconcile_files(tmp_path)["errors"]

@@ -1,0 +1,26 @@
+%erg 0.1
+Title: check-staging default discovery always includes docs/
+Created: 2026-12-03
+Author: reviewer
+Closed: autoclosed — PR #2680
+
+--- log ---
+2026-12-03T15:59Z reviewer created
+2026-12-03T16:06Z reviewer claude note verify-reroll — round 1: restore the dropped verdict != "zotero_unavailable" assertion in test_check_staging_empty_apply_checks_the_opt_in_file_first
+2026-12-03T16:47Z reviewer closed — autoclosed — PR #2680
+
+--- body ---
+## Context
+`scripts/zotero.py` `discover_reconcile_files` adds `root/docs` as a staging
+dir only when no `.bib` is found. A `.bib` whose entries carry no `file=`
+links (climate-finance-het, `deliverables/literature-review/references.bib`)
+gave verdict `unchecked` with "BibTeX files found but no staging directory
+could be inferred". `rules/zotero.md` makes `docs/` the canonical staging
+location; author ruling 2026-12-03: default discovery always includes it.
+
+## Exit criteria
+- [ ] Default discovery scans `root/docs` when it exists, beside dirs inferred from `file=` links, with or without a `.bib`
+- [ ] The "no staging directory could be inferred" error goes away; an error remains only when a `.bib` exists and there is nothing to scan (no docs/, no inferred dirs)
+- [ ] Exclude globs and `--skip-underscore-dirs` still apply to docs/
+- [ ] Docstring, `skills/zotero/references/backfill.md`, `helper-script.md`, `design/zotero-integration.md` state the new behaviour
+- [ ] Tests first; `make lint` and `make check-fast` pass
