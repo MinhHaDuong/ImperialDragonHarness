@@ -15,25 +15,28 @@ folder, never generated from or calling this harness.
 | one per check | re-checks one finding (§ Check targets) |
 
 A bare `make` therefore prints the list and runs nothing: a full rerun can
-take hours or need a licence. A check target that cannot run, because its
-inputs are absent from `data/` or its software is not installed, exits with
-status 2 and names the missing piece (`make fetch`, the command it tried);
-status 1 is kept for a mismatch, so "could not look" never reads as either
-a pass or a finding.
+take hours or need a licence. A failing target makes `make` exit non-zero
+whatever the recipe returned, so the outcome is carried by the last line the
+target prints: `CANNOT RUN:` with the missing piece (`make fetch`, the
+command it tried) when inputs are absent from `data/` or the software is not
+installed, `MISMATCH:` with the differing keys otherwise. "Could not look"
+never reads as either a pass or a finding.
 
 ## Check targets
 
-Name each target by its check ID; make forbids `:` in a target name, so
-write it as `-`, and lowercase the rest.
+Name each target by its check ID, writing `:` as `-` (portable make has no
+colon in a target name) and lowercasing the rest; the comparator receives
+the ID as recorded and matches it exactly, case included.
 
 - **Rerun.** One target per comparison group of `out/reproduce.csv`: the
-  `outcome_key` up to its first `.`, such as `cra:t2` (rows
-  `cra:t2.col3.treat`, …) as target `cra-t2`. CRA and CRR groups stay
+  source prefix and table or figure ID of the coverage map, such as `cra:t2`
+  (rows `cra:t2.col3.treat`, …) as target `cra-t2`; a dotted table ID
+  (`cra:t2.1`) stays whole. CRA and CRR groups stay
   separate targets. Only groups inside the execution perimeter actually
   run get one.
 - **Challenge.** One target per approved check ID of the plan, covering
-  every `out/robustness.csv` row whose `spec` carries that ID (all its cells
-  or draws).
+  every `out/robustness.csv` row whose `spec` is that ID or that ID followed
+  by its cell or draw suffix (`RB-1` never takes `RB-10`'s rows).
 - **Data forensics.** A checker under `reproduce/` that writes value-free
   count rows to a tracked file gets one target per check family it covers;
   counts compare exactly. A checker that only prints counts gets none, and
@@ -45,9 +48,12 @@ A check target:
 1. reads only `data/` and the folder's own scripts, never a harness path,
    an audit working file, or a network source (fetching is `fetch`'s job);
 2. reruns the producing script with the paper's own software (Stata, R,
-   Python), seeds and draw counts as recorded, writing its rows to a
-   git-ignored scratch path under `data/` (for example `data/check/`), so it
-   never rewrites a tracked file;
+   Python), seeds and draw counts as recorded, with its output pointed (an
+   argument or variable) at a git-ignored scratch path under `data/` (for
+   example `data/check/`), so it never rewrites a tracked file; for a
+   challenge script whose rows the coordinator appends, the target runs the
+   same coordinator with that scratch path as its destination. Scratch rows
+   are checker outputs: `fetch.sh` neither hashes nor expects them;
 3. compares those rows with the committed ones through a small comparator
    script in the folder, in a language the folder already uses: the same set
    of `outcome_key`/`spec` rows, and the same `status` for each, recomputed
@@ -55,9 +61,10 @@ A check target:
    last printed digit with its boundary rule, or the plan's tolerance for a
    robustness statistic without a printed counterpart;
    [assessment.md](assessment.md#comparison-csvs-outreproducecsv-and-outrobustnesscsv));
-4. exits 1 on any missing, extra, or changed row, printing the
-   differing keys, and on an empty recomputed set: a check never passes on
-   zero rows.
+4. fails with `MISMATCH:` on any missing, extra, or changed row, and on an
+   empty recomputed set: a check never passes on zero rows. Stata's batch
+   mode can exit 0 after an error, so the comparator, not the script's exit
+   status, decides whether rows were produced.
 
 The target re-checks the finding, not the paper: a committed `discrepancy`
 that recurs passes, a committed `match` that no longer matches fails. Rows
@@ -80,9 +87,9 @@ can override one on the command line. A target that needs licensed software
 the machine lacks fails with the command it tried; it never substitutes a
 port. A long target says so in `help`.
 
-On Windows, `README.md` notes that make comes with Rtools or Git Bash; a
-teammate without it runs the commands the targets list, so this is not a
-blocker.
+On Windows, `README.md` notes where make comes from: Rtools ships it, and
+Git Bash needs it added. A teammate without it runs the commands the targets
+list, so this is not a blocker.
 
 ```make
 .POSIX:
