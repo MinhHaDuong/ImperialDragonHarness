@@ -1935,7 +1935,7 @@ def test_check_staging_empty_report_writes_out_with_the_full_keys(
     assert report["actions"] == {} and report["rows"] == []
     full = set(zi.reconcile_report(tmp_path, zi.discover_reconcile_files(tmp_path),
                                    [], []))
-    assert set(report) == full
+    assert set(report) - {"wall_seconds", "requests"} == full
     assert not {"index_fetched", "user_id", "api_key"} & set(report)
     assert "rows" not in json.loads(capsys.readouterr().out)
 

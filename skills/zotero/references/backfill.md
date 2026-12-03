@@ -41,6 +41,14 @@ entry's identifiers, title and type are what the lookup uses. A keyed file that 
 `.bib` describes stays `unidentified`; it is never guessed from its name.
 `--skip-underscore-dirs` leaves out files below a directory whose name
 starts with `_` (`_superseded/`); without it every directory is checked.
+In `.zotero-reconcile.json`, `exclude` lists project-relative globs such as
+`["docs/reports/**/*.png", "docs/verification/**"]`. A directory match
+excludes its descendants. The globs filter both BibTeX-linked and unlinked
+staging files in either discovery mode. Bibliography discovery still uses
+`bib_paths` and `--bib`.
+The report includes `wall_seconds` and `requests` by lookup kind. Counts
+include pagination and attempted requests that fail. Search and child
+attachment results are reused within each audit pass.
 `check-staging` reads only `.pdf .html .htm .jpg .jpeg .png .djvu .epub`, linked
 or not; a `.md` file is never a row of its report. The reconcile staging rule in
 `rules/zotero.md` still covers `*.md` notes. Reconcile those separately with

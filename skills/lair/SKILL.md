@@ -71,10 +71,10 @@ Run when the user ends a work session ("done for today", "let's stop", "wrap up"
        <!-- harness-extension-point -->
        Current-generation spelling: `gh api repos/<owner>/<repo> --jq .allow_auto_merge` to read it, `gh pr merge <N> --auto --merge` to arm it.
     e. After the PR merges, delete the throwaway branch (local and remote).
-11. **Propose the staging reconcile when `docs/` moved today.** Run
+11. **Propose the staging reconcile when a staged file or bibliography changed today.** Run
     `"$IDH_ROOT/skills/lair/zotero-reconcile-trigger"` from the primary checkout
-    (the cwd after step 7b): an mtime scan, symlinks followed, for any file under
-    `docs/` modified since the start of the current day (`docs/` is git-ignored,
+    (the cwd after step 7b): an mtime scan under `docs/` following symlinks and checking
+    supported staging extensions and `.bib` since local midnight (`docs/` is git-ignored,
     so git cannot see it). If it prints a line, include it in the final summary
     as an offer of `/zotero check-staging`; the author accepts or not. No output, no
     mention. Proposed, never run automatically; it does not belong in molt.

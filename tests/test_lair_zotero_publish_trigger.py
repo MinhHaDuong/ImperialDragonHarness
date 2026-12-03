@@ -113,3 +113,62 @@ def test_unreadable_state_counts_all(tmp_path):
     st.parent.mkdir(parents=True)
     st.write_text("not json")
     assert "1 merged note" in run(proj, tmp_path / "state")
+
+
+
+@pytest.mark.integration
+def test_editor_markup_is_adopted_and_publish_trigger_goes_quiet(tmp_path, monkeypatch, capsys):
+    from test_zotero_publish_notes import publish, write_frontmatter_draft, zi
+
+    project = tmp_path / "proj"
+    directory = project / "wiki" / "works"
+    directory.mkdir(parents=True)
+    draft = write_frontmatter_draft(directory, "from-elsewhere", "ABCD2345",
+                                   'A <a href="https://example.org">source</a>.')
+    state_root = tmp_path / "state"
+    monkeypatch.setenv("XDG_STATE_HOME", str(state_root))
+    state_path = zi.publish_state_file()
+    state_path.parent.mkdir(parents=True)
+    state = zi.read_publish_state(state_path)
+    assert "/zotero publish-notes" in run(project, state_root)
+
+    body = ('<div data-schema-version="9">\n'
+            '  <h1>Reading note: an invented work</h1>\n'
+            "  <p> A\n <a href='https://example.org'>source</a>. </p>\n</div>")
+    note = {"key": "NOTE1234", "version": 42, "data": {
+        "itemType": "note", "note": body, "tags": [{"tag": "wiki:proj/from-elsewhere"}]}}
+
+    class NoteReader:
+        library_id = "0"
+
+        def children(self, key, *, limit):
+            assert key == "ABCD2345"
+            return [note]
+
+        def everything(self, children):
+            return children
+
+        def item(self, key):
+            assert key == note["key"]
+            return note
+
+    reader = NoteReader()
+    note["data"]["note"] = body.replace("https://example.org", "https://example.net")
+    assert zi.plan_note(reader, "proj", draft, state)["status"] == "refused"
+    note["data"]["note"] = zi.split_draft(draft.read_text())[1]
+    assert zi.plan_note(reader, "proj", draft, state)["status"] == "in sync"
+    note["data"]["note"] = body
+    monkeypatch.setattr(zi, "ensure_zotero", lambda: None)
+    monkeypatch.setattr(zi, "local_library", lambda library: reader)
+
+    status, report = publish(capsys, "proj", draft, dry_run=True)
+    assert status == 0
+    assert report["results"][0]["status"] == "in sync (markup differs)"
+    assert not state_path.exists()
+    assert "/zotero publish-notes" in run(project, state_root)
+
+    status, report = publish(capsys, "proj", draft)
+    assert status == 0
+    assert report["results"][0]["status"] == "in sync (markup differs)"
+    assert run(project, state_root) == ""
+    assert publish(capsys, "proj", draft)[1]["results"][0]["status"] == "in sync"
