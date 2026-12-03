@@ -30,8 +30,8 @@ For each relevant merge or join, record:
   case. Preserve literal values in an inspectable representation. Check
   these as possible explanations, not as permission to normalize keys or
   assume a cause from an unmatched count. When the keys are personal
-  identifiers, the tracked sample records row positions or key hashes and
-  the character-class evidence only; literal values stay under the
+  identifiers, the tracked sample records row positions and counts per
+  character class only; literal values and their hashes stay under the
   git-ignored `data/` ([data-forensics.md](data-forensics.md) § 6).
 
 Trace join-introduced missingness and row duplication or loss into subsequent
