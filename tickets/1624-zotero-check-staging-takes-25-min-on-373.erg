@@ -10,6 +10,8 @@ Author: Minh Ha-Duong
 2026-12-02T10:47Z HDMX-coding-agent label needs-human
 2026-12-03T12:22Z reviewer Minh Ha-Duong ruling Recommended default accepted (A+D+E+F in one MR, then measure on doudou); B (incremental record) stays closed unless A's counters show >5 min
 2026-12-03T12:22Z reviewer unlabel needs-human
+2026-12-03T16:49Z reviewer Minh Ha-Duong ruling 2026-12-03: option A4 chosen for check-staging speed. Measured after PR 2673 on doudou: 6.5 min (371 files, 871 local-API requests), 8.6 min with the project config (305 files, 849 requests), ~0.45-0.6 s per request; time is per-request local-API latency. 'Accept as is' and the incremental record (B) rejected.
+2026-12-03T16:49Z reviewer Minh Ha-Duong ruling 2026-12-03: the 2026-10-16 'API only, never sqlite' ruling (ticket 1113) is NARROWED: report-only check-staging may read zotero.sqlite read-only (URI immutable=1 on the live file, no copy); anything that writes or guards a write (--apply, --edit, create-items, publish-notes) stays on the live local API. 'Never write zotero.sqlite' unchanged. Fallback to the API path is automatic (WAL non-empty is recorded, concurrent-write error retried once, unknown schema version).
 
 --- body ---
 ## Context
