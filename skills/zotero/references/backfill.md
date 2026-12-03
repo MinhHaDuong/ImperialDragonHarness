@@ -29,8 +29,10 @@ not map (`@misc`, `@suppperiodical`, a typo): it fails closed to the other
 identifiers and the title. The command is **report-only by default**: without
 `--apply` it never creates or attaches anything; rows whose work is present without a file come back in
 `suggested_edits` (item key, file), which `--apply --edit` stores. It
-uses `docs/` as the staging default only when no `.bib` exists. A `.bib` with no usable staging path yields `verdict: unchecked`, not
-an empty clean report.
+always scans `docs/` (the canonical staging directory) when it exists,
+beside the directories its `.bib` `file=` links name. A `.bib` with neither
+`docs/` nor linked directories yields `verdict: unchecked`, not an empty
+clean report.
 
 A project whose bibliography sits deeper, or whose staged files are named by
 BibTeX key (`michaelowa2011.pdf`: no title words to look up), names it with

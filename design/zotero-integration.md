@@ -138,6 +138,8 @@ One skill named `zotero`, verbs as arguments — the command surface mirrors the
 | `report-duplicates` | hash-dedup report, library against itself, JSON | `report-duplicates` (ticket 0485) |
 | `suggest-attachments` | by-hand attachment of a file to an existing stub | `suggest-attachments` (reports only since ticket 1113; compares the file with the item since ticket 1510, `skills/zotero/references/backfill.md` § What licenses an attach) |
 
+Default discovery always scans `docs/` when it exists, beside the directories
+its bibliographies' `file=` links name (ticket 1647).
 `check-staging` reads `bib_paths` from `.zotero-reconcile.json` for named
 bibliographies. The same file can list project-relative `exclude` globs to
 omit linked and unlinked staged files in either discovery mode. The report

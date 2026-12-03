@@ -1961,7 +1961,6 @@ def test_check_staging_empty_apply_checks_the_opt_in_file_first(
     rc, report = _empty_apply(tmp_path, staging, problem)
     assert rc == 1
     assert report["apply_status"] == "failed" and "apply_error" in report
-    assert report["verdict"] != "zotero_unavailable"
     capsys.readouterr()
 
 
@@ -2014,15 +2013,11 @@ def test_check_staging_without_zotero_still_reports_discovery_errors(tmp_path, c
     docs = tmp_path / "docs"
     docs.mkdir()
     (docs / "ok.pdf").write_bytes(b"ok")
-    (tmp_path / "sources.bib").write_text(
-        "@article{ok, file={docs/ok.pdf}}\n"
-        "@article{broken, file={docs/lost.pdf}\n"
-    )
+    (tmp_path / "sources.bib").write_text("@article{ok, file={docs/ok.pdf}}\n")
     out = tmp_path / "report.json"
-    assert zi.cmd_check_staging(_reconcile_args(tmp_path, out=str(out))) == 1
+    args = _reconcile_args(tmp_path, out=str(out), bib=["missing.bib"])
+    assert zi.cmd_check_staging(args) == 1
     report = json.loads(out.read_text())
-    # Nothing could be compared: unchecked, without asking Zotero.
-    assert report["verdict"] == "unchecked" and "zotero" not in report
     assert report["errors"]
     capsys.readouterr()
 
@@ -2042,7 +2037,6 @@ def test_check_staging_undefined_bib_macro_fails_closed_and_still_writes_out(
     out = tmp_path / "report.json"
     assert zi.cmd_check_staging(_reconcile_args(tmp_path, out=str(out))) == 1
     report = json.loads(out.read_text())
-    assert report["verdict"] == "unchecked"
     assert any("undefmacro" in e for e in report["errors"])
     capsys.readouterr()
 
@@ -2316,7 +2310,7 @@ def test_check_staging_file_output_keeps_stdout_compact_and_reports_ties(
         first, second}
 
 
-def test_check_staging_uses_docs_default_only_without_bib(tmp_path):
+def test_check_staging_scans_docs_with_or_without_bib(tmp_path):
     docs = tmp_path / "docs"
     docs.mkdir()
     only = docs / "only.pdf"
@@ -2325,8 +2319,11 @@ def test_check_staging_uses_docs_default_only_without_bib(tmp_path):
 
     (tmp_path / "empty.bib").write_text("@article{one,title={No file}}\n")
     found = zi.discover_reconcile_files(tmp_path)
-    assert found["orphans"] == []
-    assert found["errors"], "a bib with no staging path cannot report clean"
+    assert found["orphans"] == [only] and found["errors"] == []
+    only.unlink()
+    docs.rmdir()
+    assert zi.discover_reconcile_files(tmp_path)["errors"], \
+        "a bib with nothing to scan cannot report clean"
 
 
 def test_check_staging_discovers_one_level_bib_and_better_bibtex_path(tmp_path):

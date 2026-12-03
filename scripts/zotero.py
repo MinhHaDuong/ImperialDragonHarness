@@ -3050,19 +3050,23 @@ def discover_reconcile_files(root: Path, bib_names: list[str] | None = None,
     A BibTeX file may sit at the repository root or one directory below it,
     or be named (`bib_names`: --bib, `bib_paths`) wherever it sits in the
     repository. Only paths within the repository are scanned. If BibTeX
-    exists but carries no usable staging path, report that uncertainty
-    instead of defaulting to `docs/` and pretending the sweep looked
-    everywhere.
+    exists but there is nothing to scan (no `docs/`, no directory inferred
+    from its `file=` links), report that uncertainty rather than an empty
+    clean sweep. `docs/`, the canonical staging directory
+    (`rules/zotero.md`), is always scanned when it exists, beside the
+    directories the links name. Exclude globs and `skip_underscore` apply
+    to it as to any other.
     """
     root = root.resolve()
     errors: list[str] = []
     bib_files = reconcile_bib_files(root, bib_names, errors)
     linked, linked_paths, staging_dirs = link_bib_entries(
         root, bib_files, errors, None, skip_underscore, exclude)
-    if not bib_files:
+    if (root / "docs").is_dir() or not bib_files:
         staging_dirs.add(root / "docs")
-    elif not staging_dirs:
-        errors.append("BibTeX files found but no staging directory could be inferred")
+    if bib_files and not staging_dirs:
+        errors.append("BibTeX files found but no docs/ and no staging "
+                      "directory inferred from file= links: nothing scanned")
     return {"bib_files": bib_files, "linked": linked,
             "orphans": staged_files(root, staging_dirs, linked_paths, errors,
                                     skip_underscore, exclude),
