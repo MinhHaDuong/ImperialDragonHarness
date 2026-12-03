@@ -2,10 +2,10 @@
 Title: replicate: Makefile verification entry points and external review recommendation
 Created: 2026-12-03
 Author: claude
-Blocked-by: 1645
 
 --- log ---
 2026-12-03T15:10Z claude created
+2026-12-03T15:30Z Minh-Ha-Duong unblocked: 1645 closed by PR #2675
 
 --- body ---
 ## Context
