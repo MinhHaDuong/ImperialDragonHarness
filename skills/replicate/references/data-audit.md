@@ -32,7 +32,7 @@ For each relevant merge or join, record:
   assume a cause from an unmatched count. When the keys are personal
   identifiers, the tracked sample records row positions and counts per
   character class only; literal values and their hashes stay under the
-  git-ignored `data/` ([data-forensics.md](data-forensics.md) § 6).
+  git-ignored `data/` ([data-forensics.md](data-forensics.md) § When it runs and what it may do, and § 6).
 
 Trace join-introduced missingness and row duplication or loss into subsequent
 operations, constructed variables, and estimation samples. Record where a
