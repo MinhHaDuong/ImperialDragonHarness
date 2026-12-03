@@ -58,6 +58,9 @@ import time
 import unicodedata
 import urllib.parse
 import urllib.request
+from contextvars import ContextVar
+from fnmatch import fnmatchcase
+from functools import cache
 from html.parser import HTMLParser
 from pathlib import Path
 from typing import Any
@@ -607,8 +610,10 @@ def zotero_base() -> str:
 def http_client(timeout: float = WRITE_TIMEOUT) -> httpx2.Client:
     """No proxy, no redirect: a loopback URL must stay on the loopback,
     whatever http_proxy says and whatever the listener answers."""
+    metrics = STAGING_METRICS.get()
+    hooks = {"request": [metrics.count_request]} if metrics is not None else None
     return httpx2.Client(follow_redirects=False, trust_env=False,
-                         timeout=timeout)
+                         timeout=timeout, event_hooks=hooks)
 
 
 def local_library(library: str = USER_LIBRARY, *,
@@ -1458,7 +1463,7 @@ def enrich_status(results: list[dict[str, Any]]) -> int:
 
 NOTE_TAG_PREFIX = "wiki:"
 # Statuses of a publish-notes row that are not a failure.
-PUBLISH_OK = {"created", "updated", "in sync", "edited in zotero",
+PUBLISH_OK = {"created", "updated", "in sync", "in sync (markup differs)", "edited in zotero",
               "would create", "would update"}
 
 
@@ -1561,11 +1566,95 @@ def note_tags(note: dict[str, Any]) -> set[str]:
     return {t.get("tag") for t in note.get("data", {}).get("tags", [])}
 
 
+NOTE_VOID_TAGS = frozenset("area base br col embed hr img input link meta param source track wbr".split())
+NOTE_BLOCK_TAGS = frozenset(
+    "blockquote dd div dl dt h1 h2 h3 h4 h5 h6 hr li ol p pre table tbody td th thead tr ul".split())
+NOTE_WHITESPACE = re.compile(r"[ \t\n\r\f]+")
+
+
+class NoteMarkup(HTMLParser):
+    """Tokenize HTML, retaining structure and any attributes that affect the note."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.tokens: list[tuple] = []
+
+    def handle_starttag(self, tag, attrs):
+        self.tokens.append(("start", tag, tuple(sorted(attrs, key=lambda a: a[0]))))
+
+    def handle_endtag(self, tag):
+        if tag not in NOTE_VOID_TAGS:
+            self.tokens.append(("end", tag))
+
+    def handle_data(self, data):
+        self.tokens.append(("text", data))
+
+    def handle_comment(self, data):
+        self.tokens.append(("comment", data))
+
+    def handle_decl(self, decl):
+        self.tokens.append(("declaration", decl))
+
+    def unknown_decl(self, data):
+        self.tokens.append(("unknown_declaration", data))
+
+    def handle_pi(self, data):
+        self.tokens.append(("instruction", data))
+
+
+def canonical_note_markup(text: str) -> list[tuple]:
+    parser = NoteMarkup()
+    parser.feed(text.strip(" \t\n\r\f"))
+    parser.close()
+    tokens = parser.tokens
+    if (tokens and tokens[0][:2] == ("start", "div")
+            and len(tokens[0][2]) == 1
+            and tokens[0][2][0][0] == "data-schema-version"):
+        depth = 1
+        for n, token in enumerate(tokens[1:], 1):
+            if token[:2] == ("start", "div"):
+                depth += 1
+            elif token == ("end", "div"):
+                depth -= 1
+                if depth == 0:
+                    if n == len(tokens) - 1:
+                        tokens = tokens[1:-1]
+                    break
+
+    def block(token: tuple) -> bool:
+        return token[0] in ("start", "end") and token[1] in NOTE_BLOCK_TAGS
+
+    result = []
+    literal_depth = 0
+    literal_tags = {"pre", "textarea", "script", "style"}
+    # A user style can make any whitespace significant.
+    styled_whitespace = any(
+        name == "style" and value and "white-space" in value.lower()
+        for token in tokens if token[0] == "start" for name, value in token[2])
+    for n, token in enumerate(tokens):
+        kind, data = token[:2]
+        if kind == "start" and data in literal_tags:
+            literal_depth += 1
+        elif kind == "end" and data in literal_tags:
+            literal_depth -= 1
+        elif kind == "text" and not literal_depth and not styled_whitespace:
+            data = NOTE_WHITESPACE.sub(" ", data)
+            if n == 0 or block(tokens[n - 1]):
+                data = data.lstrip(" ")
+            if n == len(tokens) - 1 or block(tokens[n + 1]):
+                data = data.rstrip(" ")
+            if not data:
+                continue
+            token = ("text", data)
+        result.append(token)
+    return result
+
+
 def plan_note(z: zotero.Zotero, project: str, draft: Path,
               state: dict[str, Any]) -> dict[str, Any]:
     """What publishing one draft takes, read only: a row whose `status` is
-    "would create", "would update", "in sync", "edited in zotero" or
-    "refused", with what the write needs under private keys."""
+    "would create", "would update", "in sync", "in sync (markup differs)",
+    "edited in zotero" or "refused", with private fields for apply."""
     slug = draft.stem
     tag = f"{NOTE_TAG_PREFIX}{project}/{slug}"
     row: dict[str, Any] = {"draft": str(draft), "slug": slug, "tag": tag}
@@ -1606,8 +1695,12 @@ def plan_note(z: zotero.Zotero, project: str, draft: Path,
     if not record or (record.get("note"), str(record.get("library")),
                       record.get("item")) != (note["key"], str(z.library_id),
                                               parent):
-        if note["data"].get("note") == text:
+        note_text = note["data"].get("note")
+        if note_text == text:
             return {**row, "status": "in sync", "_adopt": True}
+        if (isinstance(note_text, str)
+                and canonical_note_markup(note_text) == canonical_note_markup(text)):
+            return {**row, "status": "in sync (markup differs)", "_adopt": True}
         return {**row, "status": "refused",
                 "reason": "the tagged note has no publish record on this "
                           "machine (published elsewhere, or the state file "
@@ -1646,8 +1739,13 @@ def apply_note(z: zotero.Zotero, project: str, row: dict[str, Any],
         row["status"] = "updated"
     elif not row.get("_adopt"):
         return
-    with local_api():
-        version = z.item(row["note"])["version"]
+    if row["status"] == "in sync (markup differs)":
+        # Record the version whose body was compared, even if a later
+        # edit has already changed it.
+        version = row["_note"]["version"]
+    else:
+        with local_api():
+            version = z.item(row["note"])["version"]
     state["notes"][f"{project}/{row['slug']}"] = {
         "library": z.library_id, "item": row["item"], "note": row["note"],
         "version": version, "sha256": row["_digest"],
@@ -2045,16 +2143,36 @@ def file_evidence(z: zotero.Zotero, lib_id: str, key: str,
     md5 is `digest`. A stored file counts only when Zotero shows one, its
     md5 or its size: the enclosure URL alone is sent for every stored-file
     attachment, one created without its file included."""
+    return _attachment_evidence(_file_attachments(z, lib_id, key), digest)
+
+
+def _file_attachments(z: zotero.Zotero, lib_id: str, key: str) -> list[dict[str, Any]]:
     with local_api():
         children = z.everything(z.children(key, limit=PAGE))
-    atts = [_attachment_record(c, lib_id) for c in children
+    return [_attachment_record(c, lib_id) for c in children
             if c.get("data", {}).get("itemType") == "attachment"]
+
+
+def _attachment_evidence(atts: list[dict[str, Any]], digest: str | None
+                         ) -> tuple[dict[str, bool], dict[str, Any] | None]:
     stored = [a for a in atts if a["linkMode"].startswith("imported")
               and (a["md5"] or a["size"] is not None)]
     same = next((a for a in atts if digest and a["md5"] == digest), None)
     return ({"has_file": bool(stored),
              "has_pdf": any(a["contentType"] == "application/pdf"
                             for a in stored)}, same)
+
+
+class StagingLookups:
+    """Reuse library reads across files and retries within one audit pass."""
+
+    def __init__(self) -> None:
+        self.search = cache(search_works)
+        self.attachments = cache(_file_attachments)
+
+    def file_evidence(self, z: zotero.Zotero, lib_id: str, key: str, digest: str | None
+                      ) -> tuple[dict[str, bool], dict[str, Any] | None]:
+        return _attachment_evidence(self.attachments(z, lib_id, key), digest)
 
 
 # The whole attachment listing's budget, in seconds. Zotero hashes each
@@ -2421,7 +2539,8 @@ def find_work(libs: list[tuple[str, zotero.Zotero]], *,
               md5_index: dict[str, Any] | None = None,
               from_text: bool = False,
               hints: dict[str, str | None] | None = None,
-              urls: list[str] | None = None) -> dict[str, Any]:
+              urls: list[str] | None = None,
+              staging_lookups: StagingLookups | None = None) -> dict[str, Any]:
     """Is this work in the libraries? Zotero's own search, key by key.
 
     `matches` are the works whose own field carries a given identifier
@@ -2460,6 +2579,8 @@ def find_work(libs: list[tuple[str, zotero.Zotero]], *,
             "creators": work["creators"], "library": work["library"],
             "attachment": None}
 
+    search = staging_lookups.search if staging_lookups else search_works
+    evidence_for = staging_lookups.file_evidence if staging_lookups else file_evidence
     digest = file_md5(pdf_path) if pdf_path and pdf_path.is_file() else None
     indexed = md5_index is not None and md5_index["status"] == "built"
     if digest and indexed:
@@ -2516,7 +2637,7 @@ def find_work(libs: list[tuple[str, zotero.Zotero]], *,
         consulted.append(used)
         for lib in libs:
             for query in sent:
-                for work in search_works(lib[1], lib[0], query):
+                for work in search(lib[1], lib[0], query):
                     if carries(work, supplied):
                         emit(work, used, lib)
 
@@ -2528,7 +2649,7 @@ def find_work(libs: list[tuple[str, zotero.Zotero]], *,
         # Without the scheme, so http and https spellings both come back;
         # `normal_url` then decides.
         for lib in libs:
-            for work in search_works(lib[1], lib[0], url.partition("://")[2]):
+            for work in search(lib[1], lib[0], url.partition("://")[2]):
                 if normal_url(work["url"]) == url:
                     emit(work, "url", lib)
 
@@ -2542,8 +2663,7 @@ def find_work(libs: list[tuple[str, zotero.Zotero]], *,
         # Words, not the title string: the quick search wants every word
         # somewhere, and punctuation would glue a word to its neighbour.
         for lib in libs:
-            for work in search_works(lib[1], lib[0], " ".join(words),
-                                     limit=CANDIDATES):
+            for work in search(lib[1], lib[0], " ".join(words), limit=CANDIDATES):
                 emit(work, "title", lib)
 
     if digest is None:
@@ -2557,8 +2677,12 @@ def find_work(libs: list[tuple[str, zotero.Zotero]], *,
     for key, hit in found.items():
         if hit.get("standalone"):
             continue
+        if staging_lookups and indexed and hit["why"] == ["title"]:
+            # The full index already checked the digest. The staging
+            # verdict uses attachment evidence only for a match.
+            continue
         lib_id, z = owner[key]
-        evidence, same = file_evidence(z, lib_id, key, digest)
+        evidence, same = evidence_for(z, lib_id, key, digest)
         hit.update(evidence)
         if same and "storageHash" not in hit["why"]:
             hit.update(why=["storageHash"] + hit["why"], attachment=same)
@@ -2781,20 +2905,45 @@ def _bib_file_values(value: str) -> list[str]:
     return paths
 
 
-def project_bib_paths(root: Path) -> list[str]:
-    """`bib_paths` of `.zotero-reconcile.json`: the bibliographies the
-    project names itself. Absent file or key: none. Not a list of strings:
-    ValueError, so a typo cannot silently fall back to the default."""
+def project_reconcile_config(root: Path) -> dict[str, Any]:
     config_file = root / ".zotero-reconcile.json"
     if not config_file.is_file():
-        return []
+        return {}
     config = json.loads(config_file.read_text())
-    paths = config.get("bib_paths", []) if isinstance(config, dict) else []
+    return config if isinstance(config, dict) else {}
+
+
+def reconcile_path_list(config: dict[str, Any], key: str) -> list[str]:
+    paths = config.get(key, [])
     if not isinstance(paths, list) or not all(
             isinstance(p, str) and p.strip() for p in paths):
-        raise ValueError(".zotero-reconcile.json: bib_paths must be a list "
-                         "of file paths")
+        raise ValueError(f".zotero-reconcile.json: {key} must be a list of strings")
     return paths
+
+
+def project_bib_paths(root: Path) -> list[str]:
+    return reconcile_path_list(project_reconcile_config(root), "bib_paths")
+
+
+def staging_excludes(config: dict[str, Any]) -> tuple[tuple[str, ...], ...]:
+    patterns = [Path(p) for p in reconcile_path_list(config, "exclude")]
+    if any(p.is_absolute() or not p.parts or ".." in p.parts for p in patterns):
+        raise ValueError(".zotero-reconcile.json: exclude globs must be relative "
+                         "to the project root and stay within it")
+    return tuple(p.parts for p in patterns)
+
+
+def staged_path_excluded(path: Path, exclude: tuple[tuple[str, ...], ...]) -> bool:
+    """Match root-relative globs, also excluding descendants of a matching directory."""
+    def matches(parts: tuple[str, ...], pattern: tuple[str, ...]) -> bool:
+        if not pattern:
+            return True  # A matching prefix excludes its descendants.
+        if pattern[0] == "**":
+            return any(matches(parts[n:], pattern[1:]) for n in range(len(parts) + 1))
+        return bool(parts and fnmatchcase(parts[0], pattern[0])
+                    and matches(parts[1:], pattern[1:]))
+
+    return any(matches(path.parts, pattern) for pattern in exclude)
 
 
 def named_bib_files(root: Path, names: list[str],
@@ -2820,7 +2969,8 @@ def _under_skipped_dir(path: Path, base: Path) -> bool:
 
 def link_bib_entries(root: Path, bib_files: list[Path], errors: list[str],
                      only_under: Path | None = None,
-                     skip_underscore: bool = False
+                     skip_underscore: bool = False,
+                     exclude: tuple[tuple[str, ...], ...] = ()
                      ) -> tuple[list[dict[str, Any]], set[Path], set[Path]]:
     """(linked, linked_paths, staging_dirs) from the `file=` fields of
     `bib_files`. With `only_under`, entries linking elsewhere are ignored.
@@ -2843,8 +2993,8 @@ def link_bib_entries(root: Path, bib_files: list[Path], errors: list[str],
                 candidate = Path(raw).expanduser()
                 paths = ([candidate] if candidate.is_absolute() else
                          [root / candidate, bib.parent / candidate])
-                resolved = next((p.resolve() for p in paths if p.is_file()),
-                                paths[0].resolve())
+                path = next((p for p in paths if p.is_file()), paths[0])
+                resolved = path.resolve()
                 if only_under is not None and not resolved.is_relative_to(only_under):
                     continue
                 if not resolved.is_relative_to(root):
@@ -2852,11 +3002,15 @@ def link_bib_entries(root: Path, bib_files: list[Path], errors: list[str],
                                   f"entry {entry.get('_key', '?')}")
                     continue
                 relative = resolved.relative_to(root)
+                if len(relative.parts) > 1:
+                    staging_dirs.add(root / relative.parts[0])
+                if (staged_path_excluded(relative, exclude) or
+                        (path.is_relative_to(root)
+                         and staged_path_excluded(path.relative_to(root), exclude))):
+                    continue
                 if len(relative.parts) < 2:
                     errors.append(f"cannot infer staging root from root-level "
                                   f"file: {relative}")
-                else:
-                    staging_dirs.add(root / relative.parts[0])
                 if resolved.suffix.lower() not in STAGING_EXTENSIONS:
                     continue
                 if skip_underscore and len(relative.parts) > 1 and _under_skipped_dir(
@@ -2888,7 +3042,9 @@ def reconcile_bib_files(root: Path, bib_names: list[str] | None,
 
 
 def discover_reconcile_files(root: Path, bib_names: list[str] | None = None,
-                             skip_underscore: bool = False) -> dict[str, Any]:
+                             skip_underscore: bool = False,
+                             exclude: tuple[tuple[str, ...], ...] = ()
+                             ) -> dict[str, Any]:
     """Find BibTeX-linked staging files and orphans without touching Zotero.
 
     A BibTeX file may sit at the repository root or one directory below it,
@@ -2902,20 +3058,22 @@ def discover_reconcile_files(root: Path, bib_names: list[str] | None = None,
     errors: list[str] = []
     bib_files = reconcile_bib_files(root, bib_names, errors)
     linked, linked_paths, staging_dirs = link_bib_entries(
-        root, bib_files, errors, None, skip_underscore)
+        root, bib_files, errors, None, skip_underscore, exclude)
     if not bib_files:
         staging_dirs.add(root / "docs")
     elif not staging_dirs:
         errors.append("BibTeX files found but no staging directory could be inferred")
     return {"bib_files": bib_files, "linked": linked,
             "orphans": staged_files(root, staging_dirs, linked_paths, errors,
-                                    skip_underscore),
+                                    skip_underscore, exclude),
             "errors": errors, "staging_dirs": sorted(staging_dirs)}
 
 
 def discover_directory(root: Path, directory: Path,
                        bib_names: list[str] | None = None,
-                       skip_underscore: bool = False) -> dict[str, Any]:
+                       skip_underscore: bool = False,
+                       exclude: tuple[tuple[str, ...], ...] = ()
+                       ) -> dict[str, Any]:
     """The --dir mode: every staging file under `directory`. Named
     bibliographies (--bib, `bib_paths`) describe the files they link there;
     without any, no BibTeX is read."""
@@ -2931,16 +3089,17 @@ def discover_directory(root: Path, directory: Path,
     else:
         dirs = {directory}
     linked, linked_paths, _ = (link_bib_entries(root, bib_files, errors, directory,
-                                     skip_underscore)
+                                     skip_underscore, exclude)
                                if dirs else ([], set(), set()))
     return {"bib_files": bib_files, "linked": linked,
             "orphans": staged_files(root, dirs, linked_paths, errors,
-                                    skip_underscore),
+                                    skip_underscore, exclude),
             "errors": errors, "staging_dirs": sorted(dirs)}
 
 
 def staged_files(root: Path, staging_dirs: set[Path], linked_paths: set[Path],
-                 errors: list[str], skip_underscore: bool = False) -> list[Path]:
+                 errors: list[str], skip_underscore: bool = False,
+                 exclude: tuple[tuple[str, ...], ...] = ()) -> list[Path]:
     """Staging files under `staging_dirs` no BibTeX entry links; a file or
     directory reaching outside `root` is an error, not a row. With
     `skip_underscore`, a file below a directory named `_...` (say
@@ -2953,6 +3112,8 @@ def staged_files(root: Path, staging_dirs: set[Path], linked_paths: set[Path],
             errors.append(f"staging directory outside repository: {directory}")
             continue
         for path in sorted(directory.rglob("*")):
+            if staged_path_excluded(path.relative_to(root), exclude):
+                continue
             if path.is_symlink() and (path.is_dir() or not path.is_file()):
                 errors.append(f"cannot scan symlinked staging directory: {path}")
                 continue
@@ -2963,7 +3124,8 @@ def staged_files(root: Path, staging_dirs: set[Path], linked_paths: set[Path],
             resolved = path.resolve()
             if not resolved.is_relative_to(root):
                 errors.append(f"staged file outside repository: {path}")
-            elif resolved not in linked_paths:
+            elif (resolved not in linked_paths
+                  and not staged_path_excluded(resolved.relative_to(root), exclude)):
                 orphans.append(resolved)
     return sorted(set(orphans))
 
@@ -3076,7 +3238,8 @@ def file_claims(path: Path, bib_entry: dict[str, Any] | None
 
 def audit_one(path: Path, libs: list[tuple[str, zotero.Zotero]],
               bib_entry: dict[str, Any] | None = None,
-              md5_index: dict[str, Any] | None = None) -> dict[str, Any]:
+              md5_index: dict[str, Any] | None = None,
+              staging_lookups: StagingLookups | None = None) -> dict[str, Any]:
     """Look one staged file up in the libraries: by its md5 (with
     `md5_index`), by the identifiers its .bib entry gives or, failing
     those, its own pages print, then by title."""
@@ -3110,7 +3273,8 @@ def audit_one(path: Path, libs: list[tuple[str, zotero.Zotero]],
                             whole_volume and ids["isbn"] == r_given["isbn"])
                         else f"unmapped .bib type @{bib_type}: part or "
                         "volume unknown",
-                        md5_index=md5_index, from_text=from_text)
+                        md5_index=md5_index, from_text=from_text,
+                        staging_lookups=staging_lookups)
         if text_skip:
             res["skipped"].append(text_skip)
         return res
@@ -3271,8 +3435,38 @@ def mark_apply_failed(report: dict[str, Any], exc: BaseException) -> None:
     report["actions"]["apply_failed"] = RECONCILE_ACTIONS["apply_failed"]
 
 
+class StagingMetrics:
+    def __init__(self) -> None:
+        self.started = time.monotonic()
+        self.requests = dict.fromkeys(
+            ("md5_index", "works_by_key", "quick_search", "title_search", "children", "other"), 0)
+
+    def count_request(self, request: httpx2.Request) -> None:
+        url = request.url
+        kind = "other"
+        if request.method == "GET":
+            if url.path.endswith("/children"):
+                kind = "children"
+            elif "itemKey" in url.params:
+                kind = "works_by_key"
+            elif "q" in url.params:
+                kind = ("title_search" if url.params.get("limit") == str(CANDIDATES)
+                        else "quick_search")
+            elif url.params.get("itemType") == "attachment":
+                kind = "md5_index"
+        self.requests[kind] += 1
+
+
+STAGING_METRICS: ContextVar[StagingMetrics | None] = ContextVar(
+    "staging_metrics", default=None)
+
+
 def emit_reconcile_report(report: dict[str, Any], out: str | None) -> None:
     """Write the full artifact and keep stdout compact when a path is given."""
+    metrics = STAGING_METRICS.get()
+    if metrics is not None:
+        report["wall_seconds"] = round(time.monotonic() - metrics.started, 3)
+        report["requests"] = metrics.requests
     if out:
         Path(out).write_text(json.dumps(report, indent=2,
                                        ensure_ascii=False) + "\n")
@@ -3343,12 +3537,13 @@ def audit_sources(root: Path, found: dict[str, Any],
     rows: list[dict[str, Any]] = []
     errors = list(found["errors"])
     index = hash_index(libs)
+    lookups = StagingLookups()
     sources = found["linked"] + [{"path": path} for path in found["orphans"]]
     for source in sources:
         path = source["path"]
         try:
             row = audit_one(path, libs, bib_entry=source.get("entry"),
-                            md5_index=index)
+                            md5_index=index, staging_lookups=lookups)
         except (ZoteroUnavailable, ZoteroSlow, LocalAPIError):
             raise
         except Exception as exc:
@@ -3378,6 +3573,14 @@ def cmd_check_staging(args: argparse.Namespace) -> int:
     BibTeX links (and the unlinked ones beside them), or with --dir every
     file of one directory. Report by default; apply only with a matching
     project opt-in file."""
+    token = STAGING_METRICS.set(StagingMetrics())
+    try:
+        return check_staging(args)
+    finally:
+        STAGING_METRICS.reset(token)
+
+
+def check_staging(args: argparse.Namespace) -> int:
     root = Path(args.root).resolve()
     if not root.is_dir():
         emit_reconcile_report({"verdict": "unchecked",
@@ -3390,12 +3593,15 @@ def cmd_check_staging(args: argparse.Namespace) -> int:
         return 1
     skip = bool(getattr(args, "skip_underscore_dirs", False))
     try:
-        bib_names = project_bib_paths(root) + list(getattr(args, "bib", None) or [])
+        project_config = project_reconcile_config(root)
+        bib_names = reconcile_path_list(project_config, "bib_paths") + list(
+            getattr(args, "bib", None) or [])
+        exclude = staging_excludes(project_config)
     except (OSError, ValueError) as exc:
         emit_reconcile_report({"verdict": "unchecked", "error": str(exc)}, args.out)
         return 1
-    found = (discover_directory(root, Path(args.dir), bib_names, skip) if args.dir
-             else discover_reconcile_files(root, bib_names, skip))
+    found = (discover_directory(root, Path(args.dir), bib_names, skip, exclude)
+             if args.dir else discover_reconcile_files(root, bib_names, skip, exclude))
     if not (found["linked"] or found["orphans"]):
         if found["errors"]:
             # Nothing to compare, and discovery failed: say so, without Zotero.

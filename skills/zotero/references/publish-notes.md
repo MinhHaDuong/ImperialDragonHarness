@@ -40,7 +40,7 @@ the editor rewrites the HTML on its first save.
 | the tagged note, at the version recorded | changed | `updated` | the note's HTML, in place |
 | the tagged note, at another version | unchanged | `edited in zotero` | none: the author's edit stands |
 | the tagged note, at another version | changed | `refused` | none: "edited in Zotero since last publish" |
-| a tagged note with no record on this machine naming its key, library and parent item | — | `in sync` if its HTML equals the draft's body (recorded), else `refused` | none |
+| a tagged note with no record on this machine naming its key, library and parent item | — | `in sync` if its HTML equals the draft's body (recorded), or `in sync (markup differs)` if only editor markup differs (recorded); otherwise `refused` | none |
 | several tagged notes | — | `refused` | none |
 
 A refused note is reconciled by hand: carry Zotero's edits into the draft, or
@@ -49,7 +49,7 @@ carries the note's version, so an edit made during the run is refused by
 Zotero too.
 
 `--dry-run` reads only and prints `would create`, `would update`, `in sync`,
-`edited in zotero` or `refused`; it records nothing.
+`in sync (markup differs)`, `edited in zotero` or `refused`; it records nothing.
 
 ## Filing the parent into a collection
 
@@ -70,13 +70,17 @@ finds it `in sync` and retries the filing.
 
 ## The state file
 
-After each write the note's key, its new version and the sha256 of the draft's body are
-recorded under `<project>/<slug>` in a JSON file outside git:
+After publishing or adopting a note, the helper records its key, version and
+the SHA-256 of the draft body under `<project>/<slug>` in
 `$XDG_STATE_HOME/idh/zotero/publish-notes.json` (default
-`~/.local/state/idh/zotero/publish-notes.json`), or `--state-file`. It holds
-no credential and no note text. It is per machine: a note published from
-another machine has no record here and is refused until reconciled. Writing
-runs serialise on a lock of the file's directory.
+`~/.local/state/idh/zotero/publish-notes.json`), or `--state-file`.
+The record is per machine and holds only metadata. To adopt a note from
+another machine, the helper compares both bodies after removing the
+editor's outer schema wrapper and normalizing HTML whitespace and syntax.
+The comparison retains the markup structure and attributes, including link
+targets. Adoption records the draft's original body hash so the lair
+publish trigger stops offering the draft. Writing runs serialize on a lock
+of the state file's directory.
 
 ## Output and exit status
 

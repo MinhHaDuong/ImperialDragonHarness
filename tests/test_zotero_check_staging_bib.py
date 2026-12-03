@@ -227,3 +227,112 @@ def test_an_embedded_title_beside_a_missed_bib_doi_is_absent(
         "consulted": ["doi", "title"], "skipped": []})
     row = zi.audit_one(path, [], {"doi": "10.1234/x", "_type": "article"})
     assert row["verdict"] == "absent"
+
+
+def test_project_excludes_bib_links_and_orphans_in_both_modes(tmp_path, monkeypatch, capsys):
+    root = project(tmp_path)
+    (root / ".zotero-reconcile.json").write_text(json.dumps({
+        "bib_paths": [DEEP_BIB],
+        "exclude": ["docs/**/michaelowa*.pdf", "docs/articles/_superseded"],
+    }))
+    monkeypatch.setattr(zi, "ensure_zotero", lambda: None)
+    monkeypatch.setattr(zi, "libraries", lambda library: [])
+    # Discovery alone is under test. Inspect the discovered files at the audit boundary.
+    seen = []
+
+    def audit(root, found, libs):
+        seen.append((found["linked"], names(found), found["bib_files"]))
+        return [], found["errors"], {"status": "built"}
+
+    monkeypatch.setattr(zi, "audit_sources", audit)
+    for directory in (None, "docs/articles"):
+        args = argparse.Namespace(root=str(root), dir=directory, out=None)
+        assert zi.cmd_check_staging(args) == 0, capsys.readouterr()
+        assert seen[-1] == ([], ["ghost2020.pdf"], [root / DEEP_BIB])
+
+
+def test_malformed_exclude_cannot_silently_widen_discovery(tmp_path, capsys):
+    (tmp_path / ".zotero-reconcile.json").write_text('{"exclude": "docs/*.png"}')
+    args = argparse.Namespace(root=str(tmp_path), dir=None, out=None)
+    assert zi.cmd_check_staging(args) == 1
+    assert "exclude" in json.loads(capsys.readouterr().out)["error"]
+
+
+
+def test_staging_reuses_lookups_and_preserves_verdicts(tmp_path, monkeypatch):
+    title = "Effects from unexpected policy changes"
+    match = zi.work_record({"key": "MATCH", "data": {
+        "title": title, "DOI": "10.1234/held", "itemType": "journalArticle"}}, "user")
+    candidate = {**match, "key": "CANDIDATE", "DOI": ""}
+    searches, children = [], []
+
+    def search(z, lib_id, query, limit=None):
+        searches.append((query, limit))
+        return [match, candidate]
+
+    def attachments(z, lib_id, key):
+        children.append(key)
+        return [{"linkMode": "imported_file", "md5": "other", "size": None,
+                 "contentType": "application/pdf"}]
+
+    monkeypatch.setattr(zi, "search_works", search)
+    monkeypatch.setattr(zi, "_file_attachments", attachments)
+    index = {"status": "built", "by_md5": {}}
+    monkeypatch.setattr(zi, "hash_index", lambda libs: index)
+    libs = [("user", object())]
+    sources = []
+    for n, doi in enumerate(["10.1234/held", "10.1234/held", "10.1234/missing"]):
+        path = tmp_path / f"note-{n}.html"
+        path.write_text(f"<p>{n}</p>")
+        sources.append({"path": path, "bib": tmp_path / "references.bib", "key": str(n),
+                        "entry": {"title": title, "doi": doi, "_type": "article"}})
+    expected = [zi.audit_one(s["path"], libs, s["entry"], index) for s in sources]
+    assert [r["verdict"] for r in expected] == [
+        "work_present_with_file", "work_present_with_file", "candidates"]
+    found = {"linked": sources, "orphans": [], "errors": []}
+
+    for _ in range(2):
+        searches.clear()
+        children.clear()
+        rows, errors, _ = zi.audit_sources(tmp_path, found, libs)
+        assert not errors
+        assert [{k: row[k] for k in baseline} for row, baseline in zip(rows, expected,
+                                                                     strict=True)] == expected
+        assert children == ["MATCH"]
+        assert searches == [("10.1234/held", None), (title, zi.CANDIDATES),
+                            ("10.1234/missing", None)]
+
+
+def test_staging_report_includes_time_and_request_counts(tmp_path, monkeypatch, capsys):
+    docs = tmp_path / "docs"
+    docs.mkdir()
+    (docs / "untitled.html").write_text("<p>Test.</p>")
+    monkeypatch.setattr(zi, "ensure_zotero", lambda: None)
+    def libraries(library):
+        # Exercise the request hook using constructed requests, including a
+        # pagination request, without making a network connection.
+        with zi.http_client() as client:
+            base = "http://127.0.0.1/api/users/0/items"
+            for path in ("?itemType=attachment", "?itemType=attachment&start=100",
+                         "?itemKey=MATCH", "/top?q=10.1234/held&limit=100",
+                         f"/top?q=unknown+paper&limit={zi.CANDIDATES}", "/MATCH/children",
+                         "/MATCH"):
+                request = client.build_request("GET", base + path)
+                for hook in client.event_hooks["request"]:
+                    hook(request)
+        return []
+
+    monkeypatch.setattr(zi, "libraries", libraries)
+    args = argparse.Namespace(root=str(tmp_path), dir=None, out=str(tmp_path / "report.json"))
+    assert zi.cmd_check_staging(args) == 0
+    report = json.loads(capsys.readouterr().out)
+    assert report["wall_seconds"] >= 0
+    assert report["requests"] == {
+        "md5_index": 2, "works_by_key": 1, "quick_search": 1,
+        "title_search": 1, "children": 1, "other": 1,
+    }
+    artifact = json.loads(Path(args.out).read_text())
+    assert artifact["requests"] == report["requests"]
+    assert artifact["wall_seconds"] == report["wall_seconds"]
+    with zi.http_client() as client:
+        assert client.event_hooks["request"] == []
