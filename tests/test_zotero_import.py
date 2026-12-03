@@ -1961,6 +1961,7 @@ def test_check_staging_empty_apply_checks_the_opt_in_file_first(
     rc, report = _empty_apply(tmp_path, staging, problem)
     assert rc == 1
     assert report["apply_status"] == "failed" and "apply_error" in report
+    assert report["verdict"] != "zotero_unavailable"
     capsys.readouterr()
 
 

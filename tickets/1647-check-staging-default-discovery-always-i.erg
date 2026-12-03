@@ -5,6 +5,7 @@ Author: reviewer
 
 --- log ---
 2026-12-03T15:59Z reviewer created
+2026-12-03T16:06Z reviewer claude note verify-reroll — round 1: restore the dropped verdict != "zotero_unavailable" assertion in test_check_staging_empty_apply_checks_the_opt_in_file_first
 
 --- body ---
 ## Context
