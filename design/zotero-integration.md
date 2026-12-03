@@ -79,7 +79,6 @@ SQLite path for staging reports.
   `ZOTERO_NO_LAUNCH` set) and waits up to 90 s. If it still does not answer,
   the helper stops the client it launched and exits 75 (`EX_TEMPFAIL`).
   An API-only staging check reports `zotero_unavailable` with exit 0.
-  A staging report with SQLite results keeps them if a live fallback fails.
 
 - Zotero 10 is the floor for the API path (ticket 1116, 2026-10-16).
   Its item JSON reports the current local file's md5 and its local API
@@ -137,9 +136,11 @@ its bibliographies' `file=` links name (ticket 1647).
 `check-staging` reads `bib_paths` from `.zotero-reconcile.json` for named
 bibliographies. The same file can list project-relative `exclude` globs to
 omit linked and unlinked staged files in either discovery mode. The report
-counts requests by lookup kind and gives elapsed wall time. Each audit pass
-reuses search and attachment results in memory. An apply rechecks under the
-locks with fresh results (ticket 1624).
+counts requests by lookup kind and gives elapsed wall time. Report-only
+SQLite checks probe the schema and memoize indexed metadata and full-text
+lookups across the run. A whole-run fallback to the API names its reason in
+the report and on stderr. An apply rechecks under the locks with fresh
+results (ticket 1624).
 
 Ticket 1116 (2026-10-16) gave every subcommand a name that says what it does, with no alias for the former ones: `probe` split into `extract-metadata` (input-format dependent, never needs Zotero) and `find-work` (the library lookup, local API only, which also absorbed `match`); `audit` and `reconcile` became `check-staging`; `attach`, `inject`, `enrich` and `dedup-report` became `suggest-attachments`, `create-items`, `suggest-edits` and `report-duplicates`; `write` (RIS) was dropped. The project opt-in file `.zotero-reconcile.json`, the lair helper `skills/lair/zotero-reconcile-trigger` and the script's internal function names keep their old words on purpose: no command answers to them, and renaming the opt-in file would silently disable existing projects' opt-ins.
 

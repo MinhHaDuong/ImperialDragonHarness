@@ -69,10 +69,10 @@ another loopback port; if something other than Zotero answers there, the
 error says so and names both the variable and the setting. The API path
 requires Zotero 10 or later. `report-duplicates`, `suggest-attachments` and
 the API-only staging path list attachments once per audit pass for md5.
-Report-only staging reads attachment hashes in bulk from SQLite and uses
-Zotero's quick search for unresolved rows with searchable keys. See
-`references/helper-script.md` for freshness and fallback details. A slow
-API read exits 74.
+Report-only staging reads attachment hashes, metadata and the full-text
+index from SQLite. If the SQLite read fails, the whole run uses the API.
+See `references/helper-script.md` for freshness and fallback details.
+A slow API read exits 74.
 
 Writes go through the same local API with a local API key, kept as
 `ZOTERO_LOCAL_API_KEY=` in `~/.config/keys/zotero-local.env` (mode 600;

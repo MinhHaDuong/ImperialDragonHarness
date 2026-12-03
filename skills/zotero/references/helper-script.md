@@ -40,43 +40,54 @@ and `useDataDir=false` selects the default `~/Zotero`). A custom
 pairs it with a database. `--library` selects the user library, a numeric
 group, or the user library and every group with `all`.
 
-The database's `version` table must report a supported `userdata`
-revision (123 or 130). A missing or unreadable database, an unsupported
-revision, or a read that still fails after one retry switches the entire
-run to the API. A detected change to the main database during the read
-also triggers the retry. `immutable=1` ignores the WAL. The report records
-its state and byte size. A nonempty or unreadable WAL can leave the SQLite
-answers behind Zotero's live state.
+The report records the `userdata` version. Compatibility is determined by
+probing the tables and columns used by the queries, including the full-text
+index. Older layouts keep the word index in `zotero.sqlite`. Zotero 10
+moved it to `fulltext.sqlite`, which is attached in immutable mode. A
+missing or unreadable database, missing schema, or database read failure
+switches the whole run to the API. The initial SQLite read retries a
+database error once, including a detected change to the database file.
+Each whole-run fallback names its reason on stderr and in the JSON report.
 
-The shared matcher checks the stored md5, then the supplied identifiers
-and receipt URLs, then title words. In-memory title candidates come from
-item fields and creators. Zotero's quick search can also find terms in
-tags, notes, annotations and full text. It runs only for SQLite misses
-with searchable identifiers, receipt URLs or title words, including
-curated misses that would otherwise read `absent`. This replays the
-file's searches and reads attachment evidence for live hits as needed.
-A miss with only an md5 has no API quick-search key. The fast path skips
-the full API attachment listing. With a nonempty or unreadable WAL,
-or if the live recheck fails, a would-be `absent` becomes `unchecked`.
+SQLite indexes stored hashes and normalized DOI, ISBN-13, arXiv, handle,
+URL and title keys. Title search intersects item-ID sets for all search
+words. Metadata matches substrings in work fields and creator names,
+including partial words. Full text matches indexed word prefixes and, in
+the sidecar, CJK bigram phrases. An active attachment's full-text hits count
+for its active parent. The index reads the database's full-text postings
+directly. The live API can also match tags, notes and annotations, and may
+see content or edits still awaiting indexing or checkpointing. Title
+candidates are ordered by modification time descending, then item ID, and
+capped at 25 per library. Each normalized query is evaluated once per run,
+including when a file is retried with scraped metadata or a filename title.
+A successful SQLite run makes zero API requests.
 
-SQLite supplies the recorded `itemAttachments.storageHash`, Zotero's
-last synced hash. The API calculates the current local file's hash.
-A local edit can leave the recorded hash out of date, an unsynced file can
-lack a hash, and a recorded hash can outlast the local file. For an imported attachment with no hash, the helper can still
-check for the file and obtain its size from the filesystem. The table
-has no size column, and `storageModTime` alone supplies no file evidence.
-A row the snapshot may have got wrong carries `snapshot_unverified`:
-`wal_nonempty` on a positive (a write still in the WAL, such as a trashed
-attachment, is invisible), `attachments_without_hash` on a miss while stored
-attachments have no recorded hash. `sqlite.unverified_rows` counts them and
-`sqlite.attachments_without_hash` gives the unhashed total. Check a flagged
-row with `find-work --pdf`, which uses the live API.
+SQLite uses the recorded `itemAttachments.storageHash`, Zotero's last
+synced hash. The API calculates the current local file's hash. Local edits
+can leave a recorded hash stale, an unsynced file can lack a hash, and a
+recorded hash can outlast the file. The SQLite path stats unhashed imported
+files in Zotero storage once each and reuses their sizes as file evidence.
+Library files are never hashed by the SQLite path.
 
-Staging reports name the library source. The `sqlite` section records
-read attempts, errors, whole-run fallback reasons, WAL state, items and
-attachments read, read time, in-memory lookups and per-file API recheck
-counts. `requests` counts the actual local API calls by kind and
-`wall_seconds` covers the whole run.
+A hash miss carries `snapshot_unverified: "attachments_without_hash"`
+when an unhashed local stored file has the same size as the staged file or
+belongs to one of the row's matches or title candidates. Size and parentage
+indicate possible identity. An irrelevant unhashed attachment leaves the
+row alone. `immutable=1` ignores WAL contents. With a nonempty main
+database WAL, every positive gets `wal_nonempty` because pending changes
+can invalidate any of its stored evidence. A nonempty sidecar WAL can
+change title candidates and flags those rows. The WAL flag takes precedence
+over a missing-hash flag. A nonempty or unreadable relevant WAL reduces
+`absent` to `unchecked`, since unseen changes can add a hit.
+
+The `sqlite` section records the userdata version, read attempts and
+errors, whole-run fallback reason, WAL states and byte sizes, items and
+attachments read, initial read time (`seconds`, including
+`index_build_seconds`), and in-memory lookups. `query_lookups` counts title
+and identifier memo misses within `lookups`. `unverified_rows` counts
+flagged rows and `attachments_without_hash` counts imported attachment
+records without hashes. `requests` counts actual local API calls by kind
+and `wall_seconds` covers the whole run.
 
 Writes. Writes (`create-items`, and `--edit` on `suggest-edits`, `suggest-attachments`, `check-staging --apply`) go through the same local API. They also need a local API key, stored as `ZOTERO_LOCAL_API_KEY=` in `~/.config/keys/zotero-local.env` (mode 600; `ZOTERO_LOCAL_KEY_FILE` overrides the path), never printed. Without a stored key the helper asks Zotero before the first write, and again on a 401; Zotero shows Allow / Always Allow / Deny, and the helper waits up to 120 s. Tell the user to answer **Always Allow**: it is the only answer the helper accepts, and that key is stored (written through a fresh temporary file, never through a symlink). A one-time "Allow" answer is refused: nothing is written. With no answer or a Deny, nothing is written either, and a batch stops there: the rows after it are reported `not attempted` rather than asked for again. A 401 part-way through storing a file (a stored key Zotero no longer honours) leaves the attachment item without its file; the message names that attachment, and an attachment counts as a stored file only when Zotero reports its md5 or size. No index, cache or ledger is kept, except `publish-notes`' record of the note versions it wrote.
 

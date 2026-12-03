@@ -35,6 +35,9 @@ CREATE TABLE itemCreators (itemID INT, creatorID INT, orderIndex INT);
 CREATE TABLE creators (creatorID INTEGER PRIMARY KEY, firstName TEXT, lastName TEXT);
 CREATE TABLE itemAttachments (itemID INTEGER PRIMARY KEY, parentItemID INT, linkMode INT,
     contentType TEXT, storageHash TEXT, storageModTime INT, path TEXT);
+CREATE TABLE fulltextWords (wordID INTEGER PRIMARY KEY, word TEXT NOT NULL UNIQUE);
+CREATE TABLE fulltextItemWords (wordID INT, itemID INT, PRIMARY KEY (wordID, itemID));
+CREATE TABLE fulltextItems (itemID INTEGER PRIMARY KEY);
 """
 
 LINK_MODES = ["imported_file", "imported_url", "linked_file", "linked_url"]
@@ -53,11 +56,19 @@ class FakeLibrary:
         assert qmode == "everything"
         self.queries.append(q)
         words = q.casefold().split()
-        return [r for r in self.records if not (r["data"].get("deleted")
-                or r["data"].get("parentItem")) and all(
-                    word in (json.dumps(r["data"], ensure_ascii=False) + " "
-                             + self.fulltext.get(r["key"], "")).casefold()
-                    for word in words)][:limit]
+        hits = []
+        for record in self.records:
+            data = record["data"]
+            if data.get("deleted") or data.get("parentItem"):
+                continue
+            children = self.children(record["key"], limit=limit)
+            fulltext = [token for item in [record, *children]
+                        for token in self.fulltext.get(item["key"], "").casefold().split()]
+            metadata = json.dumps(data, ensure_ascii=False).casefold()
+            if all(word in metadata or any(token.startswith(word) for token in fulltext)
+                   for word in words):
+                hits.append(record)
+        return hits[:limit]
 
     def items(self, *, itemType=None, itemKey=None, limit):
         return [r for r in self.records if not r["data"].get("deleted")
@@ -124,14 +135,20 @@ def library(tmp_path, monkeypatch):
                          (iid, parent_id, mode, "application/pdf", md5, 123, raw))
             record["data"].update(parentItem=parent_key, linkMode=LINK_MODES[mode],
                                   contentType="application/pdf", md5=md5, path=raw)
+            return iid
 
         work = item("HASFILE", DOI="10.1234/held")
-        attachment("BYHASH", parent=work, payload="exact copy")
+        archive = attachment("BYHASH", parent=work, payload="exact copy")
+        clients["user"].fulltext["BYHASH"] = "stratospheric monograph bibliography"
+        conn.execute("INSERT INTO fulltextItems VALUES (?)", (archive,))
+        for word in clients["user"].fulltext["BYHASH"].split():
+            cursor = conn.execute("INSERT INTO fulltextWords (word) VALUES (?)", (word,))
+            conn.execute("INSERT INTO fulltextItemWords VALUES (?, ?)", (cursor.lastrowid, archive))
         attachment("STANDALONE", payload="standalone copy")
         trashed = item("DELETED", DOI="10.1234/deleted", deleted=True)
         attachment("TRASHPARENT", parent=trashed, payload="under a deleted parent")
         attachment("TRASHATT", parent=work, payload="deleted child", deleted=True)
-        size_only = item("SIZEONLY", DOI="10.1234/size")
+        size_only = item("SIZEONLY", DOI="10.1234/size", title="Stored Missing Hash")
         attachment("SIZEATT", parent=size_only, size_only=True)
         preprint = item("ARCHIVE", kind=5, archiveID="arXiv:2401.01234v2")
         attachment("LINKONLY", parent=preprint, mode=3)
@@ -149,12 +166,16 @@ def library(tmp_path, monkeypatch):
     return db, docs, clients
 
 
-def run_check(docs, capsys, **kwargs):
+def run_check(docs, capsys, *, stderr=None, **kwargs):
     bib = ["refs.bib"] if (docs.parent / "refs.bib").exists() else []
     args = argparse.Namespace(root=str(docs.parent), dir="docs", out=None,
                               bib=bib, **kwargs)
     assert zi.cmd_check_staging(args) == 0
-    return json.loads(capsys.readouterr().out)
+    captured = capsys.readouterr()
+    report = json.loads(captured.out)
+    if stderr is not None:
+        stderr.append(captured.err)
+    return report
 
 
 def test_sqlite_and_api_staging_verdicts_agree(library, monkeypatch, capsys):
@@ -168,6 +189,7 @@ def test_sqlite_and_api_staging_verdicts_agree(library, monkeypatch, capsys):
         "handle": ("article", "url={https://hdl.handle.net/10419/12345}",
                    "work_present_no_file", "HANDLE"),
         "candidate": ("article", "title={Unexpected Turbine Quasar}", "candidates", None),
+        "fulltext": ("article", "title={Strato Monograph Biblio}", "candidates", None),
         "deleted": ("article", "doi={10.1234/deleted}", "absent", None),
         "group": ("article", "doi={10.1234/group}", "work_present_no_file", "GROUP"),
     }
@@ -203,64 +225,106 @@ def test_sqlite_and_api_staging_verdicts_agree(library, monkeypatch, capsys):
     for name, (_, _, verdict, key) in entries.items():
         assert (rows[f"{name}.html"]["verdict"], rows[f"{name}.html"]["zotero_key"]) == (
             verdict, key)
-    assert clients["user"].queries == ["10.1234/deleted"]
+    assert rows["fulltext.html"]["candidates"][0]["key"] == "HASFILE"
+    assert all(not client.queries for client in clients.values())
     assert actual["sqlite"]["items"] >= 10
     assert actual["sqlite"]["attachments"] >= 5
     assert actual["sqlite"]["seconds"] >= 0
     assert actual["sqlite"]["lookups"] > 0
-    assert actual["sqlite"]["api_fallback"]["no_metadata_match"] > 0
-    assert actual["requests"] and actual["wall_seconds"] >= 0
+    assert actual["sqlite"]["index_build_seconds"] >= 0
+    assert actual["requests"] and sum(actual["requests"].values()) == 0
+    assert actual["wall_seconds"] >= 0
     personal = run_check(docs, capsys, library="user")
     assert personal["summary"]["work_present_no_file"] == (
         actual["summary"]["work_present_no_file"] - 1)
 
 
-def test_nonempty_wal_and_fulltext_fallback(library, capsys):
-    db, docs, clients = library
-    wal = db.with_name("zotero.sqlite-wal")
-    (docs / "OnlyFoundInFulltext.html").write_text("no metadata")
-    (docs / "missing.html").write_text("missing with a curated DOI")
-    (docs / "recent.html").write_text("new DOI known only to the API")
-    (docs.parent / "refs.bib").write_text(
-        "@article{missing, doi={10.1234/absent}, file={docs/missing.html}}\n"
-        "@article{recent, doi={10.1234/recent}, file={docs/recent.html}}\n")
-    clients["user"].fulltext["TITLE"] = "Only Found In Fulltext"
-    for record in clients["user"].records:
-        if record["key"] == "SIZEONLY":
-            record["data"]["DOI"] = "10.1234/recent"
-    with closing(sqlite3.connect(db)) as writer:
-        assert writer.execute("PRAGMA journal_mode=WAL").fetchone()[0] == "wal"
-        with writer:
-            writer.execute("""UPDATE itemDataValues SET value = '10.1234/recent'
-                              WHERE value = '10.1234/size'""")
-        assert wal.stat().st_size > 0
-        actual = run_check(docs, capsys)
-        assert actual["sqlite"]["wal"] == {"state": "nonempty", "bytes": wal.stat().st_size}
-    assert set(clients["user"].queries) == {
-        "Only Found Fulltext", "10.1234/absent", "10.1234/recent"}
-    assert actual["sqlite"]["api_fallback"]["no_metadata_match"] == 3
-    rows = {r["file"]: r for r in actual["rows"]}
-    assert rows["OnlyFoundInFulltext.html"]["verdict"] == "candidates"
-    assert rows["recent.html"]["zotero_key"] == "SIZEONLY"
-    assert rows["missing.html"]["verdict"] == "unchecked"
-    assert actual["verdict"] == "unchecked"
-
-
-def test_api_unavailable_preserves_sqlite_rows(library, monkeypatch, capsys):
-    _, docs, _ = library
+def test_compatible_userdata_version_needs_no_api(library, monkeypatch, capsys):
+    db, docs, _ = library
+    with closing(sqlite3.connect(db)) as conn, conn:
+        conn.execute("UPDATE version SET version = 131")
     (docs / "missing.html").write_text("missing with a curated DOI")
     (docs.parent / "refs.bib").write_text(
-        "@article{missing, doi={10.1234/absent}, file={docs/missing.html}}\n")
-
-    def unavailable():
-        raise zi.ZoteroUnavailable("fixture offline")
-
-    monkeypatch.setattr(zi, "ensure_zotero", unavailable)
+        "@article{missing, doi={10.1234/absent}, file={docs/missing.html}}")
+    monkeypatch.setattr(zi, "ensure_zotero", lambda: pytest.fail("used the fallback API"))
     actual = run_check(docs, capsys)
     assert actual["library"]["source"] == zi.SQLITE_SOURCE
-    assert actual["sqlite"]["api_fallback_error"]["type"] == "ZoteroUnavailable"
-    assert actual["summary"]["identical"] == 2
-    assert actual["summary"]["unchecked"] == 1
+    assert actual["sqlite"]["userdata_version"] == 131
+    assert actual["summary"]["absent"] == 1
+    assert sum(actual["requests"].values()) == 0
+
+
+def test_legacy_fulltext_requires_all_term_prefixes(library, monkeypatch, capsys):
+    _, docs, _ = library
+    names = ("Strato Monograph Biblio", "Spheric Monograph Biblio",
+             "Strato Monograph Missing")
+    for title in names:
+        (docs / f"{title}.html").write_text("no metadata")
+    monkeypatch.setattr(zi, "ensure_zotero", lambda: pytest.fail("used the fallback API"))
+    actual = run_check(docs, capsys)
+    rows = {r["file"]: r for r in actual["rows"]}
+    assert rows[f"{names[0]}.html"]["candidates"][0]["key"] == "HASFILE"
+    assert all(rows[f"{title}.html"]["verdict"] == "unidentified" for title in names[1:])
+
+
+def test_zotero_10_fulltext_sidecar(library, monkeypatch, capsys):
+    db, docs, _ = library
+    with closing(sqlite3.connect(db)) as conn, conn:
+        item, = conn.execute("SELECT itemID FROM items WHERE key = 'BYHASH'").fetchone()
+        conn.executescript("""
+            UPDATE version SET version = 131;
+            DROP TABLE fulltextItemWords;
+            DROP TABLE fulltextWords;
+        """)
+    sidecar = db.with_name("fulltext.sqlite")
+    with closing(sqlite3.connect(sidecar)) as conn, conn:
+        conn.executescript("""
+            CREATE VIRTUAL TABLE fulltextContent USING fts5(
+                text, content='', contentless_delete=1);
+            CREATE VIRTUAL TABLE fulltextContentCJK USING fts5(
+                text, tokenize='ascii', content='', contentless_delete=1);
+        """)
+        conn.execute("INSERT INTO fulltextContent (rowid, text) VALUES (?, ?)",
+                     (item, "stratospheric monograph bibliography"))
+        conn.execute("INSERT INTO fulltextContentCJK (rowid, text) VALUES (?, ?)",
+                     (item, "地球 球環 環境 海洋 洋循 循環 気候 候変 変動"))
+    (docs / "Strato Monograph Biblio.html").write_text("no metadata")
+    (docs / "地球環境 海洋循環 気候変動.html").write_text("no metadata")
+    monkeypatch.setattr(zi, "ensure_zotero", lambda: pytest.fail("used the fallback API"))
+    actual = run_check(docs, capsys)
+    assert actual["library"]["source"] == zi.SQLITE_SOURCE
+    assert actual["sqlite"]["userdata_version"] == 131
+    candidates = [r for r in actual["rows"] if r["verdict"] == "candidates"]
+    assert len(candidates) == 2
+    assert all(r["candidates"][0]["key"] == "HASFILE" for r in candidates)
+
+
+def test_title_candidate_cap_preserves_modified_order(library, capsys):
+    db, docs, _ = library
+    with closing(sqlite3.connect(db)) as conn, conn:
+        for i in range(30):
+            item = conn.execute("INSERT INTO items VALUES (NULL, 1, 1, ?, ?)",
+                                (f"CAP{i}", f"2026-03-{i // 2 + 1:02}")).lastrowid
+            conn.execute("""INSERT INTO itemData
+                SELECT ?, 1, valueID FROM itemDataValues WHERE value = 'Unexpected Turbine Quasar'
+                """, (item,))
+    (docs / "Expected Turbine Quasar.html").write_text("metadata substring match")
+    actual = run_check(docs, capsys)
+    row = next(r for r in actual["rows"] if r["verdict"] == "candidates")
+    order = sorted(range(30), key=lambda i: (-(i // 2), i))
+    assert [r["key"] for r in row["candidates"]] == [f"CAP{i}" for i in order[:25]]
+
+
+def test_normalized_query_memo_across_files_and_audit_passes(library, monkeypatch, capsys):
+    _, docs, _ = library
+    for name in ("one", "two"):
+        (docs / f"{name}.pdf").write_text(name)
+    titles = iter(["Unexpected Turbine Quasar", "QUASAR Turbine Unexpected"])
+    monkeypatch.setattr(zi, "_pdf_info", lambda p: {"Title": next(titles), "Author": ""})
+    monkeypatch.setattr(zi, "text_identifiers", lambda p: ({"doi": "10.1234/absent"}, None))
+    actual = run_check(docs, capsys)
+    assert actual["summary"]["candidates"] == 2
+    assert actual["sqlite"]["query_lookups"] == {"title": 1, "identifier": 1}
 
 
 @pytest.mark.parametrize("failures", [1, 2])
@@ -276,7 +340,10 @@ def test_sqlite_database_error_retries_once(library, monkeypatch, capsys, failur
         return original(database, **kwargs)
 
     monkeypatch.setattr(sqlite3, "connect", connect)
-    actual = run_check(docs, capsys)
+    stderr = []
+    actual = run_check(docs, capsys, stderr=stderr)
+    if failures == 2:
+        assert "database_error" in stderr[0]
     assert len(calls) == actual["sqlite"]["attempts"] == 2
     assert len(actual["sqlite"]["read_errors"]) == failures
     expected = zi.SQLITE_SOURCE if failures == 1 else zi.LIBRARY_SOURCE
@@ -287,8 +354,8 @@ def test_sqlite_database_error_retries_once(library, monkeypatch, capsys, failur
 @pytest.mark.parametrize(("problem", "reason"), [
     ("missing", "missing_database"),
     ("unreadable", "unreadable_database"),
-    ("unknown", "unsupported_schema"),
-    ("missing_column", "database_error"),
+    ("missing_column", "unsupported_schema"),
+    ("missing_fulltext_table", "unsupported_schema"),
 ])
 def test_unusable_database_falls_back_to_api(library, monkeypatch, capsys, problem, reason):
     db, docs, _ = library
@@ -305,11 +372,18 @@ def test_unusable_database_falls_back_to_api(library, monkeypatch, capsys, probl
         monkeypatch.setattr(Path, "stat", stat_denied)
     else:
         with closing(sqlite3.connect(db)) as conn, conn:
-            conn.execute("UPDATE version SET version = 999" if problem == "unknown"
+            conn.execute("DROP TABLE fulltextItemWords" if problem == "missing_fulltext_table"
                          else "ALTER TABLE itemAttachments DROP COLUMN storageHash")
-    actual = run_check(docs, capsys)
+    stderr = []
+    actual = run_check(docs, capsys, stderr=stderr)
     assert actual["library"]["source"] == zi.LIBRARY_SOURCE
     assert actual["sqlite"]["fallback_reason"] == reason
+    assert reason in stderr[0]
+    if reason == "unsupported_schema":
+        missing = ("fulltextItemWords" if problem == "missing_fulltext_table"
+                   else "itemAttachments.storageHash")
+        assert missing in actual["sqlite"]["note"]
+        assert missing in stderr[0]
     assert actual["summary"]["identical"] == 2
 
 
@@ -371,22 +445,39 @@ def test_data_dir_resolution(tmp_path, monkeypatch):
     assert zi.zotero_data_dir() == tmp_path / "override"
 
 
-def test_snapshot_positives_are_flagged_when_wal_or_hash_may_be_stale(library, capsys):
-    """Positives from a snapshot that may lag the library say so, and a miss
-    is flagged when some stored attachment has no recorded hash."""
-    db, docs, _clients = library
+def test_missing_hash_flags_only_rows_with_evidence(library, capsys):
+    _, docs, _ = library
+    (docs / "elsewhere.html").write_text("unrelated and differently sized")
+    (docs / "candidate.html").write_text("same work, different bytes")
+    (docs / "same-size.html").write_bytes(b"x" * len(b"physical file with no storage hash"))
+    (docs.parent / "refs.bib").write_text(
+        "@article{candidate, title={Stored Missing Hash}, file={docs/candidate.html}}")
+    actual = run_check(docs, capsys)
+    rows = {r["file"]: r for r in actual["rows"]}
+    assert "snapshot_unverified" not in rows["elsewhere.html"]
+    assert rows["candidate.html"]["verdict"] == "candidates"
+    assert rows["candidate.html"]["snapshot_unverified"] == "attachments_without_hash"
+    assert rows["same-size.html"]["snapshot_unverified"] == "attachments_without_hash"
+    assert actual["sqlite"]["unverified_rows"] == 2
+
+
+def test_nonempty_wal_flags_positives_and_leaves_misses_unflagged(library, capsys):
+    db, docs, _ = library
     (docs / "copy.html").write_text("exact copy")
-    (docs / "unseen.html").write_text("a file nobody holds")
+    (docs / "missing.html").write_text("new DOI known only to the API")
+    (docs.parent / "refs.bib").write_text(
+        "@article{missing, doi={10.1234/recent}, file={docs/missing.html}}")
     with closing(sqlite3.connect(db)) as writer:
         assert writer.execute("PRAGMA journal_mode=WAL").fetchone()[0] == "wal"
         with writer:
-            writer.execute("UPDATE itemAttachments SET storageHash = NULL "
-                           "WHERE storageHash IS NOT NULL AND storageHash != "
-                           "(SELECT storageHash FROM itemAttachments LIMIT 1)")
+            writer.execute("""UPDATE itemDataValues SET value = '10.1234/recent'
+                              WHERE value = '10.1234/size'""")
+        wal_size = db.with_name("zotero.sqlite-wal").stat().st_size
+        assert wal_size > 0
         actual = run_check(docs, capsys)
+        assert actual["sqlite"]["wal"] == {"state": "nonempty", "bytes": wal_size}
     rows = {r["file"]: r for r in actual["rows"]}
-    assert rows["copy.html"]["verdict"] != "unidentified"
+    assert rows["copy.html"]["verdict"] == "identical"
     assert rows["copy.html"]["snapshot_unverified"] == "wal_nonempty"
-    assert rows["unseen.html"]["snapshot_unverified"] == "attachments_without_hash"
-    assert actual["sqlite"]["unverified_rows"] >= 2
-    assert actual["sqlite"]["attachments_without_hash"] > 0
+    assert rows["missing.html"]["verdict"] == "unchecked"
+    assert "snapshot_unverified" not in rows["missing.html"]
