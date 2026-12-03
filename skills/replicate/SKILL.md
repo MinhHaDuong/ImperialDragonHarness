@@ -98,6 +98,7 @@ the Zotero Better BibTeX key, ASCII lowercase):
 README.md        paper, method, status per check, effort and cost, next blocker
 manifest.json    identity and provenance (fields in references/assessment.md)
 fetch.sh         downloads or accepts supplied inputs into data/, checks exact-representation hashes
+Makefile         entry point: help, fetch, all, one target per check (references/makefile.md)
 assessment.json  ACRe level, per-criterion evidence, grid id
 data/            fetched inputs, git-ignored
 reproduce/  robustness/  report/
@@ -112,8 +113,10 @@ contracts, not additional commands.
 **Teammates do not run this harness.** Every file in the folder must work
 without it. Put plain Markdown in `README.md` and the challenge plan, and
 put CSVs in `out/`. Scripts run with the paper's own software (Stata, R,
-Python) from a command written in `README.md`. Never put a harness path, a
-skill call or an agent instruction in the folder.
+Python) through the `Makefile`, which `README.md` names as the entry point
+([makefile.md](references/makefile.md)): `make help` lists one target per
+check, `make all` runs them. Never put a harness path, a skill call or an
+agent instruction in the folder.
 
 ## Validation exposure and calibration
 
@@ -497,6 +500,9 @@ required scope and comparisons nor CRR eligibility.
    source/protocol/scope evidence in a separate ledger; missing or nonfinite
    inputs leave agreement unresolved. This supplies no article match or category
    promotion and does not rescore prior cases.
+   Once `out/reproduce.csv` holds a comparison group's rows, add its `Makefile`
+   target under `references/makefile.md`, run it once, and list any group
+   without one as a gap in README and the report.
 5. Update `assessment.json`. Set `cra_reussie` or `cra_echouee`, and
    `crr_*`, only when the main result's actual run/comparison evidence permits,
    with the CSV path as evidence. Missing execution stays unassessed; an
@@ -623,6 +629,9 @@ approved plan precedes execution.
    requires its recorded disposition. Record every planned check's disposition
    in the separate append-only disposition record, bound to the exact
    plan/version and check ID, including checks that produce no CSV rows.
+   Once a check's rows exist, add a `Makefile` target named by its check ID
+   under `references/makefile.md`; a check with rows and no target is a listed
+   gap in README and the report.
 
 For validation against a held-out replication report, apply § Validation
 exposure and calibration before reading it or preparing the plan. The executor
@@ -645,7 +654,10 @@ Compile the final local report and update the same local note draft. If scope,
 execution, approval, or a build remains blocked, disclose the incomplete stages
 and leave their rows unresolved; a request for complete grants no missing
 approval and cannot manufacture computations. Sending or publishing remains
-the author's outward decision under host gates.
+the author's outward decision under host gates. Before any sending, the output
+recommends an independent review of the compiled report with
+`/external-peer-review <report pdf>`; this stage never launches it, and the
+recommendation stays in the output, out of the folder.
 
 ## Zotero note
 
@@ -670,3 +682,4 @@ present under `references/independent-recomputation.md`, and the
 next blocker and local report/note status. State requested and actual execution
 perimeters separately from assessment coverage. Name any selected scope ID and its separately labelled changes.
 For `challenge`, either the plan path awaiting approval or the checks run.
+For `complete`, add the `/external-peer-review <report pdf>` recommendation.
