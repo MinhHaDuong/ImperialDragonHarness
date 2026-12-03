@@ -2,13 +2,14 @@
 Title: zotero check-staging takes ~25 min on 373 files; publish-notes refuses a note published from another host
 Created: 2026-12-02
 Author: Minh Ha-Duong
-Label: needs-human
 
 --- log ---
 2026-12-02T10:35Z Minh Ha-Duong created
 2026-12-02T10:47Z HDMX-coding-agent received filed from climate-finance-het (no asker ticket). Accepted, harness-owned (scripts/zotero.py, skills/lair triggers); the asker owns its .zotero-reconcile.json. Facts: symptoms 1-5 hold against the code. Corrections: the md5 listing runs once per run (~63 s on 2026-11-10), not per file; per-file cost comes from up to 25 children requests per title search and up to 3 lookup passes (derived from the code, cause not isolated); symptom 3 is already fixed by bib_paths in .zotero-reconcile.json; the publish-notes adoption path exists but needs byte equality, which Zotero's editor markup defeats; padme's state file confirms cpi2026-global-landscape was published from padme on 2026-11-19 (note REE88ULC). Duplicates: none open (related closed: 1112, 1113, 1527). Ruling: an incremental cache reverses ticket 1113's stateless-helper ruling, so it is the author's call. Padme check: Zotero launch timed out after 90 s, no latency measured, nothing written.
 2026-12-02T10:47Z HDMX-coding-agent imagine in the ticket body, section Imagine (proposed). Recommended default: request diet + exclude globs + extension-aware trigger + markup-tolerant adoption in one MR, then measure on doudou; incremental record only on an author ruling
 2026-12-02T10:47Z HDMX-coding-agent label needs-human
+2026-12-03T12:22Z reviewer Minh Ha-Duong ruling Recommended default accepted (A+D+E+F in one MR, then measure on doudou); B (incremental record) stays closed unless A's counters show >5 min
+2026-12-03T12:22Z reviewer unlabel needs-human
 
 --- body ---
 ## Context
