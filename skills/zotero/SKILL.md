@@ -55,24 +55,24 @@ contract.
 
 ## Safety contract
 
-The helper is local-only. Every library read goes through the
-running Zotero's local API (`127.0.0.1:23119/api/`, no key), live, and
-nothing is kept on disk between runs but the local API key below and
-`publish-notes`' record of the note versions it published (a state file
-outside git, `references/publish-notes.md`). It never
-opens `zotero.sqlite`; merges happen in the desktop client. The local API is
+The helper uses the running Zotero's local API (`127.0.0.1:23119/api/`,
+no key for reads). Report-only `check-staging` can read the live
+`zotero.sqlite` file in immutable read-only mode. `find-work`, other
+library commands, and every write and write guard use the live local API.
+The helper never writes `zotero.sqlite`. It keeps only the local API key
+and the state file for note versions it published between runs
+(`references/publish-notes.md`). Merges happen in the desktop client. The local API is
 off until the author enables Zotero Settings > Advanced > "Allow other
 applications on this computer to communicate with Zotero"; until then the
 helper fails and names that setting. `ZOTERO_CONNECTOR_URL` points it at
 another loopback port; if something other than Zotero answers there, the
-error says so and names both the variable and the setting. The helper needs
-Zotero 10 or later, reads and writes alike, and refuses an older client by
-name. Lookups ask Zotero's own search for each key. Only `report-duplicates`,
-`check-staging` and `suggest-attachments` list the library's attachments, once
-per run: Zotero has no search by md5, and the last two look each file's md5
-up in that listing. A read Zotero does not finish in
-time is reported as such (`zotero: "slow"`, verdict `zotero_slow` in
-`check-staging`, exit 74), never as Zotero unavailable.
+error says so and names both the variable and the setting. The API path
+requires Zotero 10 or later. `report-duplicates`, `suggest-attachments` and
+the API-only staging path list attachments once per audit pass for md5.
+Report-only staging reads attachment hashes in bulk from SQLite and uses
+Zotero's quick search for unresolved rows with searchable keys. See
+`references/helper-script.md` for freshness and fallback details. A slow
+API read exits 74.
 
 Writes go through the same local API with a local API key, kept as
 `ZOTERO_LOCAL_API_KEY=` in `~/.config/keys/zotero-local.env` (mode 600;

@@ -10,6 +10,8 @@ import argparse
 import json
 from pathlib import Path
 
+import pytest
+
 import zotero_live
 
 zi = zotero_live.helper_module()
@@ -23,6 +25,11 @@ BIB = """\
   file = {docs/articles/michaelowa2011.pdf}
 }
 """
+
+
+@pytest.fixture(autouse=True)
+def no_desktop_database(tmp_path, monkeypatch):
+    monkeypatch.setenv("ZOTERO_DATA_DIR", str(tmp_path / "no-database"))
 
 
 def project(tmp_path: Path) -> Path:

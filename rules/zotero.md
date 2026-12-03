@@ -30,6 +30,10 @@ tracked in git; source documents stay outside it.
   through the local API only, and Zotero's note is authoritative.
   A Document with a stored `.md` attachment filed before this rule stays as it
   is; a re-filed note supersedes it (reading-note skill § 4).
+- **Library writes and write guards use the live local API.** Report-only
+  `check-staging` may read the live `zotero.sqlite` file in immutable read-only
+  mode. `find-work` and the other library commands use the live local API.
+  The helper never writes `zotero.sqlite`.
 - **`docs/` is staging, not a home.** Source documents (including PDFs, HTML snapshots, and OCR output) *and* the author's own
   `*.md` research material are staged in a project-local `docs/`, then stored in
   Zotero. `docs/` is git-ignored in full (`*.pdf`, `*.html`, `*.md`) — never
