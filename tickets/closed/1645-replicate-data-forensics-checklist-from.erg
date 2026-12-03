@@ -7,6 +7,8 @@ Closed: autoclosed — PR #2675
 --- log ---
 2026-12-03T15:01Z claude created
 2026-12-03T15:08Z Minh Ha-Duong closed — autoclosed — PR #2675
+2026-12-03T15:30Z Minh-Ha-Duong author ruling: p-value distribution test across one paper stays out (too few values; would speak to conduct, not a statistic)
+2026-12-03T15:30Z Minh-Ha-Duong author ruling: I4R repository cited as plain non-clickable text, no harness-extension-point marker; the forge-agnostic lint refuses the literal URL even as text, so the citation names the GitHub repository I4Replication/AI-audit-protocol and its commit
 
 --- body ---
 ## Context
