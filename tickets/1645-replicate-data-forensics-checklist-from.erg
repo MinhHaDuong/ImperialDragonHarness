@@ -1,0 +1,65 @@
+%erg 0.1
+Title: replicate: data forensics checklist from I4R audit protocol
+Created: 2026-12-03
+Author: claude
+
+--- log ---
+2026-12-03T15:01Z claude created
+
+--- body ---
+## Context
+
+On 2026-12-03 the author compared `skills/replicate` with the Institute for
+Replication's `i4r-audit` skill (github.com/I4Replication/AI-audit-protocol,
+commit 00501a7, skill v2.7.11, licence CC BY 4.0; Barbarioli, Aparicio,
+Brodeur et al., SSRN 7651342). The comparison found one clear blind spot in
+`replicate`: data forensics. `references/data-audit.md` audits joins and
+variable constructions, but no stage looks for duplicated or fabricated
+data, impossible values or miscoded scales. I4R's
+`skill/i4r-audit/reference/checklist.md` items 1–7, distilled from four
+published I4R comments, cover exactly that:
+
+1. Duplication and sample inflation (exact, near and block duplicates at
+   every offset; quantify the coincidence, name the mechanism).
+2. Impossible and out-of-range values, traced into published statistics.
+3. Reproduction and source discrepancies (N in data vs paper; enumerate
+   every non-matching value at printed precision).
+4. Scoring and coding errors (verify the column-to-item mapping against the
+   covariance structure before judging the authors' key).
+5. Statistical-reporting anomalies needing no data (impossible statistics,
+   sign errors, rounded-down integer requirements).
+6. Signatures of fabricated or random data (absent latent structure,
+   permutation test on the maximum eigenvalue, benchmark distributions).
+7. Privacy and archive hygiene of the deposit (personal data is a finding
+   whether or not anonymisation was claimed; report value-free).
+
+The author asked to integrate this checklist. Items 3 and 5 overlap what
+`rerun` and `references/published-arithmetic.md` already do; the work is to
+add what is missing, not to duplicate.
+
+## Approach (the executor decides the method)
+
+Adapt, do not copy: rewrite in the skill's own voice and discipline-agnostic
+terms (our cases are often macro/energy panels, not survey data), keep
+"evidence or nothing", never attribute motive or intent. Place the checks
+where they fit the stage order (data-dependent checks in `rerun`;
+data-free reporting anomalies could sit with inventory's printed
+arithmetic). Credit the source in the reference file (CC BY 4.0 requires
+attribution). Applicability must be proportionate: a check that does not
+fit the data type is recorded as not applicable with a reason, not run
+mechanically.
+
+## Exit criteria
+
+- [ ] `skills/replicate/references/data-audit.md` (or a new reference it
+      links) covers checklist items 1, 2, 4, 6 and 7, each with what to
+      record, how to quantify, and how to trace into published statistics.
+- [ ] Items 3 and 5: gaps versus existing `rerun` and
+      `published-arithmetic.md` rules filled, or overlap stated explicitly.
+- [ ] Privacy findings are reported value-free (kind, file, column, rows
+      affected), never an identifying value.
+- [ ] `SKILL.md` points to the new checks at the right stage; nothing
+      written into a replication folder depends on the harness.
+- [ ] Attribution to I4R / AI-audit-protocol with licence and commit.
+- [ ] Tests that pin `replicate` reference files still pass; skills catalog
+      unchanged or regenerated (`make check-skills-drift`).
