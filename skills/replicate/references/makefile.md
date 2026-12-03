@@ -31,12 +31,14 @@ the ID as recorded and matches it exactly, case included.
 - **Rerun.** One target per comparison group of `out/reproduce.csv`: the
   source prefix and table or figure ID of the coverage map, such as `cra:t2`
   (rows `cra:t2.col3.treat`, …) as target `cra-t2`; a dotted table ID
-  (`cra:t2.1`) stays whole. CRA and CRR groups stay
-  separate targets. Only groups inside the execution perimeter actually
+  (`cra:t2.1`) stays whole. A row belongs to the longest group ID that
+  prefixes its `outcome_key` at a `.`, so `cra:t2.1.col1` goes to `cra:t2.1`,
+  not `cra:t2`. CRA and CRR groups stay separate targets. Only groups inside the execution perimeter actually
   run get one.
 - **Challenge.** One target per approved check ID of the plan, covering
-  every `out/robustness.csv` row whose `spec` is that ID or that ID followed
-  by its cell or draw suffix (`RB-1` never takes `RB-10`'s rows).
+  every `out/robustness.csv` row whose `spec` is that ID, alone or followed
+  by a character that is neither a letter nor a digit and then its cell or
+  draw suffix: `RB-1_d07` belongs to `RB-1`, `RB-10` does not.
 - **Data forensics.** A checker under `reproduce/` that writes value-free
   count rows to a tracked file gets one target per check family it covers;
   counts compare exactly. A checker that only prints counts gets none, and
@@ -47,13 +49,15 @@ A check target:
 
 1. reads only `data/` and the folder's own scripts, never a harness path,
    an audit working file, or a network source (fetching is `fetch`'s job);
-2. reruns the producing script with the paper's own software (Stata, R,
+   its first recipe line checks that those inputs exist and its commands
+   are installed, and prints `CANNOT RUN:` otherwise;
+2. deletes its previous scratch rows, then reruns the producing script with the paper's own software (Stata, R,
    Python), seeds and draw counts as recorded, with its output pointed (an
    argument or variable) at a git-ignored scratch path under `data/` (for
-   example `data/check/`), so it never rewrites a tracked file; for a
-   challenge script whose rows the coordinator appends, the target runs the
-   same coordinator with that scratch path as its destination. Scratch rows
-   are checker outputs: `fetch.sh` neither hashes nor expects them;
+   example `data/check/`), so it never rewrites a tracked file. A challenge
+   check's own script writes its private rows there; the target never stands
+   in for the stage's coordinator. Scratch rows are checker outputs:
+   `fetch.sh` neither hashes nor expects them;
 3. compares those rows with the committed ones through a small comparator
    script in the folder, in a language the folder already uses: the same set
    of `outcome_key`/`spec` rows, and the same `status` for each, recomputed
@@ -61,8 +65,9 @@ A check target:
    last printed digit with its boundary rule, or the plan's tolerance for a
    robustness statistic without a printed counterpart;
    [assessment.md](assessment.md#comparison-csvs-outreproducecsv-and-outrobustnesscsv));
-4. fails with `MISMATCH:` on any missing, extra, or changed row, and on an
-   empty recomputed set: a check never passes on zero rows. Stata's batch
+4. fails with `MISMATCH:` on any missing, extra, or changed row, and, once
+   the first line found its inputs, on an empty recomputed set: a check
+   never passes on zero rows. Stata's batch
    mode can exit 0 after an error, so the comparator, not the script's exit
    status, decides whether rows were produced.
 
@@ -93,8 +98,10 @@ list, so this is not a blocker.
 
 ```make
 .POSIX:
-STATA = stata-mp -b do
+STATA_BIN = stata-mp
+STATA = $(STATA_BIN) -b do
 PYTHON = python3
+CHECK = data/check
 
 help:
 	@echo 'make fetch    get inputs into data/ and check their hashes'
@@ -108,12 +115,27 @@ fetch:
 all: cra-t2 rb-01
 
 cra-t2:
-	$(STATA) reproduce/t2.do
-	$(PYTHON) reproduce/compare.py cra:t2 data/check/reproduce.csv out/reproduce.csv
+	@sh reproduce/need.sh data/analysis.dta $(STATA_BIN) $(PYTHON)
+	rm -f $(CHECK)/cra-t2.csv
+	$(STATA) reproduce/t2.do $(CHECK)/cra-t2.csv
+	$(PYTHON) reproduce/compare.py cra:t2 $(CHECK)/cra-t2.csv out/reproduce.csv
 
 rb-01:
-	$(STATA) robustness/rb01.do
-	$(PYTHON) reproduce/compare.py RB-01 data/check/robustness.csv out/robustness.csv
+	@sh reproduce/need.sh data/analysis.dta $(STATA_BIN) $(PYTHON)
+	rm -f $(CHECK)/rb-01.csv
+	$(STATA) robustness/rb01.do $(CHECK)/rb-01.csv
+	$(PYTHON) reproduce/compare.py RB-01 $(CHECK)/rb-01.csv out/robustness.csv
+```
+
+`reproduce/need.sh` takes paths (any argument with a `/`) and commands:
+
+```sh
+for x in "$@"; do
+  case $x in
+    */*) [ -e "$x" ] || { echo "CANNOT RUN: $x missing, run make fetch"; exit 2; } ;;
+    *) command -v "$x" >/dev/null 2>&1 || { echo "CANNOT RUN: $x not installed"; exit 2; } ;;
+  esac
+done
 ```
 
 ## When targets are added
