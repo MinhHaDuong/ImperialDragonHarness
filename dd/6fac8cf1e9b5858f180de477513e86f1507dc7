@@ -1,0 +1,14 @@
+merge-gate-record: v1
+result: pass
+time: 2026-12-03T17:01:51Z
+actor: runtime=not-stated · model=not-stated · effort=not-stated · user=haduong · git-name=Minh Ha-Duong
+host: doudou
+revision: candidate=dd6fac8cf1e9b5858f180de477513e86f1507dc7 base=14b55b3d1b4fa5a38b1bb30e48d6800a9d50ca9b head=22f0c175ba4e1bb6da00eebc9f79e22f92bc6816
+command: merge-gate run --base origin/main --head HEAD
+scope: 1045-decision-3/before-merge: validate-tickets agnostic-guard pipefail-guard skills-drift lint
+versions: git git version 2.53.0 · python Python 3.13.14 · bash GNU bash, version 5.3.9(1)-release (x86_64-pc-linux-gnu) · grep grep (GNU grep) 3.12 · awk GNU Awk 5.3.2, API 4.0, PMA Avon 8-g1, (GNU MPFR 4.2.2, GNU MP 6.3.0) · make GNU Make 4.4.1 · uv uv 0.11.28 (x86_64-unknown-linux-gnu) · age 1.2.1 · erg-blob c03ff06de7dbb289813a312514129b89b3e1d7d4
+check: validate-tickets pass 1.1s :: tickets/erg check tickets/
+check: agnostic-guard pass 0.8s :: bash scripts/check-agnostic.sh
+check: pipefail-guard pass 0.0s :: bash scripts/check-pipefail.sh
+check: skills-drift pass 1.7s :: make check-skills-drift
+check: lint pass 73.0s :: make lint
