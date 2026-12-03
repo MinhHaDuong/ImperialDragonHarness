@@ -285,7 +285,8 @@ no answer exclusions or exposure requirements.
 2. **Check printed arithmetic.** Follow `references/published-arithmetic.md`
    sequentially: inventory sourced derived quantities, resolve formulas and
    units, recompute from printed inputs, then bound rounding and record gaps.
-   Retain source arithmetic in existing README/report evidence, separately from
+   Include its data-free check of impossible and inconsistent reported
+   statistics. Retain source arithmetic in existing README/report evidence, separately from
    executed-result ledgers and package grades. An unavailable paper blocks
    this check, with its coverage and missing evidence explicit.
 3. **Find the package.** Inspect explicitly caller-supplied local bytes when
@@ -320,7 +321,9 @@ no answer exclusions or exposure requirements.
    after a failed whole download), list each piece as its own representation
    with its observed SHA-256 and have `fetch.sh` verify every piece. Record
    any salvaged piece and how it was checked. Piece hashes attest those
-   bytes, not the completeness of the deposit.
+   bytes, not the completeness of the deposit. Once bytes are in `data/`,
+   the personal-data check of `references/data-forensics.md` § 6 may start;
+   it reports value-free and completes in `rerun`.
    Inspect and flag scraper/API/download acquisition producers under
    `references/acquisition.md`; retain their actual replay status separately
    from package ingestion and any proposed temporal extension.
@@ -514,6 +517,7 @@ required scope and comparisons nor CRR eligibility.
 
 - Audit each relevant join on the authors’ actual keys and inputs at their join stage, before checker normalization or correction, recording cardinality, duplicates, matched/unmatched counts and rates with denominators, as in `references/data-audit.md`.
 - Compare constructed variable definitions and sample rules across text, notes/appendices, and code, tracing constructed missingness into downstream samples and recording sourced anomalies and audit coverage as in `references/data-audit.md`.
+- After the original run is frozen, run the data-forensics checks that fit the data type (duplication, impossible values, deposit-versus-text sample sizes, coding, signatures of non-measured data, personal data), recording not-applicable families with a reason, tracing flagged rows into published statistics, and reporting observations without a cause that requires intent, as in `references/data-forensics.md`. Re-estimating without flagged rows is a `challenge` proposal.
 
 ### Selected-claim confirmation
 

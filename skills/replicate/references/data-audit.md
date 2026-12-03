@@ -29,7 +29,10 @@ For each relevant merge or join, record:
   method, and evidence about encoding, quote characters, whitespace, and
   case. Preserve literal values in an inspectable representation. Check
   these as possible explanations, not as permission to normalize keys or
-  assume a cause from an unmatched count.
+  assume a cause from an unmatched count. When the keys are personal
+  identifiers, the tracked sample records row positions or key hashes and
+  the character-class evidence only; literal values stay under the
+  git-ignored `data/` ([data-forensics.md](data-forensics.md) § 6).
 
 Trace join-introduced missingness and row duplication or loss into subsequent
 operations, constructed variables, and estimation samples. Record where a
@@ -57,6 +60,16 @@ A contradiction is a sourced anomaly, not automatically a coding error.
 Preserve the competing text, note, and code evidence, distinguish observation
 from a diagnosed cause, and state what remains unresolved. A missing source
 or inaccessible stage stays a named coverage gap rather than agreement.
+
+## Data forensics
+
+Joins and constructions can be correct on data that are not what they claim
+to be. The forensic checks on the deposited data (duplicated rows and series,
+impossible values, miscoded variables, signatures of non-measured data, and
+personal data in the deposit) are in [data-forensics.md](data-forensics.md),
+with their applicability record and value-free privacy reporting.
+
+## Scientific consequence
 
 Connect material anomalies and inspected construction/sample evidence to the
 claim, argument/model, and factual premises under `scientific-appraisal.md`.

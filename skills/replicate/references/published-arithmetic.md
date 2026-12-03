@@ -91,6 +91,37 @@ it out under the recorded assumptions. Report feasibility or uncertainty
 accordingly. A roughly constant printed-to-derived factor can suggest a unit
 slip; the factor alone, or its absence, does not isolate a cause.
 
+## Impossible and inconsistent reported statistics
+
+Some printed statistics can be checked against their own definitions with no
+data. Record each check like a derived quantity above, with sources and the
+assumptions it needs:
+
+- **Impossible values:** a standard error or variance that is zero or
+  negative, a correlation or R-squared outside its range, a p-value outside
+  [0, 1], a confidence interval that excludes its own point estimate, a
+  reliability or validity index that violates its algebraic bound (composite
+  reliability below average variance extracted, for example).
+- **Inconsistent inference:** a printed p-value, significance marker or
+  t-statistic that disagrees with the printed coefficient and standard error
+  under the test the paper states, allowing for printed rounding as above and
+  for the stated degrees of freedom and sidedness. An unstated test leaves
+  the check conditional.
+- **Sign and direction:** the sign or direction of an effect differing
+  between table, text, abstract and figure.
+- **Labels:** confidence levels, significance thresholds, units or caption
+  descriptions that differ between places for the same output.
+- **Integer requirements:** a required sample size, count or number of
+  periods computed from a formula is rounded up (78.4 participants
+  requires 79); one rounded down is an inconsistency.
+
+A distribution of the p-values across one paper is not used as evidence: one
+paper gives too few values to separate selective reporting from chance, and
+the inference would concern conduct rather than a statistic. This section
+adapts item 5 of the Institute for Replication's audit checklist; source and
+licence in [data-forensics.md](data-forensics.md). Data-based forensic
+checks run later, in `rerun`.
+
 ## Retain source evidence separately
 
 Keep the coverage record, formulas, sourced assumptions, calculations, rounding
