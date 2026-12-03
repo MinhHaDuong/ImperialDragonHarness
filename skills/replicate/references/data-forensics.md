@@ -224,7 +224,9 @@ Record the applicability list, completed checks, findings, unexamined files,
 and refuted suspicions in `reproduce/README.md`, and summarize them in the
 Computational Reproducibility section of the report beside the data-audit results; a check that found
 nothing is reported with its scope. Log each finding that bears on a
-published statistic in the `challenge` candidate inventory. Note what the
+published statistic in the `challenge` candidate inventory. A checker that
+writes value-free count rows to a tracked file gets a `Makefile` target
+(SKILL.md § The folder); one that only prints counts is a listed gap. Note what the
 deposit does well (a codebook that resolves the mapping, documented
 cleaning, de-identified files) with the same specificity as a defect.
 
