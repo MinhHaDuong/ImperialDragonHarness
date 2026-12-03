@@ -1,0 +1,62 @@
+%erg 0.1
+Title: replicate: Makefile verification entry points and external review recommendation
+Created: 2026-12-03
+Author: claude
+Blocked-by: 1645
+
+--- log ---
+2026-12-03T15:10Z claude created
+
+--- body ---
+## Context
+
+Follow-up to the 2026-12-03 comparison of `skills/replicate` with I4R's
+`i4r-audit` (ticket 1645 covers data forensics). Two author rulings of
+2026-12-03:
+
+1. **Require a clear Makefile** in every replication folder, with one entry
+   point per check and one for everything. Today the rule is only "a command
+   written in `README.md`" plus `fetch.sh`; a teammate can rerun the package
+   as a block but cannot re-check one finding. I4R ships a numbered claims
+   script that re-checks each finding from the deposit alone; the Makefile is
+   our form of it.
+2. **Recommend the independent review panel at `complete`, never launch it
+   automatically.** `external-peer-review` already provides independent,
+   other-family readers with preserved dissent; `replicate` never mentions
+   it. A replication report is not high-risk under
+   `skills/route/references/decorrelation.md`, so no gate changes.
+
+Blocked by 1645 because both edit `skills/replicate/SKILL.md`; sequencing
+avoids a conflict with the running raid.
+
+## Approach (the executor decides the method)
+
+- Makefile contract: one target per check ID (each reproduce comparison
+  group and each approved robustness check ID), an aggregate target that
+  runs them all, plus `fetch`. Each check target reads only `data/` and the
+  folder's own scripts, never harness paths or audit working files; it
+  recomputes its `out/` rows and compares them with the committed rows and
+  the printed values under the existing tolerance, exiting non-zero on any
+  mismatch. `make help` (or the default target) lists the targets with one
+  line each. `README.md` names `make` as the entry point.
+- Targets call the paper's own software (Stata, R, Python); the Makefile is
+  plain POSIX make, no harness dependency. Note in the README how to get
+  make on Windows (Rtools or Git Bash) without making that a blocker.
+- Existing replication folders are not migrated automatically, in line with
+  the skill's no-forced-migration rule.
+- `complete`'s output line recommends `/external-peer-review <report pdf>`
+  before any sending; nothing launches it.
+
+## Exit criteria
+
+- [ ] `skills/replicate/SKILL.md` folder layout lists `Makefile`, and the
+      "Teammates do not run this harness" rule names it as the entry point.
+- [ ] A reference (new or existing) states the Makefile contract: per-check
+      targets named by check ID, aggregate target, `fetch`, help listing,
+      data-only inputs, non-zero exit on mismatch under the existing
+      tolerance.
+- [ ] `rerun` and `challenge` say when their targets are added; a check
+      without a target is a visible gap in the report, not a silent omission.
+- [ ] `complete` output recommends `/external-peer-review` without
+      launching it; outward acts stay the author's.
+- [ ] Tests pinning replicate files pass; `make check-skills-drift` passes.
