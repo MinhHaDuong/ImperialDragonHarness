@@ -104,7 +104,8 @@ General recommendations:
 - Default worker for implementation and ordinary review of AI-related work
   (harness and Arena): Sol 6.2 at @low or @medium, the MILIEU SOLIDE
   `default` in the grid (author ruling, ticket 1627). Basis: Sol 6.1 numbers
-  under the dated exception above; revisit when Arena 1224 reports. Opus
+  under the dated exception above (`measured_as`); when Arena 1224
+  reports, the default is re-confirmed or lapses. Opus
   stays listed with its measured rows.
 - Spend the least that the task tolerates. Smoke, routine, bulk and
   cheap-to-verify work goes to the ÉCONOMIQUES cluster; Luna is the default

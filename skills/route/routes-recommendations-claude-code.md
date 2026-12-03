@@ -14,8 +14,8 @@ oversize context, uncleared content, or a cross-family need).
 | Search, extraction, triage, bulk reading | `haiku` | Anthropic | under 100K prompt tokens |
 | Mechanical checks, smoke runs | `haiku` | Anthropic | cheap to verify |
 | Ordinary implementation, interactive | `sonnet` @high | Anthropic | the `Agent`-child coder when a Sol worker is not launched; never @medium for code |
-| Implementation run unattended | `haiku` @high | Anthropic | provisional (arena 1098): Opus-level, ~1/8 cost, slow |
-| Ordinary review | `sonnet` | Anthropic | same family: replication, not independence |
+| Implementation run unattended | `haiku` @high | Anthropic | when a Sol worker is not launched; provisional (arena 1098): Opus-level, ~1/8 cost, slow |
+| Ordinary review | `sonnet` | Anthropic | when a Sol worker is not launched; same family: replication, not independence |
 | Hard implementation, cross-cutting judgment | `opus` | Anthropic | |
 | One-shot deep problem, adversarial judgment | `fable` | Anthropic | never orchestration or bulk |
 | Independent review of a risky change | `codex exec -m` (OpenAI), `vibe` (Mistral) | other | headless seat from bash; on padme `pi -p` serves only the local seats and huggingface |
@@ -95,8 +95,10 @@ effort: low`, and the worker wrote the requested file.
   multiplies by 5 above that. Quality tied with Luna on the arena sample
   (10 of 10 tickets, n = 10, not a ranking). If the task exceeds 100K prompt
   tokens, split it, or promote to `sonnet` and state why in the launch line.
-- Ordinary implementation and review: `sonnet` at effort high.
-- Unattended implementation (batches, overnight): `haiku` at effort high.
+- Ordinary implementation and review: a Sol worker by default (ruling 1627,
+  above); as an `Agent` child, `sonnet` at effort high.
+- Unattended implementation (batches, overnight), as an `Agent` child:
+  `haiku` at effort high.
   On the arena 1098 sweep (ten coding tickets, one run per cell) it matched
   `opus` @medium (mean 22.6 vs 24.5/30, paired median difference 0) at
   about one eighth of the cost, but took about 6 minutes per ticket, half of
