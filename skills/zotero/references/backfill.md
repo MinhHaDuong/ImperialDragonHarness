@@ -3,14 +3,12 @@
 A whole `docs/` folder is not the happy path repeated N times. Two things
 change, and both are failure modes rather than conveniences.
 
-**Dedup must be possible at all.** Every lookup asks the running Zotero's
-own search, through its local API, live, per file; no lookup reads the whole
-library. When Zotero is not
-running the helper launches it; in a container, or when the launch fails,
-the command does nothing and reports Zotero unavailable. A backfill that read
-"could not look" as "absent" would re-import the entire library, so run it
-on the machine where Zotero lives; a clean negative then stays
-distinguishable from a lookup that could not run:
+Run `check-staging` on the machine that holds the library. Report-only
+checks can read `zotero.sqlite` in immutable read-only mode. The report
+records freshness and any fallback to the local API
+([helper reference](helper-script.md#library-reads)). `--apply` and
+`--apply --edit` check the live local API before writing. If the check
+cannot establish absence, it reports uncertainty.
 
 `check-staging` has two input modes. With `--dir`, it checks every staging
 file under one directory of the repository, BibTeX or not:
