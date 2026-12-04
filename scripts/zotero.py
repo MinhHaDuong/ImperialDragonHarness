@@ -13,29 +13,26 @@
 Subcommands: extract-metadata, find-work, report-duplicates, check-staging,
 suggest-attachments, create-items, suggest-edits, publish-notes, pull-notes.
 
-`extract-metadata` reads a PDF and never needs Zotero; every other
-subcommand talks to the running Zotero.
+`extract-metadata` reads a PDF without Zotero. Report-only `check-staging`
+reads Zotero's SQLite metadata and attachment hashes in immutable mode
+when the required schema is present. If SQLite fails, the entire run uses
+the desktop client's local API (127.0.0.1:23119) and reports the reason on
+stderr. The API also handles find-work, all writes and their guards.
+The SQLite indexes and query memo tables live only as long as the run.
 
-Local-only, on top of pyzotero's local client. Every library
-read goes through the running desktop client's local API (127.0.0.1:23119,
-no key), live, on each call; zotero.sqlite is never opened, and nothing is
-cached, indexed or logged to disk between runs (the md5 index of
-check-staging and suggest-attachments lives in memory for one run), except
-the note versions `publish-notes` wrote, recorded in a state file outside
-git so that a note edited in Zotero is never overwritten. Writes go through the same
-local API with a local API key the user grants once in Zotero (kept in
-key_file(), mode 600, never printed). `create-items` creates new items with
-their PDFs; `suggest-edits`, `suggest-attachments` and `check-staging
---apply` edit existing items only with --edit, and otherwise report the
-edit. `suggest-attachments` first compares each file with its parent and
-refuses a contradiction (skills/zotero/references/backfill.md § What
-licenses an attach).
+API reads need no key. Writes use the key the user grants in Zotero
+(key_file(), mode 600, never printed). `create-items` creates items with
+their PDFs. `suggest-edits`, `suggest-attachments` and `check-staging --apply`
+require --edit to edit existing items. `suggest-attachments` first compares
+each file with its parent and refuses a contradiction.
+`publish-notes` records the versions it wrote in a state file outside git
+to protect notes edited in Zotero.
 
-Zotero must be running. When it is not, the helper launches it (never in a
-container) and waits; when it still does not answer, the command does
-nothing and says so (exit EXIT_UNAVAILABLE; `check-staging` exits 0 with
-verdict "zotero_unavailable"). A read Zotero accepts and does not finish in
-time is not that: exit EXIT_SLOW, `check-staging` verdict "zotero_slow".
+API calls require Zotero to be running. When it is down, the helper
+launches it (except in a container) and waits. An unavailable API produces
+EXIT_UNAVAILABLE, or exit 0 with verdict "zotero_unavailable" in an API-only
+staging check. A staging report keeps any SQLite results if a live recheck
+fails. Slow API reads exit EXIT_SLOW.
 
 Run it as an executable: the shebang has uv install the dependencies above.
 """
@@ -51,6 +48,8 @@ import os
 import re
 import shutil
 import signal
+import sqlite3
+import stat
 import subprocess
 import sys
 import tempfile
@@ -58,9 +57,12 @@ import time
 import unicodedata
 import urllib.parse
 import urllib.request
+from collections import defaultdict
+from configparser import ConfigParser, Error as ConfigError
 from contextvars import ContextVar
 from fnmatch import fnmatchcase
 from functools import cache
+from heapq import nsmallest
 from html.parser import HTMLParser
 from pathlib import Path
 from typing import Any
@@ -146,16 +148,12 @@ def find_identifier(front_text: str, back_text: str, subject: str
 
 
 # --- Deduplication -----------------------------------------------------------
-# find_work() asks the running Zotero's own search (the local API's `q`, in
-# `qmode=everything`) for each key the caller gives: DOI, ISBN, arXiv id,
-# handle, title. The one match it asserts is exact: a normalised identifier
-# equal to the hit's own field, or the hit holding a stored file with the
-# PDF's md5 (`storageHash`). A title search returns candidates for the caller
-# to judge, never a match. No lookup reads the whole library; check-staging
-# lists the attachments once per run for its md5 index. Scope defaults to
-# the user library because create-items writes there: a hit that lives only
-# in a group library must not suppress a creation missing from the
-# destination.
+# find_work() asks the selected reader for each key the caller gives. The
+# default reader uses Zotero's local API quick search (qmode=everything).
+# A match requires an exact identifier in the work's own metadata or a
+# matching file hash. A title search returns candidates for the caller to
+# judge. Staging builds an md5 index once per audit pass. Scope defaults to
+# the user library because create-items writes there.
 
 USER_LIBRARY = "user"
 ALL_LIBRARIES = "all"
@@ -515,9 +513,9 @@ def plan_enrichment(data: dict[str, Any], sets: dict[str, str],
 
 
 # --- The running Zotero, through pyzotero's local client --------------------
-# Every read and every write goes through pyzotero's local mode, which speaks
-# the desktop client's local API (/api/ on 127.0.0.1:23119). Zotero 10 or
-# later is the floor for the whole helper: local writes need it, and its
+# All API reads and writes go through the desktop client's local API
+# (/api/ on 127.0.0.1:23119). Zotero 10 or later is the floor for the API
+# path: local writes need it, and its
 # item JSON reports each stored file's md5. Reads need no key. Writes need a
 # local API key that the user grants once in Zotero's Allow / Always Allow /
 # Deny dialog (`authorize_local`); only an "Always Allow" key is accepted,
@@ -2039,10 +2037,9 @@ def cmd_extract_metadata(args: argparse.Namespace) -> int:
 # ---------------------------------------------------------------------------
 # The library, as Zotero's own search answers
 #
-# find-work, check-staging and create-items ask Zotero's search for each
-# key; report-duplicates, a report on the whole library, and check-staging,
-# for its md5 index, list the attachments once per run. Nothing is written
-# to disk, so there is no cache to go stale and nothing to rebuild.
+# find-work and create-items ask Zotero's search for each key. Report-only
+# check-staging looks in an immutable database read first. Its API-only
+# path and report-duplicates list attachments once per pass.
 #
 # Content identity is the strongest key: it survives renaming, re-filing and
 # metadata drift. Zotero 10 reports each stored file's md5 (Zotero's own
@@ -2053,6 +2050,7 @@ def cmd_extract_metadata(args: argparse.Namespace) -> int:
 # ---------------------------------------------------------------------------
 
 LIBRARY_SOURCE = "zotero local API (live)"
+SQLITE_SOURCE = "zotero.sqlite (immutable read)"
 # A title with fewer words of three letters or more is not searched: its
 # hits would be any work at all, and the key could vouch for nothing.
 TITLE_MIN_WORDS = 3
@@ -2111,9 +2109,12 @@ def libraries(library: str = USER_LIBRARY) -> list[tuple[str, zotero.Zotero]]:
 
 def search_works(z: zotero.Zotero, lib_id: str, query: str,
                  limit: int | None = None) -> list[dict[str, Any]]:
-    """Top-level works matching `query` in any field or creator, through
-    Zotero's quick search (`qmode=everything`); trash excluded. Every page,
-    or the first `limit` hits."""
+    """Top-level works from Zotero's quick search (`qmode=everything`).
+
+    The search checks each item's own fields, tags, creators, and key.
+    Child content contributes no hits to a parent. Trash is excluded.
+    The API returns every page or the first `limit` hits before work filtering.
+    """
     with local_api():
         first = z.top(q=query, qmode="everything", limit=limit or PAGE)
         items = first if limit else z.everything(first)
@@ -2169,6 +2170,17 @@ class StagingLookups:
     def __init__(self) -> None:
         self.search = cache(search_works)
         self.attachments = cache(_file_attachments)
+
+    source = LIBRARY_SOURCE
+
+    def identifier(self, z: zotero.Zotero, lib_id: str, kind: str, supplied: str,
+                   queries: list[str], carries) -> list[dict[str, Any]]:
+        return [work for query in queries for work in self.search(z, lib_id, query)
+                if carries(work, supplied)]
+
+    def works_by_key(self, z: zotero.Zotero, lib_id: str, keys: set[str]
+                     ) -> dict[str, dict[str, Any]]:
+        return works_by_key(z, lib_id, keys)
 
     def file_evidence(self, z: zotero.Zotero, lib_id: str, key: str, digest: str | None
                       ) -> tuple[dict[str, bool], dict[str, Any] | None]:
@@ -2541,7 +2553,7 @@ def find_work(libs: list[tuple[str, zotero.Zotero]], *,
               hints: dict[str, str | None] | None = None,
               urls: list[str] | None = None,
               staging_lookups: StagingLookups | None = None) -> dict[str, Any]:
-    """Is this work in the libraries? Zotero's own search, key by key.
+    """Is this work in the libraries? Search each key through the selected reader.
 
     `matches` are the works whose own field carries a given identifier
     (DOI, ISBN, arXiv id, handle), or that hold a stored copy of `pdf_path`
@@ -2580,7 +2592,9 @@ def find_work(libs: list[tuple[str, zotero.Zotero]], *,
             "attachment": None}
 
     search = staging_lookups.search if staging_lookups else search_works
+    identifier = (staging_lookups or StagingLookups()).identifier
     evidence_for = staging_lookups.file_evidence if staging_lookups else file_evidence
+    by_key = staging_lookups.works_by_key if staging_lookups else works_by_key
     digest = file_md5(pdf_path) if pdf_path and pdf_path.is_file() else None
     indexed = md5_index is not None and md5_index["status"] == "built"
     if digest and indexed:
@@ -2590,7 +2604,7 @@ def find_work(libs: list[tuple[str, zotero.Zotero]], *,
             mine = [a for a in hits if a["library"] == lib[0]]
             parents = {a["parent"] for a in mine if a["parent"]}
             # Not trashed: works_by_key leaves a trashed parent out.
-            works = works_by_key(lib[1], lib[0], parents) if parents else {}
+            works = by_key(lib[1], lib[0], parents) if parents else {}
             for att in mine:
                 if att["parent"] in works:
                     emit(works[att["parent"]], "storageHash", lib)
@@ -2636,10 +2650,8 @@ def find_work(libs: list[tuple[str, zotero.Zotero]], *,
         used = (f"{label} (from text)" if from_text else label) + suffix
         consulted.append(used)
         for lib in libs:
-            for query in sent:
-                for work in search(lib[1], lib[0], query):
-                    if carries(work, supplied):
-                        emit(work, used, lib)
+            for work in identifier(lib[1], lib[0], label, supplied, sent, carries):
+                emit(work, used, lib)
 
     for url in dict.fromkeys(normal_url(u) for u in urls or []):
         if not url:
@@ -2649,9 +2661,9 @@ def find_work(libs: list[tuple[str, zotero.Zotero]], *,
         # Without the scheme, so http and https spellings both come back;
         # `normal_url` then decides.
         for lib in libs:
-            for work in search(lib[1], lib[0], url.partition("://")[2]):
-                if normal_url(work["url"]) == url:
-                    emit(work, "url", lib)
+            for work in identifier(lib[1], lib[0], "url", url, [url.partition("://")[2]],
+                                   lambda w, v: normal_url(w["url"]) == v):
+                emit(work, "url", lib)
 
     words = re.findall(r"[^\W_]{3,}", title or "")
     if not title:
@@ -2660,8 +2672,8 @@ def find_work(libs: list[tuple[str, zotero.Zotero]], *,
         skipped.append(f"title (fewer than {TITLE_MIN_WORDS} words to search)")
     else:
         consulted.append("title")
-        # Words, not the title string: the quick search wants every word
-        # somewhere, and punctuation would glue a word to its neighbour.
+        # Both readers get punctuation-free terms of at least three
+        # alphanumeric characters, and each term must match somewhere.
         for lib in libs:
             for work in search(lib[1], lib[0], " ".join(words), limit=CANDIDATES):
                 emit(work, "title", lib)
@@ -2693,7 +2705,7 @@ def find_work(libs: list[tuple[str, zotero.Zotero]], *,
                else "unchecked")
     return {"matches": matches, "candidates": candidates, "verdict": verdict,
             "consulted": consulted, "skipped": skipped,
-            "source": LIBRARY_SOURCE}
+            "source": staging_lookups.source if staging_lookups else LIBRARY_SOURCE}
 
 
 class BadQuery(ValueError):
@@ -3346,6 +3358,10 @@ def audit_one(path: Path, libs: list[tuple[str, zotero.Zotero]],
         row["also_matches"] = [
             {"key": m["key"], "title": m.get("title"), "why": m["why"]}
             for m in res["matches"][1:]]
+    if (isinstance(staging_lookups, SQLiteStagingLookups) and verdict != "identical"
+            and "storageHash" in res["consulted"]
+            and staging_lookups.could_match_unhashed(path, res)):
+        row["snapshot_unverified"] = "attachments_without_hash"
     return row
 
 
@@ -3439,9 +3455,441 @@ def mark_apply_failed(report: dict[str, Any], exc: BaseException) -> None:
     report["actions"]["apply_failed"] = RECONCILE_ACTIONS["apply_failed"]
 
 
+SQLITE_STAGING_SCHEMA = {
+    "version": ("schema", "version"),
+    "libraries": ("libraryID", "type"),
+    "groups": ("libraryID", "groupID"),
+    "deletedItems": ("itemID",),
+    "items": ("itemID", "itemTypeID", "libraryID", "key", "dateModified"),
+    "itemTypes": ("itemTypeID", "typeName"),
+    "itemData": ("itemID", "fieldID", "valueID"),
+    "fields": ("fieldID", "fieldName"),
+    "itemDataValues": ("valueID", "value"),
+    "itemCreators": ("itemID", "creatorID", "orderIndex"),
+    "creators": ("creatorID", "firstName", "lastName"),
+    "itemTags": ("itemID", "tagID"),
+    "tags": ("tagID", "name"),
+    "itemAttachments": ("itemID", "parentItemID", "linkMode", "contentType", "storageHash", "path"),
+}
+ZOTERO_OBJECT_KEY = re.compile(r"[23456789A-NP-Z]{8}")
+SEARCH_FORMATTING = re.compile(
+    r'</?(?:i|b|sub|sup)>|<span (?:style="font-variant:small-caps;"|class="nocase")>|</span>')
+SEARCH_DIACRITICS = re.compile(r"[\u0300-\u036f]")
+SEARCH_TRANSLATION = str.maketrans({
+    "ø": "o", "œ": "oe", "æ": "ae", "ł": "l", "đ": "d", "ð": "d", "þ": "th",
+    "ß": "ss", "ı": "i", "⁄": "/",
+    **dict.fromkeys("‘’‚‛′", "'"),
+    **dict.fromkeys('“”„‟″', '"'),
+    **dict.fromkeys("‐‑‒–—―−", "-"),
+})
+SQLITE_LINK_MODES = {0: "imported_file", 1: "imported_url", 2: "linked_file",
+                     3: "linked_url", 4: "embedded_image"}
+DATA_PREF = re.compile(
+    r'^\s*user_pref\("extensions\.zotero\.(dataDir|useDataDir)",\s*'
+    r'("(?:[^"\\]|\\.)*"|true|false)\s*\);', re.MULTILINE)
+
+
+def zotero_data_dir() -> Path:
+    """Resolve the Linux desktop profile's data directory, or ~/Zotero."""
+    if override := os.environ.get("ZOTERO_DATA_DIR"):
+        return Path(override).expanduser().absolute()
+    home = Path.home()
+    profiles = home / ".zotero" / "zotero"
+    config = ConfigParser(interpolation=None)
+    try:
+        with (profiles / "profiles.ini").open(encoding="utf-8") as file:
+            config.read_file(file)
+    except FileNotFoundError:
+        pass
+    installed = {config[s]["Default"] for s in config
+                 if s.startswith("Install") and config[s].get("Default")}
+    entries = [config[s] for s in config if s.startswith("Profile")]
+    defaults = [p for p in entries if p.get("Path") in installed]
+    defaults = defaults or [p for p in entries if p.get("Default") == "1"]
+    selected = defaults or entries
+    if len(selected) > 1:
+        raise OSError("ambiguous Zotero profile, set ZOTERO_DATA_DIR")
+    profile = None
+    if selected and (name := selected[0].get("Path")):
+        profile = profiles / name if selected[0].get("IsRelative") == "1" else Path(name)
+    elif not entries:
+        found = [path for path in profiles.glob("*.default*") if path.is_dir()]
+        if len(found) > 1:
+            raise OSError("ambiguous Zotero profile, set ZOTERO_DATA_DIR")
+        profile = next(iter(found), None)
+    if profile is not None:
+        prefs = {}
+        for file in ("prefs.js", "user.js"):
+            try:
+                raw = (profile / file).read_text(encoding="utf-8")
+            except FileNotFoundError:
+                continue
+            prefs.update((name, json.loads(value)) for name, value in DATA_PREF.findall(raw))
+        if prefs.get("useDataDir") is not False and (custom := prefs.get("dataDir")):
+            return Path(custom).expanduser().absolute()
+    return home / "Zotero"
+
+
+class UnsupportedZoteroSchema(ValueError):
+    """The database lacks a table or column staging needs."""
+
+
+def missing_sqlite_schema(conn: sqlite3.Connection, schema: dict[str, tuple[str, ...]]) -> list[str]:
+    missing = []
+    for table, required in schema.items():
+        columns = {row[1].casefold() for row in conn.execute(f"PRAGMA main.table_info({table})")}
+        if not columns:
+            missing.append(f"main.{table}")
+        else:
+            missing.extend(f"main.{table}.{column}" for column in required
+                           if column.casefold() not in columns)
+    return missing
+
+
+def trigrams(word: str) -> set[str]:
+    return {word[i:i + 3] for i in range(len(word) - 2)}
+
+
+def quicksearch_text(value: str) -> str:
+    """Normalize metadata as Zotero's Utilities.Internal.normalizeForSearch does."""
+    if value.isascii() and "<" not in value:
+        return value.lower()
+    value = unicodedata.normalize("NFKD", SEARCH_FORMATTING.sub("", value))
+    value = SEARCH_DIACRITICS.sub("", value).lower().translate(SEARCH_TRANSLATION)
+    return unicodedata.normalize("NFC", value)
+
+
+class SQLiteStagingLookups(StagingLookups):
+    """Run-local exact keys and metadata postings for top-level works."""
+
+    source = SQLITE_SOURCE
+
+    def __init__(self, db: Path, signature: tuple[int, ...]) -> None:
+        self.db = db
+        self.signature = signature
+        self.libraries: list[tuple[str, Any]] = []
+        self.works: dict[str, dict[str, dict[str, Any]]] = {}
+        self.children: dict[tuple[str, str], list[dict[str, Any]]] = {}
+        self.by_md5: dict[str, list[dict[str, Any]]] = {}
+        self.by_identifier: dict[tuple[str, str, str], set[int]] = defaultdict(set)
+        self.title_keys: dict[str, set[int]] = defaultdict(set)
+        self.words: dict[str, set[int]] = defaultdict(set)
+        self.grams: dict[str, set[str]] = defaultdict(set)
+        self.records: dict[int, dict[str, Any]] = {}
+        self.rank: dict[int, int] = {}
+        self.unhashed_parents: set[tuple[str, str]] = set()
+        self.unhashed_sizes: set[int] = set()
+        self.lookups = 0
+        self.items_read = 0
+        self.attachments_read = 0
+        self.unhashed = 0
+        self._title_hits = cache(self._title_hits)
+        self._identifier_hits = cache(self._identifier_hits)
+        self._word_hits = cache(self._word_hits)
+        self._parent_attachments = cache(self._parent_attachments)
+
+    def index_work(self, item: int, work: dict[str, Any], metadata: list[str]) -> None:
+        lib_id = work["library"]
+        self.works[lib_id][work["key"]] = work
+        self.rank[item] = len(self.records)
+        self.records[item] = work
+        held = held_identifiers(work)
+        normalizers = {"doi": normal_doi, "arxiv": normal_arxiv, "handle": handle_path}
+        for kind, normalize in normalizers.items():
+            for value in held.get(kind, []):
+                if key := normalize(value):
+                    self.by_identifier[lib_id, kind, key].add(item)
+        isbns = isbn13s(" ".join([work["ISBN"], *extra_lines(work["extra"], "ISBN")]))
+        if work["itemType"] not in ISBN_OF_A_VOLUME:
+            for key in isbns:
+                self.by_identifier[lib_id, "isbn", key].add(item)
+        try:
+            url = normal_url(work["url"])
+        except ValueError:
+            url = ""  # An invalid stored URL cannot match a receipt URL.
+        if url:
+            self.by_identifier[lib_id, "url", url].add(item)
+        self.title_keys[work["key"]].add(item)
+        for value in metadata:
+            for word in quicksearch_text(value).split():
+                self.words[word].add(item)
+
+    def finish_metadata_index(self) -> None:
+        for word in self.words:
+            for gram in trigrams(word):
+                self.grams[gram].add(word)
+
+    def search(self, _z, lib_id: str, query: str, limit: int = CANDIDATES
+               ) -> list[dict[str, Any]]:
+        words = tuple(sorted({
+            (quicksearch_text(word), word if ZOTERO_OBJECT_KEY.fullmatch(word) else "")
+            for word in query.split()
+        }))
+        return self._title_hits(lib_id, words, limit)
+
+    def identifier(self, _z, lib_id: str, kind: str, supplied: str,
+                   queries: list[str], _carries) -> list[dict[str, Any]]:
+        # Validation and API spellings are shared with find_work. Collapse the
+        # ISBN spellings to canonical ISBN-13s for the local index.
+        keys = tuple(sorted(isbn13s(supplied))) if kind == "isbn" else (queries[0],)
+        if kind == "url":
+            keys = (supplied,)
+        return self._identifier_hits(lib_id, kind, keys)
+
+    def _identifier_hits(self, lib_id: str, kind: str, keys: tuple[str, ...]
+                         ) -> list[dict[str, Any]]:
+        ids = set().union(*(self.by_identifier.get((lib_id, kind, k), ()) for k in keys))
+        return [self.records[item] for item in sorted(ids, key=self.rank.__getitem__)]
+
+    def _title_hits(self, lib_id: str, words: tuple[tuple[str, str], ...], limit: int
+                    ) -> list[dict[str, Any]]:
+        if not words:
+            return []
+        postings = sorted((self._word_hits(word, key) for word, key in words), key=len)
+        ids = postings[0].intersection(*postings[1:])
+        ranked = nsmallest(limit, (i for i in ids if self.records[i]["library"] == lib_id),
+                           key=self.rank.__getitem__)
+        return [self.records[item] for item in ranked]
+
+    def _word_hits(self, word: str, key: str) -> set[int]:
+        # Metadata still matches substrings, including inside words. Trigram
+        # intersections narrow the vocabulary before checking the substring.
+        grams = trigrams(word)
+        if grams:
+            buckets = sorted((self.grams.get(g, set()) for g in grams), key=len)
+            vocabulary = buckets[0].intersection(*buckets[1:])
+        else:
+            vocabulary = self.words
+        ids = set(self.title_keys.get(key, ()))
+        for token in vocabulary:
+            if word in token:
+                ids.update(self.words[token])
+        return ids
+
+    def works_by_key(self, _z, lib_id: str, keys: set[str]) -> dict[str, dict[str, Any]]:
+        self.lookups += 1
+        works = self.works[lib_id]
+        return {key: works[key] for key in keys if key in works}
+
+    def could_match_unhashed(self, path: Path, result: dict[str, Any]) -> bool:
+        if any((hit["library"], hit["key"]) in self.unhashed_parents
+               for group in ("matches", "candidates") for hit in result[group]):
+            return True
+        if not self.unhashed_sizes:
+            return False
+        return path.stat().st_size in self.unhashed_sizes
+
+    def _parent_attachments(self, lib_id: str, key: str) -> list[dict[str, Any]]:
+        self.lookups += 1
+        return self.children.get((lib_id, key), [])
+
+    def file_evidence(self, _z, lib_id: str, key: str, digest: str | None
+                      ) -> tuple[dict[str, bool], dict[str, Any] | None]:
+        return _attachment_evidence(self._parent_attachments(lib_id, key), digest)
+
+
+def sqlite_attachment(db: Path, lib_id: str, row: sqlite3.Row,
+                      data: dict[str, Any]) -> dict[str, Any]:
+    raw = row["path"] or ""
+    link = SQLITE_LINK_MODES.get(row["linkMode"], "")
+    stored = link.startswith("imported")
+    filename = Path(raw.removeprefix("storage:")).name
+    path = None
+    if stored and raw.startswith("storage:") and filename:
+        path = str(db.parent / "storage" / row["key"] / filename)
+    elif link == "linked_file" and Path(raw).is_absolute():
+        path = raw
+    digest = row["storageHash"] if stored else None
+    return {"key": row["key"], "parent": row["parentKey"],
+            "title": data.get("title", ""), "filename": filename,
+            "md5": digest.lower() if digest else None,
+            "size": None, "path": path, "contentType": row["contentType"] or "",
+            "linkMode": link, "library": lib_id}
+
+
+def read_sqlite_staging(conn: sqlite3.Connection, db: Path, library: str,
+                        info: dict[str, Any], signature: tuple[int, ...]) -> SQLiteStagingLookups:
+    """Read work metadata and attachment hashes from the immutable database."""
+    conn.row_factory = sqlite3.Row
+    conn.execute("BEGIN")
+    missing = missing_sqlite_schema(conn, SQLITE_STAGING_SCHEMA)
+    if not any(name.startswith("main.version") for name in missing):
+        version = conn.execute("SELECT version FROM version WHERE schema = 'userdata'").fetchone()
+        info["userdata_version"] = version[0] if version else None
+    if missing:
+        raise UnsupportedZoteroSchema("missing " + ", ".join(missing))
+    snapshot = SQLiteStagingLookups(db, signature)
+    scope = {}
+    for row in conn.execute("""
+        SELECT l.libraryID, l.type, g.groupID
+        FROM libraries l LEFT JOIN groups g USING (libraryID)
+        WHERE l.type = 'user' OR g.groupID IS NOT NULL
+        ORDER BY l.type = 'user' DESC, g.groupID
+        """):
+        lib_id = USER_LIBRARY if row["type"] == "user" else str(row["groupID"])
+        if library in (lib_id, ALL_LIBRARIES):
+            scope[row["libraryID"]] = lib_id
+    if not scope:
+        raise UnsupportedZoteroSchema(f"library {library} missing from the database")
+    snapshot.libraries = [(lib, None) for lib in scope.values()]
+    snapshot.works = {lib: {} for lib in scope.values()}
+    scoped = f"i.libraryID IN ({','.join('?' for _ in scope)})"
+    active = f"{scoped} AND NOT EXISTS (SELECT 1 FROM deletedItems d WHERE d.itemID=i.itemID)"
+    fields: dict[int, dict[str, Any]] = {}
+    for item, name, value in conn.execute(f"""
+        SELECT i.itemID, f.fieldName, v.value
+        FROM items i JOIN itemData d USING (itemID) JOIN fields f USING (fieldID)
+        JOIN itemDataValues v USING (valueID) WHERE {active}
+        """, tuple(scope)):
+        fields.setdefault(item, {})[name] = str(value or "")
+    creators: dict[int, list[dict[str, str]]] = {}
+    for item, first, last in conn.execute(f"""
+        SELECT i.itemID, c.firstName, c.lastName
+        FROM items i JOIN itemCreators ic USING (itemID) JOIN creators c USING (creatorID)
+        WHERE {active} ORDER BY i.itemID, ic.orderIndex
+        """, tuple(scope)):
+        creators.setdefault(item, []).append({"firstName": first or "", "lastName": last or ""})
+    tags: dict[int, list[str]] = defaultdict(list)
+    for item, name in conn.execute(f"""
+        SELECT i.itemID, t.name
+        FROM items i JOIN itemTags it USING (itemID) JOIN tags t USING (tagID)
+        WHERE {active}
+        """, tuple(scope)):
+        tags[item].append(name)
+    items = conn.execute(f"""
+        SELECT i.itemID, i.libraryID, i.key, t.typeName, p.key AS parentKey,
+               a.linkMode, a.contentType, a.storageHash, a.path
+        FROM items i JOIN itemTypes t USING (itemTypeID)
+        LEFT JOIN itemAttachments a USING (itemID)
+        LEFT JOIN items p ON p.itemID = a.parentItemID
+        WHERE {active} ORDER BY i.dateModified DESC, i.itemID
+        """, tuple(scope)).fetchall()
+    indexed_at = time.monotonic()
+    unhashed: list[dict[str, Any]] = []
+    snapshot.items_read = len(items)
+    for row in items:
+        item, lib_id = row["itemID"], scope[row["libraryID"]]
+        data = fields.get(item, {})
+        if row["typeName"] == "attachment":
+            snapshot.attachments_read += 1
+            att = sqlite_attachment(db, lib_id, row, data)
+            if digest := att["md5"]:
+                snapshot.by_md5.setdefault(digest, []).append(att)
+            elif att["linkMode"].startswith("imported"):
+                unhashed.append(att)
+            if att["parent"]:
+                snapshot.children.setdefault((lib_id, att["parent"]), []).append(att)
+        elif row["typeName"] not in NOT_WORKS:
+            names = creators.get(item, [])
+            metadata = [*data.values(), *tags.get(item, ()),
+                        *(name for creator in names for name in creator.values())]
+            if date := data.get("date"):
+                # Zotero stores a sortable YYYY-MM-DD prefix and the display value.
+                data["date"] = re.sub(r"^\d{4}-\d{2}-\d{2} ", "", date)
+            work = work_record({"key": row["key"], "data": {
+                **data, "itemType": row["typeName"], "creators": names}}, lib_id)
+            snapshot.index_work(item, work, metadata)
+    snapshot.unhashed = len(unhashed)
+    for att in unhashed:
+        parent = att["parent"]
+        if not att["path"] or (parent and parent not in snapshot.works[att["library"]]):
+            continue
+        try:
+            attrs = Path(att["path"]).stat()
+        except OSError:
+            continue
+        if stat.S_ISREG(attrs.st_mode):
+            att["size"] = attrs.st_size
+            snapshot.unhashed_sizes.add(attrs.st_size)
+            if att["parent"]:
+                snapshot.unhashed_parents.add((att["library"], att["parent"]))
+    snapshot.finish_metadata_index()
+    info["index_build_seconds"] = round(time.monotonic() - indexed_at, 3)
+    return snapshot
+
+
+def sqlite_wal_status(db: Path) -> dict[str, Any]:
+    try:
+        size = db.with_name(db.name + "-wal").stat().st_size
+    except FileNotFoundError:
+        return {"state": "missing", "bytes": 0}
+    except OSError:
+        return {"state": "unreadable", "bytes": None}
+    return {"state": "nonempty" if size else "empty", "bytes": size}
+
+
+def sqlite_file_signature(db: Path) -> tuple[int, ...]:
+    attrs = db.stat()
+    if not stat.S_ISREG(attrs.st_mode):
+        raise OSError(f"not a regular Zotero database: {db}")
+    return (attrs.st_dev, attrs.st_ino, attrs.st_size, attrs.st_mtime_ns, attrs.st_ctime_ns)
+
+
+def update_wal_status(db: Path, info: dict[str, Any]) -> None:
+    wal = sqlite_wal_status(db)
+    if wal["state"] == "nonempty" or info["wal"]["state"] in ("missing", "empty"):
+        info["wal"] = wal
+
+
+def verify_sqlite_snapshot(snapshot: SQLiteStagingLookups, info: dict[str, Any]) -> None:
+    db = snapshot.db
+    try:
+        after = sqlite_file_signature(db)
+    except OSError as exc:
+        raise sqlite3.OperationalError(str(exc)) from exc
+    if snapshot.signature != after:
+        raise sqlite3.OperationalError(f"{db.name} changed during the immutable read")
+    update_wal_status(db, info)
+
+
+def warn_staging_fallback(info: dict[str, Any]) -> None:
+    info["fallback_source"] = LIBRARY_SOURCE
+    details = info.get("note") or "; ".join(info["read_errors"])
+    reason = info["fallback_reason"]
+    suffix = f" - {details}" if details else ""
+    print(f"Zotero staging switched to the local API ({reason}){suffix}", file=sys.stderr)
+
+
+def load_staging_snapshot(library: str, info: dict[str, Any]) -> SQLiteStagingLookups | None:
+    """Try SQLite, retry a failed read once, then let the live API take over."""
+    started = time.monotonic()
+    try:
+        if os.environ.get("ZOTERO_CONNECTOR_URL") and not os.environ.get("ZOTERO_DATA_DIR"):
+            # A different endpoint can point at a different desktop profile.
+            info["fallback_reason"] = "custom_api_endpoint"
+            return None
+        db = zotero_data_dir() / "zotero.sqlite"
+        info["wal"] = sqlite_wal_status(db)
+        for _ in range(2):
+            before = sqlite_file_signature(db)
+            info["attempts"] += 1
+            try:
+                with contextlib.closing(sqlite3.connect(db.as_uri() + "?immutable=1",
+                                                        uri=True)) as conn:
+                    snapshot = read_sqlite_staging(conn, db, library, info, before)
+                verify_sqlite_snapshot(snapshot, info)
+                info.update(items=snapshot.items_read, attachments=snapshot.attachments_read)
+                return snapshot
+            except sqlite3.DatabaseError as exc:
+                info["read_errors"].append(str(exc))
+            finally:
+                update_wal_status(db, info)
+        info["fallback_reason"] = "database_error"
+    except UnsupportedZoteroSchema as exc:
+        info.update(fallback_reason="unsupported_schema", note=str(exc))
+    except FileNotFoundError as exc:
+        info.update(fallback_reason="missing_database", note=str(exc))
+    except (OSError, ValueError, ConfigError, RuntimeError) as exc:
+        info.update(fallback_reason="unreadable_database", note=str(exc))
+    finally:
+        info["seconds"] = round(time.monotonic() - started, 3)
+    return None
+
+
 class StagingMetrics:
     def __init__(self) -> None:
         self.started = time.monotonic()
+        self.sqlite: dict[str, Any] | None = None
         self.requests = dict.fromkeys(
             ("md5_index", "works_by_key", "quick_search", "title_search", "children", "other"), 0)
 
@@ -3471,6 +3919,8 @@ def emit_reconcile_report(report: dict[str, Any], out: str | None) -> None:
     if metrics is not None:
         report["wall_seconds"] = round(time.monotonic() - metrics.started, 3)
         report["requests"] = metrics.requests
+        if metrics.sqlite is not None:
+            report["sqlite"] = metrics.sqlite
     if out:
         Path(out).write_text(json.dumps(report, indent=2,
                                        ensure_ascii=False) + "\n")
@@ -3532,23 +3982,30 @@ def reconcile_empty_report(root: Path, found: dict[str, Any],
 
 
 def audit_sources(root: Path, found: dict[str, Any],
-                  libs: list[tuple[str, zotero.Zotero]]
+                  libs: list[tuple[str, zotero.Zotero]], *,
+                  snapshot: SQLiteStagingLookups | None = None,
+                  sqlite_info: dict[str, Any] | None = None
                   ) -> tuple[list[dict[str, Any]], list[str], dict[str, Any]]:
     """Look every linked and orphan file up; (rows, errors, hash index).
-    The md5 index is built once for the run (a second, locked pass builds
-    its own: the first can predate another sweep). A file that cannot be
-    read is an error; Zotero failing is the whole run's."""
+    An API pass builds its own md5 index. The SQLite pass uses one immutable
+    read and one set of query memo tables for all files and metadata retries."""
     rows: list[dict[str, Any]] = []
     errors = list(found["errors"])
-    index = hash_index(libs)
-    lookups = StagingLookups()
+    index = hash_index(libs) if snapshot is None else {
+        "status": "built", "libraries": [lib for lib, _ in libs],
+        "hashed_attachments": sum(map(len, snapshot.by_md5.values())),
+        "seconds": sqlite_info["seconds"], "by_md5": snapshot.by_md5,
+        "source": SQLITE_SOURCE,
+    }
+    lookups = snapshot if snapshot is not None else StagingLookups()
+
     sources = found["linked"] + [{"path": path} for path in found["orphans"]]
     for source in sources:
         path = source["path"]
         try:
             row = audit_one(path, libs, bib_entry=source.get("entry"),
                             md5_index=index, staging_lookups=lookups)
-        except (ZoteroUnavailable, ZoteroSlow, LocalAPIError):
+        except (ZoteroUnavailable, ZoteroSlow, LocalAPIError, sqlite3.DatabaseError):
             raise
         except Exception as exc:
             errors.append(f"cannot check {path.relative_to(root)}: {exc}")
@@ -3561,7 +4018,29 @@ def audit_sources(root: Path, found: dict[str, Any],
             row["source"] = "orphan"
         row["path"] = str(path.relative_to(root))
         rows.append(row)
+    if snapshot is not None:
+        verify_sqlite_snapshot(snapshot, sqlite_info)
+        flag_unverified(rows, sqlite_info)
+        query_lookups = {"title": snapshot._title_hits.cache_info().misses,
+                         "identifier": snapshot._identifier_hits.cache_info().misses}
+        sqlite_info["query_lookups"] = query_lookups
+        sqlite_info["lookups"] = snapshot.lookups + sum(query_lookups.values())
+        sqlite_info["attachments_without_hash"] = snapshot.unhashed
     return rows, errors, index
+
+
+def flag_unverified(rows: list[dict[str, Any]], info: dict[str, Any]) -> None:
+    """Account for changes the immutable read can miss in zotero.sqlite's WAL."""
+    wal = info["wal"]["state"]
+    for row in rows:
+        verdict = row["verdict"]
+        if verdict == "absent":
+            if wal in ("nonempty", "unreadable"):
+                row["verdict"] = "unchecked"
+        elif verdict not in ("unidentified", "unchecked"):
+            if wal == "nonempty":
+                row["snapshot_unverified"] = "wal_nonempty"
+    info["unverified_rows"] = sum("snapshot_unverified" in row for row in rows)
 
 
 def index_refusal(index: dict[str, Any]) -> Exception:
@@ -3615,9 +4094,29 @@ def check_staging(args: argparse.Namespace) -> int:
         # Nothing staged: no library comparison is needed.
         return reconcile_empty_report(root, found, args)
     library = getattr(args, "library", USER_LIBRARY)
+    sqlite_info = None
+    snapshot = None
     try:
-        ensure_zotero()
-        rows, errors, index = audit_sources(root, found, libraries(library))
+        if not (getattr(args, "apply", False) or getattr(args, "edit", False)):
+            sqlite_info = {"source": SQLITE_SOURCE, "library_id": library,
+                           "attempts": 0, "read_errors": [], "items": 0,
+                           "attachments": 0, "lookups": 0, "index_build_seconds": 0}
+            if (metrics := STAGING_METRICS.get()) is not None:
+                metrics.sqlite = sqlite_info
+            snapshot = load_staging_snapshot(library, sqlite_info)
+            if snapshot is not None:
+                try:
+                    rows, errors, index = audit_sources(
+                        root, found, snapshot.libraries, snapshot=snapshot, sqlite_info=sqlite_info)
+                except sqlite3.DatabaseError as exc:
+                    sqlite_info["read_errors"].append(str(exc))
+                    sqlite_info["fallback_reason"] = "database_error"
+                    snapshot = None
+            if snapshot is None:
+                warn_staging_fallback(sqlite_info)
+        if snapshot is None:
+            ensure_zotero()
+            rows, errors, index = audit_sources(root, found, libraries(library))
     except (ZoteroUnavailable, ZoteroSlow) as exc:
         return reconcile_unavailable(root, found, exc, args.out)
     except (LocalAPIError, ValueError) as exc:
@@ -3628,10 +4127,11 @@ def check_staging(args: argparse.Namespace) -> int:
     report = reconcile_report(root, found, rows, errors)
     report["library"] = {"zotero": zotero_url(), "source": LIBRARY_SOURCE,
                          "library_id": library}
+    if snapshot is not None:
+        report["library"]["source"] = SQLITE_SOURCE
     report["hash_index"] = index_summary(index)
     skipped = index["status"] != "built"
-    if skipped:
-        # An incomplete read, whatever each row found.
+    if skipped or (snapshot is not None and report["summary"].get("unchecked")):
         report["verdict"] = "unchecked"
     apply_rc = 0
     if getattr(args, "apply", False):

@@ -9,7 +9,7 @@
 - **For general work outside the skills**, the harness documents the interface options and lets the session choose. No option is a required dependency.
 - **Hard invariants, regardless of transport**: never write `zotero.sqlite`; merges happen in the desktop client; edits to existing items are reported unless `--edit` is passed; creating items is previewed first (`--dry-run`); Zotero itself is the durable record of what was created (ticket 1116 dropped the RIS artifact).
 - **Local-only and stateless helper** (decided 2026-10-15, ticket 1113): `scripts/zotero.py` reaches no cloud service and keeps no cache, index or record between runs. Its only stored state is the local API key Zotero grants it (`~/.config/keys/zotero-local.env`, mode 600).
-- **API only, never sqlite** (decided 2026-10-16, ticket 1113): every library read goes through the running client's local API; the helper never opens `zotero.sqlite`. When Zotero is not up the helper tries to launch it; if it cannot, it does nothing. In a container it does nothing.
+- **Live reads for write guards** (ticket 1113, narrowed 2026-12-03 by ticket 1624): report-only `check-staging` may read the live `zotero.sqlite` file in immutable read-only mode. `find-work`, all other library commands, and all writes and checks that guard writes use the live local API.
 - **KISS and YAGNI at all layers.**
 
 ---
@@ -61,43 +61,36 @@ Zotero exposes these surfaces on the author's machine; a transport is the path a
 
 | Surface | Client up? | Auth | Writes |
 |---|---|---|---|
-| Local `zotero.sqlite` (not used by the helper) | No | none | never (invariant) |
+| Local `zotero.sqlite` (report-only `check-staging`) | No | none | never (invariant) |
 | Local HTTP API `127.0.0.1:23119/api/` | Yes | key-free reads, once the user enables "Allow other applications on this computer to communicate with Zotero" (Settings > Advanced); writes need a local API key granted in the client (Allow / Always Allow / Deny) | yes, since Zotero 10.0 (the helper writes only through this surface) |
 
-The zotero skill chose the local API for reads and writes through
-Bash-callable Python scripts (pyzotero's local client), and no cloud surface
-(ticket 1113; reads moved from sqlite to the local API on 2026-10-16, and
-writes from the connector to the local API under the plan-A decision the same
-day):
+The helper uses local transports. Ticket 1113 moved reads and writes to the
+desktop client's local API on 2026-10-16. Ticket 1624 allows one read-only
+SQLite path for staging reports.
 
 - The safety contract is expressed as script flags (`--dry-run`, an explicit
-  `--apply` opt-in, `--edit` for changes to existing items); the outputs are JSON reports, not
-  ephemeral tool calls.
-- Every read is live: the duplicate guard sees what the client saved a second
-  ago, where a sqlite snapshot of a running client could lag it.
-- Reads and writes need Zotero running. The helper launches it when it is
-  not (never in a container or headless runner, nor with `ZOTERO_NO_LAUNCH`
-  set) and waits up to 90 s; when it
-  still does not answer, the helper stops the client it launched, the
-  command does nothing, exits 75 (`EX_TEMPFAIL`),
-  and `check-staging` reports verdict `zotero_unavailable` with exit 0 so an
-  unattended sweep reads it as a clean no-op. Autonomous sessions in a
-  container therefore never check staging.
-- Zotero 10 is the floor for the whole helper (decided 2026-10-16, ticket
-  1116): its item JSON reports each stored file's md5, and its local API
-  takes writes. Lookups ask Zotero's own search (`q`, `qmode=everything`)
-  per key and check the md5 of each work found, so only `report-duplicates`
-  lists every attachment, which makes the client hash every stored file: not
-  measured on the author's library yet. A read Zotero does not finish in
-  time is its own verdict (`zotero_slow`, exit 74), never "unavailable".
+  `--apply` opt-in, `--edit` for changes to existing items). Outputs are JSON
+  reports.
+- The duplicate and attachment guards for writes use the live API, including
+  both passes of `check-staging --apply`. The report-only SQLite path and its
+  fallbacks are documented in [the helper reference](../skills/zotero/references/helper-script.md).
+- API calls need Zotero running. The helper launches it when it is
+  down (except in a container, in a headless runner, or with
+  `ZOTERO_NO_LAUNCH` set) and waits up to 90 s. If it still does not answer,
+  the helper stops the client it launched and exits 75 (`EX_TEMPFAIL`).
+  An API-only staging check reports `zotero_unavailable` with exit 0.
 
-The helper uses `pyzotero` (1.16) in local mode for every read and write, so it
-hand-rolls no Zotero interface. Writes need a key: on the first write, or on a
-401, Zotero shows an Allow / Always Allow / Deny dialog; the helper accepts and
-stores only an "Always Allow" key (ticket 1116), and refuses a one-time
-"Allow" answer before writing anything. An attachment counts as a stored file only
-when Zotero reports its md5 or size: Zotero sends a file URL for every
-stored-file attachment, one created without its file included.
+- Zotero 10 is the floor for the API path (ticket 1116, 2026-10-16).
+  Its item JSON reports the current local file's md5 and its local API
+  supports writes. The API-only staging path lists the selected libraries'
+  attachments once per audit pass. A slow API read exits 74.
+
+The helper uses `pyzotero` (1.16) in local mode for API calls. Writes need a
+key. On the first write or on a 401, Zotero shows an Allow / Always Allow /
+Deny dialog. The helper accepts and stores an "Always Allow" key
+(ticket 1116). The live API counts an imported attachment as holding a file
+when it supplies an md5 or size. Its enclosure URL alone also appears for
+an attachment created without a file.
 
 An MCP server (recommended overlay: **Zoteus** — see Annex A) is useful for
 interactive HITL retrieval: search, PDF passages, CSL citations, add-by-DOI.
@@ -143,15 +136,22 @@ its bibliographies' `file=` links name (ticket 1647).
 `check-staging` reads `bib_paths` from `.zotero-reconcile.json` for named
 bibliographies. The same file can list project-relative `exclude` globs to
 omit linked and unlinked staged files in either discovery mode. The report
-counts requests by lookup kind and gives elapsed wall time. Each audit pass
-reuses search and attachment results in memory. An apply rechecks under the
-locks with fresh results (ticket 1624).
+counts requests by lookup kind and gives elapsed wall time. Report-only
+SQLite checks probe the schema and memoize metadata and hash lookups
+across the run. For title search, `localapi.js`'s `_runGet` sets
+`noChildren` for `/items/top`. In `search.js`, `addCondition` requires
+every quick-search term to match at least one condition, and `_buildQuery`
+removes the child items without promoting their hits to the parent.
+SQLite uses the top-level work's own field values, tags, creators, and
+exact key for those term matches. A whole-run fallback to the API names
+its reason in the report and on stderr. An apply rechecks under the locks
+with fresh results (ticket 1624).
 
 Ticket 1116 (2026-10-16) gave every subcommand a name that says what it does, with no alias for the former ones: `probe` split into `extract-metadata` (input-format dependent, never needs Zotero) and `find-work` (the library lookup, local API only, which also absorbed `match`); `audit` and `reconcile` became `check-staging`; `attach`, `inject`, `enrich` and `dedup-report` became `suggest-attachments`, `create-items`, `suggest-edits` and `report-duplicates`; `write` (RIS) was dropped. The project opt-in file `.zotero-reconcile.json`, the lair helper `skills/lair/zotero-reconcile-trigger` and the script's internal function names keep their old words on purpose: no command answers to them, and renaming the opt-in file would silently disable existing projects' opt-ins.
 
 This surface ships as one skill — `zotero` (ticket 1018, landed 2026-10-03), driving `scripts/zotero.py`. The former two skills — zotero-import (file intake) and index-source (URL intake) — are consolidated into it. A URL is an input to `import`, not a separate verb or skill.
 
-The duplicate lookup asks Zotero's own search for each key given: a persistent identifier (DOI, ISBN, arXiv, handle) and the title. The only match it asserts is exact: an identifier equal to the hit's own field (a labelled line counts in Extra, a DOI merely mentioned there does not, and the ISBN a book section, conference paper, encyclopedia article or dictionary entry shares with its volume never counts), or a stored file with the same md5 (`storageHash`) under a work found. Title hits come back as candidates for the author or the calling agent to judge, never as a match (ticket 1116 replaced the in-memory cascade over a whole-library read, dropped its attachment-filename key, since Zotero's search does not see attachment filenames, then, by author decision, the title scorer and the corroboration check). Scope defaults to the **user library**, since that is where `create-items` writes; a copy sitting in a read-only group library does not count as already present. The verdict distinguishes `match` / `ambiguous` / `candidates` / `none` / `unchecked`, so "found nothing" and "could not look" stay apart. When Zotero is not running, nothing is created and the command says so.
+`find-work` and the live duplicate guard ask Zotero's own search for each key given: a persistent identifier (DOI, ISBN, arXiv, handle) and the title. The only match it asserts is exact: an identifier equal to the hit's own field (a labelled line counts in Extra, a DOI merely mentioned there does not, and the ISBN a book section, conference paper, encyclopedia article or dictionary entry shares with its volume never counts), or a stored file with the same md5 (`storageHash`) under a work found. Title hits come back as candidates for the author or the calling agent to judge, never as a match (ticket 1116 replaced the in-memory cascade over a whole-library read, dropped its attachment-filename key, since Zotero's search does not see attachment filenames, then, by author decision, the title scorer and the corroboration check). Scope defaults to the **user library**, since that is where `create-items` writes; a copy sitting in a read-only group library does not count as already present. The verdict distinguishes `match` / `ambiguous` / `candidates` / `none` / `unchecked`, so "found nothing" and "could not look" stay apart. When Zotero is not running, nothing is created and the command says so.
 
 ## Vocabulary
 
