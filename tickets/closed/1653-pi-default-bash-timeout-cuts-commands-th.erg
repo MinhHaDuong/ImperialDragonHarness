@@ -2,10 +2,12 @@
 Title: Pi default bash timeout cuts commands that carry their own inline shell timeout
 Created: 2026-12-04
 Author: Claude
+Closed: autoclosed — PR #2697
 
 --- log ---
 2026-12-04T15:47Z Claude created
 2026-12-04T15:48Z reviewer filed at the author's request 2026-12-04 from the arena 1231 replay finding
+2026-12-04T16:41Z reviewer closed — autoclosed — PR #2697
 
 --- body ---
 ## Context
