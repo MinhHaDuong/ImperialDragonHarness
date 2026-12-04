@@ -2,6 +2,7 @@
 Title: Observe-only 30-minute checkpoint in raid and hunt (1649 child B)
 Created: 2026-12-04
 Author: Claude
+Closed: autoclosed — PR #2702
 
 --- log ---
 2026-12-04T14:28Z Claude created
@@ -10,6 +11,7 @@ Author: Claude
 2026-12-04T17:58Z reviewer ruling author 2026-12-04 (relayed by the raid d24f16 brief): in a raid the orchestrator reads the checkpoint; in an interactive /hunt a one-shot cheap-model call classifies the state and logs the class on the ticket; observe-only means record and class, no enforced action, no kill, no hard cap; classes hang, loop, too_big, overspecified, slow_model, advancing
 2026-12-04T17:58Z reviewer note Imagine (raid d24f16, lead; Blind-Spot by a separate reader): exit criteria unchanged. Approach: (1) the observer arms its own 30-minute wake per run, separate from the raid-breaker stall arm, which fires early and only once; (2) the interactive /hunt launcher (hunt § Detach already arms wakes) owns the cheap-model call; a self-check at a phase boundary only when the author co-works inline; (3) the record lands where it cannot conflict with the executor's branch: raid log event at once, ticket note written on the PR branch when the raid closes the ticket before gating (main-repo route only for a parked or killed run); (4) side effects alone (diff, commits) cannot separate loop, slow_model and advancing (arena 1231 needed session turns): the observer reads the transcript where the runtime exposes one, or a short state the agent writes, and records which evidence it had; (5) fixed record keys for 1652: elapsed minutes, class, observer, evidence, runtime and model; the outcome joins by ticket id at close; a NOOP-wake runtime records the reading at the next boundary with its true elapsed time, or checkpoint missed
 2026-12-04T17:58Z reviewer note Plan (raid d24f16): prose in skills/hunt/SKILL.md (§ Detach launcher, inline self-check) and skills/raid/SKILL.md plus references (sitrep.md event row, circuit-breakers.md or a new checkpoint reference); helper changes only if raid_log.py needs an event; tests only for helper behaviour, never skill wording; feasibility PASS with WARN: shares skills/hunt/SKILL.md with 1651, so wave 2 forks after 1651 merges
+2026-12-04T18:31Z reviewer closed — autoclosed — PR #2702
 
 --- body ---
 ## Context

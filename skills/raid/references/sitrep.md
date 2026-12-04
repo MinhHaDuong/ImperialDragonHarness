@@ -23,6 +23,7 @@ are ignored by the sitrep.
 | `WAVE` | when a wave launches | `n=`, `tickets=a,b` |
 | `PR` | every step change of a PR | `n=`, `ticket=`, `step=` (`executing`, `gaze`, `gate_round_N`, `merged`, `escalated`) |
 | `BREAKER` | when a circuit breaker fires | `kind=`, `ticket=` |
+| `CHECKPOINT` | when an executor's run is read past 30 minutes (`references/checkpoint.md`) | `ticket=`, `elapsed=` (minutes), `class=`, `observer=`, `evidence=`, `runtime=`, `model=` |
 | `QUEUE` | after each wave plan and merge | `n=` tickets still waiting |
 | `SITREP` | written by `raid-sitrep.py` | `raid=` (only; the `--raid` value) |
 
