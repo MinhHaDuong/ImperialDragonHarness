@@ -7,6 +7,7 @@ Author: Claude
 2026-12-04T14:28Z Claude created
 2026-12-04T14:29Z reviewer filed by raid 6a5c99 as a child of 1649; deferred until arena 1231 reports
 2026-12-04T16:31Z reviewer released 2026-12-04 (author): arena 1231 delivered; replay shows edit and marker counts do not separate too-big or overspecified from progress, so the Plan check stays a judgment, not a counter
+2026-12-04T17:58Z reviewer note Imagine (raid d24f16, lead): exit criteria unchanged; add to hunt Plan's Too-big bullet a size estimate against about 30 minutes and the overspecification flag (all-cases or every-Y criteria, pattern tables, allowlists, edge-case chases) as reader judgment; raid applies it through hunt inline. Runs first; 1650 rebases on it (both edit skills/hunt/SKILL.md)
 
 --- body ---
 ## Context
