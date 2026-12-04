@@ -41,24 +41,28 @@ pairs it with a database. `--library` selects the user library, a numeric
 group, or the user library and every group with `all`.
 
 The report records the `userdata` version. Compatibility is determined by
-probing the tables and columns used by the queries, including the full-text
-index. Older layouts keep the word index in `zotero.sqlite`. Zotero 10
-moved it to `fulltext.sqlite`, which is attached in immutable mode. A
-missing or unreadable database, missing schema, or database read failure
+probing the item, metadata (including tags), and attachment tables and
+columns used by the queries. A missing or unreadable database, missing
+schema, or database read failure
 switches the whole run to the API. The initial SQLite read retries a
 database error once, including a detected change to the database file.
 Each whole-run fallback names its reason on stderr and in the JSON report.
 
 SQLite indexes stored hashes and normalized DOI, ISBN-13, arXiv, handle,
-URL and title keys. Title search intersects item-ID sets for all search
-words. Metadata matches substrings in work fields and creator names,
-including partial words. Full text matches indexed word prefixes and, in
-the sidecar, CJK bigram phrases. An active attachment's full-text hits count
-for its active parent. The index reads the database's full-text postings
-directly. The live API can also match tags, notes and annotations, and may
-see content or edits still awaiting indexing or checkpointing. Title
-candidates are ordered by modification time descending, then item ID, and
-capped at 25 per library. Each normalized query is evaluated once per run,
+and URL keys. For title search, every term must match a substring in a
+top-level work's own field values, tags, or creator names, or its exact
+Zotero object key. `find_work` sends only terms with at least three
+alphanumeric characters. Zotero's metadata conditions themselves accept
+shorter terms. The local API's `/items/top` quick search excludes child
+attachments, notes, and annotations without promoting their hits to the
+parent. Zotero's FTS5 attachment search uses a prefix on the last token
+for non-CJK terms. Those hits apply to the attachment itself. The SQLite
+work search reads metadata only.
+
+SQLite orders title candidates by modification time descending, then
+item ID, and caps them at 25 per library. The API applies its 25-hit
+limit before the helper filters out standalone attachments and notes.
+Each normalized query is evaluated once per run,
 including when a file is retried with scraped metadata or a filename title.
 A successful SQLite run makes zero API requests.
 
@@ -73,15 +77,14 @@ A hash miss carries `snapshot_unverified: "attachments_without_hash"`
 when an unhashed local stored file has the same size as the staged file or
 belongs to one of the row's matches or title candidates. Size and parentage
 indicate possible identity. An irrelevant unhashed attachment leaves the
-row alone. `immutable=1` ignores WAL contents. With a nonempty main
-database WAL, every positive gets `wal_nonempty` because pending changes
-can invalidate any of its stored evidence. A nonempty sidecar WAL can
-change title candidates and flags those rows. The WAL flag takes precedence
-over a missing-hash flag. A nonempty or unreadable relevant WAL reduces
-`absent` to `unchecked`, since unseen changes can add a hit.
+row alone. `immutable=1` ignores WAL contents. With a nonempty
+`zotero.sqlite` WAL, every positive gets `wal_nonempty` because pending
+changes can invalidate stored evidence. The WAL flag takes precedence
+over a missing-hash flag. A nonempty or unreadable `zotero.sqlite` WAL
+reduces `absent` to `unchecked`, since unseen changes can add a hit.
 
 The `sqlite` section records the userdata version, read attempts and
-errors, whole-run fallback reason, WAL states and byte sizes, items and
+errors, whole-run fallback reason, the main WAL's state and byte size, items and
 attachments read, initial read time (`seconds`, including
 `index_build_seconds`), and in-memory lookups. `query_lookups` counts title
 and identifier memo misses within `lookups`. `unverified_rows` counts

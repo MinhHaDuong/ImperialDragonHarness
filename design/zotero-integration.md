@@ -137,10 +137,15 @@ its bibliographies' `file=` links name (ticket 1647).
 bibliographies. The same file can list project-relative `exclude` globs to
 omit linked and unlinked staged files in either discovery mode. The report
 counts requests by lookup kind and gives elapsed wall time. Report-only
-SQLite checks probe the schema and memoize indexed metadata and full-text
-lookups across the run. A whole-run fallback to the API names its reason in
-the report and on stderr. An apply rechecks under the locks with fresh
-results (ticket 1624).
+SQLite checks probe the schema and memoize metadata and hash lookups
+across the run. For title search, `localapi.js`'s `_runGet` sets
+`noChildren` for `/items/top`. In `search.js`, `addCondition` requires
+every quick-search term to match at least one condition, and `_buildQuery`
+removes the child items without promoting their hits to the parent.
+SQLite uses the top-level work's own field values, tags, creators, and
+exact key for those term matches. A whole-run fallback to the API names
+its reason in the report and on stderr. An apply rechecks under the locks
+with fresh results (ticket 1624).
 
 Ticket 1116 (2026-10-16) gave every subcommand a name that says what it does, with no alias for the former ones: `probe` split into `extract-metadata` (input-format dependent, never needs Zotero) and `find-work` (the library lookup, local API only, which also absorbed `match`); `audit` and `reconcile` became `check-staging`; `attach`, `inject`, `enrich` and `dedup-report` became `suggest-attachments`, `create-items`, `suggest-edits` and `report-duplicates`; `write` (RIS) was dropped. The project opt-in file `.zotero-reconcile.json`, the lair helper `skills/lair/zotero-reconcile-trigger` and the script's internal function names keep their old words on purpose: no command answers to them, and renaming the opt-in file would silently disable existing projects' opt-ins.
 

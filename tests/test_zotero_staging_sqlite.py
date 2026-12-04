@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import re
 import sqlite3
 from contextlib import closing
 from pathlib import Path
@@ -33,6 +34,8 @@ CREATE TABLE itemDataValues (valueID INTEGER PRIMARY KEY, value UNIQUE);
 CREATE TABLE itemData (itemID INT, fieldID INT, valueID INT, PRIMARY KEY (itemID, fieldID));
 CREATE TABLE itemCreators (itemID INT, creatorID INT, orderIndex INT);
 CREATE TABLE creators (creatorID INTEGER PRIMARY KEY, firstName TEXT, lastName TEXT);
+CREATE TABLE tags (tagID INTEGER PRIMARY KEY, name TEXT NOT NULL UNIQUE);
+CREATE TABLE itemTags (itemID INT, tagID INT, PRIMARY KEY (itemID, tagID));
 CREATE TABLE itemAttachments (itemID INTEGER PRIMARY KEY, parentItemID INT, linkMode INT,
     contentType TEXT, storageHash TEXT, storageModTime INT, path TEXT);
 CREATE TABLE fulltextWords (wordID INTEGER PRIMARY KEY, word TEXT NOT NULL UNIQUE);
@@ -55,18 +58,21 @@ class FakeLibrary:
     def top(self, *, q, qmode, limit):
         assert qmode == "everything"
         self.queries.append(q)
-        words = q.casefold().split()
+        words = q.split()
         hits = []
         for record in self.records:
             data = record["data"]
             if data.get("deleted") or data.get("parentItem"):
                 continue
-            children = self.children(record["key"], limit=limit)
-            fulltext = [token for item in [record, *children]
-                        for token in self.fulltext.get(item["key"], "").casefold().split()]
-            metadata = json.dumps(data, ensure_ascii=False).casefold()
-            if all(word in metadata or any(token.startswith(word) for token in fulltext)
-                   for word in words):
+            fulltext = self.fulltext.get(record["key"], "").lower().split()
+            metadata = [*record["fields"], *(t["tag"] for t in data.get("tags", [])),
+                        *(f'{c["firstName"]} {c["lastName"]}' for c in data.get("creators", []))]
+            if all(
+                (re.fullmatch(r"[23456789A-NP-Z]{8}", word) and word == record["key"])
+                or any(word.lower() in value.lower() for value in metadata)
+                or (len(word) >= 3 and any(token.startswith(word.lower()) for token in fulltext))
+                for word in words
+            ):
                 hits.append(record)
         return hits[:limit]
 
@@ -112,7 +118,7 @@ def library(tmp_path, monkeypatch):
                 conn.execute("""INSERT INTO itemData
                     SELECT ?, fieldID, valueID FROM fields, itemDataValues
                     WHERE fieldName = ? AND value = ?""", (iid, field, value))
-            record = {"key": key, "data": data}
+            record = {"key": key, "data": data, "fields": list(fields.values())}
             clients["19" if group else "user"].records.append(record)
             return iid, record
 
@@ -137,9 +143,15 @@ def library(tmp_path, monkeypatch):
                                   contentType="application/pdf", md5=md5, path=raw)
             return iid
 
-        work = item("HASFILE", DOI="10.1234/held")
+        def tag(iid, record, name):
+            tag_id = conn.execute("INSERT INTO tags VALUES (NULL, ?)", (name,)).lastrowid
+            conn.execute("INSERT INTO itemTags VALUES (?, ?)", (iid, tag_id))
+            record["data"].setdefault("tags", []).append({"tag": name})
+
+        work = item("HASFILE", DOI="10.1234/held", title="New Palgrave Dictionary")
         archive = attachment("BYHASH", parent=work, payload="exact copy")
-        clients["user"].fulltext["BYHASH"] = "stratospheric monograph bibliography"
+        clients["user"].fulltext["BYHASH"] = (
+            "emergence of scaling in random networks and other statistical models")
         conn.execute("INSERT INTO fulltextItems VALUES (?)", (archive,))
         for word in clients["user"].fulltext["BYHASH"].split():
             cursor = conn.execute("INSERT INTO fulltextWords (word) VALUES (?)", (word,))
@@ -158,11 +170,13 @@ def library(tmp_path, monkeypatch):
         item("HANDLE", url="https://hdl.handle.net/10419/12345")
         item("URL", url="https://publisher.example/held")
         item("GROUP", group=True, extra="DOI: 10.1234/group")
-        title, record = item("TITLE", title="Unexpected Turbine Quasar", date="2023-00-00 2023")
+        title, record = item("ABC234XY", title="Unexpected Turbine Quasar",
+                             date="2023-00-00 2023", extra="Experimental cosmology")
         record["data"]["date"] = "2023"
         conn.execute("INSERT INTO creators VALUES (1, 'Ada', 'Polo')")
         conn.execute("INSERT INTO itemCreators VALUES (?, 1, 0)", (title,))
         record["data"]["creators"] = [{"firstName": "Ada", "lastName": "Polo"}]
+        tag(title, record, "Magnetohydrodynamics")
     return db, docs, clients
 
 
@@ -189,7 +203,11 @@ def test_sqlite_and_api_staging_verdicts_agree(library, monkeypatch, capsys):
         "handle": ("article", "url={https://hdl.handle.net/10419/12345}",
                    "work_present_no_file", "HANDLE"),
         "candidate": ("article", "title={Unexpected Turbine Quasar}", "candidates", None),
-        "fulltext": ("article", "title={Strato Monograph Biblio}", "candidates", None),
+        "metadata": ("article", "title={Expected Cosmology Polo Hydrodynamics}", "candidates", None),
+        "tag": ("article", "title={Turbine Hydrodynamics Quasar AI}", "candidates", None),
+        "missing-word": ("article", "title={Turbine Hydrodynamics Networks}", "absent", None),
+        "object-key": ("article", "title={Turbine ABC234XY Quasar}", "candidates", None),
+        "partial-key": ("article", "title={Turbine ABC234 Quasar}", "absent", None),
         "deleted": ("article", "doi={10.1234/deleted}", "absent", None),
         "group": ("article", "doi={10.1234/group}", "work_present_no_file", "GROUP"),
     }
@@ -199,6 +217,10 @@ def test_sqlite_and_api_staging_verdicts_agree(library, monkeypatch, capsys):
         bib.append(f"@{kind}{{{name}, {fields}, file={{docs/{name}.html}}}}")
     (docs.parent / "refs.bib").write_text("\n".join(bib))
     (docs / "unknown.html").write_text("nothing here")
+    fulltext_only = "Emergence Scaling Random Networks.pdf"
+    (docs / fulltext_only).write_bytes(b"unrelated PDF")
+    monkeypatch.setattr(zi, "_pdf_info", lambda p: {"Title": "", "Author": ""})
+    monkeypatch.setattr(zi, "text_identifiers", lambda p: ({}, None))
     url_probe = docs / "url.html"
     url_probe.write_text("receipt identifies this snapshot")
     (docs / ".receipts.jsonl").write_text(json.dumps({
@@ -207,14 +229,18 @@ def test_sqlite_and_api_staging_verdicts_agree(library, monkeypatch, capsys):
     }) + "\n")
 
     baseline = run_check(docs, capsys, library="all", edit=True)
+    api_rows = {r["file"]: r for r in baseline["rows"]}
+    assert api_rows[fulltext_only]["consulted"] == ["storageHash", "title"]
+    assert api_rows[fulltext_only]["verdict"] == "unidentified"
     for client in clients.values():
         client.queries.clear()
     actual = run_check(docs, capsys, library="all")
     assert actual["library"]["source"] == zi.SQLITE_SOURCE
+    rows = {r["file"]: r for r in actual["rows"]}
+    assert rows[fulltext_only]["verdict"] == "unidentified"
     # The flag is the one thing a snapshot row carries that an API row cannot.
     assert [{k: v for k, v in r.items() if k != "snapshot_unverified"}
             for r in actual["rows"]] == baseline["rows"]
-    rows = {r["file"]: r for r in actual["rows"]}
     assert rows["BYHASH.html"]["verdict"] == "identical"
     assert rows["STANDALONE.html"]["standalone"]
     assert rows["TRASHPARENT.html"]["verdict"] == "unidentified"
@@ -225,7 +251,8 @@ def test_sqlite_and_api_staging_verdicts_agree(library, monkeypatch, capsys):
     for name, (_, _, verdict, key) in entries.items():
         assert (rows[f"{name}.html"]["verdict"], rows[f"{name}.html"]["zotero_key"]) == (
             verdict, key)
-    assert rows["fulltext.html"]["candidates"][0]["key"] == "HASFILE"
+    for name in ("candidate", "metadata", "tag", "object-key"):
+        assert [hit["key"] for hit in rows[f"{name}.html"]["candidates"]] == ["ABC234XY"]
     assert all(not client.queries for client in clients.values())
     assert actual["sqlite"]["items"] >= 10
     assert actual["sqlite"]["attachments"] >= 5
@@ -242,8 +269,16 @@ def test_sqlite_and_api_staging_verdicts_agree(library, monkeypatch, capsys):
 def test_compatible_userdata_version_needs_no_api(library, monkeypatch, capsys):
     db, docs, _ = library
     with closing(sqlite3.connect(db)) as conn, conn:
-        conn.execute("UPDATE version SET version = 131")
+        conn.executescript("""
+            UPDATE version SET version = 131;
+            DROP TABLE fulltextWords;
+            DROP TABLE fulltextItemWords;
+            DROP TABLE fulltextItems;
+        """)
+    db.with_name("fulltext.sqlite").write_text("unreadable index, irrelevant to staging")
+    db.with_name("fulltext.sqlite-wal").write_bytes(b"ignored WAL")
     (docs / "missing.html").write_text("missing with a curated DOI")
+    (docs / "Unexpected Turbine Quasar.html").write_text("metadata match")
     (docs.parent / "refs.bib").write_text(
         "@article{missing, doi={10.1234/absent}, file={docs/missing.html}}")
     monkeypatch.setattr(zi, "ensure_zotero", lambda: pytest.fail("used the fallback API"))
@@ -251,52 +286,9 @@ def test_compatible_userdata_version_needs_no_api(library, monkeypatch, capsys):
     assert actual["library"]["source"] == zi.SQLITE_SOURCE
     assert actual["sqlite"]["userdata_version"] == 131
     assert actual["summary"]["absent"] == 1
+    candidate, = (r for r in actual["rows"] if r["verdict"] == "candidates")
+    assert "snapshot_unverified" not in candidate
     assert sum(actual["requests"].values()) == 0
-
-
-def test_legacy_fulltext_requires_all_term_prefixes(library, monkeypatch, capsys):
-    _, docs, _ = library
-    names = ("Strato Monograph Biblio", "Spheric Monograph Biblio",
-             "Strato Monograph Missing")
-    for title in names:
-        (docs / f"{title}.html").write_text("no metadata")
-    monkeypatch.setattr(zi, "ensure_zotero", lambda: pytest.fail("used the fallback API"))
-    actual = run_check(docs, capsys)
-    rows = {r["file"]: r for r in actual["rows"]}
-    assert rows[f"{names[0]}.html"]["candidates"][0]["key"] == "HASFILE"
-    assert all(rows[f"{title}.html"]["verdict"] == "unidentified" for title in names[1:])
-
-
-def test_zotero_10_fulltext_sidecar(library, monkeypatch, capsys):
-    db, docs, _ = library
-    with closing(sqlite3.connect(db)) as conn, conn:
-        item, = conn.execute("SELECT itemID FROM items WHERE key = 'BYHASH'").fetchone()
-        conn.executescript("""
-            UPDATE version SET version = 131;
-            DROP TABLE fulltextItemWords;
-            DROP TABLE fulltextWords;
-        """)
-    sidecar = db.with_name("fulltext.sqlite")
-    with closing(sqlite3.connect(sidecar)) as conn, conn:
-        conn.executescript("""
-            CREATE VIRTUAL TABLE fulltextContent USING fts5(
-                text, content='', contentless_delete=1);
-            CREATE VIRTUAL TABLE fulltextContentCJK USING fts5(
-                text, tokenize='ascii', content='', contentless_delete=1);
-        """)
-        conn.execute("INSERT INTO fulltextContent (rowid, text) VALUES (?, ?)",
-                     (item, "stratospheric monograph bibliography"))
-        conn.execute("INSERT INTO fulltextContentCJK (rowid, text) VALUES (?, ?)",
-                     (item, "地球 球環 環境 海洋 洋循 循環 気候 候変 変動"))
-    (docs / "Strato Monograph Biblio.html").write_text("no metadata")
-    (docs / "地球環境 海洋循環 気候変動.html").write_text("no metadata")
-    monkeypatch.setattr(zi, "ensure_zotero", lambda: pytest.fail("used the fallback API"))
-    actual = run_check(docs, capsys)
-    assert actual["library"]["source"] == zi.SQLITE_SOURCE
-    assert actual["sqlite"]["userdata_version"] == 131
-    candidates = [r for r in actual["rows"] if r["verdict"] == "candidates"]
-    assert len(candidates) == 2
-    assert all(r["candidates"][0]["key"] == "HASFILE" for r in candidates)
 
 
 def test_title_candidate_cap_preserves_modified_order(library, capsys):
@@ -355,7 +347,7 @@ def test_sqlite_database_error_retries_once(library, monkeypatch, capsys, failur
     ("missing", "missing_database"),
     ("unreadable", "unreadable_database"),
     ("missing_column", "unsupported_schema"),
-    ("missing_fulltext_table", "unsupported_schema"),
+    ("missing_tag_table", "unsupported_schema"),
 ])
 def test_unusable_database_falls_back_to_api(library, monkeypatch, capsys, problem, reason):
     db, docs, _ = library
@@ -372,7 +364,7 @@ def test_unusable_database_falls_back_to_api(library, monkeypatch, capsys, probl
         monkeypatch.setattr(Path, "stat", stat_denied)
     else:
         with closing(sqlite3.connect(db)) as conn, conn:
-            conn.execute("DROP TABLE fulltextItemWords" if problem == "missing_fulltext_table"
+            conn.execute("DROP TABLE itemTags" if problem == "missing_tag_table"
                          else "ALTER TABLE itemAttachments DROP COLUMN storageHash")
     stderr = []
     actual = run_check(docs, capsys, stderr=stderr)
@@ -380,7 +372,7 @@ def test_unusable_database_falls_back_to_api(library, monkeypatch, capsys, probl
     assert actual["sqlite"]["fallback_reason"] == reason
     assert reason in stderr[0]
     if reason == "unsupported_schema":
-        missing = ("fulltextItemWords" if problem == "missing_fulltext_table"
+        missing = ("itemTags" if problem == "missing_tag_table"
                    else "itemAttachments.storageHash")
         assert missing in actual["sqlite"]["note"]
         assert missing in stderr[0]

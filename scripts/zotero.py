@@ -14,7 +14,7 @@ Subcommands: extract-metadata, find-work, report-duplicates, check-staging,
 suggest-attachments, create-items, suggest-edits, publish-notes, pull-notes.
 
 `extract-metadata` reads a PDF without Zotero. Report-only `check-staging`
-reads Zotero's SQLite metadata and full-text indexes in immutable mode
+reads Zotero's SQLite metadata and attachment hashes in immutable mode
 when the required schema is present. If SQLite fails, the entire run uses
 the desktop client's local API (127.0.0.1:23119) and reports the reason on
 stderr. The API also handles find-work, all writes and their guards.
@@ -2109,9 +2109,12 @@ def libraries(library: str = USER_LIBRARY) -> list[tuple[str, zotero.Zotero]]:
 
 def search_works(z: zotero.Zotero, lib_id: str, query: str,
                  limit: int | None = None) -> list[dict[str, Any]]:
-    """Top-level works matching `query` in any field or creator, through
-    Zotero's quick search (`qmode=everything`); trash excluded. Every page,
-    or the first `limit` hits."""
+    """Top-level works from Zotero's quick search (`qmode=everything`).
+
+    The search checks each item's own fields, tags, creators, and key.
+    Child content contributes no hits to a parent. Trash is excluded.
+    The API returns every page or the first `limit` hits before work filtering.
+    """
     with local_api():
         first = z.top(q=query, qmode="everything", limit=limit or PAGE)
         items = first if limit else z.everything(first)
@@ -2669,8 +2672,8 @@ def find_work(libs: list[tuple[str, zotero.Zotero]], *,
         skipped.append(f"title (fewer than {TITLE_MIN_WORDS} words to search)")
     else:
         consulted.append("title")
-        # Words, not the title string: the quick search wants every word
-        # somewhere, and punctuation would glue a word to its neighbour.
+        # Both readers get punctuation-free terms of at least three
+        # alphanumeric characters, and each term must match somewhere.
         for lib in libs:
             for work in search(lib[1], lib[0], " ".join(words), limit=CANDIDATES):
                 emit(work, "title", lib)
@@ -3464,16 +3467,21 @@ SQLITE_STAGING_SCHEMA = {
     "itemDataValues": ("valueID", "value"),
     "itemCreators": ("itemID", "creatorID", "orderIndex"),
     "creators": ("creatorID", "firstName", "lastName"),
+    "itemTags": ("itemID", "tagID"),
+    "tags": ("tagID", "name"),
     "itemAttachments": ("itemID", "parentItemID", "linkMode", "contentType", "storageHash", "path"),
-    "fulltextItems": ("itemID",),
 }
-SQLITE_WORD_SCHEMA = {"fulltextWords": ("wordID", "word"),
-                      "fulltextItemWords": ("wordID", "itemID")}
-SQLITE_FTS_SCHEMA = {"fulltextContent": ("text",), "fulltextContentCJK": ("text",)}
-# Zotero's CJK index stores overlapping bigrams of these script runs.
-CJK = re.compile(r"[㐀-鿿豈-﫿𠀀-𲎯"
-                 r"぀-ヿㇰ-ㇿ가-힯ᄀ-ᇿ"
-                 r"㄰-㆏ꥠ-꥿ힰ-퟿]")
+ZOTERO_OBJECT_KEY = re.compile(r"[23456789A-NP-Z]{8}")
+SEARCH_FORMATTING = re.compile(
+    r'</?(?:i|b|sub|sup)>|<span (?:style="font-variant:small-caps;"|class="nocase")>|</span>')
+SEARCH_DIACRITICS = re.compile(r"[\u0300-\u036f]")
+SEARCH_TRANSLATION = str.maketrans({
+    "ø": "o", "œ": "oe", "æ": "ae", "ł": "l", "đ": "d", "ð": "d", "þ": "th",
+    "ß": "ss", "ı": "i", "⁄": "/",
+    **dict.fromkeys("‘’‚‛′", "'"),
+    **dict.fromkeys('“”„‟″', '"'),
+    **dict.fromkeys("‐‑‒–—―−", "-"),
+})
 SQLITE_LINK_MODES = {0: "imported_file", 1: "imported_url", 2: "linked_file",
                      3: "linked_url", 4: "embedded_image"}
 DATA_PREF = re.compile(
@@ -3526,15 +3534,14 @@ class UnsupportedZoteroSchema(ValueError):
     """The database lacks a table or column staging needs."""
 
 
-def missing_sqlite_schema(conn: sqlite3.Connection, schema: dict[str, tuple[str, ...]],
-                          db: str = "main") -> list[str]:
+def missing_sqlite_schema(conn: sqlite3.Connection, schema: dict[str, tuple[str, ...]]) -> list[str]:
     missing = []
     for table, required in schema.items():
-        columns = {row[1].casefold() for row in conn.execute(f"PRAGMA {db}.table_info({table})")}
+        columns = {row[1].casefold() for row in conn.execute(f"PRAGMA main.table_info({table})")}
         if not columns:
-            missing.append(f"{db}.{table}")
+            missing.append(f"main.{table}")
         else:
-            missing.extend(f"{db}.{table}.{column}" for column in required
+            missing.extend(f"main.{table}.{column}" for column in required
                            if column.casefold() not in columns)
     return missing
 
@@ -3543,26 +3550,33 @@ def trigrams(word: str) -> set[str]:
     return {word[i:i + 3] for i in range(len(word) - 2)}
 
 
+def quicksearch_text(value: str) -> str:
+    """Normalize metadata as Zotero's Utilities.Internal.normalizeForSearch does."""
+    if value.isascii() and "<" not in value:
+        return value.lower()
+    value = unicodedata.normalize("NFKD", SEARCH_FORMATTING.sub("", value))
+    value = SEARCH_DIACRITICS.sub("", value).lower().translate(SEARCH_TRANSLATION)
+    return unicodedata.normalize("NFC", value)
+
+
 class SQLiteStagingLookups(StagingLookups):
-    """Run-local exact keys and quick-search postings for the shared matcher."""
+    """Run-local exact keys and metadata postings for top-level works."""
 
     source = SQLITE_SOURCE
 
-    def __init__(self, conn: sqlite3.Connection, sidecar: Path | None) -> None:
-        self.conn = conn
-        self.sidecar = sidecar
-        self.signatures: dict[Path, tuple[int, ...]] = {}
+    def __init__(self, db: Path, signature: tuple[int, ...]) -> None:
+        self.db = db
+        self.signature = signature
         self.libraries: list[tuple[str, Any]] = []
         self.works: dict[str, dict[str, dict[str, Any]]] = {}
         self.children: dict[tuple[str, str], list[dict[str, Any]]] = {}
         self.by_md5: dict[str, list[dict[str, Any]]] = {}
         self.by_identifier: dict[tuple[str, str, str], set[int]] = defaultdict(set)
-        self.by_title: dict[str, set[int]] = defaultdict(set)
+        self.title_keys: dict[str, set[int]] = defaultdict(set)
         self.words: dict[str, set[int]] = defaultdict(set)
         self.grams: dict[str, set[str]] = defaultdict(set)
         self.records: dict[int, dict[str, Any]] = {}
         self.rank: dict[int, int] = {}
-        self.fulltext_parents: dict[int, int] = {}
         self.unhashed_parents: set[tuple[str, str]] = set()
         self.unhashed_sizes: set[int] = set()
         self.lookups = 0
@@ -3574,7 +3588,7 @@ class SQLiteStagingLookups(StagingLookups):
         self._word_hits = cache(self._word_hits)
         self._parent_attachments = cache(self._parent_attachments)
 
-    def index_work(self, item: int, work: dict[str, Any], text: str) -> None:
+    def index_work(self, item: int, work: dict[str, Any], metadata: list[str]) -> None:
         lib_id = work["library"]
         self.works[lib_id][work["key"]] = work
         self.rank[item] = len(self.records)
@@ -3595,21 +3609,22 @@ class SQLiteStagingLookups(StagingLookups):
             url = ""  # An invalid stored URL cannot match a receipt URL.
         if url:
             self.by_identifier[lib_id, "url", url].add(item)
-        self.by_title[fold(work["title"])].add(item)
-        for word in set(fold(text).split()) | isbns:
-            self.words[word].add(item)
+        self.title_keys[work["key"]].add(item)
+        for value in metadata:
+            for word in quicksearch_text(value).split():
+                self.words[word].add(item)
 
     def finish_metadata_index(self) -> None:
-        for title, items in self.by_title.items():
-            for word in set(title.split()):
-                self.words[word].update(items)
         for word in self.words:
             for gram in trigrams(word):
                 self.grams[gram].add(word)
 
     def search(self, _z, lib_id: str, query: str, limit: int = CANDIDATES
                ) -> list[dict[str, Any]]:
-        words = tuple(sorted(set(fold(query).split())))
+        words = tuple(sorted({
+            (quicksearch_text(word), word if ZOTERO_OBJECT_KEY.fullmatch(word) else "")
+            for word in query.split()
+        }))
         return self._title_hits(lib_id, words, limit)
 
     def identifier(self, _z, lib_id: str, kind: str, supplied: str,
@@ -3626,17 +3641,17 @@ class SQLiteStagingLookups(StagingLookups):
         ids = set().union(*(self.by_identifier.get((lib_id, kind, k), ()) for k in keys))
         return [self.records[item] for item in sorted(ids, key=self.rank.__getitem__)]
 
-    def _title_hits(self, lib_id: str, words: tuple[str, ...], limit: int
+    def _title_hits(self, lib_id: str, words: tuple[tuple[str, str], ...], limit: int
                     ) -> list[dict[str, Any]]:
         if not words:
             return []
-        postings = sorted((self._word_hits(word) for word in words), key=len)
+        postings = sorted((self._word_hits(word, key) for word, key in words), key=len)
         ids = postings[0].intersection(*postings[1:])
         ranked = nsmallest(limit, (i for i in ids if self.records[i]["library"] == lib_id),
                            key=self.rank.__getitem__)
         return [self.records[item] for item in ranked]
 
-    def _word_hits(self, word: str) -> set[int]:
+    def _word_hits(self, word: str, key: str) -> set[int]:
         # Metadata still matches substrings, including inside words. Trigram
         # intersections narrow the vocabulary before checking the substring.
         grams = trigrams(word)
@@ -3645,30 +3660,11 @@ class SQLiteStagingLookups(StagingLookups):
             vocabulary = buckets[0].intersection(*buckets[1:])
         else:
             vocabulary = self.words
-        ids = set().union(*(self.words[w] for w in vocabulary if word in w))
-        ids.update(self.fulltext_parents[item] for (item,) in self._fulltext_hits(word)
-                   if item in self.fulltext_parents)
+        ids = set(self.title_keys.get(key, ()))
+        for token in vocabulary:
+            if word in token:
+                ids.update(self.words[token])
         return ids
-
-    def _fulltext_hits(self, word: str):
-        if self.sidecar is None:
-            # Search the existing word/postings indexes with a prefix range.
-            return self.conn.execute("""
-                SELECT iw.itemID FROM fulltextWords w JOIN fulltextItemWords iw USING (wordID)
-                JOIN fulltextItems fi USING (itemID)
-                WHERE w.word >= ? AND w.word < ?
-                """, (word, word + chr(0x10ffff)))
-        if CJK.fullmatch(word[0]):
-            if len(word) < 2 or not all(CJK.fullmatch(c) for c in word):
-                return ()
-            table = "fulltextContentCJK"
-            match = '"' + " ".join(word[i:i + 2] for i in range(len(word) - 1)) + '"'
-        elif len(word) >= 3 and not CJK.search(word):
-            table = "fulltextContent"
-            match = f'"{word}"*'
-        else:
-            return ()
-        return self.conn.execute(f"SELECT rowid FROM ft.{table} WHERE {table} MATCH ?", (match,))
 
     def works_by_key(self, _z, lib_id: str, keys: set[str]) -> dict[str, dict[str, Any]]:
         self.lookups += 1
@@ -3711,36 +3707,18 @@ def sqlite_attachment(db: Path, lib_id: str, row: sqlite3.Row,
             "linkMode": link, "library": lib_id}
 
 
-def read_sqlite_staging(db: Path, library: str, info: dict[str, Any],
-                        stack: contextlib.ExitStack) -> SQLiteStagingLookups:
-    """Read metadata in bulk and keep the immutable full-text indexes open."""
-    conn = stack.enter_context(contextlib.closing(
-        sqlite3.connect(db.as_uri() + "?immutable=1", uri=True)))
+def read_sqlite_staging(conn: sqlite3.Connection, db: Path, library: str,
+                        info: dict[str, Any], signature: tuple[int, ...]) -> SQLiteStagingLookups:
+    """Read work metadata and attachment hashes from the immutable database."""
     conn.row_factory = sqlite3.Row
     conn.execute("BEGIN")
     missing = missing_sqlite_schema(conn, SQLITE_STAGING_SCHEMA)
     if not any(name.startswith("main.version") for name in missing):
         version = conn.execute("SELECT version FROM version WHERE schema = 'userdata'").fetchone()
         info["userdata_version"] = version[0] if version else None
-    words_missing = missing_sqlite_schema(conn, SQLITE_WORD_SCHEMA)
-    sidecar = None
-    if words_missing:
-        # Zotero 10 dropped both word tables in migration 127 and stores its
-        # replacement FTS5 index in the adjacent fulltext.sqlite.
-        ft = db.with_name("fulltext.sqlite")
-        if set(words_missing) == {f"main.{table}" for table in SQLITE_WORD_SCHEMA} and ft.is_file():
-            sidecar = ft
-            info["fulltext_wal"] = sqlite_wal_status(ft)
-            ft_signature = sqlite_file_signature(ft)
-            conn.execute("ATTACH DATABASE ? AS ft", (ft.as_uri() + "?immutable=1",))
-            missing.extend(missing_sqlite_schema(conn, SQLITE_FTS_SCHEMA, "ft"))
-        else:
-            missing.extend(words_missing)
     if missing:
         raise UnsupportedZoteroSchema("missing " + ", ".join(missing))
-    snapshot = SQLiteStagingLookups(conn, sidecar)
-    if sidecar is not None:
-        snapshot.signatures[sidecar] = ft_signature
+    snapshot = SQLiteStagingLookups(db, signature)
     scope = {}
     for row in conn.execute("""
         SELECT l.libraryID, l.type, g.groupID
@@ -3771,17 +3749,23 @@ def read_sqlite_staging(db: Path, library: str, info: dict[str, Any],
         WHERE {active} ORDER BY i.itemID, ic.orderIndex
         """, tuple(scope)):
         creators.setdefault(item, []).append({"firstName": first or "", "lastName": last or ""})
+    tags: dict[int, list[str]] = defaultdict(list)
+    for item, name in conn.execute(f"""
+        SELECT i.itemID, t.name
+        FROM items i JOIN itemTags it USING (itemID) JOIN tags t USING (tagID)
+        WHERE {active}
+        """, tuple(scope)):
+        tags[item].append(name)
     items = conn.execute(f"""
         SELECT i.itemID, i.libraryID, i.key, t.typeName, p.key AS parentKey,
-               a.parentItemID, a.linkMode, a.contentType, a.storageHash, a.path
+               a.linkMode, a.contentType, a.storageHash, a.path
         FROM items i JOIN itemTypes t USING (itemTypeID)
         LEFT JOIN itemAttachments a USING (itemID)
         LEFT JOIN items p ON p.itemID = a.parentItemID
         WHERE {active} ORDER BY i.dateModified DESC, i.itemID
         """, tuple(scope)).fetchall()
     indexed_at = time.monotonic()
-    parents: dict[int, int] = {}
-    unhashed: list[tuple[int, dict[str, Any]]] = []
+    unhashed: list[dict[str, Any]] = []
     snapshot.items_read = len(items)
     for row in items:
         item, lib_id = row["itemID"], scope[row["libraryID"]]
@@ -3789,30 +3773,26 @@ def read_sqlite_staging(db: Path, library: str, info: dict[str, Any],
         if row["typeName"] == "attachment":
             snapshot.attachments_read += 1
             att = sqlite_attachment(db, lib_id, row, data)
-            if row["parentItemID"] is not None:
-                parents[item] = row["parentItemID"]
             if digest := att["md5"]:
                 snapshot.by_md5.setdefault(digest, []).append(att)
             elif att["linkMode"].startswith("imported"):
-                unhashed.append((item, att))
+                unhashed.append(att)
             if att["parent"]:
                 snapshot.children.setdefault((lib_id, att["parent"]), []).append(att)
         elif row["typeName"] not in NOT_WORKS:
+            names = creators.get(item, [])
+            metadata = [*data.values(), *tags.get(item, ()),
+                        *(name for creator in names for name in creator.values())]
             if date := data.get("date"):
                 # Zotero stores a sortable YYYY-MM-DD prefix and the display value.
                 data["date"] = re.sub(r"^\d{4}-\d{2}-\d{2} ", "", date)
-            names = creators.get(item, [])
             work = work_record({"key": row["key"], "data": {
                 **data, "itemType": row["typeName"], "creators": names}}, lib_id)
-            text = " ".join([*(v for k, v in data.items() if k != "title"),
-                             *(n for c in names for n in c.values())])
-            snapshot.index_work(item, work, text)
-    snapshot.fulltext_parents = {item: item for item in snapshot.records}
-    snapshot.fulltext_parents.update((child, parent) for child, parent in parents.items()
-                                     if parent in snapshot.records)
+            snapshot.index_work(item, work, metadata)
     snapshot.unhashed = len(unhashed)
-    for item, att in unhashed:
-        if not att["path"] or (att["parent"] and item not in snapshot.fulltext_parents):
+    for att in unhashed:
+        parent = att["parent"]
+        if not att["path"] or (parent and parent not in snapshot.works[att["library"]]):
             continue
         try:
             attrs = Path(att["path"]).stat()
@@ -3845,21 +3825,21 @@ def sqlite_file_signature(db: Path) -> tuple[int, ...]:
     return (attrs.st_dev, attrs.st_ino, attrs.st_size, attrs.st_mtime_ns, attrs.st_ctime_ns)
 
 
-def update_wal_status(db: Path, info: dict[str, Any], key: str) -> None:
+def update_wal_status(db: Path, info: dict[str, Any]) -> None:
     wal = sqlite_wal_status(db)
-    if wal["state"] == "nonempty" or info[key]["state"] in ("missing", "empty"):
-        info[key] = wal
+    if wal["state"] == "nonempty" or info["wal"]["state"] in ("missing", "empty"):
+        info["wal"] = wal
 
 
 def verify_sqlite_snapshot(snapshot: SQLiteStagingLookups, info: dict[str, Any]) -> None:
-    for db, before in snapshot.signatures.items():
-        try:
-            after = sqlite_file_signature(db)
-        except OSError as exc:
-            raise sqlite3.OperationalError(str(exc)) from exc
-        if before != after:
-            raise sqlite3.OperationalError(f"{db.name} changed during the immutable read")
-        update_wal_status(db, info, "fulltext_wal" if db == snapshot.sidecar else "wal")
+    db = snapshot.db
+    try:
+        after = sqlite_file_signature(db)
+    except OSError as exc:
+        raise sqlite3.OperationalError(str(exc)) from exc
+    if snapshot.signature != after:
+        raise sqlite3.OperationalError(f"{db.name} changed during the immutable read")
+    update_wal_status(db, info)
 
 
 def warn_staging_fallback(info: dict[str, Any]) -> None:
@@ -3870,8 +3850,7 @@ def warn_staging_fallback(info: dict[str, Any]) -> None:
     print(f"Zotero staging switched to the local API ({reason}){suffix}", file=sys.stderr)
 
 
-def load_staging_snapshot(library: str, info: dict[str, Any],
-                          stack: contextlib.ExitStack) -> SQLiteStagingLookups | None:
+def load_staging_snapshot(library: str, info: dict[str, Any]) -> SQLiteStagingLookups | None:
     """Try SQLite, retry a failed read once, then let the live API take over."""
     started = time.monotonic()
     try:
@@ -3885,17 +3864,16 @@ def load_staging_snapshot(library: str, info: dict[str, Any],
             before = sqlite_file_signature(db)
             info["attempts"] += 1
             try:
-                with contextlib.ExitStack() as attempt:
-                    snapshot = read_sqlite_staging(db, library, info, attempt)
-                    snapshot.signatures[db] = before
-                    verify_sqlite_snapshot(snapshot, info)
-                    info.update(items=snapshot.items_read, attachments=snapshot.attachments_read)
-                    stack.enter_context(attempt.pop_all())
-                    return snapshot
+                with contextlib.closing(sqlite3.connect(db.as_uri() + "?immutable=1",
+                                                        uri=True)) as conn:
+                    snapshot = read_sqlite_staging(conn, db, library, info, before)
+                verify_sqlite_snapshot(snapshot, info)
+                info.update(items=snapshot.items_read, attachments=snapshot.attachments_read)
+                return snapshot
             except sqlite3.DatabaseError as exc:
                 info["read_errors"].append(str(exc))
             finally:
-                update_wal_status(db, info, "wal")
+                update_wal_status(db, info)
         info["fallback_reason"] = "database_error"
     except UnsupportedZoteroSchema as exc:
         info.update(fallback_reason="unsupported_schema", note=str(exc))
@@ -4052,17 +4030,15 @@ def audit_sources(root: Path, found: dict[str, Any],
 
 
 def flag_unverified(rows: list[dict[str, Any]], info: dict[str, Any]) -> None:
-    """Flag snapshot positives when either database can hide WAL changes."""
-    main_wal = info["wal"]["state"]
-    text_wal = info.get("fulltext_wal", {}).get("state")
+    """Account for changes the immutable read can miss in zotero.sqlite's WAL."""
+    wal = info["wal"]["state"]
     for row in rows:
         verdict = row["verdict"]
         if verdict == "absent":
-            if (main_wal in ("nonempty", "unreadable") or
-                    ("title" in row["consulted"] and text_wal in ("nonempty", "unreadable"))):
+            if wal in ("nonempty", "unreadable"):
                 row["verdict"] = "unchecked"
         elif verdict not in ("unidentified", "unchecked"):
-            if main_wal == "nonempty" or (verdict == "candidates" and text_wal == "nonempty"):
+            if wal == "nonempty":
                 row["snapshot_unverified"] = "wal_nonempty"
     info["unverified_rows"] = sum("snapshot_unverified" in row for row in rows)
 
@@ -4127,16 +4103,15 @@ def check_staging(args: argparse.Namespace) -> int:
                            "attachments": 0, "lookups": 0, "index_build_seconds": 0}
             if (metrics := STAGING_METRICS.get()) is not None:
                 metrics.sqlite = sqlite_info
-            with contextlib.ExitStack() as stack:
-                snapshot = load_staging_snapshot(library, sqlite_info, stack)
-                if snapshot is not None:
-                    try:
-                        rows, errors, index = audit_sources(
-                            root, found, snapshot.libraries, snapshot=snapshot, sqlite_info=sqlite_info)
-                    except sqlite3.DatabaseError as exc:
-                        sqlite_info["read_errors"].append(str(exc))
-                        sqlite_info["fallback_reason"] = "database_error"
-                        snapshot = None
+            snapshot = load_staging_snapshot(library, sqlite_info)
+            if snapshot is not None:
+                try:
+                    rows, errors, index = audit_sources(
+                        root, found, snapshot.libraries, snapshot=snapshot, sqlite_info=sqlite_info)
+                except sqlite3.DatabaseError as exc:
+                    sqlite_info["read_errors"].append(str(exc))
+                    sqlite_info["fallback_reason"] = "database_error"
+                    snapshot = None
             if snapshot is None:
                 warn_staging_fallback(sqlite_info)
         if snapshot is None:
