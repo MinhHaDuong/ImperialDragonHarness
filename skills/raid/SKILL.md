@@ -296,6 +296,10 @@ fresh worktree on that branch; the agent removed its own, and one it left
 behind is removed with the wave's. No later wave left: report the split to
 the author instead.
 
+At each launch, arm the executor's 30-minute checkpoint
+(`references/checkpoint.md`): observe-only, the orchestrator reads and classes
+the run and records it.
+
 Wait for wave to complete.
 
 **Attribution lines.** Only the orchestrator records the writer lines; seats
@@ -379,7 +383,8 @@ land on the PR branch, never on main mid-wave, and the REROLL bump is posed per
 `skills/verify-gate/SKILL.md`; the gate allows two rounds, a third escalates.
 Before the round-1 gate the raid closes the PR's ticket on the PR branch
 (`skills/merge/SKILL.md` § close the ticket on the branch before gating), so the
-gate rules the head that will merge.
+gate rules the head that will merge; the same commit carries the ticket's
+checkpoint notes (`references/checkpoint.md` § The record).
 The raid owns each PR's gate session (`skills/verify-gate/SKILL.md` § Gate
 sessions): it generates one UUID per PR before round 1, passes the same
 `session=` to round 1 and to the single re-gate after the fix, and never runs
@@ -516,7 +521,7 @@ Autonomous mode: ralph loop to next wave.
 ## Sitrep cadence
 
 The raid log has a fixed path and format (`references/sitrep.md`); append
-`RAID_START`, `WAVE_BASE`, `WAVE`, `PR` (each step change), `BREAKER` and `QUEUE` lines with
+`RAID_START`, `WAVE_BASE`, `WAVE`, `PR` (each step change), `BREAKER`, `CHECKPOINT` and `QUEUE` lines with
 `python3 "$IDH_ROOT/scripts/raid_log.py" append EVENT raid=<id> key=value ...`.
 `RAID_START` mints the id and prints it (add `deadline=<epoch>` only when the author gave the raid a
 time budget; without it the sitrep shows elapsed time alone): read it there and put `raid=<id>` on
@@ -562,6 +567,14 @@ or the failing read first.
    slowest step. A step with no clock reading is listed as `not measured`.
 4. Disarm the sitrep cadence after the last sitrep: `python3 "$IDH_ROOT/scripts/runtime.py" wake disarm`; its `NOOP` names what to stop yourself (on Claude Code, the pending background command).
 5. Do NOT run the lair skill.
+
+## Checkpoint
+
+Read `references/checkpoint.md` when launching an executor and when its
+30-minute wake fires: who observes, what is read, the classes and where the
+record lands.
+
+<!-- inline: references/checkpoint.md -->
 
 ## Circuit breakers
 

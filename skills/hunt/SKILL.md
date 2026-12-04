@@ -40,6 +40,10 @@ Arguments are `<ticket-id> [inline]`; `$ID` is the ticket id.
 
 A launcher that wants a wake on silence arms `python3 "$IDH_ROOT/scripts/raid-breaker.py" --wait` through `python3 "$IDH_ROOT/scripts/runtime.py" wake arm --after 0 --cmd "<that command>"` (flags in `skills/raid/references/circuit-breakers.md`; how to read the answer in `skills/raid/references/sitrep.md` § Wake sources).
 
+The launcher also observes the run's 30-minute checkpoint: its own wake, then
+one call to a cheap model per the route skill to class the run, recorded and
+nothing enforced (`skills/raid/references/checkpoint.md`).
+
 ## Plan
 
 For a ticket with a `filed from` log line, first perform the receiving-project
@@ -146,6 +150,16 @@ name and see each fail for the targeted reason (an AssertionError on the
 behaviour, not an import, argument or fixture error), shown in the run output;
 implement until they pass, rerunning them by name as the loop gate. For any other deliverable, do the work
 and produce the evidence the plan named.
+
+Keep a short state at `$W/.tmp/hunt-state.md`, overwritten at each phase
+announcement and each exit criterion met: phase, exit criteria done and
+remaining, what blocks; its first line is the epoch at which the hunt entered
+Plan. The 30-minute checkpoint reads it
+(`skills/raid/references/checkpoint.md`). Run inline with no launcher watching
+(the author co-working, a headless run), at the first phase boundary past 30
+minutes since the hunt started, hand that state, the diff stat and the last
+turns to one cheap model per the route skill; record the class it returns as
+that reference says. Record only: the class changes nothing in the run.
 
 When the work shows the plan was wrong, replan and announce why.
 
