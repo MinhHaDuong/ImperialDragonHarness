@@ -84,3 +84,17 @@ explicit `timeout` always wins. `IDH_PI_BASH_TIMEOUT_S` overrides the value
 (positive and at most 2147483 s, Pi's maximum, else ignored). When the defaulted call ends in a timeout
 error, the result carries a note saying the harness default fired and how to
 ask for longer.
+
+A command that starts with its own `timeout [options] N[s|m|h|d]`, after any
+`cd DIR &&` prefixes and an opening `(` (ticket 1653),
+is not cut at the default: when N (plus a `-k` delay) exceeds the default, the
+tool timeout is set to N plus 5 s, capped at Pi's maximum, and no note is added
+since the shell's own bound is the agent's. A shorter N keeps the default.
+Forms the rule does not recognise keep the 600 s default: a `timeout` that is
+not the first word after those prefixes (`make && timeout 900 ...`, `FOO=1 timeout ...`,
+a `cd` target with quotes or spaces), a prefix
+such as `env`, `sudo`, `nice` or `time`, a pipeline, `bash -c 'timeout ...'`,
+a `timeout` inside a later subshell or `$(...)`, `gtimeout`, bounds set in the
+program itself (pytest-timeout, `--timeout`), polling loops with their own
+deadline, and an option that takes a value other than `-k`/`-s` and their long names
+(flags such as `--foreground` are skipped and the command is still read).
