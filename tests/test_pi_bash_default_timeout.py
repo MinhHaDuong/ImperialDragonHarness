@@ -1,0 +1,59 @@
+"""Pi bash default timeout (ticket 1648), behavioural.
+
+Loads the real idh-guard.ts under Node against a fake ``pi.on`` registry and
+replays scripted bash calls through its ``tool_call`` and ``tool_result``
+handlers. Whether Pi honours the mutated input is covered by a live smoke
+recorded in the merge request, not here.
+"""
+
+import json
+import os
+import shutil
+import subprocess
+from pathlib import Path
+
+import pytest
+
+pytestmark = pytest.mark.integration
+
+ROOT = Path(__file__).resolve().parents[1]
+EXTENSION = ROOT / "adapters" / "pi" / "extensions" / "idh-guard.ts"
+DRIVER = ROOT / "tests" / "fixtures" / "pi_bash_timeout_driver.mjs"
+
+pytestmark = [pytestmark, pytest.mark.skipif(shutil.which("node") is None, reason="node not installed")]
+
+
+def drive(env_value=None):
+    env = {k: v for k, v in os.environ.items() if k != "IDH_PI_BASH_TIMEOUT_S"}
+    if env_value is not None:
+        env["IDH_PI_BASH_TIMEOUT_S"] = env_value
+    proc = subprocess.run(
+        ["node", "--experimental-strip-types", "--no-warnings", str(DRIVER), str(EXTENSION)],
+        capture_output=True, text=True, timeout=60, env=env,
+    )
+    assert proc.returncode == 0, proc.stderr
+    return json.loads(proc.stdout.strip().splitlines()[-1])
+
+
+def test_untimed_bash_gets_default_and_note_on_timeout():
+    out = drive()
+    assert out["untimed"] == {"timeout": 600, "noted": True}
+
+
+def test_explicit_timeout_is_kept_and_not_attributed_to_default():
+    assert drive()["explicit"] == {"timeout": 30, "noted": False}
+
+
+def test_no_note_without_timeout_error_and_other_tools_untouched():
+    out = drive()
+    assert out["untimedOk"] == {"timeout": 600, "noted": False}
+    assert out["nonBash"] == {"noted": False}
+
+
+def test_env_override_applies_when_valid():
+    assert drive("7")["untimed"]["timeout"] == 7
+
+
+@pytest.mark.parametrize("bad", ["0", "-5", "abc", "Infinity", ""])
+def test_invalid_override_falls_back_to_600(bad):
+    assert drive(bad)["untimed"]["timeout"] == 600
