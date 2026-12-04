@@ -8,6 +8,9 @@ Author: Claude
 2026-12-04T10:25Z reviewer Claude ruling author 2026-12-04: outside observer reads the checkpoint; 30-minute runs are rare and each is worth an intervention
 2026-12-04T14:17Z reviewer receiving Imagine (raid 6a5c99): decompose into a tracker, pending author. Facts: scripts/raid-breaker.py already classifies ACTIVE/STALL/GATE_*; hunt has a mid-Execute too-big clause and rules/guards.md the 230K guard; series 1221 has 20 legs (20 directories, 20 sessions), not 19. Duplicates: none open; closed 0056 and 0106 unrelated. Ownership: the replay is arena's (extend its stall-census.py); checkpoint, Plan-time check and thresholds are the harness's. Rulings: regex filtering rarely works; no second-order guards. Blind spot: arena legs run with no orchestrator, so the checkpoint cannot run where it is calibrated; 3 of 20 legs past 30 min is not rare; once 1648 lands the observed cases shrink to one too-big success and the hang leg. Proposed order: 1648, then the arena replay child, harness children held until the replay shows cases 1648 does not catch.
 2026-12-04T14:29Z reviewer split by raid 6a5c99 on the author's ruling 2026-12-04 (replay first): tracker; children arena 1231 (replay), 1650, 1651, 1652 (deferred until the replay reports)
+2026-12-04T16:31Z reviewer note arena 1231 replay delivered (arena 56eaa59, reports/1231-long-run-replay/README.md): 140 Pi legs past 30 min, 38 blind-labelled; hang usable at >= 20 min silence (fitted on one hang), loop usable (3/3, 1 false+), too big (2/7) and overspecified (1/3, 9 false+) need an outside reader, not a counter; slow_legit is the majority (20/38)
+2026-12-04T16:31Z reviewer ruling author 2026-12-04: add a fifth class, slow_model (few turns minutes apart; 4/38 labelled, 3 DNF), to the checkpoint classes; likely action a route change, not a stop
+2026-12-04T16:31Z reviewer ruling author 2026-12-04: release 1650 and 1651; 1652 stays deferred behind 1650's observe-only records; 1654 filed to fix 1648 forward
 
 --- body ---
 ## Context
@@ -91,7 +94,8 @@ the intervention.
 
 ## Children
 
-- arena 1231 (`../CNRS/code/arena`, branch ticket-harness-1649-replay, awaiting arena's receipt): replay report; exit criterion 1.
-- 1650: observe-only 30-minute checkpoint in raid and hunt; exit criterion 4 and the checkpoint part of 3. Deferred, blocked by arena 1231.
-- 1651: Plan-time size and overspecification check; the Plan part of 3. Deferred, blocked by arena 1231.
-- 1652: thresholds and per-class actions; exit criterion 2. Deferred, blocked by arena 1231 and 1650.
+- arena 1231 (`../CNRS/code/arena`): replay report, delivered and closed 2026-12-04 (`reports/1231-long-run-replay/README.md`); exit criterion 1.
+- 1650: observe-only 30-minute checkpoint in raid and hunt; exit criterion 4 and the checkpoint part of 3. Released 2026-12-04.
+- 1651: Plan-time size and overspecification check; the Plan part of 3. Released 2026-12-04.
+- 1652: thresholds and per-class actions; exit criterion 2. Deferred, blocked by 1650.
+- 1654: 1648 follow-up, honour a shell-level timeout inside the command (replay finding).
