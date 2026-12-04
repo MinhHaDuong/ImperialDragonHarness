@@ -1,0 +1,26 @@
+%erg 0.1
+Title: Pi bash default: honour a shell-level timeout inside the command (1648 follow-up)
+Created: 2026-12-04
+Author: Claude
+
+--- log ---
+2026-12-04T16:31Z Claude created
+2026-12-04T16:31Z reviewer filed from 1649/1648 on arena 1231's replay; author ruling 2026-12-04: fix forward now
+
+--- body ---
+## Context
+
+Follow-up to 1648 (merged, PR #2690), ruled "fix forward now" by the author
+on 2026-12-04. Arena 1231's replay (`../CNRS/code/arena/reports/1231-long-run-replay/README.md`,
+section "Harness 1648") found 11 untimed Pi bash calls that returned normally
+after 601-1205 s in OK legs (full pytest or `make check` runs, a polling
+loop). The 600 s default would cut them. 8 of the 11 carried a shell-level
+bound inside the command (`timeout 1200` ... `timeout 3000`), which
+`adapters/pi/extensions/idh-guard.ts` ignores: it reads only the tool's
+`timeout` argument, so it overrides the agent's stated intent.
+
+## Exit criteria
+
+- [ ] A bash call with no tool `timeout` whose command carries a shell-level `timeout N` gets a Pi bound of at least N (plus a small margin), not the 600 s default.
+- [ ] An explicit tool `timeout` still wins; a command with no shell-level bound still gets the default.
+- [ ] A behavioural test covers the shell-bound case, a longer and a shorter N than the default, and the unchanged cases.

@@ -2,12 +2,11 @@
 Title: Plan-time size and overspecification check in hunt (1649 child C)
 Created: 2026-12-04
 Author: Claude
-Blocked-by: ../CNRS/code/arena/1231
-Label: deferred
 
 --- log ---
 2026-12-04T14:28Z Claude created
 2026-12-04T14:29Z reviewer filed by raid 6a5c99 as a child of 1649; deferred until arena 1231 reports
+2026-12-04T16:31Z reviewer released 2026-12-04 (author): arena 1231 delivered; replay shows edit and marker counts do not separate too-big or overspecified from progress, so the Plan check stays a judgment, not a counter
 
 --- body ---
 ## Context

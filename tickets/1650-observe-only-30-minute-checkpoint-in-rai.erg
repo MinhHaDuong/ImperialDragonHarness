@@ -2,12 +2,11 @@
 Title: Observe-only 30-minute checkpoint in raid and hunt (1649 child B)
 Created: 2026-12-04
 Author: Claude
-Blocked-by: ../CNRS/code/arena/1231
-Label: deferred
 
 --- log ---
 2026-12-04T14:28Z Claude created
 2026-12-04T14:29Z reviewer filed by raid 6a5c99 as a child of 1649; deferred until arena 1231 reports
+2026-12-04T16:31Z reviewer released 2026-12-04 (author): arena 1231 delivered; replay supports an outside reader for too-big and overspecified; include slow_model in the classes (author ruling on 1649)
 
 --- body ---
 ## Context
