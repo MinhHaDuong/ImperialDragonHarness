@@ -1,0 +1,21 @@
+%erg 0.1
+Title: Plan-time size and overspecification check in hunt (1649 child C)
+Created: 2026-12-04
+Author: Claude
+Blocked-by: ../CNRS/code/arena/1231
+Label: deferred
+
+--- log ---
+2026-12-04T14:28Z Claude created
+2026-12-04T14:29Z reviewer filed by raid 6a5c99 as a child of 1649; deferred until arena 1231 reports
+
+--- body ---
+## Context
+
+Child of tracker 1649 (long-run policy), split by raid 6a5c99 on the author's ruling of 2026-12-04, "replay first": held until arena 1231's replay reports cases that harness 1648's bash default does not already catch.
+
+hunt's Plan already returns a too-big ticket (`skills/hunt/SKILL.md` "Too big or multipart", plus a mid-Execute clause) and `rules/guards.md` bounds context at 230K. Missing: a size estimate against about 30 minutes, and the overspecification flag ("handle all cases of X", "detect every Y") before any code. A judgment bullet for the Plan reader, not a pattern table (memory: regex filtering rarely works).
+
+## Exit criteria
+
+- [ ] hunt and raid apply the Plan-time size and overspecification check.
