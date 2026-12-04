@@ -5,6 +5,7 @@ Author: Claude
 
 --- log ---
 2026-12-03T07:47Z Claude created
+2026-12-04T14:17Z reviewer receiving Imagine (raid 6a5c99): accepted with corrections; scientific points pending author. Facts: skills/replicate has no typology (rules.md section 7 is a flat list; :141 counts a fix as a robustness check). Duplicates: none. Owner: harness. Proposed corrections: B3 identification collides with 'a design change is a separate proposal' (robustness-menus.md:42-53, SKILL.md:577-580); B4 feeds the 1620 mechanism appraisal, no second verdict; A1 reporting errors are mostly reproduce-stage discrepancies; type labels must not collide with paper 3 check IDs C1-C13 or the undefined A7. Paper 3 branch ai-drafts-deep is not on the remote; plan v1 on ai-drafts is readable. Blind spot: replicate_decision.py:69-75 binds approvals to plan_sha256, so tagging an approved plan voids its approval.
 
 --- body ---
 
