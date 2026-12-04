@@ -570,8 +570,8 @@ or the failing read first.
 
 ## Checkpoint
 
-Read `references/checkpoint.md` when launching an executor and when its
-30-minute wake fires: who observes, what is read, the classes and where the
+Read `references/checkpoint.md` when launching an executor, when its
+30-minute wake fires and when it returns: who observes, what is read, the classes and where the
 record lands.
 
 <!-- inline: references/checkpoint.md -->

@@ -40,8 +40,8 @@ Arguments are `<ticket-id> [inline]`; `$ID` is the ticket id.
 
 A launcher that wants a wake on silence arms `python3 "$IDH_ROOT/scripts/raid-breaker.py" --wait` through `python3 "$IDH_ROOT/scripts/runtime.py" wake arm --after 0 --cmd "<that command>"` (flags in `skills/raid/references/circuit-breakers.md`; how to read the answer in `skills/raid/references/sitrep.md` § Wake sources).
 
-The launcher also observes the run's 30-minute checkpoint: its own wake, then
-one call to a cheap model per the route skill to class the run, recorded and
+The launcher also observes the run's 30-minute checkpoint: its own wake, or
+the run's return when that comes first, then one call to a cheap model per the route skill to class the run, recorded and
 nothing enforced (`skills/raid/references/checkpoint.md`).
 
 ## Plan

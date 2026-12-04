@@ -110,7 +110,10 @@ abandoned) is not recorded here: it joins by ticket id at close.
   its worktree (check `git rev-parse --show-toplevel` first, or `git -C <path>`).
   A raid folds it into the commit that closes the ticket on the branch before
   gating (`skills/raid/SKILL.md` § Phase 6); a launcher outside a raid commits
-  it on the PR branch alone, a ticket-only bookkeeping delta. A self-check
+  it on the PR branch alone, a ticket-only bookkeeping delta. Without a forge,
+  hunt has already closed and archived the ticket on the branch: log it there
+  with `${ERG:-tickets/erg} log <id> "note checkpoint <keys>" tickets/closed`
+  and commit before the local land. A self-check
   writes it on its own branch at once, before the branch's final push: that
   branch is its own.
 - A parked or killed run: the main-repo `tickets/` directory, with the
