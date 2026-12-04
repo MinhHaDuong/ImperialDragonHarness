@@ -155,9 +155,10 @@ Keep a short state at `$W/.tmp/hunt-state.md`, overwritten at each phase
 announcement and each exit criterion met: phase, exit criteria done and
 remaining, what blocks; its first line is the epoch at which the hunt entered
 Plan. The 30-minute checkpoint reads it
-(`skills/raid/references/checkpoint.md`). Run inline with no launcher watching
-(the author co-working, a headless run), at the first phase boundary past 30
-minutes since the hunt started, hand that state, the diff stat and the last
+(`skills/raid/references/checkpoint.md`). Started inline by the author's own
+message or a headless command, with no agent's launch brief, at the first phase
+boundary past 30 minutes since the hunt started (or at the end of the run when
+it passed 30 minutes with no later boundary), hand that state, the diff stat and the last
 turns to one cheap model per the route skill; record the class it returns as
 that reference says. Record only: the class changes nothing in the run.
 

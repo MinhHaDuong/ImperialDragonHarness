@@ -16,10 +16,12 @@ records.
 |---|---|---|
 | Executor in a raid | the raid orchestrator, reading the state itself | no |
 | Hunt detached from an interactive session | that launching session: one call to a cheap model per the route skill, the state in its prompt | no |
-| Hunt run inline with no launcher watching (the author co-working, a headless run) | the run itself, at its first phase boundary past 30 minutes: one call to a cheap model per the route skill | yes |
+| Hunt started inline by the author's own message or a headless command, with no agent's launch brief | the run itself, at its first phase boundary past 30 minutes, or at its end if none came: one call to a cheap model per the route skill | yes |
 
-The executor never classes its own run: in the self-check the model call is the
-reader, the executor only hands it the state.
+An executor started by another agent's brief (a raid, a detached hunt) never
+self-checks: its launcher observes. The executor never classes its own run: in
+the self-check the model call is the reader, the executor only hands it the
+state.
 
 ## The arm
 
@@ -31,15 +33,21 @@ python3 "$IDH_ROOT/scripts/runtime.py" wake arm --after 1800 \
   --cmd "echo CHECKPOINT ticket=<id> launched=<epoch>"
 ```
 
-Read the answer as `references/sitrep.md` § Wake sources says. On the wake, an
-executor that has already returned ran under 30 minutes: nothing to record.
-No disarm: in a raid `wake disarm` would also cancel the sitrep cadence.
+Read the answer as `references/sitrep.md` § Wake sources says. A wake can be
+handled late (Pi delivers once the session is idle, Codex queues, a busy session
+reads it after its current call): compare the executor's return time with
+`launched=`. Returned within 30 minutes: nothing to record. Returned later:
+read what it left (transcript, report, diff) and record, else `class=missed`.
+Still running: read it now. A checkpoint wake is not a sitrep wake: it is not
+re-armed. No disarm: in a raid `wake disarm` would also cancel the sitrep
+cadence.
 
 **No timed wake** (`NOOP`): the observer reads at its next boundary instead
 (executor return, wave boundary, sitrep, breaker event). A run still going
 past 30 minutes is read then, with its true elapsed time. A run that returned
 past 30 minutes before anyone read it is recorded with `class=missed` and
-`evidence=none`: the checkpoint was missed, not passed.
+`evidence=none`: the checkpoint was missed, not passed. Known limit: a launcher
+whose session ends before the executor returns leaves no record.
 
 ## What the observer reads
 

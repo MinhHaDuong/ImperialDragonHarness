@@ -530,7 +530,7 @@ start, after `RAID_START`, run `python3 "$IDH_ROOT/scripts/raid-sitrep.py" --rai
 once and arm the cadence:
 `python3 "$IDH_ROOT/scripts/runtime.py" wake arm --after 900 --cmd "python3 '$IDH_ROOT/scripts/raid-sitrep.py' --raid <id>"`
 (answers read as in `references/sitrep.md` § Wake sources; on `NOOP`, run the sitrep at each wave boundary and breaker event, and say so).
-On each wake, read the sitrep, re-arm, and act on its last line: `NEXT resume
+On each sitrep wake (a `CHECKPOINT` wake is read per `references/checkpoint.md`, not re-armed), read the sitrep, re-arm, and act on its last line: `NEXT resume
 wave` means launch the next wave now rather than ending the turn; `NEXT
 wrap-up` means proceed to Wrap up; `UNREADABLE` (exit 2) means repair the log
 or the failing read first.
