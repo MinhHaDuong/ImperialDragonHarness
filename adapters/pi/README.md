@@ -94,4 +94,5 @@ not the first word (`cd x && timeout 900 ...`, `FOO=1 timeout ...`), a prefix
 such as `env`, `sudo`, `nice` or `time`, a pipeline or subshell
 (`(timeout 900 ...)`, `bash -c 'timeout ...'`), `gtimeout`, bounds set in the
 program itself (pytest-timeout, `--timeout`), polling loops with their own
-deadline, and a `timeout` option form other than `-k`/`-s` and their long names.
+deadline, and an option that takes a value other than `-k`/`-s` and their long names
+(flags such as `--foreground` are skipped and the command is still read).
