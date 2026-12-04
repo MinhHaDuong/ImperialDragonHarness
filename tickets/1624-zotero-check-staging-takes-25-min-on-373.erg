@@ -190,6 +190,6 @@ the record without a Zotero write.
 
 ## Exit criteria
 
-- [ ] A re-run of check-staging on an unchanged climate-finance-het `docs/` finishes in minutes, not tens of minutes, with the same verdicts (measured before and after on the same tree).
-- [ ] Lair's reconcile offer is not made when no file check-staging reads has changed.
+- [x] A re-run of check-staging on an unchanged climate-finance-het `docs/` finishes in minutes, not tens of minutes, with the same verdicts (measured before and after on the same tree).
+- [x] Lair's reconcile offer is not made when no file check-staging reads has changed.
 - [ ] A note already in Zotero with the draft's text, published from another host, is no longer offered by `zotero-publish-trigger` and is not reported `refused`.
