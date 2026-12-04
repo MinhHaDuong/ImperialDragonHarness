@@ -1,0 +1,50 @@
+%erg 0.1
+Title: Pi default bash timeout cuts commands that carry their own inline shell timeout
+Created: 2026-12-04
+Author: Claude
+
+--- log ---
+2026-12-04T15:47Z Claude created
+2026-12-04T15:48Z reviewer filed at the author's request 2026-12-04 from the arena 1231 replay finding
+
+--- body ---
+## Context
+
+Harness 1648 (PR 2690) gives Pi's bash tool a 600 s default when the call
+sets no `timeout` argument (`adapters/pi/extensions/idh-guard.ts`,
+DEFAULT_BASH_TIMEOUT_S). It reads only that tool argument. A command that
+bounds itself in the shell, such as `timeout 2400 uv run pytest tests/ -q`,
+counts as untimed and is killed at 600 s, under its own bound.
+
+Arena 1231's replay of the 140 Pi legs past 30 minutes
+(`../CNRS/code/arena/reports/1231-long-run-replay/README.md`) found 11 untimed bash
+calls that returned normally after 601–1205 s, in 10 OK legs and 1 VOID
+leg: full pytest or `make check` runs and one polling loop. Eight of the
+11 carried an inline shell `timeout` from 900 to 3000 s. The default would
+have cut all 11. The only real hang in the population (1372-qfnd6, open
+7067 s) carried no bound of any kind. 1648's Imagine check ("0 of 2032
+untimed calls past 300 s") covered series 1221 only.
+
+Expected cost per hit: one killed run of about 10 minutes and a retry. The
+1648 note tells the agent to pass `timeout: N` or detach the run. No leg
+fails on it, but a slow suite pays the time twice.
+
+## Request
+
+When a bash call sets no `timeout` and its command already bounds itself
+with an inline shell `timeout N` (or an equivalent), do not let the 600 s
+default cut it under that bound. One option is to read a leading `timeout N`
+and set the tool timeout slightly above N. Another is to skip the default
+for such commands. Pick the crude rule (1649: no chase of every shell form)
+and record the forms it leaves out.
+
+## Exit criteria
+
+- [ ] A bash call whose command starts with `timeout N` (N > default) is not stopped by the harness default before N seconds.
+- [ ] A call with no bound of any kind keeps the 600 s default.
+- [ ] The forms the rule does not recognise are listed in the adapter README.
+
+## Related
+
+1648 (the default), 1649 (long-run policy tracker), arena 1231 (the replay
+that measured it).
