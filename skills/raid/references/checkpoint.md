@@ -72,6 +72,8 @@ One class per reading, from the author's ruling (2026-12-04):
 | `slow_model` | few turns, minutes apart, little done; the model is the bottleneck |
 | `advancing` | progress toward the exit criteria, nearly done or plainly on course |
 
+`missed` is not a class: it marks a record with no reading (§ The arm).
+
 ## The record
 
 Fixed keys, the same in the raid log and the ticket note, values without
@@ -91,7 +93,8 @@ abandoned) is not recorded here: it joins by ticket id at close.
   CHECKPOINT raid=<id> <keys>`. A launcher outside a raid uses
   `raid=hunt-<ticket>`; the log is per repository and outlives the worktree.
 - On the ticket, once the executor has returned:
-  `${ERG:-tickets/erg} log <id> "note checkpoint <keys>"` on the PR branch.
+  `${ERG:-tickets/erg} log <id> "note checkpoint <keys>"` on the PR branch, in
+  its worktree (check `git rev-parse --show-toplevel` first, or `git -C <path>`).
   A raid folds it into the commit that closes the ticket on the branch before
   gating (`skills/raid/SKILL.md` § Phase 6); a launcher outside a raid commits
   it on the PR branch alone, a ticket-only bookkeeping delta. A self-check

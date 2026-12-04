@@ -296,8 +296,8 @@ fresh worktree on that branch; the agent removed its own, and one it left
 behind is removed with the wave's. No later wave left: report the split to
 the author instead.
 
-At each launch, arm the executor's 30-minute checkpoint
-(`references/checkpoint.md`): observe-only, the orchestrator reads and classes
+At each launch, arm the executor's 30-minute checkpoint, one background wake
+per executor (`references/checkpoint.md`): observe-only, the orchestrator reads and classes
 the run and records it.
 
 Wait for wave to complete.
