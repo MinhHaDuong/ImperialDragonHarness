@@ -2,13 +2,13 @@
 Title: Long-run thresholds and per-class actions (1649 child D)
 Created: 2026-12-04
 Author: Claude
-Blocked-by: 1650
 Label: deferred
 
 --- log ---
 2026-12-04T14:28Z Claude created
 2026-12-04T14:29Z reviewer filed by raid 6a5c99 as a child of 1649; deferred until arena 1231 reports
 2026-12-04T16:31Z reviewer arena 1231 delivered (hang >= 20 min, loop signal usable; slow_model added by author ruling); still deferred behind 1650's observe-only records (author 2026-12-04)
+2026-12-04T18:31Z reviewer note blocker 1650 closed — Blocked-by removed.
 
 --- body ---
 ## Context
