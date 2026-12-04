@@ -1,0 +1,89 @@
+%erg 0.1
+Title: replicate: classify robustness checks as error corrections versus sensitivity analyses
+Created: 2026-12-03
+Author: Claude
+
+--- log ---
+2026-12-03T07:47Z Claude created
+2026-12-04T14:17Z reviewer receiving Imagine (raid 6a5c99): accepted with corrections; scientific points pending author. Facts: skills/replicate has no typology (rules.md section 7 is a flat list; :141 counts a fix as a robustness check). Duplicates: none. Owner: harness. Proposed corrections: B3 identification collides with 'a design change is a separate proposal' (robustness-menus.md:42-53, SKILL.md:577-580); B4 feeds the 1620 mechanism appraisal, no second verdict; A1 reporting errors are mostly reproduce-stage discrepancies; type labels must not collide with paper 3 check IDs C1-C13 or the undefined A7. Paper 3 branch ai-drafts-deep is not on the remote; plan v1 on ai-drafts is readable. Blind spot: replicate_decision.py:69-75 binds approvals to plan_sha256, so tagging an approved plan voids its approval.
+
+--- body ---
+
+## Request
+
+Author, 2026-12-03, interactive session in toulouse-games-2026 (filed from
+toulouse-games-2026, no asker ticket there): "injecte la typologie dans le
+skill". The typology below was worked out with the author while classifying
+the 40-odd checks of the paper 3 deep draft (Araújo, Arretche and Beramendi
+2024; branch `ai-drafts-deep` of toulouse-games-2026).
+
+## Observation
+
+The replicate skill lists check examples (`references/rules.md` § 7) and
+presentation rules (`references/report-style.md` § Robustness presentation),
+and separates checks inside and outside the paper's statistical frame. It has
+no typology that separates **correcting an error** (there is a right answer)
+from **testing a sensitivity** (no right answer; the check measures dependence
+on a defensible choice). In the paper 3 draft the robustness section followed
+execution families, and a first attempt at classifying the checks mixed
+"calculation", "coding", "logic" and "specification" on no single axis. I4R
+itself makes the distinction ("fixing coding errors counts as a robustness
+check"; "the point is NOT to break the paper"), and fairness depends on it.
+
+## Proposed typology
+
+**A. Error corrections**: the paper does not do what it says. Classified by
+where the gap lies.
+
+- A1. Reporting errors: between what the code computes and what is printed
+  (truncation, a bias-corrected estimate printed with a conventional SE, a
+  slope printed as a jump, copy errors).
+- A2. Implementation errors: between what the text says and what the code
+  does (state fixed effects announced, a linear state code in the code;
+  controls in the code differing from the table note).
+- A3. Data errors: in the construction of variables or identifiers
+  (overlapping income categories, pseudo-codes used as clusters, an outcome
+  that cannot be rebuilt from its stated source, country-code confusions).
+
+**B. Sensitivity analyses**: the paper does what it says; does the
+conclusion depend on defensible choices?
+
+- B1. Inference (clustering, wild bootstrap, placebo calibration,
+  leave-one-cluster-out).
+- B2. Specification under the same identification (controls, estimator,
+  functional form, multiverse).
+- B3. Identification: does the design license the causal reading (timing
+  and pre-trends, placebo cut-offs and outcomes, local comparisons, whether
+  the instrument or cut-off moves treatment, balance, sensitivity to an
+  omitted confounder).
+- B4. Mechanism: does the claimed channel hold.
+
+**C. Outside robustness**: extras (heterogeneity, extensions of scope) and
+extensions with new data, already governed by rule 5 and `acquisition.md`.
+
+## Suggested changes (receiver decides)
+
+1. `references/rules.md` § 7: group the menu under A and B, keep C as rule 5.
+2. Challenge plan: one `type` field per check (A1-A3, B1-B4, C); a check
+   that both corrects an error and tests a sensitivity takes its primary
+   type and notes the other.
+3. `references/report-style.md` § Robustness presentation: present A first,
+   plainly, then B by type, then C apart; say that A has a right answer and
+   B shows dependence on assumptions, not a newly identified effect.
+4. Dispositions and counts: report counts per type beside the existing
+   signed / run / not-run reconciliation.
+
+## Evidence
+
+toulouse-games-2026, branch `ai-drafts-deep`,
+`3-brazil-electrification/robustness/plan-v2.md`, `plan-v2.1.md` to
+`plan-v2.3.md` and `dispositions.md`: every check there can be placed in one
+type above. The author's classification exchange is in the session
+https://claude.ai/code/session_01WrxXK3x4ckYB71DKgEuBw6.
+
+## Exit criteria
+
+- The skill's rules, plan contract and report-style carry the A/B/C typology.
+- A worked mapping (for example the paper 3 checks) shows each check in one
+  type.
+- The skill's tests, if any cover these files, pass.
