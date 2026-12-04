@@ -48,7 +48,7 @@
  * carries none (Pi then kills the process tree and returns an error), and
  * remembers the call id so the `tool_result` handler can say, on a timeout
  * error, that the harness default fired. The default is DEFAULT_BASH_TIMEOUT_S,
- * overridable by IDH_PI_BASH_TIMEOUT_S (finite, positive; otherwise ignored).
+ * overridable by IDH_PI_BASH_TIMEOUT_S (positive and at most 2147483, Pi's maximum; otherwise ignored).
  * An explicit agent `timeout` always wins.
  */
 
@@ -68,6 +68,8 @@ const RULES_RELATIVE = join("scripts", "conditional_rules.py");
 const RULES_TIMEOUT_MS = 10000;
 const RULES_TOOLS = new Set(["read", "write", "edit", "bash"]);
 const DEFAULT_BASH_TIMEOUT_S = 600;
+/** Pi rejects a bash timeout above this many seconds (resolveTimeoutMs). */
+const MAX_BASH_TIMEOUT_S = 2147483;
 const SKILL_FILE = /(?:^|[\\/])skills[\\/]([a-z0-9][a-z0-9_-]*)[\\/]SKILL\.md$/;
 
 /** Walk up from this file until the harness root that carries the guard. */
@@ -91,7 +93,7 @@ function guardPath(relative: string = GUARD_RELATIVE): string | null {
 function defaultBashTimeout(): number {
 	const raw = process.env.IDH_PI_BASH_TIMEOUT_S;
 	const value = raw === undefined || raw.trim() === "" ? Number.NaN : Number(raw);
-	return Number.isFinite(value) && value > 0 ? value : DEFAULT_BASH_TIMEOUT_S;
+	return Number.isFinite(value) && value > 0 && value <= MAX_BASH_TIMEOUT_S ? value : DEFAULT_BASH_TIMEOUT_S;
 }
 
 export default function (pi: ExtensionAPI): void {
@@ -173,7 +175,7 @@ export default function (pi: ExtensionAPI): void {
 			if (seconds !== undefined) {
 				defaulted.delete(event.toolCallId);
 				const text = event.content.map((c) => (c.type === "text" ? c.text : "")).join("");
-				if (event.isError && /timed out/i.test(text)) {
+				if (event.isError && text.includes(`Command timed out after ${seconds} seconds`)) {
 					notes.push(
 						`The harness default bash timeout (${seconds} s) stopped this command; the call set no timeout. ` +
 						"Pass `timeout: N` (seconds) to allow longer. For a long run such as a gate or a full test suite, " +

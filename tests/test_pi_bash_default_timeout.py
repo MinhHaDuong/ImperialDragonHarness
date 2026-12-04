@@ -50,10 +50,18 @@ def test_no_note_without_timeout_error_and_other_tools_untouched():
     assert out["nonBash"] == {"noted": False}
 
 
+def test_command_failing_with_its_own_timeout_text_is_not_blamed_on_the_default():
+    assert drive()["ownTimeoutText"] == {"timeout": 600, "noted": False}
+
+
 def test_env_override_applies_when_valid():
     assert drive("7")["untimed"]["timeout"] == 7
 
 
-@pytest.mark.parametrize("bad", ["0", "-5", "abc", "Infinity", ""])
+def test_override_at_pi_maximum_is_accepted():
+    assert drive("2147483")["untimed"]["timeout"] == 2147483
+
+
+@pytest.mark.parametrize("bad", ["0", "-5", "abc", "Infinity", "", "1e9", "2147484"])
 def test_invalid_override_falls_back_to_600(bad):
     assert drive(bad)["untimed"]["timeout"] == 600

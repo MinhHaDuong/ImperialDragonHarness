@@ -81,6 +81,6 @@ Relevant ticket: [0979](../../tickets/0979-pi-reroute-sans-avertissement-vers-op
 Pi's bash tool applies no timeout unless the call sets `timeout` (seconds).
 `extensions/idh-guard.ts` sets 600 s on a bash call that carries none; an
 explicit `timeout` always wins. `IDH_PI_BASH_TIMEOUT_S` overrides the value
-(finite and positive, else ignored). When the defaulted call ends in a timeout
+(positive and at most 2147483 s, Pi's maximum, else ignored). When the defaulted call ends in a timeout
 error, the result carries a note saying the harness default fired and how to
 ask for longer.
