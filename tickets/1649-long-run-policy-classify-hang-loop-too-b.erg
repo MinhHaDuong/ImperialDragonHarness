@@ -1,0 +1,89 @@
+%erg 0.1
+Title: Long-run policy: classify hang, loop, too big and overspecified at a 30-minute checkpoint
+Created: 2026-12-04
+Author: Claude
+
+--- log ---
+2026-12-04T10:18Z Claude created filed from arena 1221
+2026-12-04T10:25Z reviewer Claude ruling author 2026-12-04: outside observer reads the checkpoint; 30-minute runs are rare and each is worth an intervention
+2026-12-04T14:17Z reviewer receiving Imagine (raid 6a5c99): decompose into a tracker, pending author. Facts: scripts/raid-breaker.py already classifies ACTIVE/STALL/GATE_*; hunt has a mid-Execute too-big clause and rules/guards.md the 230K guard; series 1221 has 20 legs (20 directories, 20 sessions), not 19. Duplicates: none open; closed 0056 and 0106 unrelated. Ownership: the replay is arena's (extend its stall-census.py); checkpoint, Plan-time check and thresholds are the harness's. Rulings: regex filtering rarely works; no second-order guards. Blind spot: arena legs run with no orchestrator, so the checkpoint cannot run where it is calibrated; 3 of 20 legs past 30 min is not rare; once 1648 lands the observed cases shrink to one too-big success and the hang leg. Proposed order: 1648, then the arena replay child, harness children held until the replay shows cases 1648 does not catch.
+
+--- body ---
+## Context
+
+Filed from arena 1221 at the author's request (2026-12-04), from a
+discussion of IDH's ticket timeout policy. Author: "A 30 mn run can be the
+agent looping or the ticket too big." and "A special case of too big is
+overspecification. When we chase pattern matching and borderline cases, it is
+a red flag."
+
+Today: raid declares STALL after 10 minutes without an observed change,
+gates are capped at 30 minutes (`gate_max`), fix agents at 10 minutes, and
+hunt checks "too big" once at Plan. Nothing classifies a run while it is
+running, and a hard wall-clock cap cannot: in arena series
+1221-dq6-20261203T205212Z, 3 of 19 legs ran past 30 minutes and 2 of the 3
+were successes doing legitimate work (1372-qfni3 spent 70 minutes running
+tests on purpose).
+
+## Four classes, four signals
+
+| class | signal | first case |
+|---|---|---|
+| hang | no new turn for N minutes | arena 1372-qfnd6: one command, silent 02:18Z to 04:15Z (see 1648) |
+| loop | turns continue; diff does not grow, same files re-read, same test failing, exit criteria static | none in 1221 |
+| too big | diff grows, new files touched, exit criteria ticked one by one | arena 1372-qfni3 |
+| overspecified | growing regexes, allowlists or classification tables; piling "except when" branches; edge-case tests outnumbering core-behaviour tests; analysis tooling built to settle a question a crude rule plus a measurement would settle; guards on guards | arena 1372-qfnd6: an import-graph analyser to find exactly which tests import dcor, where warming the cache once settles it |
+
+Overspecification looks like progress (the diff grows), so a progress
+signal alone misreads it as "too big".
+
+## Proposed policy (to calibrate, not to adopt as is)
+
+1. Hang: a harness bound (1648) plus the existing no-turn stall window.
+2. Soft checkpoint at 30 minutes, not a kill. The agent writes a short state:
+   exit criteria done and remaining, diff size, what blocks. An outside reader
+   (the orchestrating MOE or a cheap model), not the agent itself, classifies
+   it:
+   - loop: stop, re-ticket with the diagnosis (escalation protocol);
+   - too big: land what is done as a first child, file the rest (hunt
+     decomposition), continue only if the remainder is small;
+   - overspecified: stop and re-scope: name the crude rule that covers the
+     main case, list the borderline cases it leaves, ask (with a measurement
+     where possible) whether they occur; default ship the crude rule and
+     record the rest as known limits;
+   - advancing and nearly done: one extension of 30 minutes.
+3. Hard cap (about 2 hours or a token budget): salvage the branch, log the
+   ticket, no automatic relaunch.
+4. Plan-time check: estimate size (files, exit criteria); over about 30
+   minutes decompose before starting. Exit criteria phrased "handle all
+   cases of X" or "detect every Y" flag overspecification before any code.
+
+## Calibration step first
+
+Arena stores full session logs for hundreds of legs. An offline replay tags
+each session with the four classes' signals at the 30-minute mark and
+reports: how many good runs a hard 30-minute kill would have failed against
+the checkpoint; whether the loop and overspecification signals catch the
+known-bad runs without flagging the slow good ones; whether the
+overspecification tags predict DNFs, long runs or low judge score per diff
+line. Thresholds come from that replay. Estimated cost: a few agent-hours,
+no paid calls. The replay is arena work, requested from here by ticket.
+
+## Exit criteria
+
+- [ ] Arena replay report on the four signals, with false-positive and miss counts per class.
+- [ ] Thresholds chosen from the report. Reader settled: an outside observer (author, 2026-12-04).
+- [ ] hunt and raid apply the checkpoint and the Plan-time size and overspecification check.
+- [ ] A raid or hunt run past 30 minutes leaves a classified checkpoint record on its ticket.
+
+## Related
+
+1648 (default bash timeout, the hang class). Existing doctrine this
+operationalises: "no guards on guards", "delete misfiring guards".
+
+## Ruling (author, 2026-12-04)
+
+"Outside observer; 30 mn runs are rare and worth an intervention." The
+checkpoint is read by an outside observer, never the agent alone, and its
+cost is accepted: a run past 30 minutes is rare enough that every one gets
+the intervention.
