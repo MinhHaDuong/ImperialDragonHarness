@@ -33,21 +33,25 @@ python3 "$IDH_ROOT/scripts/runtime.py" wake arm --after 1800 \
   --cmd "echo CHECKPOINT ticket=<id> launched=<epoch>"
 ```
 
-Read the answer as `references/sitrep.md` § Wake sources says. A wake can be
-handled late (Pi delivers once the session is idle, Codex queues, a busy session
-reads it after its current call): compare the executor's return time with
-`launched=`. Returned within 30 minutes: nothing to record. Returned later:
-read what it left (transcript, report, diff) and record, else `class=missed`.
-Still running: read it now. A checkpoint wake is not a sitrep wake: it is not
-re-armed. No disarm: in a raid `wake disarm` would also cancel the sitrep
-cadence.
+Read the answer as `references/sitrep.md` § Wake sources says. The run is read
+at whichever comes first:
 
-**No timed wake** (`NOOP`): the observer reads at its next boundary instead
-(executor return, wave boundary, sitrep, breaker event). A run still going
-past 30 minutes is read then, with its true elapsed time. A run that returned
-past 30 minutes before anyone read it is recorded with `class=missed` and
-`evidence=none`: the checkpoint was missed, not passed. Known limit: a launcher
-whose session ends before the executor returns leaves no record.
+- **The wake**, with the executor still running: read it now.
+- **The executor's return**, on every runtime: a wake can be handled late (Pi
+  delivers once the session is idle, Codex queues, a busy session reads it
+  after its current call, a `NOOP` runtime has none). Compare the return time
+  with the launch time. Within 30 minutes: nothing to record. Later and not yet
+  read: read what it left (transcript, report, diff) and record it, with the
+  run's true elapsed time, before the commit that closes or lands its ticket;
+  with nothing left to read, record `class=missed` and `evidence=none`: the
+  checkpoint was missed, not passed.
+
+A wake for a run already recorded, or already returned within 30 minutes, is
+dropped. A checkpoint wake is not a sitrep wake: it is not re-armed. No
+disarm: in a raid `wake disarm` would also cancel the sitrep cadence. On a
+`NOOP` runtime a run still going is also read at the observer's next boundary
+past 30 minutes (wave boundary, sitrep, breaker event). Known limit: a
+launcher whose session ends before the executor returns leaves no record.
 
 ## What the observer reads
 
@@ -61,7 +65,8 @@ exists:
   (`skills/hunt/SKILL.md` § Carry out the plan): phase, exit criteria done and
   remaining, what blocks;
 - `diff`: `git -C <worktree> diff --stat <base>...HEAD`, uncommitted changes
-  included, and commits since the base.
+  included, and commits since the base;
+- `report`: the executor's final report, for a run read after its return.
 
 The executor's worktree is found with `git worktree list` (hunt names it
 `t<id>-...`). Record which sources were read; a class from the diff alone is
@@ -88,7 +93,7 @@ Fixed keys, the same in the raid log and the ticket note, values without
 spaces, so ticket 1652 parses both:
 
 ```
-ticket=<id> elapsed=<minutes> class=<class> observer=<role>:<model-id> evidence=<transcript,state,diff|none> runtime=<executor runtime> model=<executor model-id>
+ticket=<id> elapsed=<minutes> class=<class> observer=<role>:<model-id> evidence=<transcript,state,diff,report|none> runtime=<executor runtime> model=<executor model-id>
 ```
 
 `role` is `orchestrator`, `launcher` or `self`. The outcome (merged, escalated,
@@ -106,6 +111,7 @@ abandoned) is not recorded here: it joins by ticket id at close.
   A raid folds it into the commit that closes the ticket on the branch before
   gating (`skills/raid/SKILL.md` § Phase 6); a launcher outside a raid commits
   it on the PR branch alone, a ticket-only bookkeeping delta. A self-check
-  writes it on its own branch at once: that branch is its own.
+  writes it on its own branch at once, before the branch's final push: that
+  branch is its own.
 - A parked or killed run: the main-repo `tickets/` directory, with the
   circuit-breaker note (`references/circuit-breakers.md`).

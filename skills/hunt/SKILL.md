@@ -158,7 +158,7 @@ Plan. The 30-minute checkpoint reads it
 (`skills/raid/references/checkpoint.md`). Started inline by the author's own
 message or a headless command, with no agent's launch brief, at the first phase
 boundary past 30 minutes since the hunt started (or at the end of the run when
-it passed 30 minutes with no later boundary), hand that state, the diff stat and the last
+it passed 30 minutes with no later boundary, before the final push), hand that state, the diff stat and the last
 turns to one cheap model per the route skill; record the class it returns as
 that reference says. Record only: the class changes nothing in the run.
 
