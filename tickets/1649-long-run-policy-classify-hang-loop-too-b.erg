@@ -11,6 +11,7 @@ Author: Claude
 2026-12-04T16:31Z reviewer note arena 1231 replay delivered (arena 56eaa59, reports/1231-long-run-replay/README.md): 140 Pi legs past 30 min, 38 blind-labelled; hang usable at >= 20 min silence (fitted on one hang), loop usable (3/3, 1 false+), too big (2/7) and overspecified (1/3, 9 false+) need an outside reader, not a counter; slow_legit is the majority (20/38)
 2026-12-04T16:31Z reviewer ruling author 2026-12-04: add a fifth class, slow_model (few turns minutes apart; 4/38 labelled, 3 DNF), to the checkpoint classes; likely action a route change, not a stop
 2026-12-04T16:31Z reviewer ruling author 2026-12-04: release 1650 and 1651; 1652 stays deferred behind 1650's observe-only records; 1654 filed to fix 1648 forward
+2026-12-04T17:58Z reviewer child arena 1231 closed by local merge 56eaa59 on 2026-12-04; replay report ../CNRS/code/arena/reports/1231-long-run-replay/README.md; tracker update due (exit criterion 1); 1650-1652 releasable
 
 --- body ---
 ## Context
