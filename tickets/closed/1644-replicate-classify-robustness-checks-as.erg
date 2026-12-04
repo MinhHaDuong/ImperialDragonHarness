@@ -2,6 +2,7 @@
 Title: replicate: classify robustness checks as error corrections versus sensitivity analyses
 Created: 2026-12-03
 Author: Claude
+Closed: autoclosed — PR #2691
 
 --- log ---
 2026-12-03T07:47Z Claude created
@@ -11,6 +12,7 @@ Author: Claude
 2026-12-04T14:28Z reviewer ruling author 2026-12-04: mechanism checks feed the existing mechanism appraisal (ticket 1620, identification-review.md:218-240) and issue no second mechanism verdict.
 2026-12-04T14:28Z reviewer ruling author 2026-12-04: type labels distinct from check IDs: E1-E3 (error corrections: reporting, implementation, data), S1-S4 (sensitivity: inference, specification, identification, mechanism), X (outside robustness); C prefixes paper 3 check IDs and A7 is used undefined in robustness-menus.md, so neither is reused.
 2026-12-04T14:28Z reviewer ruling author 2026-12-04: the typology applies to plans written after it lands; approved plans are hash-bound (scripts/replicate_decision.py plan_sha256) and are not retro-tagged. The worked example is a separate reference table built read-only from paper 3 plan v1 (toulouse-games-2026, origin/ai-drafts; checks C1-C13, extras X1-X4).
+2026-12-04T14:32Z reviewer closed — autoclosed — PR #2691
 
 --- body ---
 
