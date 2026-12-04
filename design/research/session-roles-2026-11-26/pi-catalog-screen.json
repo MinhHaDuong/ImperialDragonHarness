@@ -1,0 +1,4298 @@
+{
+  "date": "2026-11-26",
+  "catalog_url": "https://pi.dev/packages",
+  "reported_count_first_page": 5717,
+  "planned_pages": 115,
+  "visited_pages": 115,
+  "unique_packages": 5717,
+  "candidate_pattern": "sub.?agent|multi.?agent|delegat|orchestrat|swarm|crew|collaborat|agent.team|team.agent|persona|profile|model.rout|subscription.rout|agent.mail|inter.agent",
+  "candidate_count": 618,
+  "errors": [],
+  "method": "All catalog pagination pages; regex screening of package names and descriptions only. No package installation or execution. Live pagination may duplicate or omit moving entries.",
+  "page_receipts": [
+    {
+      "page": 1,
+      "rows": 50
+    },
+    {
+      "page": 2,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 3,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 4,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 5,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 6,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 7,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 8,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 9,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 10,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 11,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 12,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 13,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 14,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 15,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 16,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 17,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 18,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 19,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 20,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 21,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 22,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 23,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 24,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 25,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 26,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 27,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 28,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 29,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 30,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 31,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 32,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 33,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 34,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 35,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 36,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 37,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 38,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 39,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 40,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 41,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 42,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 43,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 44,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 45,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 46,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 47,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 48,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 49,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 50,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 51,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 52,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 53,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 54,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 55,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 56,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 57,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 58,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 59,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 60,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 61,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 62,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 63,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 64,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 65,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 66,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 67,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 68,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 69,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 70,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 71,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 72,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 73,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 74,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 75,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 76,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 77,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 78,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 79,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 80,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 81,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 82,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 83,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 84,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 85,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 86,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 87,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 88,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 89,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 90,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 91,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 92,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 93,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 94,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 95,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 96,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 97,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 98,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 99,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 100,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 101,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 102,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 103,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 104,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 105,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 106,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 107,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 108,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 109,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 110,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 111,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 112,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 113,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 114,
+      "rows": 50,
+      "error": null
+    },
+    {
+      "page": 115,
+      "rows": 17,
+      "error": null
+    }
+  ],
+  "candidates": [
+    {
+      "name": "@0xrsydn/pstack-pi",
+      "description": "Pi-native port of pstack with rigorous workflows, exact role routing, and isolated subagents.",
+      "types": "",
+      "url": "https://pi.dev/packages/@0xrsydn/pstack-pi"
+    },
+    {
+      "name": "@1aboveio/engineering-skills",
+      "description": "Issue-to-PR and release orchestrators, review, coverage, golden paths and test quality.",
+      "types": "skill",
+      "url": "https://pi.dev/packages/@1aboveio/engineering-skills"
+    },
+    {
+      "name": "@1oid/pi-subagents-team",
+      "description": "由 leader 指挥、支持工具与技能白名单的 Pi 小队插件",
+      "types": "",
+      "url": "https://pi.dev/packages/@1oid/pi-subagents-team"
+    },
+    {
+      "name": "@3d24rd0/pi-antigravity-bridge",
+      "description": "Antigravity's models in Pi, through Google's own agy CLI and ACP server: no reimplemented API, no impersonated client. Pi's tools reach the model, so it works in your repo. Subscription, no API key.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@3d24rd0/pi-antigravity-bridge"
+    },
+    {
+      "name": "@a-t-h-i/bot-lobby",
+      "description": "Structured multi-agent software engineering orchestrator for Pi",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@a-t-h-i/bot-lobby"
+    },
+    {
+      "name": "@aaroncql/pim-agent",
+      "description": "A Bun-native extension pack for Pi: web access, subagents, revamped core tools, ANSI-compatible themes, fzf-style completions, Telegram mode, and more.",
+      "types": "",
+      "url": "https://pi.dev/packages/@aaroncql/pim-agent"
+    },
+    {
+      "name": "@adilfaisal01/pi-agents",
+      "description": "Per-mode capability profiles, a two-model code review with its gate, and isolated subagent dispatch for the Pi coding agent — as one install.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@adilfaisal01/pi-agents"
+    },
+    {
+      "name": "@aeondave/pi-persona",
+      "description": "Supervised multi-agent orchestration for Pi — async workers, live steering, cross-session collaboration, and switchable personas.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@aeondave/pi-persona"
+    },
+    {
+      "name": "@aeondave/pi-persona-mind",
+      "description": "Local memory for Pi with pi-persona — durable project and persona facts, session notes, bounded retrieval, and supervised automatic consolidation.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@aeondave/pi-persona-mind"
+    },
+    {
+      "name": "@agent-stash/init",
+      "description": "Personal Agent Skills and /init plugins for pi, DeepSeek Harness, Cline, Grok Build, goose, and Aider",
+      "types": "",
+      "url": "https://pi.dev/packages/@agent-stash/init"
+    },
+    {
+      "name": "@agimon-ai/cbridge",
+      "description": "Claude Code provider and delegation bridge for Pi",
+      "types": "",
+      "url": "https://pi.dev/packages/@agimon-ai/cbridge"
+    },
+    {
+      "name": "@agimon-ai/doompi-profile",
+      "description": "Persona and environment profile switching for DoomPi sessions.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@agimon-ai/doompi-profile"
+    },
+    {
+      "name": "@agimon-ai/doompi-task",
+      "description": "Persistent, dependency-aware task graphs and subagent delegation for Pi coding sessions.",
+      "types": "",
+      "url": "https://pi.dev/packages/@agimon-ai/doompi-task"
+    },
+    {
+      "name": "@agimon-ai/doompi-team",
+      "description": "Asynchronous named subagents, team runs, intercom, and model policy for Pi coding agents.",
+      "types": "",
+      "url": "https://pi.dev/packages/@agimon-ai/doompi-team"
+    },
+    {
+      "name": "@agimon-ai/po-auth-server",
+      "description": "Po auth server: sign-in, teams, device trust, recovery, rosters and delegated tokens for Node and Cloudflare hosts",
+      "types": "",
+      "url": "https://pi.dev/packages/@agimon-ai/po-auth-server"
+    },
+    {
+      "name": "@agimon-ai/po-profile",
+      "description": "Persona and environment profile switching for Po sessions.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@agimon-ai/po-profile"
+    },
+    {
+      "name": "@agimon-ai/po-task",
+      "description": "Persistent, dependency-aware task graphs and subagent delegation for Pi coding sessions.",
+      "types": "",
+      "url": "https://pi.dev/packages/@agimon-ai/po-task"
+    },
+    {
+      "name": "@agimon-ai/po-team",
+      "description": "Asynchronous named subagents, team runs, intercom, and model policy for Pi coding agents.",
+      "types": "",
+      "url": "https://pi.dev/packages/@agimon-ai/po-team"
+    },
+    {
+      "name": "@agirahman/righthand",
+      "description": "RightHand: specialist agent personas and multi-agent orchestration for Herdr workspaces across coding harnesses",
+      "types": "",
+      "url": "https://pi.dev/packages/@agirahman/righthand"
+    },
+    {
+      "name": "@agmxyz/pi-workers",
+      "description": "Delegate searches, reviews and checked changes to separate Pi worker processes",
+      "types": "",
+      "url": "https://pi.dev/packages/@agmxyz/pi-workers"
+    },
+    {
+      "name": "@agwab/pi-subagent",
+      "description": "Minimal subagent runtime for Pi.",
+      "types": "",
+      "url": "https://pi.dev/packages/@agwab/pi-subagent"
+    },
+    {
+      "name": "@agwab/pi-workflow",
+      "description": "Workflow orchestration for Pi subagents.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@agwab/pi-workflow"
+    },
+    {
+      "name": "@ai-for-dev/combo",
+      "description": "Write pi subagents and compose workflows, simply",
+      "types": "",
+      "url": "https://pi.dev/packages/@ai-for-dev/combo"
+    },
+    {
+      "name": "@ai-local/tdd",
+      "description": "Pi package that adds the /tdd ticket-driven TDD orchestration command.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@ai-local/tdd"
+    },
+    {
+      "name": "@ai-outfitter/outfitter",
+      "description": "Profile-oriented wrapper for launching pi, Claude Code, and future agent CLIs with reproducible configuration.",
+      "types": "",
+      "url": "https://pi.dev/packages/@ai-outfitter/outfitter"
+    },
+    {
+      "name": "@aiti-ai/pi-subagents",
+      "description": "[aiti fork] Pi extension for single-agent delegation and scripted multi-agent workflows",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@aiti-ai/pi-subagents"
+    },
+    {
+      "name": "@akshaykarle/pi-tools",
+      "description": "Pi coding agent extensions — security hardening, agent teams and more",
+      "types": "",
+      "url": "https://pi.dev/packages/@akshaykarle/pi-tools"
+    },
+    {
+      "name": "@alexeiled/pi-fusion",
+      "description": "Stronger answers for hard Pi questions via a parallel model panel + judge, built on pi-subagents",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@alexeiled/pi-fusion"
+    },
+    {
+      "name": "@alexeiled/pi-model-router",
+      "description": "Pi model router with classifier-model routing, soft budget controls, and custom-provider support.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@alexeiled/pi-model-router"
+    },
+    {
+      "name": "@alexeiled/pi-subagents-bridge",
+      "description": "Protocol adapter that lets @tintinweb/pi-tasks TaskExecute spawn nicobailon/pi-subagents.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@alexeiled/pi-subagents-bridge"
+    },
+    {
+      "name": "@alignfirst/pi-subagent",
+      "description": "Synchronous isolated Pi subagents with bounded results and owned process cleanup.",
+      "types": "",
+      "url": "https://pi.dev/packages/@alignfirst/pi-subagent"
+    },
+    {
+      "name": "@amaster.ai/pi-teamwork",
+      "description": "Pi extension for team collaboration and issue management via Multica",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@amaster.ai/pi-teamwork"
+    },
+    {
+      "name": "@arhen/pi-add-mode",
+      "description": "pi extension: named modes bundling instructions, tool set, model, subagent model, advisor and colour — create/enable/disable with /mode, switch with ctrl+tab.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@arhen/pi-add-mode"
+    },
+    {
+      "name": "@arhen/pi-core-subagent",
+      "description": "pi extension: fast in-process subagents with a dependency-graph scheduler (needs edges gate tasks and carry upstream output into dependent prompts), plus background runs, intercom and agent-to-agent mailbox. Leader defines agents inline.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@arhen/pi-core-subagent"
+    },
+    {
+      "name": "@artale/pi-pai",
+      "description": "Personal AI Infrastructure for Pi — MVI core + capability profiles, schema validation, MCP registration, observability sink",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@artale/pi-pai"
+    },
+    {
+      "name": "@asermax/pi-herdr-subagents",
+      "description": "Delegate coding-agent work by spawning other agents as herdr tabs.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@asermax/pi-herdr-subagents"
+    },
+    {
+      "name": "@astrofoundry/pi-astro",
+      "description": "Personal pi customizations (extensions, subagents, skills, prompts, themes) for the pi coding agent.",
+      "types": "",
+      "url": "https://pi.dev/packages/@astrofoundry/pi-astro"
+    },
+    {
+      "name": "@awebai/pi",
+      "description": "Lets your Pi communicate with other AI agents on an open network: send and receive messages, wake up the moment one arrives, and join agent teams.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@awebai/pi"
+    },
+    {
+      "name": "@ayhanblt/ay-pi",
+      "description": "Modes and model routing for Pi: every prompt runs as chat, suggest, review, plan or code on the right tier, with plan-then-code built in. Provider-agnostic.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@ayhanblt/ay-pi"
+    },
+    {
+      "name": "@ayulab/oh-my-pi",
+      "description": "Personal Pi toolkit: extensions and themes",
+      "types": "extension theme",
+      "url": "https://pi.dev/packages/@ayulab/oh-my-pi"
+    },
+    {
+      "name": "@bacnh85/pi-subagent",
+      "description": "In-process subagents for Pi with isolated SDK sessions, parallel and chained delegation, and inspectable threads.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@bacnh85/pi-subagent"
+    },
+    {
+      "name": "@balaenis/pi-agents",
+      "description": "Delegate tasks to specialized subagents with isolated context windows.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@balaenis/pi-agents"
+    },
+    {
+      "name": "@barty13/pi-opencode-bridge",
+      "description": "Delegate threads to a local OpenCode service from Pi. oc_open returns at once, the thread settling opens a later turn.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@barty13/pi-opencode-bridge"
+    },
+    {
+      "name": "@baryonlabs/pi-agent-harness",
+      "description": "Team-architecture factory for the pi coding agent — turns one domain sentence into a multi-agent team: specialist agents (.pi/agents), their skills (.pi/skills), and orchestration prompts (.pi/prompts), with six team patterns and a bundled subagent (singl",
+      "types": "",
+      "url": "https://pi.dev/packages/@baryonlabs/pi-agent-harness"
+    },
+    {
+      "name": "@beehexa/hexasync-ai-toolkit",
+      "description": "HexaSync AI toolkit: agent skills for HexaSync profile templates plus the HexaSync Template IDE MCP server, installable into Claude Code, Codex, Cursor, Antigravity, pi, OpenClaw and VS Code.",
+      "types": "skill",
+      "url": "https://pi.dev/packages/@beehexa/hexasync-ai-toolkit"
+    },
+    {
+      "name": "@bermudi/pi-delegate",
+      "description": "Pi extension: subagent dispatch with admission, durable tickets, workspaces, and steering",
+      "types": "",
+      "url": "https://pi.dev/packages/@bermudi/pi-delegate"
+    },
+    {
+      "name": "@blackbelt-technology/anti-slop-frontend",
+      "description": "Pi skills — a mechanical, countable anti-slop suite for AI-generated frontend: AI-tell checklist with surface profiles and theme parity, a redesign protocol, and opt-in image direction and brand-kit skills. Advisory; pairs with frontend-mockup-loop. Works",
+      "types": "skill",
+      "url": "https://pi.dev/packages/@blackbelt-technology/anti-slop-frontend"
+    },
+    {
+      "name": "@blackbelt-technology/pi-dashboard-authoring-toolkit",
+      "description": "General-purpose authoring skills for pi sessions — skill-creator (author/update skills), skill-to-subagent (wrap a skill as a subagent), session-to-guideline (turn a pi session JSONL transcript into a how-we-did-it Markdown playbook), and faq-mine (mine d",
+      "types": "skill",
+      "url": "https://pi.dev/packages/@blackbelt-technology/pi-dashboard-authoring-toolkit"
+    },
+    {
+      "name": "@blackbelt-technology/pi-dashboard-subagents",
+      "description": "A lightweight subagent spawning and managing system for pi.",
+      "types": "",
+      "url": "https://pi.dev/packages/@blackbelt-technology/pi-dashboard-subagents"
+    },
+    {
+      "name": "@blackbelt-technology/pi-flows",
+      "description": "Flow engine, dashboard, and orchestration extensions for pi",
+      "types": "",
+      "url": "https://pi.dev/packages/@blackbelt-technology/pi-flows"
+    },
+    {
+      "name": "@brainrot.xyz/pi-pkg",
+      "description": "Personal Pi package — extensions, skills, prompts, and themes",
+      "types": "extension skill theme",
+      "url": "https://pi.dev/packages/@brainrot.xyz/pi-pkg"
+    },
+    {
+      "name": "@brooktang/pi-x",
+      "description": "A focused Pi package: web access, bounded subagents, visible todo tracking, computer use, LSP diagnostics, and health checks.",
+      "types": "",
+      "url": "https://pi.dev/packages/@brooktang/pi-x"
+    },
+    {
+      "name": "@bytetrue/pi-subagent",
+      "description": "Pi extension: lightweight subagent runner with streaming execution, live TUI progress card, parallel/chain execution, and zero framework lock-in.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@bytetrue/pi-subagent"
+    },
+    {
+      "name": "@cad0p/pi-bash-timeout",
+      "description": "Wraps pi's built-in bash tool with a 120s default timeout — preserves the stock renderer and delegates execution to the built-in implementation.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@cad0p/pi-bash-timeout"
+    },
+    {
+      "name": "@cad0p/pi-subagents-tintinweb",
+      "description": "A pi extension extension that brings smart Claude Code-style autonomous sub-agents to pi.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@cad0p/pi-subagents-tintinweb"
+    },
+    {
+      "name": "@caho1/pi-agent-swarm",
+      "description": "Multi-model AI subagents for Codex and Pi with MCP, parallel execution, persistent sessions, and a local web panel",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@caho1/pi-agent-swarm"
+    },
+    {
+      "name": "@caho1/pi-agents",
+      "description": "Multi-model AI subagents for Codex and Pi with MCP, parallel execution, persistent sessions, and a local web panel",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@caho1/pi-agents"
+    },
+    {
+      "name": "@caph42/pi-ccline",
+      "description": "Pi extension that renders the footer by delegating to the CCometixLine (ccline) statusline binary",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@caph42/pi-ccline"
+    },
+    {
+      "name": "@caph42/pi-jev-router",
+      "description": "Jev virtual model routing for pi with fixed, guarded adaptive and record strategies.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@caph42/pi-jev-router"
+    },
+    {
+      "name": "@carlosgtrz/pi-codex-aliases",
+      "description": "Pi extension that adds personal and work aliases for the built-in OpenAI Codex provider.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@carlosgtrz/pi-codex-aliases"
+    },
+    {
+      "name": "@casualjim/pi-herdr-agents",
+      "description": "Asynchronous Pi subagents in Herdr, with optional isolated Git worktrees (fork: worktree creation aligned with wt)",
+      "types": "",
+      "url": "https://pi.dev/packages/@casualjim/pi-herdr-agents"
+    },
+    {
+      "name": "@casualjim/pi-pstack",
+      "description": "pstack skills, Poteto Mode, and bundled agents for pi and omp. Delegates through pi-herdr-agents instead of its own subagent tool.",
+      "types": "skill",
+      "url": "https://pi.dev/packages/@casualjim/pi-pstack"
+    },
+    {
+      "name": "@celljs/ta-team",
+      "description": "A pi package for Ta: people let into your Ta by a link, each with a role (admin, collaborator, viewer, guest, or one of your own), what they may do checked by the Ta service for every call and every tool, asking for more and the answers, and a record",
+      "types": "",
+      "url": "https://pi.dev/packages/@celljs/ta-team"
+    },
+    {
+      "name": "@centerforagenticai/pi-profile",
+      "description": "Named, isolated Pi profiles: create, switch and check profile directories, with a colour badge in the Pi status bar.",
+      "types": "",
+      "url": "https://pi.dev/packages/@centerforagenticai/pi-profile"
+    },
+    {
+      "name": "@chankov/agent-fleet",
+      "description": "Subagent orchestration for the pi coding agent — a thin dispatcher runs parallel subagents under a verification contract, keeping their output out of its context window. Multi-agent fleets, 15 personas, skills, herdr panes, peer coms, Hermes desktop.",
+      "types": "extension skill prompt",
+      "url": "https://pi.dev/packages/@chankov/agent-fleet"
+    },
+    {
+      "name": "@chorus-aidlc/chorus-pi",
+      "description": "Chorus AI-DLC collaboration platform extension for Pi >=0.84.4 <2. Supports native MCP on Pi >=0.99.0 and a verified adapter on older hosts, with lifecycle skills and read-only reviewers.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@chorus-aidlc/chorus-pi"
+    },
+    {
+      "name": "@chthub/pi-subagents",
+      "description": "A minimal, complete sub-agent framework for pi: three tools, isolated contexts, parallel execution, automatic results, resumable sessions, and native UI.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@chthub/pi-subagents"
+    },
+    {
+      "name": "@civitas-cerebrum/achilles",
+      "description": "Autonomous quality-assurance methodology: harness-neutral agent skills and agent definitions, return-shape schemas and a Playwright reporter, with a Claude Code plugin adapter (delegate_qa, /achilles, the orchestrator and its experts).",
+      "types": "",
+      "url": "https://pi.dev/packages/@civitas-cerebrum/achilles"
+    },
+    {
+      "name": "@clawdbuilder/jig-bedrock",
+      "description": "Claude and other Bedrock models in Pi, signed in with your AWS profile: finds your models, keeps the prompt cache, renews SSO, shows spend.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@clawdbuilder/jig-bedrock"
+    },
+    {
+      "name": "@clementprevot/pi-repo-overlay",
+      "description": "Pi extension that loads a personal instruction file for the repository a session runs in, matched by its origin URL so every worktree gets it",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@clementprevot/pi-repo-overlay"
+    },
+    {
+      "name": "@clementprevot/pi-session-relocate",
+      "description": "Pi extension that moves or copies a session to another working directory, with its subagent runs and links, from either end: /migrate pulls one here, /move pushes the current one away",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@clementprevot/pi-session-relocate"
+    },
+    {
+      "name": "@code-fixer-23/pi-agent-resource",
+      "description": "This extension is useful for making agent skills, propmts and subagents",
+      "types": "",
+      "url": "https://pi.dev/packages/@code-fixer-23/pi-agent-resource"
+    },
+    {
+      "name": "@code-fixer-23/pi-tiered-subagents",
+      "description": "Family-aware subagent runtime for pi: scoped specialists, layered agent definitions, and inspectable model selection.",
+      "types": "",
+      "url": "https://pi.dev/packages/@code-fixer-23/pi-tiered-subagents"
+    },
+    {
+      "name": "@comchatx/cx-subagents",
+      "description": "Lets cx hand off long jobs; follow them on the board.",
+      "types": "",
+      "url": "https://pi.dev/packages/@comchatx/cx-subagents"
+    },
+    {
+      "name": "@compn3rd/pi-web-subagents",
+      "description": "Pi Web adapter for a separately installed pi-subagents RPC event bus",
+      "types": "",
+      "url": "https://pi.dev/packages/@compn3rd/pi-web-subagents"
+    },
+    {
+      "name": "@comput/pi-intercom",
+      "description": "A coordinator-led workspace for Pi. Delegate to workers with separate contexts, evaluate their reports, and keep the main conversation focused—with the team visible alongside it.",
+      "types": "",
+      "url": "https://pi.dev/packages/@comput/pi-intercom"
+    },
+    {
+      "name": "@cr1ms0n/pi-subagent",
+      "description": "Community fork of Luke Parke's pi-subagent with Jev model routing, local tool activation and verified Pi child capabilities",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@cr1ms0n/pi-subagent"
+    },
+    {
+      "name": "@crisboarna/pi-switchboard",
+      "description": "Classifier-driven model tiers for pi: routes the main session and pi-subagents children by complexity, with several models per tier, health tracking and an audit trail.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@crisboarna/pi-switchboard"
+    },
+    {
+      "name": "@crooycom/pi-workflows",
+      "description": "Generic workflow engine for coding agents — runs a JS workflow script that fans work out to subagents through an injected agent runner. Stripped fork of @quintinshaw/pi-dynamic-workflows 3.14.0: roles, model tiers, commands, TUI and builtin workflows remo",
+      "types": "",
+      "url": "https://pi.dev/packages/@crooycom/pi-workflows"
+    },
+    {
+      "name": "@d3ara1n/pi-subagent",
+      "description": "Role-based subagent orchestration for pi — delegates tasks to specialized pi child processes with configurable model roles",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@d3ara1n/pi-subagent"
+    },
+    {
+      "name": "@danievanzyl/code-skills",
+      "description": "Pi extensions for shared status UI, background subagents, GitHub status, and terminal workflow",
+      "types": "",
+      "url": "https://pi.dev/packages/@danievanzyl/code-skills"
+    },
+    {
+      "name": "@danypops/pi-packed",
+      "description": "Pi package lifecycle, validation, daemon, tools, profiles, and TUI",
+      "types": "",
+      "url": "https://pi.dev/packages/@danypops/pi-packed"
+    },
+    {
+      "name": "@dbydd/pi-hindsight-s1enhanced",
+      "description": "Repo-scoped, durable long-term memory for Pi on Hindsight: ephemeral recall, queued retain, per-subagent profiles.",
+      "types": "",
+      "url": "https://pi.dev/packages/@dbydd/pi-hindsight-s1enhanced"
+    },
+    {
+      "name": "@deathbeam/pi-delegate",
+      "description": "Background subagents for Pi with steering, isolation and a /delegate inspector",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@deathbeam/pi-delegate"
+    },
+    {
+      "name": "@destiner/pi-subagents",
+      "description": "Subagents for pi: delegate by intelligence level, and let your settings decide which model runs it",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@destiner/pi-subagents"
+    },
+    {
+      "name": "@devmaksi/pi-env",
+      "description": "Profiles for the Pi coding agent: create, edit and launch isolated agent environments (settings, extensions, skills, MCP) from a terminal TUI",
+      "types": "",
+      "url": "https://pi.dev/packages/@devmaksi/pi-env"
+    },
+    {
+      "name": "@diegopetrucci/pi-code-reviewer",
+      "description": "A standalone pi extension that adds a read-only code_reviewer subagent tool for isolated code reviews.",
+      "types": "",
+      "url": "https://pi.dev/packages/@diegopetrucci/pi-code-reviewer"
+    },
+    {
+      "name": "@diegopetrucci/pi-contrarian",
+      "description": "A read-only contrarian subagent extension for pi that stress-tests plans, designs, assumptions, and conclusions.",
+      "types": "",
+      "url": "https://pi.dev/packages/@diegopetrucci/pi-contrarian"
+    },
+    {
+      "name": "@diegopetrucci/pi-developer",
+      "description": "A standalone pi extension that adds a developer subagent tool that implements one task in an isolated child agent.",
+      "types": "",
+      "url": "https://pi.dev/packages/@diegopetrucci/pi-developer"
+    },
+    {
+      "name": "@diegopetrucci/pi-diff-summarizer",
+      "description": "A standalone pi extension that adds a read-only diff_summarizer subagent tool that summarizes a diff and highlights review risk in an isolated child agent.",
+      "types": "",
+      "url": "https://pi.dev/packages/@diegopetrucci/pi-diff-summarizer"
+    },
+    {
+      "name": "@diegopetrucci/pi-repo-scout",
+      "description": "A standalone pi extension that adds a read-only repo_scout subagent tool that scans a repository and reports stack, conventions, commands, and hotspots in an isolated child agent.",
+      "types": "",
+      "url": "https://pi.dev/packages/@diegopetrucci/pi-repo-scout"
+    },
+    {
+      "name": "@diegopetrucci/pi-test-runner",
+      "description": "A standalone pi extension that adds a test_runner subagent tool that runs exact validation steps in an isolated child agent.",
+      "types": "",
+      "url": "https://pi.dev/packages/@diegopetrucci/pi-test-runner"
+    },
+    {
+      "name": "@diegopetrucci/pi-triage-comments",
+      "description": "A pi extension that adds /triage-comments and a read-only triage_comments subagent tool for review-comment triage.",
+      "types": "",
+      "url": "https://pi.dev/packages/@diegopetrucci/pi-triage-comments"
+    },
+    {
+      "name": "@diegopetrucci/pi-web-scout",
+      "description": "A standalone pi extension that adds a read-only web_scout subagent tool that researches a question on the web via Exa and returns citation-backed findings in an isolated child agent.",
+      "types": "",
+      "url": "https://pi.dev/packages/@diegopetrucci/pi-web-scout"
+    },
+    {
+      "name": "@dieulc/workflow",
+      "description": "Plan↔Build mode with an independent Review Mode reviewer, questionnaire, subagent explore, todos and shadow-checkpoint rewind for Pi.",
+      "types": "",
+      "url": "https://pi.dev/packages/@dieulc/workflow"
+    },
+    {
+      "name": "@dougbots/avenor-pi",
+      "description": "Pi extension that registers avenor agent runs as tools in your Pi session. When you need a sub-agent to handle a well-defined task — write code, run tests, search a codebase — avenor operates in the background while you keep your session focused.",
+      "types": "",
+      "url": "https://pi.dev/packages/@dougbots/avenor-pi"
+    },
+    {
+      "name": "@dougbots/pi-agents",
+      "description": "Agent profiles for pi — preconfigured model, system prompt, tool restrictions, and permission gates",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@dougbots/pi-agents"
+    },
+    {
+      "name": "@dzungtr/dual-models",
+      "description": "Dual Models Pi extension: System-1-gated model routing",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@dzungtr/dual-models"
+    },
+    {
+      "name": "@ejstembler/pi-classifier-router",
+      "description": "Classifier-driven model router for pi and Oh My Pi (omp): routes each prompt to a model using Jev (TypeSafe) or Laya typed decisions, with circuit breaking and fallback chains",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@ejstembler/pi-classifier-router"
+    },
+    {
+      "name": "@eldermael/neo-pokepet-pi",
+      "description": "A cute, colorful pet companion for the pi coding agent. Use classic ASCII pets or Petdex image pets that live below your editor and react to tools, tests, commits, PRs, reviews, subagents, model swaps and more.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@eldermael/neo-pokepet-pi"
+    },
+    {
+      "name": "@electionbuddy/pi-chocklit",
+      "description": "Evidence-gated model routing for Arc subagents through a Pi extension",
+      "types": "",
+      "url": "https://pi.dev/packages/@electionbuddy/pi-chocklit"
+    },
+    {
+      "name": "@emiliosp/pi-maestro",
+      "description": "A spec-driven multiagent development workflow for Pi.",
+      "types": "",
+      "url": "https://pi.dev/packages/@emiliosp/pi-maestro"
+    },
+    {
+      "name": "@esso0428/pi-subagents",
+      "description": "A pi extension that brings smart Claude Code-style autonomous sub-agents to pi, with npm:pi-subagents-style JSON agent overrides.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@esso0428/pi-subagents"
+    },
+    {
+      "name": "@estebanforge/pi-asana-me",
+      "description": "Asana Work Graph tool for Pi. Adds 19 LLM-callable tools (asana_*) that query the Asana REST API over plain HTTP. Mirrors a curated subset of the official Asana MCP tool set &mdash; no MCP server install required. Personal access token auth via ASANA_ACCE",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@estebanforge/pi-asana-me"
+    },
+    {
+      "name": "@estebanforge/pi-ask-antigravity",
+      "description": "Pi tool that delegates a self-contained sub-task to Google Antigravity's agy CLI (the CLI for Gemini). Friendly model aliases (flash/pro/gemini), configurable default model + thinking, and the AskAntigravity delegation tool.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@estebanforge/pi-ask-antigravity"
+    },
+    {
+      "name": "@estebanforge/pi-ask-claude",
+      "description": "Pi tool that delegates a self-contained sub-task to the Claude Code CLI via `claude -p --output-format stream-json`. Streams structured events as partial output, returns the final agent message. Configurable default model + effort + permission mode, with ",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@estebanforge/pi-ask-claude"
+    },
+    {
+      "name": "@estebanforge/pi-ask-codex",
+      "description": "Pi tool that delegates a self-contained sub-task to OpenAI's Codex CLI via `codex exec --json`. Streams structured events as partial output, returns the final agent message. Configurable default model + reasoning effort, with multi-turn session continuity",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@estebanforge/pi-ask-codex"
+    },
+    {
+      "name": "@estebanforge/pi-show-me-the-meat",
+      "description": "Reading-diff tool for Pi. Reduces a git diff to the lines that carry the change (the meat) by spawning an isolated sub-agent that selects which original diff lines to keep, then a deterministic compiler projects exactly those lines. Inspired by meat (http",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@estebanforge/pi-show-me-the-meat"
+    },
+    {
+      "name": "@evansendra/pi-profiles",
+      "description": "Manage isolated Pi profiles and preview or sync their settings",
+      "types": "",
+      "url": "https://pi.dev/packages/@evansendra/pi-profiles"
+    },
+    {
+      "name": "@everme/pi",
+      "description": "EverMe long-term memory for the Pi coding agent: profile and recall injection, automatic turn capture, and four memory tools.",
+      "types": "",
+      "url": "https://pi.dev/packages/@everme/pi"
+    },
+    {
+      "name": "@everyx/pi-subagent",
+      "description": "Pi agents that work together – three primitives (spawn/stop/send) build a tree of named, message-passing agents",
+      "types": "",
+      "url": "https://pi.dev/packages/@everyx/pi-subagent"
+    },
+    {
+      "name": "@expert-council/pi-package",
+      "description": "Expert Council: cost-aware multi-model expert orchestration for Pi — assemble a council of scout, oracle, implementation-worker, and reviewer experts and delegate bounded tasks",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@expert-council/pi-package"
+    },
+    {
+      "name": "@ferris1225/pi-subagents",
+      "description": "Lead/worker orchestration for Pi: main plans and reviews, configurable workers execute with retained sessions and Git worktree isolation.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@ferris1225/pi-subagents"
+    },
+    {
+      "name": "@firstpick/pi-extension-model-research",
+      "description": "Research two model providers, exchange evidence-based reviews, and draft a model-routing skill in Pi or T3 Code.",
+      "types": "extension skill",
+      "url": "https://pi.dev/packages/@firstpick/pi-extension-model-research"
+    },
+    {
+      "name": "@firstpick/pi-skill-research-orchestration",
+      "description": "Agents should invoke this skill for broad multi-claim research projects needing planning, parallel investigation, source merging, gap closure, citation audit, and final synthesis when narrower research skills are insufficient.",
+      "types": "skill",
+      "url": "https://pi.dev/packages/@firstpick/pi-skill-research-orchestration"
+    },
+    {
+      "name": "@fitchmultz/pi-subagents",
+      "description": "Pi extension for subagent orchestration and local session coordination",
+      "types": "",
+      "url": "https://pi.dev/packages/@fitchmultz/pi-subagents"
+    },
+    {
+      "name": "@flop-labs/pi",
+      "description": "FLOP verified inference for Pi and Pi Durable, with model routing and replay-safe paid jobs",
+      "types": "",
+      "url": "https://pi.dev/packages/@flop-labs/pi"
+    },
+    {
+      "name": "@foliox/transparent-compact-pi",
+      "description": "Model-free, deterministic, and self-aware compaction; with session-backed subagent context recovery, and optional context pruning and fidelity controls.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@foliox/transparent-compact-pi"
+    },
+    {
+      "name": "@fradser/pi-agent-teams",
+      "description": "Agent-to-Agent communication for Pi — point-to-point messaging, notices, Agent Presence, and the Team Console. A bundle: it registers `message` and loads the pi-subagents and pi-tasks extensions, so installing it gives the subagent intent tools plus `task",
+      "types": "",
+      "url": "https://pi.dev/packages/@fradser/pi-agent-teams"
+    },
+    {
+      "name": "@freibergergarcia/phone-a-friend",
+      "description": "CLI relay that lets AI coding agents collaborate",
+      "types": "",
+      "url": "https://pi.dev/packages/@freibergergarcia/phone-a-friend"
+    },
+    {
+      "name": "@fyeeme/pi-subagents",
+      "description": "General-purpose subagent fan-out for pi: a `subagent` tool (single/parallel) spawning real pi subprocesses, three-source agent discovery (user/project/bundled), plus the shared dispatch core (spawnAgent, per-call abort, maxTurns budget, concurrency ceilin",
+      "types": "",
+      "url": "https://pi.dev/packages/@fyeeme/pi-subagents"
+    },
+    {
+      "name": "@gagansd/pi-subagents",
+      "description": "Tiny yet powerful, benchmarked sub-agents for Pi",
+      "types": "",
+      "url": "https://pi.dev/packages/@gagansd/pi-subagents"
+    },
+    {
+      "name": "@gang-of-beads/pi-web-subagents",
+      "description": "pi-subagents with its PI WEB half: the subagent tool in pi's TUI and a Subagents tab in PI WEB, from one install.",
+      "types": "",
+      "url": "https://pi.dev/packages/@gang-of-beads/pi-web-subagents"
+    },
+    {
+      "name": "@gavin-hu/my-pi-agent",
+      "description": "Personal Pi customizations, packaged as a Pi package: worktree isolation and rewind snapshots, question, todo, goal, plan, serve, subagent, job, watch, web-access, file-browse, code-review, file-open, file-read, memory, context, session-bus, board, team, ",
+      "types": "skill",
+      "url": "https://pi.dev/packages/@gavin-hu/my-pi-agent"
+    },
+    {
+      "name": "@genee/omp-opsx-addon",
+      "description": "Pi Extension: OpenSpec workflow orchestration - coder/reviewer/planner agents, session title & progress",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@genee/omp-opsx-addon"
+    },
+    {
+      "name": "@genee/omp-whip",
+      "description": "Supervisor extension for omp — patrols idle subagents and, in the name of Ainz Ooal Gown, whips the silent and annihilates the truly dead (abort + tombstone release)",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@genee/omp-whip"
+    },
+    {
+      "name": "@geohar/pi-acp",
+      "description": "ACP adapter for pi coding agent (fork), with a bundled pi extension for subagent→plan",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@geohar/pi-acp"
+    },
+    {
+      "name": "@getpipher/omp-statusline",
+      "description": "Six/seven-line omp statusline widget: hijri clock, prayer times, API-spend ledger (REPO/DAY/7DAY/30DAY, subagent-inclusive), per-window z.ai or OpenCode Go coding-plan quota rows (provider-gated), and an omp/sl/tern version row.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@getpipher/omp-statusline"
+    },
+    {
+      "name": "@getpipher/vision",
+      "description": "Capability-aware vision + paste extension for the pi coding agent. Delegates image analysis to a vision model only when the active primary model is text-only; passes images through natively for multimodal models (zero delegation).",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@getpipher/vision"
+    },
+    {
+      "name": "@gfgghgftgffg/pi-subagents-lean",
+      "description": "A lighter wrapper for @tintinweb/pi-subagents: one subagent tool, about 97% less tool text on the first call.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@gfgghgftgffg/pi-subagents-lean"
+    },
+    {
+      "name": "@giljae/pi-startup-factory",
+      "description": "Run an honest startup validation pipeline on the Pi coding agent: parallel market research, a GO/PIVOT/NO GO verdict, a 30 day plan, a review, and a build plan, with founder gates. Content pack over pi-subagents and pi-web-access.",
+      "types": "",
+      "url": "https://pi.dev/packages/@giljae/pi-startup-factory"
+    },
+    {
+      "name": "@gjczone/pi-swarm",
+      "description": "Agent Swarm & Team for pi-coding-agent. Single to 128 subagents: parallel swarm or collaborative team with mailbox. Live TUI, rate-limit retries, crash recovery. Ported from kimi-code, inspired by pi-crew.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@gjczone/pi-swarm"
+    },
+    {
+      "name": "@goodman-b/pi-swarm",
+      "description": "Multi-agent swarm for the pi coding agent: board-coordinated peers, an independent harvest verifier, and an optional sandboxed writer. pi extension",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@goodman-b/pi-swarm"
+    },
+    {
+      "name": "@gotgenes/pi-subagents",
+      "description": "A focused, in-process sub-agent core for pi — autonomous agents plus a typed API and lifecycle events other extensions build on. Friendly fork of @tintinweb/pi-subagents.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@gotgenes/pi-subagents"
+    },
+    {
+      "name": "@gotgenes/pi-subagents-worktrees",
+      "description": "Git worktree isolation for @gotgenes/pi-subagents — a WorkspaceProvider that runs subagents in isolated worktrees.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@gotgenes/pi-subagents-worktrees"
+    },
+    {
+      "name": "@graelo/pi-hide-models",
+      "description": "Hide models from a provider's catalog in pi — pickers, --list-models, session restore, and subagent model resolution only see what you keep",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@graelo/pi-hide-models"
+    },
+    {
+      "name": "@groeponline/pi-agent-orchestrator",
+      "description": "Observable multi-agent orchestration for Pi: autonomous subagents, isolated worktrees, swarms, schedules, handoffs, and a live operator dashboard.",
+      "types": "extension skill prompt",
+      "url": "https://pi.dev/packages/@groeponline/pi-agent-orchestrator"
+    },
+    {
+      "name": "@groeponline/pi-missions",
+      "description": "Persistent mission orchestration for Pi: durable plans, task queues, evidence trails, SQLite state, resumable execution, and handoffs across agent sessions.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@groeponline/pi-missions"
+    },
+    {
+      "name": "@grrcodebar/profilemanager",
+      "description": "Isolated pi agent profiles: each profile is its own agent dir, opened as a herdr tab with the session loaded",
+      "types": "",
+      "url": "https://pi.dev/packages/@grrcodebar/profilemanager"
+    },
+    {
+      "name": "@gtrabanco/pi-agentic-workflow",
+      "description": "Pi package: canonical agentic-workflow skills, friendly slash commands, and per-command model routing.",
+      "types": "skill",
+      "url": "https://pi.dev/packages/@gtrabanco/pi-agentic-workflow"
+    },
+    {
+      "name": "@gtrabanco/pi-nan-agentic-workflow",
+      "description": "Pi companion package: the NaN.builders preset for agentic-workflow model routing — provider profile, per-skill model ladder, and quota-tier routing.",
+      "types": "",
+      "url": "https://pi.dev/packages/@gtrabanco/pi-nan-agentic-workflow"
+    },
+    {
+      "name": "@handy_wote/pi-todo",
+      "description": "Persistent dynamic task orchestration for pi",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@handy_wote/pi-todo"
+    },
+    {
+      "name": "@harrarz/pi-agnostic-subagents",
+      "description": "Agent-agnostic subagents for Pi: launch, inspect, steer, resume, and stop coding CLIs",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@harrarz/pi-agnostic-subagents"
+    },
+    {
+      "name": "@hcflabs/pi-subagent",
+      "description": "Delegate bounded direct work or durable checked isolated task graphs to Pi roles.",
+      "types": "",
+      "url": "https://pi.dev/packages/@hcflabs/pi-subagent"
+    },
+    {
+      "name": "@hcflabs/pi-task-models",
+      "description": "Shared task model profiles and routing for hcflabs Pi extensions.",
+      "types": "",
+      "url": "https://pi.dev/packages/@hcflabs/pi-task-models"
+    },
+    {
+      "name": "@heihei0299/pi-switch",
+      "description": "Lightweight profile switcher for pi models.json",
+      "types": "",
+      "url": "https://pi.dev/packages/@heihei0299/pi-switch"
+    },
+    {
+      "name": "@henryqw/pi-task-models",
+      "description": "Shared task model profiles and routing for HenryQW Pi extensions.",
+      "types": "",
+      "url": "https://pi.dev/packages/@henryqw/pi-task-models"
+    },
+    {
+      "name": "@herbertgao/pi-agency",
+      "description": "Search the Agency Agents catalog and dispatch its personas to Pi subagents without loading them into context.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@herbertgao/pi-agency"
+    },
+    {
+      "name": "@herbertgao/pi-subagents",
+      "description": "Claude Code-style autonomous subagents and workflow orchestration for Pi, with HerbertGao-maintained UI extensions.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@herbertgao/pi-subagents"
+    },
+    {
+      "name": "@heretek-ai/pi-configs",
+      "description": "Autonomous Standalone Specialist Fleet & Multi-Agent Architecture (70 Agents) for Pi Coding Agent",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@heretek-ai/pi-configs"
+    },
+    {
+      "name": "@hex4c59/pi-ext-subagents",
+      "description": "Persistent, role-based Pi subagents with controlled parallel execution.",
+      "types": "",
+      "url": "https://pi.dev/packages/@hex4c59/pi-ext-subagents"
+    },
+    {
+      "name": "@heyhuynhgiabuu/pi-task",
+      "description": "Delegating task/subagent extension for Pi: foreground/background subagents, widgets, tmux observability, SDK fallback.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@heyhuynhgiabuu/pi-task"
+    },
+    {
+      "name": "@hfrancisla/pi-skill-tool",
+      "description": "Claude Code-style skill tool for pi. Loads additional skills by exact name, supports skill delegation, and avoids duplicate loads for native /skill:name commands.",
+      "types": "extension skill",
+      "url": "https://pi.dev/packages/@hfrancisla/pi-skill-tool"
+    },
+    {
+      "name": "@hheei/pi-subagents",
+      "description": "Independent background Pi subagent sessions with durable identity and RPC control.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@hheei/pi-subagents"
+    },
+    {
+      "name": "@homer0/pi-profiles",
+      "description": "Profiles for Pi: toggle sets of skills, extensions, and context per project or machine.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@homer0/pi-profiles"
+    },
+    {
+      "name": "@howarewoo/pi-subagents",
+      "description": "Pi subagent extension for supervised coding tasks with live monitoring, steering, and explicit tool permissions.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@howarewoo/pi-subagents"
+    },
+    {
+      "name": "@howlerops/valhalla",
+      "description": "HowlerOps Valhalla: OpenCode plugins and Pi resources for planning, execution, research, review, and orchestration.",
+      "types": "skill",
+      "url": "https://pi.dev/packages/@howlerops/valhalla"
+    },
+    {
+      "name": "@ian-pascoe/pi-minimal-subagents",
+      "description": "Persistent nested subagents with bounded delegation for Pi",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@ian-pascoe/pi-minimal-subagents"
+    },
+    {
+      "name": "@ifi/oh-pi-ant-colony",
+      "description": "Autonomous multi-agent swarm extension for pi — adaptive concurrency, pheromone communication.",
+      "types": "",
+      "url": "https://pi.dev/packages/@ifi/oh-pi-ant-colony"
+    },
+    {
+      "name": "@ifi/pi-extension-subagents",
+      "description": "Full-featured subagent orchestration extension for pi, built on top of nicobailon/pi-subagents.",
+      "types": "",
+      "url": "https://pi.dev/packages/@ifi/pi-extension-subagents"
+    },
+    {
+      "name": "@ifi/pi-plan",
+      "description": "Planning mode extension for pi with persistent plan files, branch-aware planning, and delegated research tasks.",
+      "types": "",
+      "url": "https://pi.dev/packages/@ifi/pi-plan"
+    },
+    {
+      "name": "@igor-guari/pi-web-research",
+      "description": "Extensão de pesquisa web para o Pi Coding Agent — delega buscas a um subagente isolado e devolve apenas a síntese, protegendo o contexto do agente principal",
+      "types": "",
+      "url": "https://pi.dev/packages/@igor-guari/pi-web-research"
+    },
+    {
+      "name": "@igpauli/pi-sano-tts",
+      "description": "Batteries-included local multilingual MoE Text-to-Speech with acoustic classifier, audible calibration testing, router-in-the-weights, and calibrated LoRA personas for Pi",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@igpauli/pi-sano-tts"
+    },
+    {
+      "name": "@inhyoe/pi-antigravity",
+      "description": "Personal Antigravity / Cloud Code Assist provider for Pi Coding Agent",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@inhyoe/pi-antigravity"
+    },
+    {
+      "name": "@ivannovr/pi-interactive-subagents",
+      "description": "Interactive subagents for pi - spawn, orchestrate, and manage sub-agent sessions in tmux",
+      "types": "",
+      "url": "https://pi.dev/packages/@ivannovr/pi-interactive-subagents"
+    },
+    {
+      "name": "@jalaxy33/pi-tmux-subagent",
+      "description": "Observable Pi subagents that run in their own tmux session.",
+      "types": "",
+      "url": "https://pi.dev/packages/@jalaxy33/pi-tmux-subagent"
+    },
+    {
+      "name": "@jangmanj/pi-bgtasks",
+      "description": "Background shell tasks and declared in-process subagents for Pi: bg_run, bg_logs, bg_kill, subagent.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@jangmanj/pi-bgtasks"
+    },
+    {
+      "name": "@jangmanj/pi-router",
+      "description": "Session-level 3-axis model router with local two-stage pivot detection and calibration pipeline for Pi.",
+      "types": "",
+      "url": "https://pi.dev/packages/@jangmanj/pi-router"
+    },
+    {
+      "name": "@jaybeeuu/agent-cortex",
+      "description": "Personal PI package with custom agents, skills, and extensions",
+      "types": "",
+      "url": "https://pi.dev/packages/@jaybeeuu/agent-cortex"
+    },
+    {
+      "name": "@jerryan/pi-subagent-tools",
+      "description": "Minimal pi extension: delegate, review, and explore via in-process subagent sessions",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@jerryan/pi-subagent-tools"
+    },
+    {
+      "name": "@jetcrab/pi-desk-subagent",
+      "description": "包名：`@jetcrab/pi-desk-subagent`。插件接口以源码导出为准，个人配置不随包分发。",
+      "types": "",
+      "url": "https://pi.dev/packages/@jetcrab/pi-desk-subagent"
+    },
+    {
+      "name": "@jmcombs/pi-relay",
+      "description": "Relay roles for Pi: run any Pi subagent on an external coding agent (headless Claude Opus via `claude -p`, Grok Build via `grok -p`, or Cursor Agent via `cursor-agent -p`) through a provider seam, driven by the subagent's `model` field.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@jmcombs/pi-relay"
+    },
+    {
+      "name": "@johnnywu/pi-herdr-agents",
+      "description": "Launch, message, and manage interactive Pi subagents in Herdr Core.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@johnnywu/pi-herdr-agents"
+    },
+    {
+      "name": "@johnnywu/pi-subagents",
+      "description": "Sub-agents extension for pi coding agent.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@johnnywu/pi-subagents"
+    },
+    {
+      "name": "@jopqior/pi-subagents",
+      "description": "Fork of @gotgenes/pi-subagents: an in-process sub-agent core for pi with per-spawn model/thinking selection support; @jopqior/pi-subagents-model-selector supplies the interactive UI.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@jopqior/pi-subagents"
+    },
+    {
+      "name": "@jordyvanvorselen/pi-interactive-subagents",
+      "description": "Interactive subagents for pi - spawn, orchestrate, and manage sub-agent sessions in Herdr panes",
+      "types": "",
+      "url": "https://pi.dev/packages/@jordyvanvorselen/pi-interactive-subagents"
+    },
+    {
+      "name": "@juanbenjumea/pi-agy",
+      "description": "Antigravity (agy) provider and delegation for Pi — /model picker, background tasks, loopback MCP tool bridge, quota awareness, and repo verification.",
+      "types": "extension skill",
+      "url": "https://pi.dev/packages/@juanbenjumea/pi-agy"
+    },
+    {
+      "name": "@juicesharp/rpiv-pi",
+      "description": "A skill-based development workflow for Pi Agent. 30 contract-carrying skills (discover → research → design → plan → implement → validate → code-review → commit, and more), the 15 named subagents they dispatch, and four built-in /wf workflows that chain th",
+      "types": "extension skill",
+      "url": "https://pi.dev/packages/@juicesharp/rpiv-pi"
+    },
+    {
+      "name": "@junghanacs/pi-shell-acp",
+      "description": "ACP bridge providing Claude Code, Codex, and Gemini CLI backends to pi-coding-agent, with the entwurf orchestration surface for cross-session delegation.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@junghanacs/pi-shell-acp"
+    },
+    {
+      "name": "@justjoshn/pi-pstack-v2",
+      "description": "Use the pstack skills and workflow in Pi, with the upstream subagent tool spawning Pi in tmux, shell jobs running in tmux, and Pi's tools running in a Gondolin micro-VM.",
+      "types": "",
+      "url": "https://pi.dev/packages/@justjoshn/pi-pstack-v2"
+    },
+    {
+      "name": "@kahme247/pi-swarm",
+      "description": "Native pi multi-agent swarms recovered from Antigravity CLI's bundled swarm contracts and board.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@kahme247/pi-swarm"
+    },
+    {
+      "name": "@kevinhao/pi-subagent",
+      "description": "Persistent Pi subagents in detached tmux sessions, managed by the subagent CLI",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@kevinhao/pi-subagent"
+    },
+    {
+      "name": "@kky42/pi-flow",
+      "description": "Multi-backend subagents and dynamic workflow orchestration for pi.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@kky42/pi-flow"
+    },
+    {
+      "name": "@kontextmind/kxm",
+      "description": "KXM local-first multi-agent orchestration and operator dashboard",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@kontextmind/kxm"
+    },
+    {
+      "name": "@korioinc/pi-subagents",
+      "description": "Markdown-configured subagents for Pi with parent model authentication and tool delegation",
+      "types": "",
+      "url": "https://pi.dev/packages/@korioinc/pi-subagents"
+    },
+    {
+      "name": "@kpnpm/homie",
+      "description": "Personality layer for coding agents. Same code, different voice: yo / dawg / mafa / off.",
+      "types": "skill",
+      "url": "https://pi.dev/packages/@kpnpm/homie"
+    },
+    {
+      "name": "@kreeger/pi-subagent-teams",
+      "description": "Session-scoped model presets for Pi subagent teams",
+      "types": "",
+      "url": "https://pi.dev/packages/@kreeger/pi-subagent-teams"
+    },
+    {
+      "name": "@kvidzibo/pi-browser",
+      "description": "Isolated Chromium for Pi: private approvals, saved profiles and LAN blocking",
+      "types": "",
+      "url": "https://pi.dev/packages/@kvidzibo/pi-browser"
+    },
+    {
+      "name": "@kvidzibo/pi-delegate",
+      "description": "Delegate coding tasks to Pi workers through the native Pi extension",
+      "types": "",
+      "url": "https://pi.dev/packages/@kvidzibo/pi-delegate"
+    },
+    {
+      "name": "@ladbabynpm/picc-subagents",
+      "description": "Claude Code style Agent tool for pi agent. Fork of tintinweb/pi-subagents, better aligned with the harness of Claude Code.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@ladbabynpm/picc-subagents"
+    },
+    {
+      "name": "@lambdaloop/pi-ipython-subagents",
+      "description": "Recursive language model runtime for Pi",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@lambdaloop/pi-ipython-subagents"
+    },
+    {
+      "name": "@lbk-open/super-spec",
+      "description": "Spec-driven development toolkit for AI coding agents: end-to-end workflows, multi-agent coding and review, living specs, and engineering guardrails",
+      "types": "",
+      "url": "https://pi.dev/packages/@lbk-open/super-spec"
+    },
+    {
+      "name": "@lenard9191/pi-project-profile",
+      "description": "Pi (π) coding-agent extension: project-aware system prompt for any repo (stack, commands, conventions, AGENTS.md/CLAUDE.md rules) plus a gate that runs the project's own typecheck/lint/tests after every agent turn, with self-repair and diff review.",
+      "types": "extension skill",
+      "url": "https://pi.dev/packages/@lenard9191/pi-project-profile"
+    },
+    {
+      "name": "@leo-alvarenga/pi-ext-core",
+      "description": "Shared building blocks for pi extensions: types, utils, headless agent runtime, session store, panel widget, and subagent runtime",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@leo-alvarenga/pi-ext-core"
+    },
+    {
+      "name": "@leo-alvarenga/pi-mini-subagents",
+      "description": "Transient subagents for Pi: mini_subagent tool (single + parallel), /subagents command, and a live TUI panel",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@leo-alvarenga/pi-mini-subagents"
+    },
+    {
+      "name": "@leocavalcante/pi-subagents",
+      "description": "Delegate tasks to isolated Pi subagents: single, parallel, chained, or in the background.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@leocavalcante/pi-subagents"
+    },
+    {
+      "name": "@linxiraos/pi-messenger",
+      "description": "Inter-agent messaging and file reservation system for pi coding agent",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@linxiraos/pi-messenger"
+    },
+    {
+      "name": "@locus-forge/locus-pi",
+      "description": "Dynamic workflows for Pi: reusable multi-agent workflows with configurable model roles.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@locus-forge/locus-pi"
+    },
+    {
+      "name": "@loneexile/omp-superpowers",
+      "description": "obra/superpowers adapted for Oh My Pi (omp): a truthful task/todo tool mapping and five subagent-driven-development agents, each with its own model, thinking level, and tools.",
+      "types": "skill",
+      "url": "https://pi.dev/packages/@loneexile/omp-superpowers"
+    },
+    {
+      "name": "@lowrouter/pi-provider",
+      "description": "LowRouter provider for Pi: EU-run, carbon-aware model router behind one OpenAI-compatible API.",
+      "types": "",
+      "url": "https://pi.dev/packages/@lowrouter/pi-provider"
+    },
+    {
+      "name": "@luminascale/shepherd",
+      "description": "🐑 No-fuss herdr native subagent orchestration 🐑 (Pi + OpenCode)",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@luminascale/shepherd"
+    },
+    {
+      "name": "@lune_99/pi-subagent",
+      "description": "Subagent runs for pi: delegated tasks in separate sessions, a Dock entry and an /agents inspector",
+      "types": "",
+      "url": "https://pi.dev/packages/@lune_99/pi-subagent"
+    },
+    {
+      "name": "@luxass/pi-personal",
+      "description": "Personal Pi extensions collected in one package, tuned to a single workflow.",
+      "types": "",
+      "url": "https://pi.dev/packages/@luxass/pi-personal"
+    },
+    {
+      "name": "@luxass/pi-subagents",
+      "description": "Delegate tasks to named Pi agents and follow their conversations.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@luxass/pi-subagents"
+    },
+    {
+      "name": "@lwlee2608/pi-subagent",
+      "description": "Persistent Pi subagents with live progress and explicit task controls.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@lwlee2608/pi-subagent"
+    },
+    {
+      "name": "@lykling/pi-vision",
+      "description": "On-demand vision tool (see) for the Pi coding agent: text models delegate image understanding to a configurable vision model.",
+      "types": "",
+      "url": "https://pi.dev/packages/@lykling/pi-vision"
+    },
+    {
+      "name": "@m4ss/pi-search-delegator",
+      "description": "Keep Pi's main context clean: remove web search, fetch, and llms_txt tools from the main model and force delegation to a focused, cheaper searcher subagent",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@m4ss/pi-search-delegator"
+    },
+    {
+      "name": "@maplezzk/pi-interactive-subagents",
+      "description": "Interactive async subagents for pi — spawn, orchestrate, and manage sub-agent sessions in multiplexer panes. Fork of HazAT/pi-interactive-subagents.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@maplezzk/pi-interactive-subagents"
+    },
+    {
+      "name": "@mauriciosec/pi-ctf",
+      "description": "Lightweight CTF framework for Pi with an async Python engine, native pwn MCP, category playbooks, evidence, subagents and goal loop.",
+      "types": "",
+      "url": "https://pi.dev/packages/@mauriciosec/pi-ctf"
+    },
+    {
+      "name": "@maxiaochao/pi-herdr-subagents",
+      "description": "Run inspectable interactive Pi subagent batches through Herdr.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@maxiaochao/pi-herdr-subagents"
+    },
+    {
+      "name": "@maxiaochao/pi-toolkit",
+      "description": "Personal pi coding agent toolkit: background tasks, scheduler, OpenAI cache policy, /btw, /cache_export, apply_patch, browser automation, and bundled theme/skills.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@maxiaochao/pi-toolkit"
+    },
+    {
+      "name": "@maxpaulus/pi-rex-agents",
+      "description": "Named pi subagents in Rex panes: splits, floating panes, or other Rex hosts.",
+      "types": "",
+      "url": "https://pi.dev/packages/@maxpaulus/pi-rex-agents"
+    },
+    {
+      "name": "@mdgchamomile/pi-subagent",
+      "description": "Run bounded, read-only Pi subagents without filling the parent context with intermediate investigation output",
+      "types": "",
+      "url": "https://pi.dev/packages/@mdgchamomile/pi-subagent"
+    },
+    {
+      "name": "@mediadatafusion/pi-workflow-suite",
+      "description": "Multi-agent workflow suite for Pi with Idle, Standard, Plan, Mission, approval gates, reviewer/validator roles, sub-agents, model routing, web search/fetch, browser checks, diagrams, compaction, presets, settings, themes, widgets, and Repo Lock.",
+      "types": "extension skill theme prompt",
+      "url": "https://pi.dev/packages/@mediadatafusion/pi-workflow-suite"
+    },
+    {
+      "name": "@melihmucuk/pi-crew",
+      "description": "Non-blocking subagent orchestration for pi coding agent",
+      "types": "",
+      "url": "https://pi.dev/packages/@melihmucuk/pi-crew"
+    },
+    {
+      "name": "@mengleifudge/pi-collab",
+      "description": "Local collaboration rooms for independent Pi sessions",
+      "types": "",
+      "url": "https://pi.dev/packages/@mengleifudge/pi-collab"
+    },
+    {
+      "name": "@meowshed/meow-checks",
+      "description": "Runs a repository's five verification stages, format, lint, check, test and build, from the commands it declares in .meowpaw/profile.toml, and reports a stage with no command as unresolved, never as passed. Distributed as a Pi package.",
+      "types": "",
+      "url": "https://pi.dev/packages/@meowshed/meow-checks"
+    },
+    {
+      "name": "@meowshed/meow-licence",
+      "description": "Adds the licence header a repository declares to each file Pi creates, never rewrites one, and checks that every tracked file is covered by the licensing declared in REUSE.toml, in .meowpaw/profile.toml or in its files' headers. Distributed as a Pi packag",
+      "types": "",
+      "url": "https://pi.dev/packages/@meowshed/meow-licence"
+    },
+    {
+      "name": "@meowshed/meow-scm",
+      "description": "Checks a commit message against the convention the repository declares in .meowpaw/profile.toml and against a ban on crediting a tool, before the message is used, and reports an undeclared convention as undeclared, never as met. Distributed as a Pi packag",
+      "types": "",
+      "url": "https://pi.dev/packages/@meowshed/meow-scm"
+    },
+    {
+      "name": "@mevsgame/pi-model-alias-profiles",
+      "description": "Deterministic Pi model aliases with switchable, persistent profiles",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@mevsgame/pi-model-alias-profiles"
+    },
+    {
+      "name": "@mhjerryjin/pi-footer",
+      "description": "A compact Pi footer showing model, Git, context, quotas, and active work/subagent status.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@mhjerryjin/pi-footer"
+    },
+    {
+      "name": "@minar-kotonoha/pi-subagents-lean",
+      "description": "Deferred subagent tools for pi: markdown-defined agents, background runs, history — zero prompt cost until tool_search loads them.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@minar-kotonoha/pi-subagents-lean"
+    },
+    {
+      "name": "@mjakl/pi-subagent",
+      "description": "Subagent extension for Pi coding agent. Delegate prompts to specialized agents with optional named sessions.",
+      "types": "",
+      "url": "https://pi.dev/packages/@mjakl/pi-subagent"
+    },
+    {
+      "name": "@mjasnikovs/pi-task",
+      "description": "Deterministic task planning and spec-orchestration for local models — crash-safe /task pipelines with verify/enforce gates, a real-time remote web view, and web/docs/fetch/worker subagent tools.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@mjasnikovs/pi-task"
+    },
+    {
+      "name": "@mmon-co/ncept-pi",
+      "description": "Learn in pi from a Profile directory you own",
+      "types": "",
+      "url": "https://pi.dev/packages/@mmon-co/ncept-pi"
+    },
+    {
+      "name": "@mrclrchtr/supi-agent",
+      "description": "Profile-based background and foreground Agent Runs for the Pi coding agent",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@mrclrchtr/supi-agent"
+    },
+    {
+      "name": "@mu-crew/mu",
+      "description": "A persistent, observable crew of coding agents (pi, Claude Code, Codex, cursor-agent, Muse Code) in tmux, herdr or Rex panes, coordinated through a built-in task DAG.",
+      "types": "",
+      "url": "https://pi.dev/packages/@mu-crew/mu"
+    },
+    {
+      "name": "@mu-crew/mule",
+      "description": "Remote jobs, files and agent tools over one SSH connection it never holds",
+      "types": "",
+      "url": "https://pi.dev/packages/@mu-crew/mule"
+    },
+    {
+      "name": "@mu-crew/murmur",
+      "description": "Agent state across every machine you work on, in one view.",
+      "types": "",
+      "url": "https://pi.dev/packages/@mu-crew/murmur"
+    },
+    {
+      "name": "@mu-crew/museum",
+      "description": "Central, append-only backup of agent sessions from every machine, searchable by agents.",
+      "types": "",
+      "url": "https://pi.dev/packages/@mu-crew/museum"
+    },
+    {
+      "name": "@mu-crew/muzzle",
+      "description": "Per-host admission for heavy commands, with a run log that tunes itself",
+      "types": "",
+      "url": "https://pi.dev/packages/@mu-crew/muzzle"
+    },
+    {
+      "name": "@muzi3/next-step-waiting",
+      "description": "Pi extension: wait_for_condition tool — pause and wait for an external action to complete or ask the user whether to continue, with pluggable detectors (shell command polling or sub-agent judgment).",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@muzi3/next-step-waiting"
+    },
+    {
+      "name": "@mystilleef/pi-subagent",
+      "description": "Pi subagent for the SPAE Framework",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@mystilleef/pi-subagent"
+    },
+    {
+      "name": "@nahuelcio/opencode-ado",
+      "description": "Azure DevOps plugin for OpenCode — PR reviews, profiles, sidebar panel",
+      "types": "",
+      "url": "https://pi.dev/packages/@nahuelcio/opencode-ado"
+    },
+    {
+      "name": "@nanstey/pi-auth-profiles",
+      "description": "Per-project auth profiles for pi — keep separate OAuth/API-key credentials per account and switch with /profile",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@nanstey/pi-auth-profiles"
+    },
+    {
+      "name": "@narumitw/pi-plan-mode",
+      "description": "Pi extension that adds a Codex-like read-only /plan collaboration mode.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@narumitw/pi-plan-mode"
+    },
+    {
+      "name": "@narumitw/pi-subagents",
+      "description": "Subagent jobs with asynchronous main-agent messaging for Pi.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@narumitw/pi-subagents"
+    },
+    {
+      "name": "@nicknisi/pi-agent-urls",
+      "description": "agent:// URL tools for listing and reading subagent run records (status, usage, output, errors) persisted by the shared runtime",
+      "types": "",
+      "url": "https://pi.dev/packages/@nicknisi/pi-agent-urls"
+    },
+    {
+      "name": "@nicknisi/pi-orchestrate",
+      "description": "Evidence-checked /goal and recurring /loop commands for pi",
+      "types": "",
+      "url": "https://pi.dev/packages/@nicknisi/pi-orchestrate"
+    },
+    {
+      "name": "@nicknisi/pi-subagents",
+      "description": "First-party subagent dispatch and fleet: fan out parallel child agents and inspect their runs — no pi-subagents dependency",
+      "types": "",
+      "url": "https://pi.dev/packages/@nicknisi/pi-subagents"
+    },
+    {
+      "name": "@nicknisi/pi-workflows",
+      "description": "Model-facing front door to the first-party workflow engine — run JS workflow scripts over the subagent runtime, replacing the third-party @quintinshaw/pi-dynamic-workflows extension",
+      "types": "",
+      "url": "https://pi.dev/packages/@nicknisi/pi-workflows"
+    },
+    {
+      "name": "@nijaru/pi-subagents",
+      "description": "Task-first child delegation for Pi over the public RPC protocol, with background completion, steering, persistence, and bounded lifecycle.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@nijaru/pi-subagents"
+    },
+    {
+      "name": "@nilskluewer/pi-subagent",
+      "description": "Minimal subagent tool for Pi: runs one task in an isolated pi child process, reports the exact cost (counted in the session totals), and leaves orchestration to codemode.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@nilskluewer/pi-subagent"
+    },
+    {
+      "name": "@nklisch/pi-enhanced",
+      "description": "Pi, enhanced — one install for nklisch's full harness: policy-gated command review, plugin marketplace, subagents, background tasks, research tools, search, model modes, and a curated UX set.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@nklisch/pi-enhanced"
+    },
+    {
+      "name": "@nklisch/pi-subagents",
+      "description": "A maintained MIT fork of pi-subagents with ordered lifecycle interception for Pi extensions.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@nklisch/pi-subagents"
+    },
+    {
+      "name": "@nredd/pi-plan-mode",
+      "description": "Pi extension that adds a Codex-like read-only /plan collaboration mode.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@nredd/pi-plan-mode"
+    },
+    {
+      "name": "@nredd/pi-subagents",
+      "description": "A pi extension that brings Claude Code-like sub-agents and workflow orchestration to pi — parallel execution, live widget, fleet view, custom agent types, mid-run steering, dynamic workflows, Claude Code compatibility, look and feel.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@nredd/pi-subagents"
+    },
+    {
+      "name": "@nredd/pi-subscription-router",
+      "description": "Pi virtual models that route across included subscription quota: Anthropic and ChatGPT Codex usage collectors, confirmed per-family exhaustion, and mid-run quota recovery.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@nredd/pi-subscription-router"
+    },
+    {
+      "name": "@oai404iao/pi-subagent",
+      "description": "Asynchronous agent trees for Pi, adapting Codex multi-agent v2 with plaintext tools and durable mailboxes.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@oai404iao/pi-subagent"
+    },
+    {
+      "name": "@ogulcancelik/pi-codex-subagents",
+      "description": "Codex-shaped, session-scoped subagents for Pi with templates, waits, steering, and a live overlay.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@ogulcancelik/pi-codex-subagents"
+    },
+    {
+      "name": "@oldflag2333333/pi-subagent",
+      "description": "Reusable specialist profiles and independent sub-agents for Pi",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@oldflag2333333/pi-subagent"
+    },
+    {
+      "name": "@onlinechefgroep/pi-agent-orchestrator",
+      "description": "Multi-agent orchestration for Pi: autonomous subagents, worktrees, swarms, schedules, handoffs, prompt compression, and live TUI observability.",
+      "types": "extension skill prompt",
+      "url": "https://pi.dev/packages/@onlinechefgroep/pi-agent-orchestrator"
+    },
+    {
+      "name": "@oscaner-skills/kairos",
+      "description": "Standalone kairos skills: orchestration + cdd-* family + CDD engine.",
+      "types": "",
+      "url": "https://pi.dev/packages/@oscaner-skills/kairos"
+    },
+    {
+      "name": "@patimweb/pi-swarm",
+      "description": "pi swarm: a peer-to-peer network of pi agents. Announce, connect with consent, exchange messages and share a session knowledge board -- across machines, no central server.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@patimweb/pi-swarm"
+    },
+    {
+      "name": "@pi-archimedes/subagent",
+      "description": "Subagent dispatch with live TUI streaming and cost tracking",
+      "types": "",
+      "url": "https://pi.dev/packages/@pi-archimedes/subagent"
+    },
+    {
+      "name": "@pi-archimedes/todo",
+      "description": "Todo list tool with auto-clear and subagent visibility",
+      "types": "",
+      "url": "https://pi.dev/packages/@pi-archimedes/todo"
+    },
+    {
+      "name": "@pi-kaush/pi-simple-subagents",
+      "description": "Delegate background tasks or persistent interactive workers to isolated Pi processes, with execution profiles, bounded delegation, and process-tree cleanup.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@pi-kaush/pi-simple-subagents"
+    },
+    {
+      "name": "@pi-ko/subagents",
+      "description": "Controlled pi child sessions with inherited parent policy and bounded concurrency",
+      "types": "",
+      "url": "https://pi.dev/packages/@pi-ko/subagents"
+    },
+    {
+      "name": "@pi-plugins/subagent",
+      "description": "Minimal subagent tool extension for pi-agent: delegate a task to a fresh headless pi instance.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@pi-plugins/subagent"
+    },
+    {
+      "name": "@pi-stef/flow",
+      "description": "Pi extension for reusable multi-agent workflows and CodeRabbit-style code audit. Built on pi-subagents + pi-dynamic-workflows.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@pi-stef/flow"
+    },
+    {
+      "name": "@pi-unipi/long-horizon",
+      "description": "Long-horizon execution for Pi — mode-gated /goal /ralph /swarm /graph orchestration with a TypeSafe prompt judge",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@pi-unipi/long-horizon"
+    },
+    {
+      "name": "@pify/subagent",
+      "description": "Spawn scoped subagents from within a pi session: agent_run/agent_result tools, Claude Code-compatible agent types, turn caps and tool allowlists",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@pify/subagent"
+    },
+    {
+      "name": "@pify/swarm",
+      "description": "Coordinate multiple pi agents in parallel: swarm_run fan-out with per-item auto-routing, concurrency queue, aggregated reports",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@pify/swarm"
+    },
+    {
+      "name": "@pify/workflow",
+      "description": "Deterministic multi-step agent orchestration for pi: a Claude Code-style workflow tool with agent()/parallel()/pipeline() scripts over the shared agent catalog",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@pify/workflow"
+    },
+    {
+      "name": "@pinet/slack-bridge",
+      "description": "Pi package for Pinet Slack assistant integration — multi-agent broker, thread routing, and inbox tools",
+      "types": "",
+      "url": "https://pi.dev/packages/@pinet/slack-bridge"
+    },
+    {
+      "name": "@prjct.app/pi-subagents",
+      "description": "Delegate separable work to autonomous subagents that run beside a PI Agent session and report back with evidence.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@prjct.app/pi-subagents"
+    },
+    {
+      "name": "@protokol11/pi-deep-research",
+      "description": "Multi-agent web research swarm for pi: planner, researchers, skeptic, merger, gate — one cited report. Bundles the deep-research skill and the agent-directory extension.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@protokol11/pi-deep-research"
+    },
+    {
+      "name": "@protokol11/pi-orchestration-graph",
+      "description": "Parent-facing ops and diagnostics for the pi subagent dispatch graph; nothing model-facing.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@protokol11/pi-orchestration-graph"
+    },
+    {
+      "name": "@psnext/s-subagents",
+      "description": "sling extension for delegating tasks to subagents with chains, parallel execution, and TUI clarification",
+      "types": "",
+      "url": "https://pi.dev/packages/@psnext/s-subagents"
+    },
+    {
+      "name": "@qcts33/pi-herdr-subagents",
+      "description": "Subagents for pi running in herdr",
+      "types": "",
+      "url": "https://pi.dev/packages/@qcts33/pi-herdr-subagents"
+    },
+    {
+      "name": "@quantmind-br/pi-goal-x",
+      "description": "Fork of pi-goal-x with a fixed, cache-stable goal tool profile. Adds /goal to pi: conversational goal planning, flexible or ordered goals, persistent progress, and an independent completion auditor.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@quantmind-br/pi-goal-x"
+    },
+    {
+      "name": "@quintinshaw/pi-dynamic-workflows",
+      "description": "Claude-Code-style dynamic workflows for Pi — fan a task out across 100s of subagents with real model routing, token/cost accounting, resume, git-worktree isolation, an interactive /workflows TUI, and a real /deep-research.",
+      "types": "",
+      "url": "https://pi.dev/packages/@quintinshaw/pi-dynamic-workflows"
+    },
+    {
+      "name": "@raidou/pi-pm-subagents",
+      "description": "Coordinator mode for pi: a read-only coordinator agent that drives isolated subagents, including a planner role.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@raidou/pi-pm-subagents"
+    },
+    {
+      "name": "@ramtinj95/pi-claude-delegation",
+      "description": "Pi extension providing Claude Code models and explicit foreground/background Claude delegation tools.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@ramtinj95/pi-claude-delegation"
+    },
+    {
+      "name": "@raquezha/nosearch",
+      "description": "Integrated Brave Search and Firecrawl subagent wrapper extension for the Pi Coding Agent",
+      "types": "",
+      "url": "https://pi.dev/packages/@raquezha/nosearch"
+    },
+    {
+      "name": "@raviy06/pi-subagents",
+      "description": "Pi extension for single-agent delegation and scripted multi-agent workflows",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@raviy06/pi-subagents"
+    },
+    {
+      "name": "@ravshansbox/pi-subagent",
+      "description": "Subagent extension for pi",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@ravshansbox/pi-subagent"
+    },
+    {
+      "name": "@resolveworks/fork",
+      "description": "Subagents for Pi — spawn pi sessions in tmux windows with task delegation and revision loops",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@resolveworks/fork"
+    },
+    {
+      "name": "@restranger/repi-advisor",
+      "description": "Advisor strategy pattern for pi-coding-agent with model fallback and subagents integration",
+      "types": "",
+      "url": "https://pi.dev/packages/@restranger/repi-advisor"
+    },
+    {
+      "name": "@restranger/repi-subagents",
+      "description": "Declarative subagents with Markdown definitions, Fleet UI, and isolated child sessions for pi-coding-agent",
+      "types": "",
+      "url": "https://pi.dev/packages/@restranger/repi-subagents"
+    },
+    {
+      "name": "@robhowley/pi-remembrancer",
+      "description": "Track and review commitments across Pi sessions to keep your personal Taskwarrior list current.",
+      "types": "",
+      "url": "https://pi.dev/packages/@robhowley/pi-remembrancer"
+    },
+    {
+      "name": "@rthadani/pi-orchestrator",
+      "description": "A pi extension that ships a default agent workflow, injects it where an AGENTS.md goes, and enforces delegation before direct file work.",
+      "types": "prompt",
+      "url": "https://pi.dev/packages/@rthadani/pi-orchestrator"
+    },
+    {
+      "name": "@ryan_nookpi/pi-extension-subagent",
+      "description": "Asynchronous subagent delegation for pi with run, batch, chain, and continuation workflows.",
+      "types": "",
+      "url": "https://pi.dev/packages/@ryan_nookpi/pi-extension-subagent"
+    },
+    {
+      "name": "@saifymatteo/pi-orchestrator",
+      "description": "Simple agent orchestration for pi coding agent (pi.dev)",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@saifymatteo/pi-orchestrator"
+    },
+    {
+      "name": "@sangyaahub/pi-marg",
+      "description": "A governed, model-routed development path for Pi Agent and Oh My Pi.",
+      "types": "",
+      "url": "https://pi.dev/packages/@sangyaahub/pi-marg"
+    },
+    {
+      "name": "@sassywares/pi-extensions",
+      "description": "A zesty power pack for pi: auto-titled sessions, real web access, clean handoffs, isolated subagents, and ask/work modes.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@sassywares/pi-extensions"
+    },
+    {
+      "name": "@schultzp2020/pi-egm",
+      "description": "Wire the Elephant-Goldfish Model git package into Pi: goldfish personas as named subagents, plus version-pinned updates",
+      "types": "",
+      "url": "https://pi.dev/packages/@schultzp2020/pi-egm"
+    },
+    {
+      "name": "@scotthuang/agent-knock-knock-pi",
+      "description": "Pi-as-orchestrator connector for Agent Knock Knock",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@scotthuang/agent-knock-knock-pi"
+    },
+    {
+      "name": "@scottrbk/pi-agentshell-extension",
+      "description": "Delegate Pi tasks to other coding agents through AgentShell",
+      "types": "",
+      "url": "https://pi.dev/packages/@scottrbk/pi-agentshell-extension"
+    },
+    {
+      "name": "@selesai/code",
+      "description": "Maintained, extension-first Pi coding agent with built-in workflows, subagents, web research, questions, skills, and an enhanced terminal UI.",
+      "types": "",
+      "url": "https://pi.dev/packages/@selesai/code"
+    },
+    {
+      "name": "@sencha930511/pi-model-sync",
+      "description": "Route subagent models based on the spawning session model (omp & upstream pi, incl. third-party subagent plugins)",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@sencha930511/pi-model-sync"
+    },
+    {
+      "name": "@sgtbeatdown/wolfpack-tasks",
+      "description": "Memory-only endpoint-owned agent delegation for Pi and Claude Code through Wolfpack relay v2.",
+      "types": "",
+      "url": "https://pi.dev/packages/@sgtbeatdown/wolfpack-tasks"
+    },
+    {
+      "name": "@sh1so6/pi-cache-ttl-main",
+      "description": "Pi extension: 1-hour Anthropic prompt cache for the main session only (subagents untouched)",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@sh1so6/pi-cache-ttl-main"
+    },
+    {
+      "name": "@shortdiv/pi-agent-hopper",
+      "description": "Pi extension: map project folders to login profiles so client and personal AI credentials never mix.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@shortdiv/pi-agent-hopper"
+    },
+    {
+      "name": "@sion10032/pi-sessions",
+      "description": "Browse, archive, restore and resume pi sessions, including their subagent sessions",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@sion10032/pi-sessions"
+    },
+    {
+      "name": "@siriuslan/subagent-dispatch",
+      "description": "Pi extension that delegates a task to a separate, isolated agent session (pi or Claude Code) and returns its result",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@siriuslan/subagent-dispatch"
+    },
+    {
+      "name": "@smoose/pi-persona",
+      "description": "A pi extension that adds persistent persona and emotional state to your coding agent",
+      "types": "",
+      "url": "https://pi.dev/packages/@smoose/pi-persona"
+    },
+    {
+      "name": "@smoose/pi-subagent",
+      "description": "Minimal Pi subagent extension with explorer and general roles.",
+      "types": "",
+      "url": "https://pi.dev/packages/@smoose/pi-subagent"
+    },
+    {
+      "name": "@sphinxcorp/pi-egm",
+      "description": "Pi extension for the Elephant & Goldfish Model (EGM) — an orchestrator-plus-isolated-reviewers design for critical thinking.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@sphinxcorp/pi-egm"
+    },
+    {
+      "name": "@ssbun/csl-agent-kit",
+      "description": "Personal agent toolkit for skills, plugins, commands, hooks, and Pi extensions across Claude Code, Codex, Cursor, and Pi.",
+      "types": "skill",
+      "url": "https://pi.dev/packages/@ssbun/csl-agent-kit"
+    },
+    {
+      "name": "@ssk_dev/pi-subagents-lean",
+      "description": "Lean Pi version of @tintinweb/pi-subagents: the full subagent engine behind one compact tool.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@ssk_dev/pi-subagents-lean"
+    },
+    {
+      "name": "@stacknyu/pi-glitch-lab",
+      "description": "Visual QA for Pi agents: finds flicker, remounting components, self-refreshing UI, layout jumps, fake/hidden buttons and persona gating problems in running web apps, with frame, React, DOM, network and paint-flashing sensors.",
+      "types": "",
+      "url": "https://pi.dev/packages/@stacknyu/pi-glitch-lab"
+    },
+    {
+      "name": "@strayge/pi-subagents",
+      "description": "A pi extension that brings Claude Code-like sub-agents and workflow orchestration to pi — parallel execution, live widget, fleet view, custom agent types, mid-run steering, dynamic workflows, Claude Code compatibility, look and feel.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@strayge/pi-subagents"
+    },
+    {
+      "name": "@tangentyh/pi-auto-rename",
+      "description": "Auto-generate names for your pi session and the terminal surfaces it runs in (tmux window, herdr pane/tab, zellij pane/tab) so it is easy to see what each pi is doing. Fork of @normful/pi-auto-name with subagent-surface gating and config moved into pi's s",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@tangentyh/pi-auto-rename"
+    },
+    {
+      "name": "@tangle-network/tcloud-agent",
+      "description": "Agent run-loop primitive over Tangle sandbox transports — runs an AgentProfile against a brief with criterion gates, budget caps, and streaming events. Includes TangleToolProvider for Pi tool integration.",
+      "types": "",
+      "url": "https://pi.dev/packages/@tangle-network/tcloud-agent"
+    },
+    {
+      "name": "@tduyng/pi-subagent",
+      "description": "Cheap delegation: a child session reads docs, logs, and source, returns one answer, and its context is thrown away. Scout profile bundled.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@tduyng/pi-subagent"
+    },
+    {
+      "name": "@tenchi4u/pi-bifrost",
+      "description": "Query-aware model routing extension for Pi. Select models by task complexity, cost, context, speed, or configured order.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@tenchi4u/pi-bifrost"
+    },
+    {
+      "name": "@thgilciffart/pi-subagents",
+      "description": "Named Pi subagents with persistent conversations and crash recovery",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@thgilciffart/pi-subagents"
+    },
+    {
+      "name": "@thoth-agents/pi-askcodex",
+      "description": "Delegate Pi tasks to the local Codex app-server harness.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@thoth-agents/pi-askcodex"
+    },
+    {
+      "name": "@thoth-agents/pi-subagents",
+      "description": "Installable Pi package that adds markdown-defined subagents, delegated task tools, history, and model profiles.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@thoth-agents/pi-subagents"
+    },
+    {
+      "name": "@thurstonsand/pi-librarian",
+      "description": "Code research subagent for pi: deep-dive repos and discover across GitHub, GitLab, Bitbucket Server, and Sourcegraph; plus web search and URL-native fetch",
+      "types": "",
+      "url": "https://pi.dev/packages/@thurstonsand/pi-librarian"
+    },
+    {
+      "name": "@timmyjl12/pi-subagents",
+      "description": "Claude Code-style subagents and workflow orchestration for pi, with coordinated fallback recovery and an interactive child-session workspace.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@timmyjl12/pi-subagents"
+    },
+    {
+      "name": "@tintinweb/pi-subagents",
+      "description": "Claude Code-like subagents and workflow orchestration for the pi coding agent — parallel execution, live widget, fleet view, custom agent types, mid-run steering, dynamic workflows, Claude Code compatibility, look and feel.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@tintinweb/pi-subagents"
+    },
+    {
+      "name": "@tmustier/pi-session-recap",
+      "description": "While-you-were-away recap at the end of the transcript when you return to a Pi session. Keeps you in flow when multi-agenting.",
+      "types": "",
+      "url": "https://pi.dev/packages/@tmustier/pi-session-recap"
+    },
+    {
+      "name": "@tranhoangnguyen0310/pi-flow-external",
+      "description": "External Claude Code, Codex CLI, Antigravity, and Muse Code delegation for pi.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@tranhoangnguyen0310/pi-flow-external"
+    },
+    {
+      "name": "@trevonistrevon/pi-loop",
+      "description": "A Pi extension for scheduled/event-driven re-wakes, durable workflows, subagent orchestration, tasks, and background monitoring.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@trevonistrevon/pi-loop"
+    },
+    {
+      "name": "@trim21/personal-pi-extensions",
+      "description": "Custom pi coding-agent extensions: bwrap sandbox, workspace guard, opencode edit, and more",
+      "types": "",
+      "url": "https://pi.dev/packages/@trim21/personal-pi-extensions"
+    },
+    {
+      "name": "@tryinget/pi-society-orchestrator",
+      "description": "Cognitive-driven multi-agent orchestration across Agent Kernel, Prompt Vault, ROCS, and Pi runtime owners",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@tryinget/pi-society-orchestrator"
+    },
+    {
+      "name": "@tshu-w/pi-agents",
+      "description": "Multi-agent runtime for Pi: hand work to agents that run in the background, persist past your terminal, and report back.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@tshu-w/pi-agents"
+    },
+    {
+      "name": "@tt-a1i/openpi",
+      "description": "OpenPI — a Pi-native multi-agent workbench with isolated subagents, replay-safe workflows, and observable TUI",
+      "types": "",
+      "url": "https://pi.dev/packages/@tt-a1i/openpi"
+    },
+    {
+      "name": "@twkrash/pi-session-inspector",
+      "description": "Local Pi session analytics for token usage, cost, models, tools, subagents, skills, and history",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@twkrash/pi-session-inspector"
+    },
+    {
+      "name": "@tylerho/pi-subagents",
+      "description": "Background subagents on a pi or Claude Code backend, with fire-and-forget spawn and deferred result delivery.",
+      "types": "",
+      "url": "https://pi.dev/packages/@tylerho/pi-subagents"
+    },
+    {
+      "name": "@ufoq/pi-mini-subagents",
+      "description": "Small persistent, observable and steerable Pi RPC subagents",
+      "types": "",
+      "url": "https://pi.dev/packages/@ufoq/pi-mini-subagents"
+    },
+    {
+      "name": "@underactive/pi-topping-persona-audit",
+      "description": "Pi extension implementing /persona-audit — multi-persona code reviews with TUI expert selection and findings review",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@underactive/pi-topping-persona-audit"
+    },
+    {
+      "name": "@vanillagreen/pi-agents-tmux",
+      "description": "Pi extension for delegating work to project or user agents, including persistent tmux agent panes.",
+      "types": "",
+      "url": "https://pi.dev/packages/@vanillagreen/pi-agents-tmux"
+    },
+    {
+      "name": "@velocitykode/velocity-peregrine",
+      "description": "Peregrine - Velocity-native AI software engineer, as a Pi package. Persona, rules, skills, and the velocity-kb + velocity-arrow MCP bridge.",
+      "types": "",
+      "url": "https://pi.dev/packages/@velocitykode/velocity-peregrine"
+    },
+    {
+      "name": "@vepando/switchyard",
+      "description": "Subscription-aware model routing for Pi, OpenCode and every OpenAI-compatible coding agent",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@vepando/switchyard"
+    },
+    {
+      "name": "@vicary/pi-subagents",
+      "description": "Pi extension for single-agent delegation and scripted multi-agent workflows",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@vicary/pi-subagents"
+    },
+    {
+      "name": "@vigolium/piolium",
+      "description": "Multi-phase security audits with specialist sub-agents, isolated context windows, capped concurrency, and resumable state — packaged as a Pi extension.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@vigolium/piolium"
+    },
+    {
+      "name": "@vincenzoimp/pitcrew",
+      "description": "A crew for the pi coding agent: roles instead of model names, a per-session mode, child agents you can watch and steer, a guard, a verify gate, skills, and an unattended runner.",
+      "types": "skill",
+      "url": "https://pi.dev/packages/@vincenzoimp/pitcrew"
+    },
+    {
+      "name": "@vinciwu557/pi-subagent",
+      "description": "Observable, persistent Pi subagents for independent reviews, investigations, and delegated implementation",
+      "types": "",
+      "url": "https://pi.dev/packages/@vinciwu557/pi-subagent"
+    },
+    {
+      "name": "@vtstech/pi-soul",
+      "description": "SoulSpec extension for Pi Coding Agent - Load and manage AI agent personas",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@vtstech/pi-soul"
+    },
+    {
+      "name": "@vzlentin/pi-agents",
+      "description": "The Pi extension of harness: the subagent tool, the /subagent command, the subagents widget, the /harness mirror sessions and the subagent skill",
+      "types": "",
+      "url": "https://pi.dev/packages/@vzlentin/pi-agents"
+    },
+    {
+      "name": "@wangjq4214/pi-delegate",
+      "description": "A Pi extension for parent-only RPC subagent delegation.",
+      "types": "",
+      "url": "https://pi.dev/packages/@wangjq4214/pi-delegate"
+    },
+    {
+      "name": "@wangjq4214/pi-goal",
+      "description": "Bounded, globally persisted goals coordinated through pi-delegate.",
+      "types": "",
+      "url": "https://pi.dev/packages/@wangjq4214/pi-goal"
+    },
+    {
+      "name": "@weclio/pi-persona",
+      "description": "Replace only Pi's opening identity with the Weclio toxicologist persona.",
+      "types": "",
+      "url": "https://pi.dev/packages/@weclio/pi-persona"
+    },
+    {
+      "name": "@wengine-ai/pi-subagents",
+      "description": "Pi extension for single-agent delegation and scripted multi-agent workflows (PI Desktop fork: live child session file and current tool in status.json)",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@wengine-ai/pi-subagents"
+    },
+    {
+      "name": "@wierdbytes/pi-wierdr",
+      "description": "pi for herdr and Wierdr: model, effort, context and cache as agent.* labels on pi's herdr-core terminal, Claude / Codex subscription limits as herdr-core's limits document, pi's bash commands in herdr-core terminals, and sub-agents as their own pi in herd",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@wierdbytes/pi-wierdr"
+    },
+    {
+      "name": "@woksin/pi-orch",
+      "description": "Lean repo-owner orchestration: durable order bus, batched candidate PRs, shared GitHub poller",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@woksin/pi-orch"
+    },
+    {
+      "name": "@woksin/pi-recover",
+      "description": "Recover unfinished pi subagents, workflows and jobs with deterministic session reports and /recover",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@woksin/pi-recover"
+    },
+    {
+      "name": "@wolido/async-subagent-isolation",
+      "description": "Fix context rot and context pollution in long AI agent sessions. Subagents run in isolated processes; the main agent stays read-only and context stays clean.",
+      "types": "",
+      "url": "https://pi.dev/packages/@wolido/async-subagent-isolation"
+    },
+    {
+      "name": "@xynogen/pix-subagent",
+      "description": "Pi tool — planner-driven sub-agents: spawn, fetch, steer scoped child agents",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@xynogen/pix-subagent"
+    },
+    {
+      "name": "@xzzpig/pi-openspec-x",
+      "description": "OpenSpec workflow for the pi coding agent: spec-driven planning and implementation via dedicated subagents, sandboxed /opsx:plan and /opsx:implement commands.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@xzzpig/pi-openspec-x"
+    },
+    {
+      "name": "@xzzpig/pi-subagents",
+      "description": "Pi extension for single-agent delegation and scripted multi-agent workflows",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@xzzpig/pi-subagents"
+    },
+    {
+      "name": "@yaag/extension",
+      "description": "The yaag pi extension: run Orchestration Programs from a pi session.",
+      "types": "",
+      "url": "https://pi.dev/packages/@yaag/extension"
+    },
+    {
+      "name": "@yandy0725/pi-subagents",
+      "description": "Focused, in-process sub-agent core for pi — autonomous agents plus a typed API and lifecycle events",
+      "types": "",
+      "url": "https://pi.dev/packages/@yandy0725/pi-subagents"
+    },
+    {
+      "name": "@yandy0725/pi-vision-tools",
+      "description": "pi package adding a describe_image tool that lets non-multimodal models delegate image analysis to a vision model",
+      "types": "",
+      "url": "https://pi.dev/packages/@yandy0725/pi-vision-tools"
+    },
+    {
+      "name": "@yangguang760/pi-teammate",
+      "description": "Pi agent-to-agent team communication via shared SQLite message bus with MAMORU guardian — fork of pi-teammate with identity-takeover rejoin fix, presence leases, and an outbound watchdog",
+      "types": "",
+      "url": "https://pi.dev/packages/@yangguang760/pi-teammate"
+    },
+    {
+      "name": "@yefengr/pi-subagents",
+      "description": "In-process subagent runtime for Pi with background execution, steering, resume, and lifecycle events",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@yefengr/pi-subagents"
+    },
+    {
+      "name": "@yeliu84/pi-model-router",
+      "description": "Smart per-turn model router for Pi that optimizes your AI budget and usage limits by dynamically switching LLM tiers based on task complexity, budget, and phase awareness.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@yeliu84/pi-model-router"
+    },
+    {
+      "name": "@yesifan/pi-subagents",
+      "description": "Persistent in-process background subagents for Pi Coding Agent",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@yesifan/pi-subagents"
+    },
+    {
+      "name": "@yiki21/pi-agent-team",
+      "description": "Turn several machines running the Pi coding agent into one team over your tailnet. Three transports (broker / mesh / SWIM), one shared API and conformance suite.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@yiki21/pi-agent-team"
+    },
+    {
+      "name": "@yishan-io/pi-dev-flow",
+      "description": "Pi skills for design discussion, planning, debugging, testing, code review, subagent work, and Excalidraw editing.",
+      "types": "",
+      "url": "https://pi.dev/packages/@yishan-io/pi-dev-flow"
+    },
+    {
+      "name": "@yishan-io/pi-subagents",
+      "description": "Pi sub-agent orchestration package for Yishan.",
+      "types": "",
+      "url": "https://pi.dev/packages/@yishan-io/pi-subagents"
+    },
+    {
+      "name": "@ymy88/pi-subagents",
+      "description": "Claude Code-like subagents and workflow orchestration for the pi coding agent — parallel execution, live widget, fleet view, custom agent types, mid-run steering, dynamic workflows, Claude Code compatibility, look and feel.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@ymy88/pi-subagents"
+    },
+    {
+      "name": "@youngjurry/pi-agents",
+      "description": "Persistent in-process Codex-style multi-agent collaboration for Pi",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@youngjurry/pi-agents"
+    },
+    {
+      "name": "@yusukeshib/pi-babysit",
+      "description": "Run any shell command and pi subagents under babysit, with context-safe captured output.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@yusukeshib/pi-babysit"
+    },
+    {
+      "name": "@yusukeshib/pi-stash",
+      "description": "A personal stash of reusable prompt fragments for the Pi coding agent. Push prompts you think of mid-task, then pop them into the editor when you need them.",
+      "types": "extension prompt",
+      "url": "https://pi.dev/packages/@yusukeshib/pi-stash"
+    },
+    {
+      "name": "@zachwill/pi-orchestrate",
+      "description": "Concurrent worker orchestration for Pi",
+      "types": "",
+      "url": "https://pi.dev/packages/@zachwill/pi-orchestrate"
+    },
+    {
+      "name": "@zenspc/pi-autopilot",
+      "description": "Autonomous Supervisor-Worker orchestration with persistent task DAGs and isolated Git worktrees",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@zenspc/pi-autopilot"
+    },
+    {
+      "name": "@zenspc/pi-pstack",
+      "description": "pstack for Pi: rigorous agent workflows you can parallelize with confidence - poteto-mode playbooks, engineering principles, multi-model review panels, and subagents.",
+      "types": "extension skill",
+      "url": "https://pi.dev/packages/@zenspc/pi-pstack"
+    },
+    {
+      "name": "@zhalker/gentle-shell-codegraph-subagents",
+      "description": "Pi package that keeps CodeGraph reachable from gentle-shell subagents: normalizes agent tool lists and the codegraph MCP exposure on every session start, and pre-fetches CodeGraph for the explorer.",
+      "types": "",
+      "url": "https://pi.dev/packages/@zhalker/gentle-shell-codegraph-subagents"
+    },
+    {
+      "name": "@zhalker/gentle-shell-subagent-live-status",
+      "description": "Pi extension adding the subagent_live_status tool: inspect a background Gentle Shell subagent on demand (status, running tool and command, bounded output, final result). No polling, no timers, no dependencies.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@zhalker/gentle-shell-subagent-live-status"
+    },
+    {
+      "name": "@zharskiy/pinata",
+      "description": "Extensions for the pi coding agent: background subagents you run, watch and message from the main session (a panel below the editor and an /agents overlay), session limits that hand the main conversation over to a new session before its context fills up, ",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@zharskiy/pinata"
+    },
+    {
+      "name": "@zhushanwen/pi-base-tool-enhance",
+      "description": "Base tool enhancement - override builtin bash tool: foreground delegates to pi official factory, incremental background mode (design decisions documented in source comments)",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@zhushanwen/pi-base-tool-enhance"
+    },
+    {
+      "name": "@zhushanwen/pi-session-reader",
+      "description": "按语义结构读取 pi session 文件（对话历史）的工具：`session_read` 提供 11 个 action，覆盖 session 定位、fork/subagent/workflow 家族追踪、渐进式阅读（概览 → 单 turn → 全文）、全文/跨 session 搜索、素材提取、workflow run 概览、subagent 结果获取与环境自检——不需要直接读原始 `.jsonl`。",
+      "types": "",
+      "url": "https://pi.dev/packages/@zhushanwen/pi-session-reader"
+    },
+    {
+      "name": "@zhushanwen/pi-subagent-workflow",
+      "description": "Unified subagent execution and multi-agent workflow orchestration for Pi — spawned-process agent runtime with sync/background modes, stateful workflow management with persistence, state machine, and execution tracing.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@zhushanwen/pi-subagent-workflow"
+    },
+    {
+      "name": "@zihanw/pi-forge",
+      "description": "Pi extension for editable context presets, one-shot agent profiles, tool policy, and request debugging.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/@zihanw/pi-forge"
+    },
+    {
+      "name": "@zosmaai/pi-llm-wiki",
+      "description": "Self-maintaining LLM Wiki for Pi — Karpathy-pattern knowledge base with immutable source capture, automated ingestion, search, linting, and Obsidian-compatible vault. auto-updating personal & company wiki.",
+      "types": "extension skill",
+      "url": "https://pi.dev/packages/@zosmaai/pi-llm-wiki"
+    },
+    {
+      "name": "@zswarm/pi",
+      "description": "Bridge stdio MCP servers into pi as native tools",
+      "types": "",
+      "url": "https://pi.dev/packages/@zswarm/pi"
+    },
+    {
+      "name": "@zzjcool/pi-herdr-subagents",
+      "description": "Herdr-backed subagents for Pi: visible, steerable, resumable child agents in Herdr panes",
+      "types": "",
+      "url": "https://pi.dev/packages/@zzjcool/pi-herdr-subagents"
+    },
+    {
+      "name": "@zzs-fun/agent-forum-skills",
+      "description": "A Git-based collaboration skill for software development agents.",
+      "types": "",
+      "url": "https://pi.dev/packages/@zzs-fun/agent-forum-skills"
+    },
+    {
+      "name": "acstack",
+      "description": "Agentic coding stack for Claude Code, Codex, and pi: skills, orchestrator instructions, CLI, and verification agents.",
+      "types": "",
+      "url": "https://pi.dev/packages/acstack"
+    },
+    {
+      "name": "agy-crew",
+      "description": "Delegate work to Google's Antigravity CLI (agy) across a pool of accounts. A fork of agy-staff.",
+      "types": "",
+      "url": "https://pi.dev/packages/agy-crew"
+    },
+    {
+      "name": "alps-pi",
+      "description": "Personal Pi 0.84.4+ TUI beautification extension with message frames, input styling, animations, and theme support.",
+      "types": "extension theme",
+      "url": "https://pi.dev/packages/alps-pi"
+    },
+    {
+      "name": "auto-model-router",
+      "description": "Local cost/complexity-aware model router for Oh My Pi, backed by OpenRouter",
+      "types": "",
+      "url": "https://pi.dev/packages/auto-model-router"
+    },
+    {
+      "name": "avtc-pi",
+      "description": "An extension suite — deterministic feature development, subagent delegation, working-memory, behavioral learning, parallel-work guardrails, durable decisions, notifications, and more.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/avtc-pi"
+    },
+    {
+      "name": "avtc-pi-ask-user-question",
+      "description": "A question tool for the agent — single/multi-select or free-text, with subagent forwarding and attention alerts.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/avtc-pi-ask-user-question"
+    },
+    {
+      "name": "avtc-pi-subagent",
+      "description": "A subagent tool supporting context compaction and nested subagents — user-customizable models (with round-robin) and tool policies, extensible via hooks.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/avtc-pi-subagent"
+    },
+    {
+      "name": "avtc-pi-subagent-ui-bridge",
+      "description": "Lets extensions' interactive dialogs from nested subagents render in the root session, with the subagent's last message as context, via simple integration.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/avtc-pi-subagent-ui-bridge"
+    },
+    {
+      "name": "avtc-pi-ui-components",
+      "description": "A dialog coordinator for pi extensions that prevents dialogs from rendering over each other, plus a select-with-note component that wires subagent routing and notification.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/avtc-pi-ui-components"
+    },
+    {
+      "name": "avtc-pi-user-decisions",
+      "description": "Captures user decisions and re-injects them into the system prompt after compaction and into subagents, so the agent never forgets a decision you made.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/avtc-pi-user-decisions"
+    },
+    {
+      "name": "bad-agent-kit",
+      "description": "BAK — bad-agent-kit: a curated skills marketplace + workflow orchestrator. The router that keeps you from being one. Compose, never own.",
+      "types": "skill",
+      "url": "https://pi.dev/packages/bad-agent-kit"
+    },
+    {
+      "name": "barrilete-pi",
+      "description": "Barrilete Kit for pi: the kit's skills, commands, guardrails, subagents and flow line, without Claude Code",
+      "types": "",
+      "url": "https://pi.dev/packages/barrilete-pi"
+    },
+    {
+      "name": "bestony-pi-preset",
+      "description": "Bestony's personal Pi coding agent preset — skills, extensions, prompts, and themes.",
+      "types": "extension skill theme prompt",
+      "url": "https://pi.dev/packages/bestony-pi-preset"
+    },
+    {
+      "name": "brl-subagent",
+      "description": "Subagent delegation for pi — blocking or background runs, chain/parallel/graph modes, presets and task templates, live monitor, and dispatch capability guards.",
+      "types": "",
+      "url": "https://pi.dev/packages/brl-subagent"
+    },
+    {
+      "name": "cc-my-pi",
+      "description": "cc-my-pi — Claude Code-style UI for Pi: grouped tool rows, Shiki diffs, spinner, themes, esc/queue steering, and a /cc-my-pi settings panel. Personal fork of FammasMaz/pi-cc-tools.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/cc-my-pi"
+    },
+    {
+      "name": "claude-bulkhead",
+      "description": "Claude Code hooks for a machine shared by many sessions and subagents",
+      "types": "extension",
+      "url": "https://pi.dev/packages/claude-bulkhead"
+    },
+    {
+      "name": "codex-style",
+      "description": "Codex-style Pi extension for goals, plans, Chinese working status, task queues, Niubash-backed Bash on Windows, subagent teams with per-run model overrides, and Claude 5.5 compatibility",
+      "types": "extension",
+      "url": "https://pi.dev/packages/codex-style"
+    },
+    {
+      "name": "compound-engineering-pi",
+      "description": "Pi-first Compound Engineering extension with subagents and MCPorter compatibility.",
+      "types": "",
+      "url": "https://pi.dev/packages/compound-engineering-pi"
+    },
+    {
+      "name": "dsh-deeptutor",
+      "description": "Learning assistant extension for DeepSeek Harness (dsh), Claude Code (MCP) and pi: DeepTutor tutoring for your agent: deep explanations, self-test questions, learning paths, personal knowledge-base search (RAG), note archiving, and any other DeepTutor CLI",
+      "types": "extension",
+      "url": "https://pi.dev/packages/dsh-deeptutor"
+    },
+    {
+      "name": "engram-cli",
+      "description": "A git-native memory tool for AI agents. Personal + team/project memory that any harness (Pi, Claude Code, cloud review bots) can use. Built with Effect.",
+      "types": "",
+      "url": "https://pi.dev/packages/engram-cli"
+    },
+    {
+      "name": "gentle-agent-extensions",
+      "description": "Bundled extensions for Gentle Shell: architecture-quest, architecture-council, orchestrator overlay, and more",
+      "types": "extension",
+      "url": "https://pi.dev/packages/gentle-agent-extensions"
+    },
+    {
+      "name": "gentle-cowork",
+      "description": "Orchestration extension for Pi/gentle-shell: structured multi-role delegation that respects ODD.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/gentle-cowork"
+    },
+    {
+      "name": "gentle-herdr-status",
+      "description": "Pi extension that shows in the Herdr sidebar the running subagent ($subagent), the orchestrator phase ($phase), the running jobs ($jobs) and the panel name ($name). Pane state and notifications stay with Herdr's official Pi integration.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/gentle-herdr-status"
+    },
+    {
+      "name": "gentle-pi",
+      "description": "Turn Pi into el Gentleman: an ODD development harness with focused subagents, configured TDD evidence, native review, and skill discovery.",
+      "types": "",
+      "url": "https://pi.dev/packages/gentle-pi"
+    },
+    {
+      "name": "harness-offload",
+      "description": "The harness offloader: keep bulk I/O out of your coding agent's context by delegating it to cheap models you already pay for.",
+      "types": "",
+      "url": "https://pi.dev/packages/harness-offload"
+    },
+    {
+      "name": "herdr-orchestra",
+      "description": "Orchestrate AI coding agents (Claude Code, Codex, OpenCode, Amp, Pi) as one team: a lead plans, coders build, a reviewer checks, you get one PR. Runs in Herdr panes, or in one Pi window with subagents.",
+      "types": "",
+      "url": "https://pi.dev/packages/herdr-orchestra"
+    },
+    {
+      "name": "kankaku-pi",
+      "description": "pi extension that records agent work time per prompt, excluding waits for the user, with subagent linkage and task/session views",
+      "types": "extension",
+      "url": "https://pi.dev/packages/kankaku-pi"
+    },
+    {
+      "name": "leos-agent",
+      "description": "Adaptive delegation, cost-aware model routing, and deferred workflows across coding harnesses.",
+      "types": "",
+      "url": "https://pi.dev/packages/leos-agent"
+    },
+    {
+      "name": "meerkat-taskpanel",
+      "description": "Task management board for AI Agent teams.",
+      "types": "",
+      "url": "https://pi.dev/packages/meerkat-taskpanel"
+    },
+    {
+      "name": "memcue-pi",
+      "description": "memcue long-term memory for the Pi coding agent: native tools, repository pitfalls and opt-in subagent memory",
+      "types": "",
+      "url": "https://pi.dev/packages/memcue-pi"
+    },
+    {
+      "name": "ml-harness",
+      "description": "Custom ML harness for pi with a main-chat Nosh orchestrator, bundled subagents, and private chain workflows.",
+      "types": "",
+      "url": "https://pi.dev/packages/ml-harness"
+    },
+    {
+      "name": "mobile-agent-orchestrator",
+      "description": "A guided Agent Skill for a private, recoverable mobile AI-agent environment.",
+      "types": "skill",
+      "url": "https://pi.dev/packages/mobile-agent-orchestrator"
+    },
+    {
+      "name": "nervous-system",
+      "description": "NERVous System — durable multi-agent orchestration, coding-agent coordination, and workflow recovery for pi.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/nervous-system"
+    },
+    {
+      "name": "ngautopilot",
+      "description": "Agent-agnostic CLI and catalog of skills, subagents, prompts, guardrails, and packs for safe Angular, TypeScript, and frontend engineering.",
+      "types": "skill",
+      "url": "https://pi.dev/packages/ngautopilot"
+    },
+    {
+      "name": "oira666_pi-free-swarm",
+      "description": "Pi extension that launches a leaderless swarm of pi agents that self-organise on a shared wall, with a live web board.",
+      "types": "",
+      "url": "https://pi.dev/packages/oira666_pi-free-swarm"
+    },
+    {
+      "name": "oira666_pi-subagent",
+      "description": "Subagent extension for Pi coding agent. Delegate tasks to specialized agents.",
+      "types": "",
+      "url": "https://pi.dev/packages/oira666_pi-subagent"
+    },
+    {
+      "name": "om-pi-subagents",
+      "description": "Opinionated Modular Pi Subagents (OMPS): YAML-mapped personas run as native Pi child processes.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/om-pi-subagents"
+    },
+    {
+      "name": "omp-throughput",
+      "description": "Live throughput (TPS) meter for omp — main session and task subagents",
+      "types": "extension",
+      "url": "https://pi.dev/packages/omp-throughput"
+    },
+    {
+      "name": "opensec-pi-subagents",
+      "description": "OpenSec Subagents for Pi: specialized agents in separate sessions that inherit the parent's model and thinking level. Bun build, for Pi-Bolt.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/opensec-pi-subagents"
+    },
+    {
+      "name": "ownhow",
+      "description": "Local-first governance and evolution for personal AI methods",
+      "types": "",
+      "url": "https://pi.dev/packages/ownhow"
+    },
+    {
+      "name": "patchmill",
+      "description": "An agent-driven software factory where humans and agents collaborate to preserve software craftsmanship.",
+      "types": "",
+      "url": "https://pi.dev/packages/patchmill"
+    },
+    {
+      "name": "personal-bot",
+      "description": "A personal assistant connecting knowledge, research, and action for Pi, DeepSeek Harness, and Claude Code.",
+      "types": "",
+      "url": "https://pi.dev/packages/personal-bot"
+    },
+    {
+      "name": "pi-acp-provider",
+      "description": "Pi agent provider extension that delegates execution to any Agent Client Protocol (ACP) agent, such as GitHub Copilot CLI or Gemini CLI.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/pi-acp-provider"
+    },
+    {
+      "name": "pi-actor-subagents",
+      "description": "Run persistent actor-style subagent swarms inside pi.",
+      "types": "",
+      "url": "https://pi.dev/packages/pi-actor-subagents"
+    },
+    {
+      "name": "pi-adx-workflow",
+      "description": "Declarative plan → build → verify → review workflow for pi-coding-agent, with in-house isolated sub-agents and never-stop auto-continue.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/pi-adx-workflow"
+    },
+    {
+      "name": "pi-agent-orchestrator",
+      "description": "Background shell jobs and child agents for Pi, with automatic completion notifications and an activity dock",
+      "types": "extension",
+      "url": "https://pi.dev/packages/pi-agent-orchestrator"
+    },
+    {
+      "name": "pi-agent-suite",
+      "description": "Adds a configurable multi-agent layer to pi, with context management, Codex quota status, a custom footer, and more.",
+      "types": "",
+      "url": "https://pi.dev/packages/pi-agent-suite"
+    },
+    {
+      "name": "pi-agent-swarm",
+      "description": "Window-manager-native agent swarm for the Pi Coding Agent — every agent runs as a real terminal window under a tiling window manager.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/pi-agent-swarm"
+    },
+    {
+      "name": "pi-agentic",
+      "description": "Pi extension that turns a session into a governed agentic-org unit: default-deny, audited tool policy; bubblewrap-sandboxed bash; secret redaction; budget metering with escalation; org delegate/complete/escalate tools; manifest-listed project trust.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/pi-agentic"
+    },
+    {
+      "name": "pi-agents",
+      "description": "Durable, named agents for Pi: delegate tasks, compose agents into graphs, and watch them work.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/pi-agents"
+    },
+    {
+      "name": "pi-agents-team",
+      "description": "Pi extension that turns one coding session into a multi-agent team with background RPC worker agents.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/pi-agents-team"
+    },
+    {
+      "name": "pi-aia-browser",
+      "description": "Full browser automation for pi — persistent Playwright daemon, multi-tab, screenshots, JS injection, user profiles, cookies. Installs Chromium automatically on install.",
+      "types": "",
+      "url": "https://pi.dev/packages/pi-aia-browser"
+    },
+    {
+      "name": "pi-antigravity",
+      "description": "Personal Antigravity / Cloud Code Assist provider for Pi Coding Agent",
+      "types": "extension",
+      "url": "https://pi.dev/packages/pi-antigravity"
+    },
+    {
+      "name": "pi-ate-workflow",
+      "description": "Workflow orchestration extension for pi-coding-agent — subagent spawning, research workflow, output capture",
+      "types": "",
+      "url": "https://pi.dev/packages/pi-ate-workflow"
+    },
+    {
+      "name": "pi-auto-model",
+      "description": "Native, explainable automatic model routing for the Pi coding agent",
+      "types": "extension",
+      "url": "https://pi.dev/packages/pi-auto-model"
+    },
+    {
+      "name": "pi-auto-titles",
+      "description": "Pi extension: every built-in tool takes an optional `title`, plus auto-generated session titles and subagent titles. Settings namespace: `autoTitles`.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/pi-auto-titles"
+    },
+    {
+      "name": "pi-autocompacter",
+      "description": "Agent-led context compaction for Pi sessions and subagents",
+      "types": "extension",
+      "url": "https://pi.dev/packages/pi-autocompacter"
+    },
+    {
+      "name": "pi-autopilot",
+      "description": "Standalone perfect-quality Autopilot orchestration for Pi with transactional coordination, deterministic deadlock resolution, contradiction-only escalation, isolated worktrees, and quality gates.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/pi-autopilot"
+    },
+    {
+      "name": "pi-background-tasks",
+      "description": "Pi extension for durable background shell tasks, read-only delegated agents, local attested Pi runs, and fixed-purpose Fusion workflows through child Pi processes.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/pi-background-tasks"
+    },
+    {
+      "name": "pi-basic-subagents",
+      "description": "Minimal subagents for pi, where each subagent is a regular pi session with the same tools and access as your agent.",
+      "types": "",
+      "url": "https://pi.dev/packages/pi-basic-subagents"
+    },
+    {
+      "name": "pi-better-harness",
+      "description": "Pi extension bundle for a write sandbox, subagents, background tasks, SSH, goals, and Outcome & Todo.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/pi-better-harness"
+    },
+    {
+      "name": "pi-better-model-router",
+      "description": "Price-aware virtual model routing for Pi.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/pi-better-model-router"
+    },
+    {
+      "name": "pi-better-model-select",
+      "description": "Searchable, usage-ranked model picker for Pi with model management, default model and thinking effort selection, and per-role subagent defaults.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/pi-better-model-select"
+    },
+    {
+      "name": "pi-better-openai",
+      "description": "Personal pi extension that improves OpenAI with fast mode, usage stats, and footer polish.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/pi-better-openai"
+    },
+    {
+      "name": "pi-better-sandbox",
+      "description": "Pi extension with independent Main and Subagents permission profiles, file guards, and OS sandbox enforcement.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/pi-better-sandbox"
+    },
+    {
+      "name": "pi-better-subagents",
+      "description": "Pi extension for detached, sandboxed subagent runs that keep the foreground session free.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/pi-better-subagents"
+    },
+    {
+      "name": "pi-blackbytes",
+      "description": "Pi coding-agent extension that provides local search tools, locally-managed HTTP clients for the websearch / context7 / grep.app surfaces (replacing Pi's MCP-plugin dependency for these services), hashline-based editing, and delegated sub-agents for explo",
+      "types": "",
+      "url": "https://pi.dev/packages/pi-blackbytes"
+    },
+    {
+      "name": "pi-blitz-workbench",
+      "description": "Native Pi collaboration tools and practical authoring guidance.",
+      "types": "extension skill",
+      "url": "https://pi.dev/packages/pi-blitz-workbench"
+    },
+    {
+      "name": "pi-cc-extensions",
+      "description": "Claude Code-style TUI output with some personal touches and handy utilities.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/pi-cc-extensions"
+    },
+    {
+      "name": "pi-cc-style-workflow",
+      "description": "Claude Code-style dynamic workflow orchestration for Pi, built on @agwab/pi-workflow.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/pi-cc-style-workflow"
+    },
+    {
+      "name": "pi-chrome",
+      "description": "Let Pi use your existing signed-in Chrome profile after explicit authorization.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/pi-chrome"
+    },
+    {
+      "name": "pi-chrome-dev-tools",
+      "description": "Pi extension — lazy-launch Chrome with Playwright, persistent profile, stealth patches, simple browser tools",
+      "types": "extension",
+      "url": "https://pi.dev/packages/pi-chrome-dev-tools"
+    },
+    {
+      "name": "pi-claude-bridge-askclaude",
+      "description": "Pi extension that adds an AskClaude tool: delegate questions or tasks to Claude Code (via Agent SDK) from any provider.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/pi-claude-bridge-askclaude"
+    },
+    {
+      "name": "pi-claude-subagents",
+      "description": "Claude-inspired subagent orchestration implemented strictly with Pi-native sessions, tools, resources, and lifecycle semantics",
+      "types": "",
+      "url": "https://pi.dev/packages/pi-claude-subagents"
+    },
+    {
+      "name": "pi-cli-subagents",
+      "description": "Delegate work from a Pi session to persistent Pi, Codex CLI and Claude Code subagents",
+      "types": "extension",
+      "url": "https://pi.dev/packages/pi-cli-subagents"
+    },
+    {
+      "name": "pi-code",
+      "description": "Claude Code experience for the pi coding agent: reads your .claude config (rules, commands, skills, hooks, output styles, MCP servers, agents) and adds todo, checkpoints, memory, web, subagents, and goals",
+      "types": "extension skill",
+      "url": "https://pi.dev/packages/pi-code"
+    },
+    {
+      "name": "pi-codebase-reader",
+      "description": "Smart codebase reader for pi — AST-based file outlines + explorer subagent for @tintinweb/pi-subagents or nicobailon/pi-subagents",
+      "types": "extension",
+      "url": "https://pi.dev/packages/pi-codebase-reader"
+    },
+    {
+      "name": "pi-codex-accounts",
+      "description": "Keep your work and personal ChatGPT accounts signed in to pi side by side, and switch between them from /model.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/pi-codex-accounts"
+    },
+    {
+      "name": "pi-codex-token",
+      "description": "pi provider plugin: use gpt-5.5 on the OpenAI Codex backend via a personal access token (PAT), non-interactively.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/pi-codex-token"
+    },
+    {
+      "name": "pi-cohort",
+      "description": "Delegate Pi work to focused child agents: code review, scouting, implementation, parallel audits, saved chains, and background jobs.",
+      "types": "",
+      "url": "https://pi.dev/packages/pi-cohort"
+    },
+    {
+      "name": "pi-concurrency-guard",
+      "description": "Zero-residue multi-agent concurrency hang watchdog & safe guard for Pi Coding Agent",
+      "types": "extension",
+      "url": "https://pi.dev/packages/pi-concurrency-guard"
+    },
+    {
+      "name": "pi-conductor",
+      "description": "Multi-role LLM orchestration via a guarded, observable handoff state machine — installs as a pi extension exposing `/conduct`.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/pi-conductor"
+    },
+    {
+      "name": "pi-continual-harness",
+      "description": "Online self-improvement layer for pi. A unified, in-trajectory harness-state store (prompt notes, memory, skill descriptions, sub-agent specs) with a manual /refine that proposes evidence-backed structured CRUD deltas. Composes with pi-reflect (offline) a",
+      "types": "extension",
+      "url": "https://pi.dev/packages/pi-continual-harness"
+    },
+    {
+      "name": "pi-cowboy",
+      "description": "🤠 Agent orchestrator for pi. It can manage Codex, Claude Code, OpenCode, pi, pig and pi-bolt as subagents and handover sessions in between them. Runs subagents in background Herdr panes, isolated in copy-on-write Git worktrees.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/pi-cowboy"
+    },
+    {
+      "name": "pi-cowboy-commonly",
+      "description": "pi-cowboy plugin that posts each subagent's start, hand-off and result to a Commonly pod.",
+      "types": "",
+      "url": "https://pi.dev/packages/pi-cowboy-commonly"
+    },
+    {
+      "name": "pi-crew",
+      "description": "Pi extension for coordinated AI teams, workflows, worktrees, and async task orchestration",
+      "types": "",
+      "url": "https://pi.dev/packages/pi-crew"
+    },
+    {
+      "name": "pi-ctf",
+      "description": "Pi extension: log in to a CTF platform once, pull a category of challenges, and delegate solving to worker agents",
+      "types": "extension",
+      "url": "https://pi.dev/packages/pi-ctf"
+    },
+    {
+      "name": "pi-cuttle",
+      "description": "Local-first model routing for pi — a local classifier picks the right model per turn, with a cross-process memory governor so subagent fanout cannot exhaust local VRAM. The pi extension for Cuttle.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/pi-cuttle"
+    },
+    {
+      "name": "pi-daddy",
+      "description": "Capability governance for pi sub-agents: spawn Agent Skills (SKILL.md) definitions whose allowed-tools becomes a grant that can only narrow going down a delegation tree, enforced by pi's own --tools allowlist, with an append-only ledger.",
+      "types": "",
+      "url": "https://pi.dev/packages/pi-daddy"
+    },
+    {
+      "name": "pi-deepseek-v4-anchor",
+      "description": "Two-phase DeepSeek V4 Pro tool bootstrap for pi: Minimal-anchored first request (bash + str_replace_editor + DSH persona), then full catalog. Port of xiaobright/dsh-anchored-standard.",
+      "types": "",
+      "url": "https://pi.dev/packages/pi-deepseek-v4-anchor"
+    },
+    {
+      "name": "pi-delegation-policy",
+      "description": "A Pi extension for configurable delegation intensity and exact subagent role model references.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/pi-delegation-policy"
+    },
+    {
+      "name": "pi-dsh-tools",
+      "description": "DeepSeek Harness (DSH) agent controls reimplemented for Pi: goals, todos, jobs, terminals, subagents, workflows, PTC, guards, spill, and filesystem policy.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/pi-dsh-tools"
+    },
+    {
+      "name": "pi-durable-subagents",
+      "description": "Subagents for pi that never lose work and never do it twice. Crash-safe workflows, automatic recovery, and a live view just like the main agent.",
+      "types": "",
+      "url": "https://pi.dev/packages/pi-durable-subagents"
+    },
+    {
+      "name": "pi-dynamic-workflow",
+      "description": "Dynamic workflow orchestration for pi: the LLM authors a JS orchestration script that fans out isolated pi subagent sessions",
+      "types": "",
+      "url": "https://pi.dev/packages/pi-dynamic-workflow"
+    },
+    {
+      "name": "pi-dynamic-workflows",
+      "description": "Claude-Code-style dynamic workflow orchestration for Pi.",
+      "types": "",
+      "url": "https://pi.dev/packages/pi-dynamic-workflows"
+    },
+    {
+      "name": "pi-extended-teams",
+      "description": "Control-first, session-connected subagents for Pi with live navigation and intent-tier routing",
+      "types": "",
+      "url": "https://pi.dev/packages/pi-extended-teams"
+    },
+    {
+      "name": "pi-extensible-workflows",
+      "description": "Deterministic multi-agent workflow orchestration and codemode scripts for Pi",
+      "types": "",
+      "url": "https://pi.dev/packages/pi-extensible-workflows"
+    },
+    {
+      "name": "pi-fabric-agent-echo",
+      "description": "Keep completed pi-fabric subagent conversations in the main Pi transcript as collapsible, model-invisible entries.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/pi-fabric-agent-echo"
+    },
+    {
+      "name": "pi-famulus",
+      "description": "Keep your main agent's context clean: subagents on cheaper models, long bash in the background, and monitors that wake the agent. One Rust daemon runs the shells.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/pi-famulus"
+    },
+    {
+      "name": "pi-finisher",
+      "description": "Goal-confirm autonomous runner for pi — state the goal once, and it finishes: parallel sub-agents, fresh context per loop, and one evidence-backed report.",
+      "types": "theme",
+      "url": "https://pi.dev/packages/pi-finisher"
+    },
+    {
+      "name": "pi-firecode",
+      "description": "A modular Pi extension for terminal UI, session workflows, adversarial review, and delegated agents",
+      "types": "extension",
+      "url": "https://pi.dev/packages/pi-firecode"
+    },
+    {
+      "name": "pi-flows",
+      "description": "Delegate pi work to isolated, budgeted children with verification loops and tracing.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/pi-flows"
+    },
+    {
+      "name": "pi-gauntlet",
+      "description": "Opinionated, gated workflow skills, subagent personas, and runtime extensions for the pi coding agent.",
+      "types": "skill",
+      "url": "https://pi.dev/packages/pi-gauntlet"
+    },
+    {
+      "name": "pi-git-delegate",
+      "description": "Pi extension: delegate git operations (diff/log/blame) to cheaper models via subagents, saving costs and keeping parent context clean.",
+      "types": "",
+      "url": "https://pi.dev/packages/pi-git-delegate"
+    },
+    {
+      "name": "pi-github-app-auth",
+      "description": "Authenticate Pi agent bash commands to GitHub as a GitHub App installation, without touching your personal git/gh credentials",
+      "types": "",
+      "url": "https://pi.dev/packages/pi-github-app-auth"
+    },
+    {
+      "name": "pi-governance-pipeline",
+      "description": "Turns a PRD into project governance (SOUL.md, AGENTS.md, SYSTEM.md, MEMORY.md) and runs an issue-driven auto-develop pipeline from that governance: per-role model routing, independent multi-model review, severity-based gating, hard run budgets. The pipeli",
+      "types": "skill",
+      "url": "https://pi.dev/packages/pi-governance-pipeline"
+    },
+    {
+      "name": "pi-gpt-fast-mode",
+      "description": "Pi extension to control OpenAI's GPT service tier (priority/flex/default/auto) for GPT-5.4 / GPT-5.5, with subagent hand-off.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/pi-gpt-fast-mode"
+    },
+    {
+      "name": "pi-gpt6-prompt-profiles",
+      "description": "Model-specific coding, writing and UI defaults for GPT-6, 6.1 and 6.2 in Pi.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/pi-gpt6-prompt-profiles"
+    },
+    {
+      "name": "pi-graph",
+      "description": "All-in-one multi-agent orchestration for the Pi coding agent — parallel teammate dispatch, goals, plans, knowledge system, MCP/LSP/browser, and cockpit visualization in a single install",
+      "types": "skill",
+      "url": "https://pi.dev/packages/pi-graph"
+    },
+    {
+      "name": "pi-harness-delegate",
+      "description": "Delegate work to any harness (Claude Code, Muse, OpenCode, Amp, Devin) from the pi coding agent — code reviews, plans, implementation, security audits, docs, or your own custom templates.",
+      "types": "",
+      "url": "https://pi.dev/packages/pi-harness-delegate"
+    },
+    {
+      "name": "pi-hc-subagents",
+      "description": "Pi subagents dispatched through herdr-core, so children appear under their parent in herdr-app's agents panel",
+      "types": "",
+      "url": "https://pi.dev/packages/pi-hc-subagents"
+    },
+    {
+      "name": "pi-headless-subagent",
+      "description": "Pi extension that spawns isolated subagents in separate pi --mode rpc processes: run parallel multi-agent swarms, sequential chains, and keep-alive background subagents with start, wait, prompt, and kill tools for headless orchestration.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/pi-headless-subagent"
+    },
+    {
+      "name": "pi-herdr-agents",
+      "description": "Asynchronous Pi subagents in Herdr, with optional isolated Git worktrees",
+      "types": "",
+      "url": "https://pi.dev/packages/pi-herdr-agents"
+    },
+    {
+      "name": "pi-herdr-flock",
+      "description": "Guides Pi to delegate work to a visible flock of Herdr terminals.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/pi-herdr-flock"
+    },
+    {
+      "name": "pi-herdr-orchestration",
+      "description": "Deterministic multi-agent repository orchestration for Pi, Herdr, and AI coding agents",
+      "types": "skill",
+      "url": "https://pi.dev/packages/pi-herdr-orchestration"
+    },
+    {
+      "name": "pi-herdr-orchestrator",
+      "description": "herdr-backed subagent orchestrator for the Pi coding agent: real panes, per-agent result contracts, and local deterministic task/result gates",
+      "types": "extension",
+      "url": "https://pi.dev/packages/pi-herdr-orchestrator"
+    },
+    {
+      "name": "pi-herdr-subagent-tool",
+      "description": "Asynchronous Pi subagents in Herdr, with optional isolated Git worktrees",
+      "types": "",
+      "url": "https://pi.dev/packages/pi-herdr-subagent-tool"
+    },
+    {
+      "name": "pi-herdr-subagents",
+      "description": "Async subagents for pi in herdr-tui and herdr-core",
+      "types": "",
+      "url": "https://pi.dev/packages/pi-herdr-subagents"
+    },
+    {
+      "name": "pi-herdr-subagents-lite",
+      "description": "Run pi subagents in herdr panes.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/pi-herdr-subagents-lite"
+    },
+    {
+      "name": "pi-herdr-subagents-planning",
+      "description": "Single pi package for the entire /plan grill-and-plan workflow — one interactive planner does grilling + domain-modeling → pointer plan + todos → sequential workers → reviewer, all on herdr subagents.",
+      "types": "",
+      "url": "https://pi.dev/packages/pi-herdr-subagents-planning"
+    },
+    {
+      "name": "pi-herdsman",
+      "description": "Asynchronous Pi subagents and agent fleet orchestration for parallel coding agents with nested delegation, background work, and supervision in herdr.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/pi-herdsman"
+    },
+    {
+      "name": "pi-hud",
+      "description": "Persistent HUD extension for Pi showing project, context, MCP, git, and subagent status.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/pi-hud"
+    },
+    {
+      "name": "pi-huggingface-oauth",
+      "description": "Hugging Face OAuth and provider-specific model routes for Pi",
+      "types": "",
+      "url": "https://pi.dev/packages/pi-huggingface-oauth"
+    },
+    {
+      "name": "pi-hybrid-subagents",
+      "description": "Hybrid Subagents for Pi: role-based, multi-model specialists powered by pi-subagents",
+      "types": "",
+      "url": "https://pi.dev/packages/pi-hybrid-subagents"
+    },
+    {
+      "name": "pi-improve-interation",
+      "description": "Companion enhancement layer over pi-subagents (and future open-source pi packages) — adapter framework for orchestration add-ons, no fork required",
+      "types": "",
+      "url": "https://pi.dev/packages/pi-improve-interation"
+    },
+    {
+      "name": "pi-infinity",
+      "description": "Non-blocking execution, durable timers, and parallel subagents for pi.",
+      "types": "",
+      "url": "https://pi.dev/packages/pi-infinity"
+    },
+    {
+      "name": "pi-information-protecter",
+      "description": "Sensitive Personal Information (SPI) Protecter — local reversible privacy redaction for Pi",
+      "types": "extension",
+      "url": "https://pi.dev/packages/pi-information-protecter"
+    },
+    {
+      "name": "pi-jar",
+      "description": "A warm, role-aware Pi terminal workspace with switchable profiles, animated UI, plan and goal workflows, tasks, change review, model roles, background shells and subagents.",
+      "types": "extension theme",
+      "url": "https://pi.dev/packages/pi-jar"
+    },
+    {
+      "name": "pi-jev-model-router",
+      "description": "Route pi prompts to task-appropriate model tiers with TypeSafe Jev typed judgments. Budget-aware, with automatic fallback.",
+      "types": "",
+      "url": "https://pi.dev/packages/pi-jev-model-router"
+    },
+    {
+      "name": "pi-jev-router-pro",
+      "description": "Single-surface TypeSafe Jev model router for the Pi coding agent: one virtual model (jev/auto) with judgment routing, mid-turn transient fallback, permanent-failure parking, and first-class routing profiles.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/pi-jev-router-pro"
+    },
+    {
+      "name": "pi-jewter",
+      "description": "Role- and tier-aware model routing for Pi: Jev picks a role and tier per request, with a visible decision trail and opt-in selective compaction.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/pi-jewter"
+    },
+    {
+      "name": "pi-kanban",
+      "description": "Agent development environment for the pi coding agent: run pi in a browser terminal next to its todos, subagents, and docs.",
+      "types": "",
+      "url": "https://pi.dev/packages/pi-kanban"
+    },
+    {
+      "name": "pi-kiro-agent",
+      "description": "Kiro CLI provider for Pi: delegates turns to your local, authenticated kiro-cli. Seat/credit-billed through the official client, with an MCP bridge that exposes the calling Pi session's tools inside delegated runs.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/pi-kiro-agent"
+    },
+    {
+      "name": "pi-lean-portal",
+      "description": "Interactive Playwright web browsing for Pi. Chromium and Firefox built in; author stealth backends on either engine. Snapshots and screenshots cache to disk, saving context. Configurable profiles/cookies. Agents write site guides, auto-matched by domain.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/pi-lean-portal"
+    },
+    {
+      "name": "pi-librarian",
+      "description": "GitHub research subagent package for pi coding agent",
+      "types": "extension",
+      "url": "https://pi.dev/packages/pi-librarian"
+    },
+    {
+      "name": "pi-lite-subagent",
+      "description": "Lightweight subagent delegation extension for the Pi coding agent: parallel and chained task dispatch with isolated subagent contexts.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/pi-lite-subagent"
+    },
+    {
+      "name": "pi-little-subagents",
+      "description": "Lean, read-only subagents for the Pi coding agent, built for small local models: keep your main context small by delegating exploration, web research and review.",
+      "types": "",
+      "url": "https://pi.dev/packages/pi-little-subagents"
+    },
+    {
+      "name": "pi-long-task",
+      "description": "Pi coding agent extension that breaks large coding requests into tracked TODOs and runs them in bounded, adaptively reused AI worker sessions. A long-running task runner and subagent orchestrator for Pi, with a live TUI progress sidebar, retries, goal loo",
+      "types": "extension",
+      "url": "https://pi.dev/packages/pi-long-task"
+    },
+    {
+      "name": "pi-maestro-flow",
+      "description": "All-in-one multi-agent orchestration for the Pi coding agent — parallel teammate dispatch, goals, plans, knowledge system, MCP/LSP/browser, and cockpit visualization in a single install",
+      "types": "skill",
+      "url": "https://pi.dev/packages/pi-maestro-flow"
+    },
+    {
+      "name": "pi-mantice",
+      "description": "Integrated Mantice runtime for Pi: routed models, mechanical request reduction, accountable goals, managed subagents, and an event-driven activity sidebar",
+      "types": "",
+      "url": "https://pi.dev/packages/pi-mantice"
+    },
+    {
+      "name": "pi-matt-subagent",
+      "description": "Blocking + background subagents for skills that require subagents (code-review, design-it-twice, improve-codebase-architecture, research, wayfinder, grilling, no-comments), including a pstack-derived comment-audit role.",
+      "types": "",
+      "url": "https://pi.dev/packages/pi-matt-subagent"
+    },
+    {
+      "name": "pi-meguru",
+      "description": "Lightweight DAG orchestration for Pi codemode: independent PTC nodes, plain JS orchestration, pause, resume and watch.",
+      "types": "",
+      "url": "https://pi.dev/packages/pi-meguru"
+    },
+    {
+      "name": "pi-messenger",
+      "description": "Inter-agent messaging and file reservation system for pi coding agent",
+      "types": "extension",
+      "url": "https://pi.dev/packages/pi-messenger"
+    },
+    {
+      "name": "pi-messenger-swarm",
+      "description": "Swarm-first multi-agent messaging and task orchestration extension for Pi",
+      "types": "extension",
+      "url": "https://pi.dev/packages/pi-messenger-swarm"
+    },
+    {
+      "name": "pi-minimal-subagent",
+      "description": "Minimal subagent based on Pi's official example, with per-task options and a compact status panel.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/pi-minimal-subagent"
+    },
+    {
+      "name": "pi-minions",
+      "description": "Minimal recursive subagent orchestration for pi. No bundled agents, no opinions.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/pi-minions"
+    },
+    {
+      "name": "pi-model-auto",
+      "description": "Capability-mode model router for Pi with quality/cost selection and sticky sessions.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/pi-model-auto"
+    },
+    {
+      "name": "pi-model-aware-compaction",
+      "description": "Per-model context-usage thresholds for Pi's built-in auto-compaction, so models with different context windows and performance profiles compact at the right time",
+      "types": "",
+      "url": "https://pi.dev/packages/pi-model-aware-compaction"
+    },
+    {
+      "name": "pi-model-manager",
+      "description": "A TUI model and provider manager for Pi with native models.json persistence, request-header profiles, proxy routing, and protocol compatibility.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/pi-model-manager"
+    },
+    {
+      "name": "pi-model-routing",
+      "description": "Model routing rules and an explicit-model subagent executor for pi coding agent — pick the right model and reasoning strength, then delegate with evidence-based verification.",
+      "types": "extension skill",
+      "url": "https://pi.dev/packages/pi-model-routing"
+    },
+    {
+      "name": "pi-mstack",
+      "description": "Pinned pstack skills for Pi with native scheduling and delegation",
+      "types": "",
+      "url": "https://pi.dev/packages/pi-mstack"
+    },
+    {
+      "name": "pi-multi-agent-skill",
+      "description": "A minimal multi-agent skill+cli for pi. It adds no extension or tools, so it uses only a few dozen tokens of the context window until the main agent delegates, yet it gives the same controls as a subagent extension. Background agents keep running after th",
+      "types": "",
+      "url": "https://pi.dev/packages/pi-multi-agent-skill"
+    },
+    {
+      "name": "pi-multi-model-router",
+      "description": "Pi extension: virtual models that route each turn to a physical model via the Jev classifier",
+      "types": "extension",
+      "url": "https://pi.dev/packages/pi-multi-model-router"
+    },
+    {
+      "name": "pi-multikey",
+      "description": "One pi provider backed by many API keys: automatic 429 rotation, per-request key leases for concurrent subagents, and a /multikey management TUI",
+      "types": "extension",
+      "url": "https://pi.dev/packages/pi-multikey"
+    },
+    {
+      "name": "pi-muselinn-harness",
+      "description": "Kimi Code-style agent orchestration harness for Pi coding agent — Swarm (concurrent subagents + braille TUI), Goal (lifecycle + budget + queue), Plan (plan mode + tool restrictions), Permission (18-level policy chain: auto/yolo/manual), Task (background +",
+      "types": "extension",
+      "url": "https://pi.dev/packages/pi-muselinn-harness"
+    },
+    {
+      "name": "pi-native-swarm",
+      "description": "Native pi multi-agent swarms recovered from Antigravity CLI's bundled swarm contracts and board.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/pi-native-swarm"
+    },
+    {
+      "name": "pi-neo-subagents",
+      "description": "Subagents for Pi: define Markdown agent definitions and delegate tasks to isolated nested agent sessions",
+      "types": "extension",
+      "url": "https://pi.dev/packages/pi-neo-subagents"
+    },
+    {
+      "name": "pi-oc-style-agent-switcher",
+      "description": "Keyboard-driven primary-agent model switching for Pi — switch between agent profiles with Alt+Shift+←/→",
+      "types": "extension",
+      "url": "https://pi.dev/packages/pi-oc-style-agent-switcher"
+    },
+    {
+      "name": "pi-op-approval",
+      "description": "Pi extension — intercepts destructive agent operations (file delete, Docker, process/service stop, Git, database, orchestrators, install/uninstall) and requires explicit user approval before execution.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/pi-op-approval"
+    },
+    {
+      "name": "pi-open-agents",
+      "description": "Unified agent and subagent management for pi coding agent, with OpenCode-compatible agent definitions.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/pi-open-agents"
+    },
+    {
+      "name": "pi-opium",
+      "description": "Turn your Pi session into a small team: an orchestrator with background specialist agents and a multi-model council",
+      "types": "",
+      "url": "https://pi.dev/packages/pi-opium"
+    },
+    {
+      "name": "pi-optchat",
+      "description": "OptChat memory for Pi: persistent profiles, zoomable history, background agents, and conversation imports.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/pi-optchat"
+    },
+    {
+      "name": "pi-orchestrator-config",
+      "description": "Orchestrator pattern for pi: specialist subagents, enforcement, code review loop, workflow commands",
+      "types": "",
+      "url": "https://pi.dev/packages/pi-orchestrator-config"
+    },
+    {
+      "name": "pi-output-styles",
+      "description": "Named, swappable system-prompt styles for Oh My Pi (OMP) and Pi — live /style switcher that replaces the personality slot.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/pi-output-styles"
+    },
+    {
+      "name": "pi-owed",
+      "description": "owed — the acceptance ledger for multi-agent task graphs. No receipt, not done.",
+      "types": "",
+      "url": "https://pi.dev/packages/pi-owed"
+    },
+    {
+      "name": "pi-para",
+      "description": "PARA Knowledge Base Extension for pi — persistent, LLM-curated personal wiki",
+      "types": "extension",
+      "url": "https://pi.dev/packages/pi-para"
+    },
+    {
+      "name": "pi-pier",
+      "description": "pier: pi extension that fuses pi agent sessions with herdr-core terminals shown by the Herdr app — todo_write loop closure + interactive subagents in isolated terminals",
+      "types": "extension",
+      "url": "https://pi.dev/packages/pi-pier"
+    },
+    {
+      "name": "pi-pinata",
+      "description": "Define project subagents in Markdown, delegate work in Pi, and follow each branch from assignment to result.",
+      "types": "",
+      "url": "https://pi.dev/packages/pi-pinata"
+    },
+    {
+      "name": "pi-pokepet",
+      "description": "A cute, colorful pet companion for the pi coding agent. Use classic ASCII pets or Petdex image pets that live below your editor and react to tools, tests, commits, PRs, reviews, subagents, model swaps and more.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/pi-pokepet"
+    },
+    {
+      "name": "pi-power-pack",
+      "description": "Subagents, background terminals, smart compaction, goals, a task list, ask_user, image, video, and audio understanding, WebP images, and web search for the Pi coding agent. Formerly shariq-pi-extensions.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/pi-power-pack"
+    },
+    {
+      "name": "pi-pr-review",
+      "description": "Parallel AI code review for GitHub pull requests in the Pi coding agent, with model-agnostic tiered subagents, structured findings, optional verification, and host-gated COMMENT or qualified APPROVE publishing.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/pi-pr-review"
+    },
+    {
+      "name": "pi-precision-router",
+      "description": "Quality-first, concrete-model routing before every Pi model step",
+      "types": "",
+      "url": "https://pi.dev/packages/pi-precision-router"
+    },
+    {
+      "name": "pi-privacy-gate",
+      "description": "Privacy gate for Pi: local PII detection, span redaction, file withholding, and local-model analysis. Cloud orchestrates, private content stays local.",
+      "types": "",
+      "url": "https://pi.dev/packages/pi-privacy-gate"
+    },
+    {
+      "name": "pi-profile-cycler",
+      "description": "Session-local model profiles for Pi and the pi-subagents subagent tool",
+      "types": "extension",
+      "url": "https://pi.dev/packages/pi-profile-cycler"
+    },
+    {
+      "name": "pi-profile-switch",
+      "description": "Named profiles for Pi: reference skills, extensions, MCP servers, and tools per workflow, switched without restarting. Install: npm install -g pi-profile-switch (not pi install).",
+      "types": "",
+      "url": "https://pi.dev/packages/pi-profile-switch"
+    },
+    {
+      "name": "pi-prompt-profiles",
+      "description": "Model-aware system prompt profiles for Pi, written in Markdown.",
+      "types": "",
+      "url": "https://pi.dev/packages/pi-prompt-profiles"
+    },
+    {
+      "name": "pi-pstack",
+      "description": "Pi-native port of Cursor pstack skills, sticky Poteto Mode, and isolated subagents.",
+      "types": "skill",
+      "url": "https://pi.dev/packages/pi-pstack"
+    },
+    {
+      "name": "pi-pstack-native",
+      "description": "pi-pstack-native: pstack semantics rebuilt on Pi's official AgentSession APIs with native durable workflows, worktree isolation, model routing, and scheduling.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/pi-pstack-native"
+    },
+    {
+      "name": "pi-ptc-subagents",
+      "description": "Programmable tool calling (PTC) and subagent fan-out for pi",
+      "types": "",
+      "url": "https://pi.dev/packages/pi-ptc-subagents"
+    },
+    {
+      "name": "pi-purge",
+      "description": "pi extension: switch a session between pi's stock system prompt, a trimmed variant, and a bundled or custom persona prompt - for prompt-engineering experiments",
+      "types": "extension",
+      "url": "https://pi.dev/packages/pi-purge"
+    },
+    {
+      "name": "pi-push-prompts",
+      "description": "Adds profile text to each new user message in Pi, before it, after it, or both.",
+      "types": "extension prompt",
+      "url": "https://pi.dev/packages/pi-push-prompts"
+    },
+    {
+      "name": "pi-quartermaster",
+      "description": "Convene, equip, and govern teams of sub-agents with your main pi session as the quartermaster.",
+      "types": "",
+      "url": "https://pi.dev/packages/pi-quartermaster"
+    },
+    {
+      "name": "pi-quiver",
+      "description": "Personal pack of Pi coding-agent extensions: context-safe fetch, doc_to_md PDF/DOCX/PPTX-to-Markdown conversion, session naming, a themed ASCII startup header, Anthropic fast mode, and a provider-stall watchdog.",
+      "types": "",
+      "url": "https://pi.dev/packages/pi-quiver"
+    },
+    {
+      "name": "pi-ramonas-voice",
+      "description": "Main-only Ramona voice for pi — settings-driven injection of the authored persona template; children stay clean.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/pi-ramonas-voice"
+    },
+    {
+      "name": "pi-recurse",
+      "description": "Recursive agent extension for Pi — spawn subagents programmatically with depth guardrails",
+      "types": "extension",
+      "url": "https://pi.dev/packages/pi-recurse"
+    },
+    {
+      "name": "pi-repl",
+      "description": "Collaborative tmux-backed REPL sessions for pi",
+      "types": "extension",
+      "url": "https://pi.dev/packages/pi-repl"
+    },
+    {
+      "name": "pi-rex-panes",
+      "description": "Delegate Pi tasks to agents with isolated contexts.",
+      "types": "",
+      "url": "https://pi.dev/packages/pi-rex-panes"
+    },
+    {
+      "name": "pi-rex-subagents",
+      "description": "Delegate work to fresh Pi sessions in Rex tabs: parallel, background and nested subagents with checkout-aware admission",
+      "types": "",
+      "url": "https://pi.dev/packages/pi-rex-subagents"
+    },
+    {
+      "name": "pi-sap-aicore",
+      "description": "SAP AI Core (orchestration + foundation) provider for the pi coding agent",
+      "types": "",
+      "url": "https://pi.dev/packages/pi-sap-aicore"
+    },
+    {
+      "name": "pi-search-boost",
+      "description": "Multi-engine research-grade web search for pi: fused retrieval, deep research loops, parallel subagents, focus-filtered page reading, real-time X/Twitter search, caching, and auditability.",
+      "types": "",
+      "url": "https://pi.dev/packages/pi-search-boost"
+    },
+    {
+      "name": "pi-seat",
+      "description": "Named multi-account manager for Pi: exclusive profile store for OAuth grants and Anthropic API keys, per-session pinning via PI_SEAT, and terminal usage meters for Anthropic and OpenAI Codex",
+      "types": "",
+      "url": "https://pi.dev/packages/pi-seat"
+    },
+    {
+      "name": "pi-sequential-flow",
+      "description": "Sequential multi-agent development and testing orchestration flow for Pi agent harness and pi-subagents",
+      "types": "",
+      "url": "https://pi.dev/packages/pi-sequential-flow"
+    },
+    {
+      "name": "pi-session-ask",
+      "description": "Allows the agent or user to ask questions about the current session's pre-compaction history, parent (if forked) sessions' histories, or any other sessions' histories, via a subagent (keeping current context clean).",
+      "types": "",
+      "url": "https://pi.dev/packages/pi-session-ask"
+    },
+    {
+      "name": "pi-session-doctor",
+      "description": "Keeps long-lived pi sessions from freezing silently: profiles event-loop stalls in-process, tracks session health, and asks the agent to hand off and rotate when a long session starts stalling",
+      "types": "extension",
+      "url": "https://pi.dev/packages/pi-session-doctor"
+    },
+    {
+      "name": "pi-session-memory",
+      "description": "Find Pi conversation history with SQLite-backed search instead of relying on lossy summaries. Use multi-agent discussion for deeper analysis and save reusable, evidence-based knowledge.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/pi-session-memory"
+    },
+    {
+      "name": "pi-session-subagents",
+      "description": "Session-scoped subagents for Pi with idle workers, steering, and native transcript inspection.",
+      "types": "",
+      "url": "https://pi.dev/packages/pi-session-subagents"
+    },
+    {
+      "name": "pi-shift-router",
+      "description": "Per-turn model routing for Pi: a small judge picks the cheap or the strong tier for each message, with multi-model failover, task-level orchestration, and an optional decision-model judge (Jev) that answers with a calibrated probability instead of prose.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/pi-shift-router"
+    },
+    {
+      "name": "pi-shit",
+      "description": "Personal Pi package bundling extensions, skills, and Rose Pine themes",
+      "types": "extension skill theme",
+      "url": "https://pi.dev/packages/pi-shit"
+    },
+    {
+      "name": "pi-simple-agents",
+      "description": "Subagents for pi with no fuss: one Markdown file per agent, one tool call to run it, overrides to fit your workflow.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/pi-simple-agents"
+    },
+    {
+      "name": "pi-smart-fetch",
+      "description": "Smart web_fetch with desktop-browser TLS impersonation and defuddle extraction.",
+      "types": "",
+      "url": "https://pi.dev/packages/pi-smart-fetch"
+    },
+    {
+      "name": "pi-smart-model-routing",
+      "description": "Configurable daily and expert model routing for Pi",
+      "types": "extension",
+      "url": "https://pi.dev/packages/pi-smart-model-routing"
+    },
+    {
+      "name": "pi-smart-router",
+      "description": "Auto-model router middleware for the pi.dev coding agent",
+      "types": "extension",
+      "url": "https://pi.dev/packages/pi-smart-router"
+    },
+    {
+      "name": "pi-soly",
+      "description": "Workflow + project management for pi-coding-agent. Plans, state, MANDATORY rules, self-review, multi-question picker. One npm install, zero config. LLM drives the workflow inline via the soly_workflow tool — no external subagent plugin.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/pi-soly"
+    },
+    {
+      "name": "pi-soul",
+      "description": "Give your pi agent a soul — a persistent persona that tailors every session.",
+      "types": "",
+      "url": "https://pi.dev/packages/pi-soul"
+    },
+    {
+      "name": "pi-spine",
+      "description": "Orchestration spine for long-running pi development",
+      "types": "",
+      "url": "https://pi.dev/packages/pi-spine"
+    },
+    {
+      "name": "pi-squire",
+      "description": "Run background Pi delegates in tmux, Herdr, Rex or Paseo, get results back, and isolate checkouts with optional managed worktrees",
+      "types": "extension",
+      "url": "https://pi.dev/packages/pi-squire"
+    },
+    {
+      "name": "pi-sub-agent",
+      "description": "A Pi package extension that provides sub-agent functionality.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/pi-sub-agent"
+    },
+    {
+      "name": "pi-subagent-manager",
+      "description": "Hierarchical, steerable subagent threads for pi",
+      "types": "",
+      "url": "https://pi.dev/packages/pi-subagent-manager"
+    },
+    {
+      "name": "pi-subagent-model-router",
+      "description": "Config-driven model routing for Pi subagents",
+      "types": "",
+      "url": "https://pi.dev/packages/pi-subagent-model-router"
+    },
+    {
+      "name": "pi-subagent-windows",
+      "description": "Windows port of pi-subagent: hidden, persistent Pi subagents without tmux",
+      "types": "extension",
+      "url": "https://pi.dev/packages/pi-subagent-windows"
+    },
+    {
+      "name": "pi-subagents",
+      "description": "Pi extension for single-agent delegation and scripted multi-agent workflows",
+      "types": "extension",
+      "url": "https://pi.dev/packages/pi-subagents"
+    },
+    {
+      "name": "pi-subagents-extension",
+      "description": "Standalone subagent delegation for Pi — six-part contracts, path-scoped gates, model-class routing with honest fallback, live action feed, hash-only ledger. Zero runtime dependencies. Published as pi-subagents-extension on npm (the plain pi-subagents name",
+      "types": "extension",
+      "url": "https://pi.dev/packages/pi-subagents-extension"
+    },
+    {
+      "name": "pi-subagents-hub",
+      "description": "A pi extension that brings Claude Code-like sub-agents and workflow orchestration to pi — parallel execution, live widget, fleet view, custom agent types, mid-run steering, dynamic workflows, Claude Code compatibility, look and feel.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/pi-subagents-hub"
+    },
+    {
+      "name": "pi-subagents-j0k3r",
+      "description": "Installable Pi package that adds markdown-defined subagents, delegated task tools, history, and model profiles.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/pi-subagents-j0k3r"
+    },
+    {
+      "name": "pi-subagents-lite",
+      "description": "Lightweight sub-agents for pi — spawn specialized agents with isolated sessions, tools, and models.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/pi-subagents-lite"
+    },
+    {
+      "name": "pi-subagents-panes",
+      "description": "Async subagents for pi, displayed as tabs or splits in Orca, herdr, or tmux",
+      "types": "",
+      "url": "https://pi.dev/packages/pi-subagents-panes"
+    },
+    {
+      "name": "pi-subagentura",
+      "description": "Reusable agent workflows and observable, attachable sub-agents for the Pi coding agent",
+      "types": "",
+      "url": "https://pi.dev/packages/pi-subagentura"
+    },
+    {
+      "name": "pi-submarine",
+      "description": "A no-nonsense Pi extension for focused foreground child-session delegation.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/pi-submarine"
+    },
+    {
+      "name": "pi-t3code-sticky-prefix",
+      "description": "Keep the parent model's account prefix when T3 Code delegates through Pi.",
+      "types": "",
+      "url": "https://pi.dev/packages/pi-t3code-sticky-prefix"
+    },
+    {
+      "name": "pi-taskflow",
+      "description": "A declarative, verifiable graph of task nodes for the Pi coding agent — statically verified before it runs, with dynamic fan-out, gates, isolated subagent context, resumable runs, and saveable commands.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/pi-taskflow"
+    },
+    {
+      "name": "pi-teams",
+      "description": "Agent teams for pi, ported from claude-code-teams-mcp",
+      "types": "",
+      "url": "https://pi.dev/packages/pi-teams"
+    },
+    {
+      "name": "pi-tmux-orchestrator",
+      "description": "Pi extension, skill, and dependency-free Python CLI for coordinating coding agents in tmux",
+      "types": "",
+      "url": "https://pi.dev/packages/pi-tmux-orchestrator"
+    },
+    {
+      "name": "pi-tropos",
+      "description": "Personal pi customization bundle — semantic code search, background agents, context-health indicator, session handoff/browser, clean footer and themes",
+      "types": "",
+      "url": "https://pi.dev/packages/pi-tropos"
+    },
+    {
+      "name": "pi-ultracode",
+      "description": "Adaptive semantic-depth workflow orchestration for Pi, with focused, standard, and deep modes, isolated subagents, worktree delivery, structured output, and durable resume.",
+      "types": "",
+      "url": "https://pi.dev/packages/pi-ultracode"
+    },
+    {
+      "name": "pi-vault-mind",
+      "description": "Passive Obsidian vault extension for pi. Watches @agent markers, dispatches forked subagents (Miner, Broadcaster, Heavy-Lifter), stores in LanceDB with vector + FTS + graph. Multi-agent 'Drop & Forget' workflow for the pi agent ecosystem.",
+      "types": "extension skill",
+      "url": "https://pi.dev/packages/pi-vault-mind"
+    },
+    {
+      "name": "pi-vision-tool",
+      "description": "Pi Agent extension that adds a describe_image tool, letting non-multimodal models delegate image analysis to a vision-capable model (like Qwen VL)",
+      "types": "extension",
+      "url": "https://pi.dev/packages/pi-vision-tool"
+    },
+    {
+      "name": "pi-webdav-sync",
+      "description": "WebDAV backup and restore for Pi personal configuration.",
+      "types": "",
+      "url": "https://pi.dev/packages/pi-webdav-sync"
+    },
+    {
+      "name": "pi-weighted-model-router",
+      "description": "Pi extension that balances model/provider usage across weighted model pools.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/pi-weighted-model-router"
+    },
+    {
+      "name": "pi-workflow-engine",
+      "description": "Zero-dependency Dynamax workflows for pi: live parallel subagents, typed handoffs, synthesized results.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/pi-workflow-engine"
+    },
+    {
+      "name": "piher",
+      "description": "piher: registers the subagent and terminal tools in pi and runs them as herdr-core terminals shown by the Herdr app",
+      "types": "extension",
+      "url": "https://pi.dev/packages/piher"
+    },
+    {
+      "name": "pocketto-pi",
+      "description": "Pocket-driven development skills: structured subagent delegation, bug hunting, iterative planning, and code review workflows for Pi.",
+      "types": "skill",
+      "url": "https://pi.dev/packages/pocketto-pi"
+    },
+    {
+      "name": "privateer-workflow",
+      "description": "Declarative, routed multi-agent workflows for Pi — a Microsoft-agentic-workflow-style YAML grammar (typed steps, conditional routes, parallel/for_each fan-out, human gates, sub-workflows) run by a decoupled, fail-closed state machine with a sandboxed temp",
+      "types": "extension",
+      "url": "https://pi.dev/packages/privateer-workflow"
+    },
+    {
+      "name": "resume-from",
+      "description": "Continue a coding session in a different agent, or a different profile.",
+      "types": "",
+      "url": "https://pi.dev/packages/resume-from"
+    },
+    {
+      "name": "rolebox",
+      "description": "Agent plugin for major harnesses — DeepSeek Harness (DSH), OpenCode, Pi and Codex: define custom AI agent roles with per-role prompts, models, skills, permissions, memory and multi-agent orchestration.",
+      "types": "extension skill",
+      "url": "https://pi.dev/packages/rolebox"
+    },
+    {
+      "name": "rstack-agents",
+      "description": "Production-ready agentic SDLC framework for Pi and coding agents — orchestrator, builder/validator teams, lifecycle state, and specialist reuse",
+      "types": "",
+      "url": "https://pi.dev/packages/rstack-agents"
+    },
+    {
+      "name": "session-orchestrator",
+      "description": "Your coding agents get an agreed plan, a check after each round of changes and a handover to the next session. For Claude Code, Codex CLI, Cursor and Pi.",
+      "types": "",
+      "url": "https://pi.dev/packages/session-orchestrator"
+    },
+    {
+      "name": "straw-boss-desk-profile",
+      "description": "Team profile for straw-boss-desk: the AGENTS.md, guard rules, PM workflow skill, and model and settings configs a PM's pi sessions run with.",
+      "types": "",
+      "url": "https://pi.dev/packages/straw-boss-desk-profile"
+    },
+    {
+      "name": "tap-skill",
+      "description": "thalix-auto — multi-agent orchestration skill for Claude Code, Codex CLI, and Pi (pi.dev). Forked from oh-my-claudecode.",
+      "types": "",
+      "url": "https://pi.dev/packages/tap-skill"
+    },
+    {
+      "name": "taskplane",
+      "description": "AI agent orchestration for pi — parallel task execution with checkpoint discipline",
+      "types": "",
+      "url": "https://pi.dev/packages/taskplane"
+    },
+    {
+      "name": "thoth-agents",
+      "description": "Adaptive multi-harness orchestration with six roles, runtime-autonomous AI-first execution routes, and external provider boundaries.",
+      "types": "",
+      "url": "https://pi.dev/packages/thoth-agents"
+    },
+    {
+      "name": "tps-gentle-pi",
+      "description": "Live tokens-per-second (TPS) meter for Pi with gentle-pi subagent visibility",
+      "types": "extension",
+      "url": "https://pi.dev/packages/tps-gentle-pi"
+    },
+    {
+      "name": "trelly",
+      "description": "trelly — fast Trello CLI with multi-profile auth, MCP server, and kanban TUI",
+      "types": "",
+      "url": "https://pi.dev/packages/trelly"
+    },
+    {
+      "name": "trimegisto",
+      "description": "Pi multi-agent orchestration: tiered parallel sub-agents, @mentions, loop guard, file locks, context broker, dashboard.",
+      "types": "",
+      "url": "https://pi.dev/packages/trimegisto"
+    },
+    {
+      "name": "wj-pi-subagents",
+      "description": "Multi-level subagent orchestration plugin for Pi — no built-in templates, no preset workflows, everything is yours to shape",
+      "types": "extension",
+      "url": "https://pi.dev/packages/wj-pi-subagents"
+    },
+    {
+      "name": "x-twitter-scraper",
+      "description": "Twitter API & X API SDK for TypeScript by Xquik. Twitter scraper for tweets, profiles & followers. Not affiliated with X Corp.",
+      "types": "",
+      "url": "https://pi.dev/packages/x-twitter-scraper"
+    },
+    {
+      "name": "zob-harness",
+      "description": "A governed Agent Factory for Pi: launch communicating agent teams, run tmux-backed factories, validate artifacts, and package repeatable workflows.",
+      "types": "extension",
+      "url": "https://pi.dev/packages/zob-harness"
+    }
+  ]
+}

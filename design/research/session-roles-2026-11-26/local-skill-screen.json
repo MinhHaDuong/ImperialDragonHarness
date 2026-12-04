@@ -1,0 +1,1866 @@
+{
+  "date": "2026-11-26",
+  "baseline": "2ac71b23c",
+  "scope": "Tracked local IDH skill Markdown bodies and reference documents; lexical index, not a semantic delegation census. External plugin skills and shared-rule/template obligations are separate coverage boundaries.",
+  "skill_names": [
+    "aap-annonce",
+    "biblio-saturation",
+    "brood",
+    "choose-venue",
+    "conference-submission-prep",
+    "critical-lit-review",
+    "cut-prose",
+    "dashboard",
+    "external-peer-review",
+    "gaze",
+    "harness-doctor",
+    "hunt",
+    "ingest-decision-letter",
+    "lair",
+    "manuscript-review",
+    "merge",
+    "message-framing",
+    "mission",
+    "molt",
+    "paper",
+    "pdf-finish",
+    "perch",
+    "post",
+    "raid",
+    "reading-note",
+    "related-work-note",
+    "release",
+    "replicate",
+    "reviewers",
+    "roar",
+    "route",
+    "slides",
+    "smelt",
+    "test-doctor",
+    "trace-doctor",
+    "track-changes-pdf",
+    "update-publist",
+    "verify-adherence",
+    "verify-gate",
+    "yawn",
+    "zotero"
+  ],
+  "skill_count": 41,
+  "files": [
+    {
+      "path": "skills/aap-annonce/SKILL.md",
+      "sha256": "b4815652778ffa8b6c3b9ecd419591136dbd3586509576894d5bec77471b1aa5",
+      "matches": [
+        {
+          "line": 73,
+          "text": "11. Review each note with reviewers chosen per the route skill (count and"
+        }
+      ]
+    },
+    {
+      "path": "skills/biblio-saturation/SKILL.md",
+      "sha256": "07f42643d4b5169b198c95d2777b240b383282d7ef85610862b1a0f6815d8f73",
+      "matches": [
+        {
+          "line": 41,
+          "text": "Discover available search, full-text retrieval and delegation capabilities"
+        },
+        {
+          "line": 42,
+          "text": "before launching. Use the `route` skill for worker choice and reviewer"
+        },
+        {
+          "line": 44,
+          "text": "authorizes delegation when available. Independent searches run"
+        },
+        {
+          "line": 45,
+          "text": "**parallel-background**, within the runtime's available capacity, with separate"
+        },
+        {
+          "line": 90,
+          "text": "`adjacent`, or `background`, with provenance; empty results need no padding."
+        },
+        {
+          "line": 93,
+          "text": "launch fresh or revised angles against the uncovered scope. A dry round adds"
+        }
+      ]
+    },
+    {
+      "path": "skills/brood/SKILL.md",
+      "sha256": "0dc06a4a339f46c1fa30e76d19d72cd130ca1ae8a62c3c2936c22f285fb3caf7",
+      "matches": [
+        {
+          "line": 91,
+          "text": "Use the project's existing ticket, Git and review surfaces; no parallel store."
+        }
+      ]
+    },
+    {
+      "path": "skills/choose-venue/SKILL.md",
+      "sha256": "9a6a8b3fbc33c4fbdb6cf6555949fb301446ab68c7af60f866715c098c7f13b8",
+      "matches": []
+    },
+    {
+      "path": "skills/conference-submission-prep/SKILL.md",
+      "sha256": "f9dc79f3733802ba98689b6bac41258d8e803e9e644fc22cd99cb6378ac5340c",
+      "matches": [
+        {
+          "line": 37,
+          "text": "poster: reviewers score it alone, often without ever seeing the poster. The"
+        }
+      ]
+    },
+    {
+      "path": "skills/conference-submission-prep/runbooks/bib-merge.md",
+      "sha256": "5dfabf3b94fc29368fdb5b07cc1da1e9a4ce4645c62948a9ba3533f1cb001faa",
+      "matches": []
+    },
+    {
+      "path": "skills/critical-lit-review/SKILL.md",
+      "sha256": "06747d93c2ed12c0b6cd647ef3fb435dac40b7e0662d5efb244fecb4a7f7065f",
+      "matches": [
+        {
+          "line": 93,
+          "text": "controversy, position). Discover retrieval and delegation capabilities first."
+        },
+        {
+          "line": 94,
+          "text": "When delegation is available, readers run **parallel-background** within the"
+        }
+      ]
+    },
+    {
+      "path": "skills/cut-prose/SKILL.md",
+      "sha256": "b35d85429ffe078c522b09d7455423fc0c68e8014866ec0829693be17ec42601",
+      "matches": []
+    },
+    {
+      "path": "skills/dashboard/SKILL.md",
+      "sha256": "5d5c6421177de294219886187e0f2bcf91dd11b5a15172b27714387224aab7d0",
+      "matches": [
+        {
+          "line": 13,
+          "text": "Read-only. Never checks out, commits, merges or launches workers: the"
+        }
+      ]
+    },
+    {
+      "path": "skills/external-peer-review/SKILL.md",
+      "sha256": "c7aecf4a5e37438f4ecea0776bbce8b531a0b4b2765e72c3614e602d8836a7d4",
+      "matches": [
+        {
+          "line": 23,
+          "text": "reviewer or verification contract below. Do not launch it automatically."
+        },
+        {
+          "line": 29,
+          "text": "2. **Discover and route reviewers, sequential-blocking.** Describe the expertise"
+        },
+        {
+          "line": 47,
+          "text": "4. **Collect remaining reviews, parallel-background when capacity allows.**"
+        }
+      ]
+    },
+    {
+      "path": "skills/gaze/SKILL.md",
+      "sha256": "7ad96c01b9028702ba3ee3b86a4e59ccaf710fa1b927881e13755fc6cf4a7b0e",
+      "matches": [
+        {
+          "line": 10,
+          "text": "context: fork"
+        },
+        {
+          "line": 11,
+          "text": "# Background: gaze is long-running; its own workers are waited for by polling"
+        },
+        {
+          "line": 12,
+          "text": "# (Fork execution contract below), never by backgrounding a phase it must wait on."
+        },
+        {
+          "line": 13,
+          "text": "background: true"
+        },
+        {
+          "line": 28,
+          "text": "Gaze resolves the forge from its cwd, so launch it from the PR's repository."
+        },
+        {
+          "line": 33,
+          "text": "  parallel; no worker launches a further review, and there is no second pass"
+        },
+        {
+          "line": 55,
+          "text": "A fork ends its turn when it stops calling tools, and delegated agents run in the background. Launch every agent in the background and wait by polling a written artifact, in one bounded loop; record what did not arrive. Full contract: `references/fork-contract.md`."
+        },
+        {
+          "line": 94,
+          "text": "Before launching anything, write the review plan to `<panel>/manifest.txt`"
+        },
+        {
+          "line": 108,
+          "text": "Run exactly the plan: launch its seats and checks and collect their reports"
+        },
+        {
+          "line": 110,
+          "text": "Choose the model of each launched worker per launch, from the `route` skill grid"
+        },
+        {
+          "line": 112,
+          "text": "`skills/route/references/decorrelation.md` (\"The launch line\")."
+        },
+        {
+          "line": 143,
+          "text": "take a record with no `seats:` line (author ruling 2026-11-01). Seats launch on the headless door"
+        },
+        {
+          "line": 145,
+          "text": "that cannot launch is `no report`, never replaced by gaze's own read."
+        },
+        {
+          "line": 179,
+          "text": "background sync whose result nobody waits for (the landing push delivers). A PR's"
+        },
+        {
+          "line": 196,
+          "text": "launcher-set `worker:` headers. As each seat returns, collect its findings, one"
+        }
+      ]
+    },
+    {
+      "path": "skills/gaze/references/cleanup.md",
+      "sha256": "577cff2bd6a81d83f28668af2c867321630d79d888fa487a05d58785bbdaa8cc",
+      "matches": []
+    },
+    {
+      "path": "skills/gaze/references/fork-contract.md",
+      "sha256": "b1efe55bb133750a72d12b53fa96d08b8c8044dab7109c3ecc8ce7f82754b4aa",
+      "matches": [
+        {
+          "line": 3,
+          "text": "Loaded from `skills/gaze/SKILL.md`; applies to every phase that spawns an agent."
+        },
+        {
+          "line": 7,
+          "text": "Gaze runs as a `context: fork` (see frontmatter). A fork's turn ends the"
+        },
+        {
+          "line": 8,
+          "text": "instant it stops calling tools, and **delegated subagents always run in the"
+        },
+        {
+          "line": 9,
+          "text": "background and notify the session, not this fork.** There is no foreground"
+        },
+        {
+          "line": 10,
+          "text": "launch parameter to pass; earlier revisions of this contract named one, and a"
+        },
+        {
+          "line": 14,
+          "text": "calling tools. So every agent this skill spawns (the seats of its plan) is launched in the background and then"
+        },
+        {
+          "line": 20,
+          "text": "report before calling it, or the wait is on itself. Fix `<epoch>` once, before launching, and"
+        },
+        {
+          "line": 25,
+          "text": "Each spawned agent is therefore told, in its prompt, to write its result to a"
+        },
+        {
+          "line": 28,
+          "text": "name. The roster of expected names is written down *before* launching. A"
+        },
+        {
+          "line": 34,
+          "text": "launch, the completions re-invoke the **MAIN loop**, and the fork's last message"
+        },
+        {
+          "line": 35,
+          "text": "is a fan-out narration (\"reviewers are running in parallel\u2026\") instead of a"
+        },
+        {
+          "line": 37,
+          "text": "caller to relaunch a duplicate review."
+        },
+        {
+          "line": 43,
+          "text": "**No nested fan-out.** A seat launches no further agent or review: the pass"
+        },
+        {
+          "line": 44,
+          "text": "is one level deep, so no inner launch can be orphaned."
+        }
+      ]
+    },
+    {
+      "path": "skills/gaze/references/output.md",
+      "sha256": "70f75bf58bd3b01f8070e6631ebabdab0e9fc87ce8eb26de0576391cac9df488",
+      "matches": [
+        {
+          "line": 70,
+          "text": "a worker, built from the plan's item names and the launcher-set `worker:` headers"
+        }
+      ]
+    },
+    {
+      "path": "skills/gaze/references/panel.md",
+      "sha256": "52d445c29d8974bcb02a4c0572a851cc12560495fd2b3445d5fcb4ff7c06a8c7",
+      "matches": [
+        {
+          "line": 3,
+          "text": "Loaded from `skills/gaze/SKILL.md` \u00a7 3: how gaze launches and collects the"
+        },
+        {
+          "line": 6,
+          "text": "### Launch and collection"
+        },
+        {
+          "line": 11,
+          "text": "launcher and seats share a filesystem. The plan file `<panel>/manifest.txt`"
+        },
+        {
+          "line": 12,
+          "text": "(`references/plan.md`) is written before anything launches."
+        },
+        {
+          "line": 14,
+          "text": "1. **Launch.** The default door is a detached headless CLI, one per seat,"
+        },
+        {
+          "line": 15,
+          "text": "   which does not nest inside gaze's own agent tree and so launches at any"
+        },
+        {
+          "line": 18,
+          "text": "   changed-file roster inside the what), then launch each seat as a"
+        },
+        {
+          "line": 19,
+          "text": "   background shell command:"
+        },
+        {
+          "line": 22,
+          "text": "   python3 \"$IDH_ROOT/scripts/gaze_seat.py\" launch --runtime <door> \\"
+        },
+        {
+          "line": 31,
+          "text": "   (`launch_doors.<door>.headless` in `skills/route/routes.json`) supplies the"
+        },
+        {
+          "line": 43,
+          "text": "   launch parts (perspective, anchor, diff path, reach rails below), pins the cwd to the review tree, runs the seat"
+        },
+        {
+          "line": 59,
+          "text": "   `--dry-run` prints the command and launches nothing."
+        },
+        {
+          "line": 61,
+          "text": "   **Subagent door.** Where the runtime's delegation tool is present, a seat"
+        },
+        {
+          "line": 64,
+          "text": "   launched as a background agent with the intent, the perspective, the"
+        },
+        {
+          "line": 67,
+          "text": "   contract's. Launch every such seat in one message, as parallel background"
+        },
+        {
+          "line": 79,
+          "text": "   renamed to `<panel>/<name>.md` (by `gaze_seat.py` on the headless door, by"
+        },
+        {
+          "line": 80,
+          "text": "   the seat on the subagent door). The rename is the completion signal."
+        },
+        {
+          "line": 83,
+          "text": "   Fix `<epoch>` once, at launch (`date +%s` plus the plan's budget, never"
+        },
+        {
+          "line": 98,
+          "text": "**Fan-out preflight.** On the subagent door, spawn success is not a guarantee"
+        },
+        {
+          "line": 99,
+          "text": "the agent exists: under a silent child cap a spawn returned success for seats"
+        },
+        {
+          "line": 102,
+          "text": "observed by polling, never by a spawn's or a process's start. Cap concurrent"
+        },
+        {
+          "line": 104,
+          "text": "stagger launches."
+        },
+        {
+          "line": 109,
+          "text": "`routes.json`, and `gaze_seat.py` refuses it. Headless Vibe (2.26.0) serves"
+        },
+        {
+          "line": 117,
+          "text": "An external reviewer routed by `skills/reviewers/SKILL.md` is a plan item"
+        },
+        {
+          "line": 127,
+          "text": "   scrubs the result file with `gaze_seat.scrub` (emails, key- and token-shaped"
+        },
+        {
+          "line": 193,
+          "text": "protocol), never a further fix round. Whether coder or reviewers are at fault"
+        }
+      ]
+    },
+    {
+      "path": "skills/gaze/references/plan.md",
+      "sha256": "b3fd981dc89b888a936a9e4d9d8bff465b319e33d08dc4c5c95d185a8d179a2c",
+      "matches": [
+        {
+          "line": 36,
+          "text": "| Panel | several seats in parallel, one perspective each | a what spanning concerns, or a large diff split by directory |"
+        },
+        {
+          "line": 37,
+          "text": "| Other family | a seat from another model family on its headless door (`decorrelation.md`, \"The launch line\"), or an external reviewer routed by `skills/reviewers/SKILL.md` | a preference (`decorrelation.md` \u00a7 Family is a preference, not a gate), except on the machinery paths (below the table) where the plan includes one: worth it on a high-risk row when the host consents to the spend (the `# spend:` line) and the deadline allows; without it a same-family seat takes the perspective, never called independent |"
+        },
+        {
+          "line": 41,
+          "text": "subagent door cannot launch (nesting limit, no delegation tool), plan a"
+        },
+        {
+          "line": 42,
+          "text": "same-family seat on the headless door (`\"$IDH_ROOT/scripts/gaze_seat.py\"`, which needs no"
+        },
+        {
+          "line": 44,
+          "text": "for \"no door launched\", that is, every door tried and none started."
+        },
+        {
+          "line": 91,
+          "text": "REASON` (`--item` repeats, once per plan item) before launching anything. The helper"
+        },
+        {
+          "line": 97,
+          "text": "`python3 \"$IDH_ROOT/scripts/gaze_seat.py\" consent` prints, which names the"
+        },
+        {
+          "line": 101,
+          "text": "reason naming the seat's door (`headless <runtime>`, or `subagent`). An item"
+        },
+        {
+          "line": 108,
+          "text": "the door as `headless <runtime>` (the runtime of the seat's line) or `subagent`."
+        }
+      ]
+    },
+    {
+      "path": "skills/gaze/references/prose-panel.md",
+      "sha256": "96c7bf164d692c69c8ef908343d706899e691d01fb1cd621ec36ad2026a91eff",
+      "matches": [
+        {
+          "line": 11,
+          "text": "roster and its `<panel>/<reviewer>.md` path ride in the launch prompt. First"
+        }
+      ]
+    },
+    {
+      "path": "skills/gaze/references/setup-and-breaker.md",
+      "sha256": "4b0156609d6a1d9c0223edc5a4aa8b749df03f8859df1e5b3f6071f5c65ac038",
+      "matches": []
+    },
+    {
+      "path": "skills/harness-doctor/SKILL.md",
+      "sha256": "e7539f9fde2141a8dae2021809daa6ed0c554fcab9e00736ccc9a5e5e9395cf0",
+      "matches": [
+        {
+          "line": 57,
+          "text": "A menu, not a sequence: launch a probe only when it separates live hypotheses."
+        },
+        {
+          "line": 70,
+          "text": "| Dependency contract, per `references/toolkit-diagnostics.md` \u00a7 Dependency inspection | Whether named helper imports and launch prerequisites fit the existing bundled-helper or locked-harness perimeter; explicit files only | Seconds; Python 3.10+; read-only; no model usage or credentials; fixture controls first |"
+        },
+        {
+          "line": 95,
+          "text": "  session of each class, a gate run inside a subagent and a grep that only"
+        }
+      ]
+    },
+    {
+      "path": "skills/harness-doctor/references/authoring-skills.md",
+      "sha256": "46c727c2dd4cccdd4bfc1d867c84ccffa46463483432226d61a4b8740962bc59",
+      "matches": [
+        {
+          "line": 19,
+          "text": "  not a timer-tool name; \"delegate to a subagent\", not an agent-tool name;"
+        },
+        {
+          "line": 42,
+          "text": "- **Every multi-item step declares its concurrency** \u2014 parallel-background or"
+        }
+      ]
+    },
+    {
+      "path": "skills/harness-doctor/references/checklist.md",
+      "sha256": "981208288f5ad9aba4ca589faa2cd492ee057834201b8ee9f2ffa3239838c72f",
+      "matches": []
+    },
+    {
+      "path": "skills/harness-doctor/references/diagnosis-discipline.md",
+      "sha256": "00ca76428ed3bda0a8be45f3882ce5e926591f3d578a8ba671f5e7f24458d544",
+      "matches": []
+    },
+    {
+      "path": "skills/harness-doctor/references/docs-visit.md",
+      "sha256": "3caf11ccd5d9e1a6e4fc697ed95fb86dfd6ed9f4391d818e7c12f90efa3f8d3b",
+      "matches": []
+    },
+    {
+      "path": "skills/harness-doctor/references/doctor-practice.md",
+      "sha256": "5f8aa719a7ac70f339e3514feb767737fb027cc0353eb7d23fbaf79b81893361",
+      "matches": []
+    },
+    {
+      "path": "skills/harness-doctor/references/evidence.md",
+      "sha256": "6128762d7e1e4c513ae828a0dccb010e30266a3c23def72fcdf0078782bd237e",
+      "matches": []
+    },
+    {
+      "path": "skills/harness-doctor/references/health-checkup.md",
+      "sha256": "7ce5292640fee70dfd40b35272908eeb697d991148dfb7e9606494ee09c2ced7",
+      "matches": []
+    },
+    {
+      "path": "skills/harness-doctor/references/runtime-diagnostics.md",
+      "sha256": "b0d6d58d436ec66a9df76a84b9f4de139b2569d6af763775f76f4fb71dc83135",
+      "matches": []
+    },
+    {
+      "path": "skills/harness-doctor/references/toolkit-diagnostics.md",
+      "sha256": "f48d70582958bdaaea350af41de6a523e99b9fa290075a6782f8ccc3d1d0a469",
+      "matches": [
+        {
+          "line": 78,
+          "text": "unresolved names as candidates. Read dynamic loaders and the skill's launch"
+        },
+        {
+          "line": 106,
+          "text": "resembles A: the actual workflow may delegate recovery to an explicit owner."
+        },
+        {
+          "line": 136,
+          "text": "| `skills/merge/SKILL.md:119` and `:127` | Failed or unreadable forge reads stop the landing; an offline cached answer also stops it for a later fresh read. This contains the failed read while completion remains blocked. | No manual merge bypass is warranted. Source reading does not demonstrate the running helper or every launch failure. |"
+        },
+        {
+          "line": 144,
+          "text": "establishes a past launch failure; the current text addresses that recorded"
+        },
+        {
+          "line": 336,
+          "text": "**Reading controls.** Read actual bodies and their delegated owners, not the"
+        },
+        {
+          "line": 357,
+          "text": "The controls fire when the reader distinguishes delegated execution from"
+        },
+        {
+          "line": 359,
+          "text": "If a historical object or delegated source is unreadable, identify that"
+        },
+        {
+          "line": 365,
+          "text": "what is unique to the skill, duplicated in project instructions, delegated"
+        },
+        {
+          "line": 367,
+          "text": "long body may duplicate existing instructions. A delegated responsibility"
+        },
+        {
+          "line": 376,
+          "text": "| Candidate and compared owners | Added or delegated behavior; disposition |"
+        },
+        {
+          "line": 380,
+          "text": "| `reviewers`: its SKILL.md and `skills/reviewers/references/live-route.md` versus `$IDH_ROOT/scripts/runtime.py`, `skills/route/`, `AGENTS.md` / `rules/workflow.md` review instructions, and `scripts/coaching/references/replay.md` | Runtime dispatch and model choice are delegated; the skill defines bounded review requests, revision/identity provenance, discovery, and unavailable/integrity reporting. Frozen-board replay is a different task, not a substitute live-review CLI. No single equivalent command is established. Retain. |"
+        }
+      ]
+    },
+    {
+      "path": "skills/hunt/SKILL.md",
+      "sha256": "d5e8f89835990b5936e14249ed58558688222c86a2962b265e8f38c19ad2ad11",
+      "matches": [
+        {
+          "line": 28,
+          "text": "<!-- Fresh subagent to conserve the live session context. -->"
+        },
+        {
+          "line": 31,
+          "text": "- Without `inline`, hand the ticket to one background agent with the coder profile"
+        },
+        {
+          "line": 35,
+          "text": "  Choose the model of each launched worker per launch, from the `route` skill grid"
+        },
+        {
+          "line": 37,
+          "text": "  `skills/route/references/decorrelation.md` (\"The launch line\")."
+        },
+        {
+          "line": 41,
+          "text": "A launcher that wants a wake on silence arms `python3 \"$IDH_ROOT/scripts/raid-breaker.py\" --wait` through `python3 \"$IDH_ROOT/scripts/runtime.py\" wake arm --after 0 --cmd \"<that command>\"` (flags in `skills/raid/references/circuit-breakers.md`; how to read the answer in `skills/raid/references/sitrep.md` \u00a7 Wake sources)."
+        },
+        {
+          "line": 71,
+          "text": "  multi-request work; drafting: `references/decomposition.md`): return it, unsplit, to whoever launched the hunt with a"
+        },
+        {
+          "line": 86,
+          "text": "\u00a7 Delegation)."
+        },
+        {
+          "line": 102,
+          "text": "- **Owned already?** Yes if you created it in this run, or the spawner's brief"
+        },
+        {
+          "line": 106,
+          "text": "  not a handed path: a subagent inherits its spawner's cwd. A tree you did not"
+        },
+        {
+          "line": 112,
+          "text": "  long-lived runtime process, owns the lock; a spawner and its subagents"
+        },
+        {
+          "line": 154,
+          "text": "  A verdict never obtained (timeout, spawn refused, no return) is never dropped"
+        }
+      ]
+    },
+    {
+      "path": "skills/hunt/references/cross-project-work.md",
+      "sha256": "b8a8e07c7950943f34748688acdd9676039e9a7ee75f0f08f4b654313f428da9",
+      "matches": [
+        {
+          "line": 26,
+          "text": "authority and never replaces the ticket. Launch work there only when authorized,"
+        }
+      ]
+    },
+    {
+      "path": "skills/hunt/references/decomposition.md",
+      "sha256": "e281056fb7706ac718c6e065ec8ad18c4dbd99d59160d7ef6aea7bb275fb40a2",
+      "matches": []
+    },
+    {
+      "path": "skills/hunt/references/session-start.md",
+      "sha256": "58bcf6611c1e7756f52c5d0a2634fba5355102f0c7f2a4be265a2becd4b14067",
+      "matches": [
+        {
+          "line": 18,
+          "text": "`{pid}` is `$PPID-$RANDOM`, as in hunt's \u00a7 Worktree: subagents share `$PPID`."
+        }
+      ]
+    },
+    {
+      "path": "skills/hunt/references/worktree-lifecycle.md",
+      "sha256": "8e64bb39b46c0ea757e974ecc9e8b989b7ba8014785215347e82c61c915e7576",
+      "matches": [
+        {
+          "line": 22,
+          "text": "not a discriminator: a spawner and its subagents share one runtime process, so"
+        },
+        {
+          "line": 23,
+          "text": "`t<id>-$PPID` once resolved a subagent's hunt to its orchestrator's session"
+        }
+      ]
+    },
+    {
+      "path": "skills/ingest-decision-letter/SKILL.md",
+      "sha256": "2cf3e422894d2f4d99ad2b3d1f6bfd8ac6923b7801af111a197ef5f3dcd36ab0",
+      "matches": []
+    },
+    {
+      "path": "skills/lair/SKILL.md",
+      "sha256": "cc1ab79eec592facacbd7406223ec321c1940b1f756ab8c0c9ffb33ac55b7c5b",
+      "matches": [
+        {
+          "line": 6,
+          "text": "description: \"End-of-day wrap-up: housekeeping, push branches, run tests, refresh STATE. Run it last: parallel sessions are only partly protected. Not for one merged task (/roar) or a mid-session check (/perch).\""
+        },
+        {
+          "line": 66,
+          "text": "       - Gated base (`.merge-gate.json`) \u2192 write the gate record and merge by the recipe (`skills/merge/SKILL.md` \u00a7 Gated base), as one background command; a record missing after the base moved means record again on the same head. Never arm auto-merge there: with nothing required it merges at once."
+        },
+        {
+          "line": 106,
+          "text": "    ask a question, wait for a response, launch smelt or mark"
+        },
+        {
+          "line": 117,
+          "text": "    do not launch the test-doctor skill, ask a question or open a ticket for it."
+        }
+      ]
+    },
+    {
+      "path": "skills/lair/references/session-lifecycle.md",
+      "sha256": "bcb3b4d6b82e3b1c70e603e535c78cb0c850ade0c3ad639219562daa60f70e54",
+      "matches": []
+    },
+    {
+      "path": "skills/manuscript-review/SKILL.md",
+      "sha256": "3539369f3ef7d82dc9ae4de036ee858a75af627f06f7ba3b9b09272615de94d3",
+      "matches": [
+        {
+          "line": 27,
+          "text": "Choose the model of each launched worker per launch, from the `route` skill grid"
+        },
+        {
+          "line": 29,
+          "text": "`skills/route/references/decorrelation.md` (\"The launch line\")."
+        },
+        {
+          "line": 40,
+          "text": "2. Run `manuscript_review.py` from this skill's actual directory. Use a new"
+        },
+        {
+          "line": 47,
+          "text": "   of King\u2013Worthington Appendix C. The runner launches one complete reviewer"
+        },
+        {
+          "line": 108,
+          "text": "python3 /absolute/path/to/skills/manuscript-review/manuscript_review.py \\"
+        }
+      ]
+    },
+    {
+      "path": "skills/manuscript-review/references/reader-prompt.md",
+      "sha256": "096c0871d32e549398b164269aeaf4a824ba9c77aa631047c75a0024c09d8c13",
+      "matches": []
+    },
+    {
+      "path": "skills/merge/SKILL.md",
+      "sha256": "b9cb7ed9392ae684d359e364b9da382a3ee0d3e2e75fe3ee20cdec21e7586cfa",
+      "matches": [
+        {
+          "line": 230,
+          "text": "**Background merge.** The wait is the record run, so steps 4 to 8 can run as"
+        },
+        {
+          "line": 231,
+          "text": "one background command. A `check` that answers 2 again after one re-record"
+        }
+      ]
+    },
+    {
+      "path": "skills/merge/references/claims.md",
+      "sha256": "244ba3d9c4052b5846ed7a23a3270ea0c1669320cde41af696d2f98fcdff4b21",
+      "matches": [
+        {
+          "line": 75,
+          "text": "restate the fields. Facts come in order: `kind`, `pr`, writers, then reviewers."
+        }
+      ]
+    },
+    {
+      "path": "skills/message-framing/SKILL.md",
+      "sha256": "b9441734fbf0cfb0aab2cda8c549b3d0ffb5c3ee455a43a8904062ad3e0d1d32",
+      "matches": [
+        {
+          "line": 22,
+          "text": "the next, and no step is worth delegating to a worker."
+        }
+      ]
+    },
+    {
+      "path": "skills/mission/SKILL.md",
+      "sha256": "c30e4b6134f7f2c1ac06ca0b6a726e21408ac38ddc70d4aece76ca2e10e83413",
+      "matches": []
+    },
+    {
+      "path": "skills/mission/references/check.md",
+      "sha256": "c8c1c0dc06c0c63cffdf163ad2e63d1f06c9424cf8ab2491cad9e4861885d79a",
+      "matches": [
+        {
+          "line": 39,
+          "text": "## Delegates"
+        }
+      ]
+    },
+    {
+      "path": "skills/mission/references/prepare.md",
+      "sha256": "92f5928b09b6a78fd149572a76af1cf0cf659957f68fe9df7592cef46eb0ce76",
+      "matches": [
+        {
+          "line": 39,
+          "text": "## Delegates"
+        }
+      ]
+    },
+    {
+      "path": "skills/mission/references/return.md",
+      "sha256": "6ecfbe7157eaed16bf7e3b6004e4c3e3500c764567a35f64e8a61f58ea3fa242",
+      "matches": [
+        {
+          "line": 69,
+          "text": "## Delegates"
+        }
+      ]
+    },
+    {
+      "path": "skills/molt/SKILL.md",
+      "sha256": "0466f28e0b089c6c6ec88e765d12c068c9c3b0f903e5e4272898e1d3d18e3e8a",
+      "matches": [
+        {
+          "line": 87,
+          "text": "1. **Git phase.** Run `\"$IDH_ROOT/scripts/housekeeping-git.sh\"`, then create the run's own worktree; the primary checkout stays on `main` for every parallel session and is never switched (`rules/git.md`). Use hunt's recipe (`skills/hunt/SKILL.md` \u00a7 Worktree) with the path `$R/.claude/worktrees/housekeeping-$P-$RANDOM` in place of `t$ID-$P-$RANDOM`, the branch `housekeeping-$(date -u +%Y%m%d)` cut from `<base>` (`origin/main`, or `main` in a repository without that remote), the lock reason `molt housekeeping (pid <PPID>)`, and the path printed as `$W`; `cd \"$W\"` and register it with `worktree-tmp-guard.py`. Note `$W`: every later step runs in it, with absolute paths and `git -C \"$W\"`, and all commits land on that branch. Step 0 ran before this lock exists, and step 1.5 skips locked worktrees, so the run never GCs itself."
+        },
+        {
+          "line": 290,
+          "text": "6. **Open merge request.** Skip this step in a repository without a remote: step 7 case 2 keeps the branch for the author. Otherwise, if the run created commits: push the branch (`git push -u origin HEAD`), open a merge request titled `chore: housekeeping sweep <date>`, include a `**Ticket:**` line only if a ticket tracks the run, and land it: on a gated base write the gate record and merge by the recipe (`skills/merge/SKILL.md` \u00a7 Gated base), as one background command (a record missing after the base moved: record again on the same head); elsewhere land it by `skills/merge/SKILL.md` step 6 (a direct merge or `--auto`, by what the repo allows). If no commits were created, skip the merge request; step 7 removes the worktree."
+        }
+      ]
+    },
+    {
+      "path": "skills/paper/SKILL.md",
+      "sha256": "ecee3ae2773535c3735d251a09b737716b11162e30887b80e70ffb552e87668f",
+      "matches": [
+        {
+          "line": 52,
+          "text": "  delegated worker (the gates ask \"the user\")."
+        }
+      ]
+    },
+    {
+      "path": "skills/paper/references/accepted.md",
+      "sha256": "09d9f2f2e0f1e2743b82de9ad7f6aed7549158cc75acc9b1929e2ae34238ebc2",
+      "matches": [
+        {
+          "line": 36,
+          "text": "## Delegates"
+        }
+      ]
+    },
+    {
+      "path": "skills/paper/references/decision-received.md",
+      "sha256": "34c5ada0c4d91a68978468865f06f6b51c2cd1af5d172cead0a21114f35c8aa7",
+      "matches": [
+        {
+          "line": 32,
+          "text": "## Delegates"
+        }
+      ]
+    },
+    {
+      "path": "skills/paper/references/published.md",
+      "sha256": "2b90d4f8b38263701c773d93847d6741c9e70d2c2db39bcf4d0cadfaeef9797d",
+      "matches": [
+        {
+          "line": 52,
+          "text": "## Delegates"
+        }
+      ]
+    },
+    {
+      "path": "skills/paper/references/resubmitted.md",
+      "sha256": "2eb7c1e458c7b0581aedf8a94dd3a0a95ccd03b86421946d5383ae531d6b64e5",
+      "matches": [
+        {
+          "line": 3,
+          "text": "A revised manuscript and its response to reviewers have gone back to the venue."
+        },
+        {
+          "line": 33,
+          "text": "## Delegates"
+        }
+      ]
+    },
+    {
+      "path": "skills/paper/references/submitted.md",
+      "sha256": "b00f47c8297206cc76ba60a92d47b27729b454717a4dd821e3b042463dc3897e",
+      "matches": [
+        {
+          "line": 37,
+          "text": "## Delegates"
+        }
+      ]
+    },
+    {
+      "path": "skills/pdf-finish/SKILL.md",
+      "sha256": "dd9064003fa8bf221c2ff8d023b8b98fde62ffc3d4ebf4921677488e981cc749",
+      "matches": []
+    },
+    {
+      "path": "skills/pdf-finish/runbooks/typography-finish.md",
+      "sha256": "ce89d86fe239904ca460b5177962443e536d3ae47b1aa09b593df5dfd8da8baa",
+      "matches": []
+    },
+    {
+      "path": "skills/perch/SKILL.md",
+      "sha256": "d319ad9521df5619bca6a0695418da0a9561701257b1de29a72a2e3707c2da13",
+      "matches": []
+    },
+    {
+      "path": "skills/post/SKILL.md",
+      "sha256": "3716ec283bfc2a6a59657782dca0009b7fbfae774a62c974e2de5c60dad55a65",
+      "matches": []
+    },
+    {
+      "path": "skills/post/references/archive.md",
+      "sha256": "9d802acda7201df67ff90420820a389fd27f87161b51fc429f71df78f8dc8025",
+      "matches": [
+        {
+          "line": 60,
+          "text": "## Delegates"
+        }
+      ]
+    },
+    {
+      "path": "skills/post/references/draft.md",
+      "sha256": "33ff9cca4844d3ae7c0b50ef327ab74f3476fb6fdd33e7db59157990640d5a09",
+      "matches": [
+        {
+          "line": 3,
+          "text": "The post or op-ed is being written. This stage only delegates: it settles"
+        },
+        {
+          "line": 27,
+          "text": "## Delegates"
+        }
+      ]
+    },
+    {
+      "path": "skills/post/references/publish.md",
+      "sha256": "7f5887c9750a46ba1a1fe568b0ae23c4dfbd9618e6356a1e042217714472a32f",
+      "matches": [
+        {
+          "line": 41,
+          "text": "## Delegates"
+        }
+      ]
+    },
+    {
+      "path": "skills/raid/SKILL.md",
+      "sha256": "681e4d18e9e262a14c23eb5b2423c73a01bd1825df2b5cf1e44de8b3ba282ddf",
+      "matches": [
+        {
+          "line": 24,
+          "text": "Name a role for every launch, state the choice and why. Choose the model of each launched worker per launch, from the `route` skill grid"
+        },
+        {
+          "line": 26,
+          "text": "`skills/route/references/decorrelation.md` (\"The launch line\"). Skill frontmatter"
+        },
+        {
+          "line": 27,
+          "text": "does not configure spawned children."
+        },
+        {
+          "line": 36,
+          "text": "- **Per-ticket gaze and verify-gate:** follow their own launch choices."
+        },
+        {
+          "line": 49,
+          "text": "**Deliverables**: whatever the project's north star names as its product. For a *science* project that's papers, slides, reading notes, figures, responses to reviewers \u2014 and tooling (tests, hygiene, refactoring) is the supporting infrastructure the rule throttles. For a *tooling/library* project (e.g. this harness, git-erg) the product **is** the skills, rules, tests, and helpers \u2014 that work is the deliverable, not the throttled category, and the ratio does not apply. Read \"deliverable\" off the project's north star (`STATE.md`, or `ROADMAP.md` where one exists), never off a fixed papers/slides list."
+        },
+        {
+          "line": 118,
+          "text": "## Phase 2: Imagine (parallel)"
+        },
+        {
+          "line": 133,
+          "text": "covers a ticket it skips. When it runs, launch an agent"
+        },
+        {
+          "line": 134,
+          "text": "(background, no isolation needed \u2014 read-only), a stronger worker than the"
+        },
+        {
+          "line": 150,
+          "text": "Before committing the reimagined tickets, launch **one** additional read-only"
+        },
+        {
+          "line": 211,
+          "text": "## Phase 3: Plan (parallel)"
+        },
+        {
+          "line": 213,
+          "text": "For each ticket that cleared Imagine, launch an agent (background; worker"
+        },
+        {
+          "line": 228,
+          "text": "Launch agents by cluster to cross-check plans (a cheap worker for the mechanical"
+        },
+        {
+          "line": 265,
+          "text": "spawn from the main checkout sitting at WAVE_BASE (Phase 4), never from"
+        },
+        {
+          "line": 278,
+          "text": "For each wave, launch agents \u2014 each creates and locks its own worktree (`skills/hunt/SKILL.md` \u00a7 Worktree) \u2014 the **coder"
+        },
+        {
+          "line": 280,
+          "text": "the model is chosen per launch from the `route` skill, no frontmatter pin)."
+        },
+        {
+          "line": 301,
+          "text": "the seats reported it, effort `not-stated` unless set at launch) on the unit's"
+        },
+        {
+          "line": 335,
+          "text": "Respect the max-concurrent-agents cap (see `rules/claude-code.md` \u00a7 Subagent"
+        },
+        {
+          "line": 339,
+          "text": "launch shape and result acceptance."
+        },
+        {
+          "line": 366,
+          "text": "tier, or the raid passes `integration`, the gate outlasts one shell call: launch"
+        },
+        {
+          "line": 369,
+          "text": "`skills/verify-gate/SKILL.md`, and to wait for its own background work before"
+        },
+        {
+          "line": 371,
+          "text": "its turn with no verdict (STALL, no verdict on notes) is relaunched under the"
+        },
+        {
+          "line": 408,
+          "text": "**Per-wave:** after all per-ticket gaze runs complete, launch one integration-review"
+        },
+        {
+          "line": 409,
+          "text": "subagent (read-only; worker chosen per \u00a7 Model policy) to check:"
+        },
+        {
+          "line": 466,
+          "text": "   prescribes in one bounded background command and move on to the next PR meanwhile. A missing gate"
+        },
+        {
+          "line": 526,
+          "text": "wave` means launch the next wave now rather than ending the turn; `NEXT"
+        },
+        {
+          "line": 560,
+          "text": "4. Disarm the sitrep cadence after the last sitrep: `python3 \"$IDH_ROOT/scripts/runtime.py\" wake disarm`; its `NOOP` names what to stop yourself (on Claude Code, the pending background command)."
+        },
+        {
+          "line": 565,
+          "text": "Read `references/circuit-breakers.md` before killing or relaunching an"
+        },
+        {
+          "line": 568,
+          "text": "same fix fails twice. From the first launch, record the time of each push"
+        }
+      ]
+    },
+    {
+      "path": "skills/raid/references/autonomous-brief.md",
+      "sha256": "2517a06c362c8afe9607e8c590ad49e56af804b4cd4c586e10b0d30753f2fdeb",
+      "matches": [
+        {
+          "line": 13,
+          "text": "   binds the lead and every agent it launches together. At each wave"
+        },
+        {
+          "line": 18,
+          "text": "   A projected figure above the cap launches nothing new: finish or park"
+        }
+      ]
+    },
+    {
+      "path": "skills/raid/references/circuit-breakers.md",
+      "sha256": "5085f769f5c5debb17d0f69d1d70dea9d97d08b699c470db80890bf472a5c82b",
+      "matches": [
+        {
+          "line": 8,
+          "text": "and commit it before relaunching. `erg log` supplies the timestamp and author;"
+        },
+        {
+          "line": 22,
+          "text": "`--force` over uncommitted changes). Relaunch the finisher on the **existing** branch"
+        },
+        {
+          "line": 50,
+          "text": "salvage the worktree (above), then kill, split or relaunch with narrower scope."
+        },
+        {
+          "line": 52,
+          "text": "detached checkout of a pushed head, with no branch to salvage onto. Relaunch"
+        },
+        {
+          "line": 64,
+          "text": "The window starts at launch. A poll whose git fails or exceeds 5 s is skipped, not counted as"
+        },
+        {
+          "line": 70,
+          "text": "same branch, STOP. Reset to last known-good commit, relaunch ONE agent."
+        },
+        {
+          "line": 74,
+          "text": "agent. Kill and relaunch with corrected instructions."
+        }
+      ]
+    },
+    {
+      "path": "skills/raid/references/coordination-pr.md",
+      "sha256": "f4f4cf7c66888249cfe388caaa922b8a2b07ed04f2f10312e64f228d960aa9cf",
+      "matches": [
+        {
+          "line": 10,
+          "text": "**Why**: when N parallel PRs each append to the same cross-cutting set, the"
+        }
+      ]
+    },
+    {
+      "path": "skills/raid/references/detached-gaze.md",
+      "sha256": "a167a48519f6bcb07b3f707037afd9bf565ed38110d72bdb4f327f103d5685ab",
+      "matches": [
+        {
+          "line": 8,
+          "text": "launch, or by a known absent agent connector \u2014 substitute one detached, headless, non-interactive"
+        },
+        {
+          "line": 9,
+          "text": "CLI session per PR, launched like a headless seat"
+        },
+        {
+          "line": 10,
+          "text": "(`skills/gaze/references/panel.md` \u00a7 Launch and collection): cwd"
+        },
+        {
+          "line": 22,
+          "text": "is stale \u2014 under that contract's bounded wait, never a spawn exit status,"
+        },
+        {
+          "line": 24,
+          "text": "launches its own seats through the same headless door, so neither level"
+        },
+        {
+          "line": 29,
+          "text": "No `result:` block is no result. Wait for the background reviewer"
+        }
+      ]
+    },
+    {
+      "path": "skills/raid/references/fix-and-regate.md",
+      "sha256": "ebdc0d97bb1c08f03e6c97b90c04b4d867402964c62279e1b26d49ce7287a463",
+      "matches": [
+        {
+          "line": 6,
+          "text": "`FINDINGS` or a round-1 REROLL, the raid spawns the fix agent \u2014 the **coder"
+        },
+        {
+          "line": 8,
+          "text": "the model is chosen per launch from the `route` skill) \u2014 in the PR's worktree,"
+        }
+      ]
+    },
+    {
+      "path": "skills/raid/references/follow-up-tickets.md",
+      "sha256": "0e53426828f9ac6cf4484a3465dd9ed378b92b2c626540017b0efcffe2b8e93a",
+      "matches": [
+        {
+          "line": 12,
+          "text": "**Bundle follow-up tickets into the spawning PR.** When a raid or review"
+        },
+        {
+          "line": 19,
+          "text": "follow-up on a main checkout \u2014 main is read-only and may be dirty with parallel"
+        }
+      ]
+    },
+    {
+      "path": "skills/raid/references/merge-permission-denial.md",
+      "sha256": "d62ae625b9e6d675902e112fbdcf85a3d5b765017d1472ae61020d72298de57a",
+      "matches": [
+        {
+          "line": 7,
+          "text": "and the actual producer/reviewer identities; do not assume that a launched"
+        },
+        {
+          "line": 13,
+          "text": "   runtime, using `skills/reviewers/SKILL.md` and its live-route reference."
+        }
+      ]
+    },
+    {
+      "path": "skills/raid/references/sitrep.md",
+      "sha256": "6819eca170dc489e0e44e0fc18b0e639673411ac3d45163ae11345b38287e2e0",
+      "matches": [
+        {
+          "line": 23,
+          "text": "| `WAVE` | when a wave launches | `n=`, `tickets=a,b` |"
+        },
+        {
+          "line": 39,
+          "text": "- `NEXT resume wave`: nothing in flight, queue not empty. Launch the next wave"
+        },
+        {
+          "line": 52,
+          "text": "| `RUN-IN-BACKGROUND <command>` | Claude Code: only the session's own tool can start the process whose exit wakes it | run `<command>` as a background command |"
+        }
+      ]
+    },
+    {
+      "path": "skills/raid/references/wave-rebase.md",
+      "sha256": "a8e4a2f5278bc42376b48c7c8d49953f9e206d36911bc1697b99c5489435d348",
+      "matches": []
+    },
+    {
+      "path": "skills/reading-note/SKILL.md",
+      "sha256": "15cb45850f297260c25b3c9ab4313883bdf403e553d8500dcaadeebfa8f04faa",
+      "matches": [
+        {
+          "line": 38,
+          "text": "the brief a delegating skill passed in, the manuscript, `STATE.md`. Ask the"
+        },
+        {
+          "line": 98,
+          "text": "6. When a `critical-lit-review` run delegated the note, also leave the draft"
+        }
+      ]
+    },
+    {
+      "path": "skills/reading-note/references/template.md",
+      "sha256": "b03b05947a84c71c0aca8b57e967d4a2b35b49a8b297ba7d32926c7f4577bc3e",
+      "matches": [
+        {
+          "line": 4,
+          "text": "the work's Zotero item, whether written alone, delegated by"
+        }
+      ]
+    },
+    {
+      "path": "skills/related-work-note/SKILL.md",
+      "sha256": "be9ef60c2a09819b92db930d45bda112e717e4daad663478e8d3176aff13b5b9",
+      "matches": []
+    },
+    {
+      "path": "skills/related-work-note/runbooks/validate.md",
+      "sha256": "33133e4ebf0b5c1e11da3f75675b4b72901477225fe99b20b8bec2e85f9d466b",
+      "matches": []
+    },
+    {
+      "path": "skills/release/SKILL.md",
+      "sha256": "ed1747b5eedff46364092bedda8738c03397c92a77a17d82f1f362bf0d0f1cc6",
+      "matches": [
+        {
+          "line": 49,
+          "text": "## 2. Parallel audits"
+        },
+        {
+          "line": 51,
+          "text": "Launch **three background agents in parallel** (single message, all as"
+        },
+        {
+          "line": 52,
+          "text": "background agents), as read-and-audit reviewers for security, UX and doc/test coherence. Choose the model of each launched worker per launch, from the `route` skill grid"
+        },
+        {
+          "line": 54,
+          "text": "`skills/route/references/decorrelation.md` (\"The launch line\")."
+        }
+      ]
+    },
+    {
+      "path": "skills/replicate/SKILL.md",
+      "sha256": "239d3e335f7aa74118a9439217ce5fc1001142805f0580c509daec678be3f345",
+      "matches": []
+    },
+    {
+      "path": "skills/replicate/references/assessment.md",
+      "sha256": "8dfaccf458e543cc4b7fae2f0ac5f96b30c01549157d2a69c4b2c7fa285aa1f9",
+      "matches": []
+    },
+    {
+      "path": "skills/replicate/references/gavard-scotch-mapping.md",
+      "sha256": "dedac8c6b65786ac9401fb684c6db626c5c40a569c2ac1408d522a1023e22ba3",
+      "matches": []
+    },
+    {
+      "path": "skills/replicate/references/rules.md",
+      "sha256": "1b80a7cdbe0da80aa8406f09a060531a5446f4c1bfef576644b8a3037123d0a1",
+      "matches": []
+    },
+    {
+      "path": "skills/replicate/references/templates/INDEX.md",
+      "sha256": "3e729187271db5c4ae57d287fd81d99e72b9ce2589fd3f3d2ac79668b9f3a625",
+      "matches": []
+    },
+    {
+      "path": "skills/reviewers/SKILL.md",
+      "sha256": "5f2ab586e336cbde58e2ac3026ba91e9301649f0013b2fd579f140fd366a282d",
+      "matches": [
+        {
+          "line": 4,
+          "text": "name: reviewers"
+        },
+        {
+          "line": 5,
+          "text": "description: \"Describe live independent review needs and let the active runtime discover and route optional reviewers, preserving findings and integrity evidence.\""
+        },
+        {
+          "line": 16,
+          "text": "as independent; the active runtime only discovers which reviewers are reachable. Read `references/live-route.md` before routing or collecting"
+        }
+      ]
+    },
+    {
+      "path": "skills/reviewers/references/live-route.md",
+      "sha256": "d4f58daaa9d9c53450d402e43d8dec6601009f06e6bdb5b26ced656766f706eb",
+      "matches": []
+    },
+    {
+      "path": "skills/roar/SKILL.md",
+      "sha256": "a2bcb021a9d6a834e41383d3f17e4d2630d9a1d11c1d892021e7277e8a774a09",
+      "matches": [
+        {
+          "line": 125,
+          "text": "merge by the recipe, both as one background command (a record missing"
+        },
+        {
+          "line": 130,
+          "text": "invoked and reviewed workflow, launched in a new `/clear` session."
+        },
+        {
+          "line": 226,
+          "text": "       item in step 11 until it reads MERGED: if the background merge stops"
+        },
+        {
+          "line": 234,
+          "text": "    Skip this step if not in a worktree. A worktree a subagent created and"
+        }
+      ]
+    },
+    {
+      "path": "skills/roar/references/close-and-clean.md",
+      "sha256": "ad0f320471c689311bd6b507596e94a4ac6b2d715e29d3426f7cfb8378f6c524",
+      "matches": []
+    },
+    {
+      "path": "skills/roar/runbooks/capture.md",
+      "sha256": "0c1efba9ea372907787dae3859308c674935f75efb6245c2af04dee6aa8bd582",
+      "matches": [
+        {
+          "line": 44,
+          "text": "   across reviewers are shared catches. Keep a stable name-or-role value for each actual reused reviewer context,"
+        },
+        {
+          "line": 102,
+          "text": "   A reviewed PR whose record cannot name its reviewers or establish"
+        }
+      ]
+    },
+    {
+      "path": "skills/roar/runbooks/sweep.md",
+      "sha256": "fe40b9e5adc64260565e2e5f4a2dad83da19ece1877dba9264d96eb0163785e0",
+      "matches": []
+    },
+    {
+      "path": "skills/roar/runbooks/tmp-report.md",
+      "sha256": "94b0b43ffb0233f9f215fc19d185dfaff9b364439e68f0fad76962e3df989dc6",
+      "matches": []
+    },
+    {
+      "path": "skills/route/SKILL.md",
+      "sha256": "034514d9f976e8061663a3f28591ddd967199b74c4738f0c3fc1de076a14c878",
+      "matches": [
+        {
+          "line": 17,
+          "text": "and prices, plus how each runtime launches a worker), and the guidance an"
+        },
+        {
+          "line": 54,
+          "text": "  (`thinking_level_change` events), never from the label it was launched"
+        },
+        {
+          "line": 81,
+          "text": "proposed split. Launched workers, team leads and unattended runs keep 230K"
+        },
+        {
+          "line": 95,
+          "text": "   how each runtime launches a worker (`launch_doors`)."
+        },
+        {
+          "line": 122,
+          "text": "- **Say the choice out loud, with the reason.** Before launching a worker,"
+        },
+        {
+          "line": 123,
+          "text": "  write the launch line (`references/decorrelation.md`, \"The launch line\"):"
+        },
+        {
+          "line": 128,
+          "text": "Launch doors. A worker is reached in one of two ways: a subagent inside the"
+        },
+        {
+          "line": 131,
+          "text": "`launch_doors`. Pin the model on every launch."
+        },
+        {
+          "line": 149,
+          "text": "money, irreversible) are never branched or delegated; they wait, bar the"
+        }
+      ]
+    },
+    {
+      "path": "skills/route/references/decorrelation.md",
+      "sha256": "4d2e02233dcdce0a23449f5e56541d8718fe2e4d306856e60a4e021e4edb4cde",
+      "matches": [
+        {
+          "line": 36,
+          "text": "A runtime's own subagents stay in its family, so a cross-family seat starts as a headless CLI from bash: the `headless` entry in `routes.json` `launch_doors` whose `families` excludes the producer's, through the cheapest live door, launched by `$IDH_ROOT/scripts/gaze_seat.py` with the full seat contract in the prompt (`skills/gaze/references/panel.md` \u00a7 Launch and collection). If it cannot run, record `no report`; the plan check names the missing perspective. Cross-family seats cost real money (key caps, credit walls in `routes.json`): they launch only on the providers the author consented to once, in the host's `cross_family_spend` key (`gaze_seat.py consent`), and the plan states the spend before launch."
+        },
+        {
+          "line": 38,
+          "text": "## The launch line"
+        },
+        {
+          "line": 40,
+          "text": "Before launching a worker, write one line: `worker | family | effort | risk row | reason`. Example: `haiku | Anthropic | medium | trivial | ticket bookkeeping, cheapest adequate`. The reason is the point: writing it forces the proportionate choice."
+        }
+      ]
+    },
+    {
+      "path": "skills/route/routes-recommendations-claude-code.md",
+      "sha256": "b8288898bf90d8072fda77bc1390c0185fb6337258b472bcf125aafc7c6bb7a7",
+      "matches": [
+        {
+          "line": 4,
+          "text": "Claude Code; the grid and the task still decide. Launch forms are in"
+        },
+        {
+          "line": 5,
+          "text": "`routes.json` under `launch_doors.claude-code`."
+        },
+        {
+          "line": 7,
+          "text": "## Launch table"
+        },
+        {
+          "line": 26,
+          "text": "## Launching"
+        },
+        {
+          "line": 28,
+          "text": "- Pin the model on every launch with the short token `haiku`, `sonnet`,"
+        },
+        {
+          "line": 37,
+          "text": "  `python3 \"$IDH_ROOT/scripts/runtime.py\" can launch.subagent` or"
+        },
+        {
+          "line": 38,
+          "text": "  `can launch.headless.<door>` (a `launch_doors` key in `routes.json`). Exit 0"
+        },
+        {
+          "line": 40,
+          "text": "  that a launch will succeed; exit 1 prints the NOOP reason (ticket 1313)."
+        },
+        {
+          "line": 48,
+          "text": "  tokens, split it, or promote to `sonnet` and state why in the launch line."
+        }
+      ]
+    },
+    {
+      "path": "skills/route/routes-recommendations-codex.md",
+      "sha256": "92f94e2a8ed25de2398e96ce11702e6cd361f5e547362a1e72579ba31216b1e6",
+      "matches": [
+        {
+          "line": 4,
+          "text": "Launch forms are in `routes.json` under `launch_doors.codex`."
+        },
+        {
+          "line": 15,
+          "text": "- Subagent model selection: `spawn_agent` honours `model` and"
+        }
+      ]
+    },
+    {
+      "path": "skills/route/routes-recommendations-pi.md",
+      "sha256": "5dd9352afccaec3a961d460bfd4c3ffad3d9308b0a41066270acc0cc071cbd1f",
+      "matches": [
+        {
+          "line": 4,
+          "text": "Launch forms are in `routes.json` under `launch_doors.pi`."
+        },
+        {
+          "line": 11,
+          "text": "- A gaze seat on the Pi door also names its thinking level, `<provider>/<id>:<level>`, a level the model supports (grid pins carry none: add it when planning the seat): `gaze_seat.py` refuses a bare id, so the host `defaultThinkingLevel` never sets it."
+        },
+        {
+          "line": 12,
+          "text": "- A Pi subagent (the `subagent` extension, relinked by `scripts/pi-subagent-link`) takes the model pinned by a `model:` line in its agent file in `~/.pi/agent/agents/`, else the dispatcher's. Since PR #2189 (ticket 1426) no Pi agent rendering pins one, so only a hand-written agent file does (verified on padme for the Haiku-pinned `haiku-scout`); the orchestrator picks which agent file to launch."
+        }
+      ]
+    },
+    {
+      "path": "skills/route/routes-recommendations-vibe.md",
+      "sha256": "c69f30ca8d85cb1582caf16b5f68b03b2fff209dbe0bb11087d1956bedc802f3",
+      "matches": [
+        {
+          "line": 4,
+          "text": "Launch forms are in `routes.json` under `launch_doors.vibe`."
+        },
+        {
+          "line": 12,
+          "text": "  through `gaze_seat.py` (Vibe 2.26.0, ticket 1279): `--enabled-tools"
+        },
+        {
+          "line": 18,
+          "text": "- Subagent model selection is unverified."
+        },
+        {
+          "line": 23,
+          "text": "that, or for a cross-family review, launch another runtime's headless CLI"
+        }
+      ]
+    },
+    {
+      "path": "skills/slides/SKILL.md",
+      "sha256": "5f820bb4d43c67eed8fea41f98ec62f942f3e32dd12be7c75e091f7fb906b97b",
+      "matches": []
+    },
+    {
+      "path": "skills/slides/references/make.md",
+      "sha256": "0c34a3db4ddb064b834326a2f796b72b113abf5701c97885d1fab7724db49d12",
+      "matches": []
+    },
+    {
+      "path": "skills/slides/references/review.md",
+      "sha256": "31c3bfac8550a13794fe67402c249d7bb5df788dd22d13241f04c0179578cced",
+      "matches": []
+    },
+    {
+      "path": "skills/smelt/SKILL.md",
+      "sha256": "286cb8a940ba3d0c03b1591a1035aaae9a307a54e1e779f7cb9e7ffb09589bb7",
+      "matches": [
+        {
+          "line": 238,
+          "text": "new experiences. It neither waits nor launches smelt. Smelt runs when explicitly"
+        },
+        {
+          "line": 241,
+          "text": "There is no timer or automatic periodic launch. Use an isolated project checkout. Missing paths or permissions are visible"
+        }
+      ]
+    },
+    {
+      "path": "skills/smelt/references/consolidation.md",
+      "sha256": "012c8e0d0f19e2d4e2e40c8bec29494097c8954a9b3c63fd633d14795b98d84b",
+      "matches": []
+    },
+    {
+      "path": "skills/test-doctor/SKILL.md",
+      "sha256": "a4ad8fcb057cf910292973e6c3979693621924b8790001bc860dfdf7cc48f4e2",
+      "matches": []
+    },
+    {
+      "path": "skills/test-doctor/references/syndromes.md",
+      "sha256": "501cf9412df00dd6f2b5482af8ba9785441ee3b6bd01fd16685ce641694d5d7f",
+      "matches": [
+        {
+          "line": 22,
+          "text": "## The same gate runs again and again, or in parallel agents"
+        },
+        {
+          "line": 24,
+          "text": "- **Causes.** Re-running after every small fix; several executors each launching the full suite; a loop gate with no scoped form."
+        },
+        {
+          "line": 42,
+          "text": "- **Causes.** Order dependence, shared temporary state, time, network, parallel workers sharing a resource."
+        },
+        {
+          "line": 43,
+          "text": "- **Evidence.** `reruns` flip candidates point at where to look: a red then a green with no recognised edit between (a tree changed by a tool the probe does not know reads as no edit). Confirm by rerunning the same commit repeatedly, serially and in parallel, in shuffled order, and see which tests flip."
+        },
+        {
+          "line": 49,
+          "text": "- **Treat.** Run the gate in the background and wait on completion; split it into targets; give the stall detector the gate's measured cold time as its allowance."
+        }
+      ]
+    },
+    {
+      "path": "skills/test-doctor/references/toolkit.md",
+      "sha256": "9fb9945500f91bc92646d96203d528d518c9ff05014333eaf9e98f6c5e81a02f",
+      "matches": [
+        {
+          "line": 5,
+          "text": "## Parallel workers"
+        }
+      ]
+    },
+    {
+      "path": "skills/trace-doctor/SKILL.md",
+      "sha256": "26370e2bf980e2b75ebb2fe9b4b9f3bec780aeac546d1e537c18b164895411b6",
+      "matches": [
+        {
+          "line": 138,
+          "text": "   permission waits and background commands: label each figure \"upper bound\"."
+        },
+        {
+          "line": 187,
+          "text": "   generation, test/gate, poll/wait, background-wait (blocked on spawned"
+        },
+        {
+          "line": 188,
+          "text": "   agents or background commands), forked-skill (waiting on a forked skill"
+        },
+        {
+          "line": 193,
+          "text": "   where parallel work goes. Generation is model latency, a route lever;"
+        },
+        {
+          "line": 194,
+          "text": "   poll/wait and background-wait are wait-primitive levers; test/gate is a"
+        }
+      ]
+    },
+    {
+      "path": "skills/track-changes-pdf/SKILL.md",
+      "sha256": "19b7c196eaa091d7ade0543c1c4018ba9cb32d0e9fa8d1034ebb7d9c1abbc414",
+      "matches": [
+        {
+          "line": 29,
+          "text": "  submitted version and the current draft before replying to reviewers."
+        }
+      ]
+    },
+    {
+      "path": "skills/update-publist/SKILL.md",
+      "sha256": "6c5f989ef49cbb10fdbca09faacda95dfad99534d5ce928be1537e121aaf0a09",
+      "matches": []
+    },
+    {
+      "path": "skills/verify-adherence/SKILL.md",
+      "sha256": "f64a1848d1735130ba438c527a6d08ccb8977cda87ea962d35ce54ff9883c8af",
+      "matches": [
+        {
+          "line": 10,
+          "text": "context: fork"
+        },
+        {
+          "line": 12,
+          "text": "# `context: fork` skills may default to background; a fork cannot wait on a"
+        },
+        {
+          "line": 13,
+          "text": "# background completion, so the default would orphan the verdict."
+        },
+        {
+          "line": 14,
+          "text": "background: false"
+        },
+        {
+          "line": 33,
+          "text": "An LLM subagent is the fallback for semantic residue only."
+        },
+        {
+          "line": 194,
+          "text": "### 3. Semantic subagent (fallback only)"
+        },
+        {
+          "line": 211,
+          "text": "When required, launch **one actual distinct worker** through an available"
+        },
+        {
+          "line": 212,
+          "text": "runtime subagent tool or the existing detached CLI transport. Choose its route"
+        },
+        {
+          "line": 214,
+          "text": "recommendations); record the launch line before launch. Seats that must be"
+        },
+        {
+          "line": 229,
+          "text": "Launch the worker in the background and tell it to write its report to a named"
+        },
+        {
+          "line": 231,
+          "text": "renamed). Delete that path, its `.part` and its `.status` before every launch: hunt reruns"
+        },
+        {
+          "line": 234,
+          "text": "so a launch followed by narration (\"waiting for the semantic worker\") returns no"
+        },
+        {
+          "line": 237,
+          "text": "(`<epoch>` fixed once at launch, `date +%s` plus 600, reused on a re-issue after"
+        },
+        {
+          "line": 239,
+          "text": "before emitting PASS. At the deadline, or when the spawn is refused (the"
+        },
+        {
+          "line": 240,
+          "text": "runtime's subagent spawn-depth cap can refuse a worker under"
+        },
+        {
+          "line": 242,
+          "text": "reason \"worker timed out\" or \"worker spawn refused\". Never end the turn without"
+        },
+        {
+          "line": 246,
+          "text": "where exposed), route/transport, launch evidence and completion evidence."
+        },
+        {
+          "line": 249,
+          "text": "Inline analysis does not count as a launch or a completed worker. A promised"
+        },
+        {
+          "line": 250,
+          "text": "launch, a tool call rejected before execution, and a started worker without a"
+        },
+        {
+          "line": 261,
+          "text": "severity, anchors, or suggested tests on the worker's behalf. No worker available, launch or"
+        },
+        {
+          "line": 283,
+          "text": "  launch_evidence: <actual tool/process/session record, or null>"
+        },
+        {
+          "line": 309,
+          "text": "`skipped` with reason \"earlier blocking phase\" and no launch/completion claim."
+        },
+        {
+          "line": 333,
+          "text": "- Semantic worker not back in 10 minutes, or spawn refused \u2192 `status: unavailable`,"
+        },
+        {
+          "line": 335,
+          "text": "- Semantic subagent output lacks `file`, `line` or `suggested_test` \u2192 reject the output and"
+        }
+      ]
+    },
+    {
+      "path": "skills/verify-gate/SKILL.md",
+      "sha256": "a7d47d84233548428af8ec694936959cfd344822b20b085997e8f863ff388fee",
+      "matches": [
+        {
+          "line": 10,
+          "text": "context: fork"
+        },
+        {
+          "line": 13,
+          "text": "# branching. `context: fork` skills may default to background; a fork cannot"
+        },
+        {
+          "line": 14,
+          "text": "# wait on a background completion (its turn ends when it stops calling tools),"
+        },
+        {
+          "line": 16,
+          "text": "background: false"
+        },
+        {
+          "line": 90,
+          "text": "against cwd, and a `context: fork` invocation does **not** inherit the"
+        },
+        {
+          "line": 124,
+          "text": "relaunch under the same session derives the same round and path. `gate_tree.py`"
+        },
+        {
+          "line": 232,
+          "text": "at 10 minutes; a `run_in_background` completion never reaches a fork."
+        },
+        {
+          "line": 446,
+          "text": "  session: round 1, then one re-gate after the fix. Raid never launches a"
+        },
+        {
+          "line": 574,
+          "text": "  background sync nobody waits for; delivery is the landing push. It re-checks"
+        }
+      ]
+    },
+    {
+      "path": "skills/yawn/SKILL.md",
+      "sha256": "3e42921977551362d7f80b6e5b992d82b8fcd75ce7bd71b02ae606a900911375",
+      "matches": [
+        {
+          "line": 64,
+          "text": "   report `skip: dirty tree`, or unreadable status, and launch no runner."
+        }
+      ]
+    },
+    {
+      "path": "skills/zotero/SKILL.md",
+      "sha256": "ff5f08b5701b39eeda8430d4863ee97fdf4ec4f4433650edeab810f0313a765d",
+      "matches": [
+        {
+          "line": 17,
+          "text": "count (harness precedent: the `reviewers` skill). A URL is an input to"
+        },
+        {
+          "line": 88,
+          "text": "launches it and waits; in a container, or with `ZOTERO_NO_LAUNCH` set, it"
+        },
+        {
+          "line": 89,
+          "text": "never launches anything. If Zotero"
+        }
+      ]
+    },
+    {
+      "path": "skills/zotero/references/backfill.md",
+      "sha256": "b5f0184d7ce3df33294ebb416d78f574c676905cc2fd397273572ccef855ada5",
+      "matches": [
+        {
+          "line": 9,
+          "text": "running the helper launches it; in a container, or when the launch fails,"
+        }
+      ]
+    },
+    {
+      "path": "skills/zotero/references/enrichment.md",
+      "sha256": "1a791f5e794206659bcc98dcc69df7d0b27cb38911fe02f61934f1761498ba2e",
+      "matches": []
+    },
+    {
+      "path": "skills/zotero/references/helper-script.md",
+      "sha256": "d62d79a97460c9166e17efbd4d9bc8b88929d8ee0c6f2a37e9b82355f95ff644",
+      "matches": [
+        {
+          "line": 24,
+          "text": "- `create-items (--entries-json J | --entries-file F) [--collection KEY] [--library L] [--dry-run] [--force]` \u2014 creates new items, uploads their PDFs and files them in the collection, all through the local API at `http://127.0.0.1:23119`; see `references/import.md`. `--dry-run` prints the item JSON and creates nothing, but needs Zotero running (field placement uses the live schema). `ZOTERO_CONNECTOR_URL` overrides that address for a client on another port, such as the tests' throwaway Zotero, and is refused unless its host is loopback; `ZOTERO_NO_LAUNCH=1` forbids launching Zotero, for unattended runs that must never start the desktop client (the command then does nothing when Zotero is down); every request ignores proxy settings and refuses redirects. Each entry accepts: `type` (Zotero item type, default `journalArticle`, refused unless the running client's schema lists it; see the classification table in `references/import.md`), `title`, `shortTitle`, `authors` (array; `\"First Last\"` is auto-converted to `\"Last, First\"`), `year`, `doi`, `isbn`, `issn`, `url`, `journal` (container title, whatever the type), `volume`, `issue`, `pages` (e.g. `\"281-285\"`), `numPages`, `publisher`, `place`, `number`, `genre`, `conferenceName`, `edition`, `seriesNumber`, `language`, `abstract`, `pdf`, `attach_pdf` (bool). Any other key is **refused**, not ignored \u2014 a misspelt key that silently does nothing is the defect this guard exists to prevent."
+        },
+        {
+          "line": 33,
+          "text": "Zotero not running. The helper launches the desktop client (detached: `zotero` on `PATH`, the usual install directories, or the `org.zotero.Zotero` flatpak) and waits up to 90 s for it to answer; a client it launched that has not answered by then is stopped (only that process, never a Zotero it did not start). It never launches in a container or headless runner (`/.dockerenv`, `/run/.containerenv`, a `container` variable, container names in `/proc/1/cgroup`, `CI`-style variables, or no display on Linux). If Zotero still does not answer, the command does nothing and says so on stderr and in its JSON (`zotero: \"unavailable\"`; in a `check-staging` report the key holds an object, `{\"status\": \"unavailable\", \"reason\": ...}`), with exit 75 (`EX_TEMPFAIL`, try again later); `check-staging` instead exits 0 with verdict `zotero_unavailable`, so an unattended sweep treats it as a clean no-op; discovery errors (a broken bib, a missing `--dir`) are still listed and make it exit 1; an empty `--dir \"\"` is refused (exit 1) rather than read as the whole repository. `extract-metadata` never needs Zotero."
+        }
+      ]
+    },
+    {
+      "path": "skills/zotero/references/import.md",
+      "sha256": "0c231693961d316cda93f6b6054907439bcc52adf2de65b3aff9c1e4698c0c16",
+      "matches": [
+        {
+          "line": 12,
+          "text": "8. Write the entries JSON to a file next to the first item, then `create-items --entries-file` it; the helper launches Zotero if it is not running. When Zotero is unavailable (exit 75, `zotero: \"unavailable\"`), do nothing more: report the entries file for a later `create-items`."
+        },
+        {
+          "line": 72,
+          "text": "- **Zotero must answer.** When nothing answers, the helper launches Zotero (never in a container) and waits up to 90 s. If Zotero is still unavailable, nothing is saved and the output says so (`zotero: \"unavailable\"`, exit 75; a read Zotero does not finish in time is `zotero: \"slow\"`, exit 74). Exit 74 or 75 always means nothing was saved: when Zotero goes away after an entry was created, the run stops with exit 1 and the created rows. Enable Zotero Settings > Advanced > \"Allow other applications on this computer to communicate with Zotero\", or the helper fails naming that setting. Writing needs Zotero 10.0 or later and a local API key. On the first write without one, Zotero shows Allow / Always Allow / Deny: **tell the user to answer \"Always Allow\"** (the key is stored in `~/.config/keys/zotero-local.env`; the helper accepts no other answer, and a one-time \"Allow\" writes nothing). The helper asks before the first write and waits 120 s for the answer; with none, or a Deny, nothing is written."
+        }
+      ]
+    },
+    {
+      "path": "skills/zotero/references/publish-notes.md",
+      "sha256": "285e18ab88dece4dd5ca9661d3dc7fe7c704924d26e853df261d7d5364781a23",
+      "matches": []
+    }
+  ]
+}
