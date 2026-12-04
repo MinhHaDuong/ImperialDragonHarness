@@ -41,6 +41,15 @@
  * `path` or `command`, probe 2026-11-01 on Pi 1.4.0), feeds
  * `scripts/conditional_rules.py` the Codex-shaped payload and appends the rule
  * bodies it returns. The script owns matching, the marker and the log. Fail-open.
+ *
+ * Default bash timeout (ticket 1648): Pi's bash tool applies no timeout unless
+ * the agent passes `timeout` (seconds), so one runaway command can consume a
+ * whole session. The `tool_call` handler sets `timeout` on a bash call that
+ * carries none (Pi then kills the process tree and returns an error), and
+ * remembers the call id so the `tool_result` handler can say, on a timeout
+ * error, that the harness default fired. The default is DEFAULT_BASH_TIMEOUT_S,
+ * overridable by IDH_PI_BASH_TIMEOUT_S (positive and at most 2147483, Pi's maximum; otherwise ignored).
+ * An explicit agent `timeout` always wins.
  */
 
 import { spawnSync } from "node:child_process";
@@ -58,6 +67,9 @@ const CASE_NOTES_TIMEOUT_MS = 10000;
 const RULES_RELATIVE = join("scripts", "conditional_rules.py");
 const RULES_TIMEOUT_MS = 10000;
 const RULES_TOOLS = new Set(["read", "write", "edit", "bash"]);
+const DEFAULT_BASH_TIMEOUT_S = 600;
+/** Pi rejects a bash timeout above this many seconds (resolveTimeoutMs). */
+const MAX_BASH_TIMEOUT_S = 2147483;
 const SKILL_FILE = /(?:^|[\\/])skills[\\/]([a-z0-9][a-z0-9_-]*)[\\/]SKILL\.md$/;
 
 /** Walk up from this file until the harness root that carries the guard. */
@@ -77,7 +89,17 @@ function guardPath(relative: string = GUARD_RELATIVE): string | null {
 	return null;
 }
 
+/** The default bash timeout in seconds: the environment override when valid, else 600. */
+function defaultBashTimeout(): number {
+	const raw = process.env.IDH_PI_BASH_TIMEOUT_S;
+	const value = raw === undefined || raw.trim() === "" ? Number.NaN : Number(raw);
+	return Number.isFinite(value) && value > 0 && value <= MAX_BASH_TIMEOUT_S ? value : DEFAULT_BASH_TIMEOUT_S;
+}
+
 export default function (pi: ExtensionAPI): void {
+	/** Bash calls whose timeout this extension set, id -> seconds. */
+	const defaulted = new Map<string, number>();
+
 	pi.on("session_start", async (event) => {
 		// "reload", "resume" and "fork" keep the context the model already has.
 		if (event.reason !== "startup" && event.reason !== "new") return;
@@ -149,6 +171,19 @@ export default function (pi: ExtensionAPI): void {
 					tool_input: event.input,
 				}, RULES_TIMEOUT_MS));
 			}
+			const seconds = defaulted.get(event.toolCallId);
+			if (seconds !== undefined) {
+				defaulted.delete(event.toolCallId);
+				const text = event.content.map((c) => (c.type === "text" ? c.text : "")).join("");
+				if (event.isError && text.includes(`Command timed out after ${seconds} seconds`)) {
+					notes.push(
+						`The harness default bash timeout (${seconds} s) stopped this command; the call set no timeout. ` +
+						"Pass `timeout: N` (seconds) to allow longer. For a long run such as a gate or a full test suite, " +
+						"start it detached with its log and exit code in a file, then poll with bounded waits, " +
+						"rather than raising the inline timeout.",
+					);
+				}
+			}
 			const extra = notes.filter((n) => n);
 			if (!extra.length) return undefined;
 			return {
@@ -161,7 +196,13 @@ export default function (pi: ExtensionAPI): void {
 
 	pi.on("tool_call", async (event) => {
 		if (event.toolName !== "bash") return undefined;
-		const command = (event.input as { command?: unknown }).command;
+		const input = event.input as { command?: unknown; timeout?: unknown };
+		if (input.timeout === undefined || input.timeout === null) {
+			const seconds = defaultBashTimeout();
+			input.timeout = seconds;
+			defaulted.set(event.toolCallId, seconds);
+		}
+		const command = input.command;
 		if (typeof command !== "string" || !command.includes("--hard")) {
 			return undefined;
 		}

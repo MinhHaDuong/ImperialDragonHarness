@@ -75,3 +75,12 @@ provider assertion above is part of its contract, not an optional check.
 
 Relevant ticket: [0979](../../tickets/0979-pi-reroute-sans-avertissement-vers-openr.erg)
 (silent reroute characterization, versions 0.87.1 and 1.0.0).
+
+## Default bash timeout (ticket 1648)
+
+Pi's bash tool applies no timeout unless the call sets `timeout` (seconds).
+`extensions/idh-guard.ts` sets 600 s on a bash call that carries none; an
+explicit `timeout` always wins. `IDH_PI_BASH_TIMEOUT_S` overrides the value
+(positive and at most 2147483 s, Pi's maximum, else ignored). When the defaulted call ends in a timeout
+error, the result carries a note saying the harness default fired and how to
+ask for longer.
