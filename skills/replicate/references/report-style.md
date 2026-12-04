@@ -78,6 +78,12 @@ Computational Reproducibility. Say it was reproduced only if execution
 supports that statement; otherwise identify its reported source, not-run
 status, and reason. An article's reported check is not a completed team check.
 
+Present error corrections (E types) first and plainly: they have a right
+answer. Then present sensitivity checks by type (S1-S4), saying that they show
+dependence on assumptions, not a newly identified effect. Present X items apart
+(types: `rules.md` section 7a). Mechanism results (S4) go through the mechanism
+appraisal, with no separate verdict.
+
 Give counts of signed checks, run checks, and not-run checks from the plan's
 stable check IDs and execution/disposition records, with the counted unit and
 scope explicit. For the signed set, reconcile signed = run + not run;
@@ -85,6 +91,9 @@ failed runs count as run and retain failure evidence. Identify unsigned
 proposals separately. List each not-run check with its reason; preserve
 withdrawn, blocked, adverse, and inconclusive dispositions and amendments.
 Do not substitute counts of statistics or model calls for counts of checks.
+Give counts per type beside them; each type count is over the same signed set
+as the reconciliation, so the type counts sum to the signed total (signed = run
++ not run).
 
 Report checks inside and outside the paper's statistical frame separately,
 with stable plan IDs, the main claim/estimand, and reasons. Conditional

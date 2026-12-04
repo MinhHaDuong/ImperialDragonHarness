@@ -2,10 +2,17 @@
 Title: replicate: classify robustness checks as error corrections versus sensitivity analyses
 Created: 2026-12-03
 Author: Claude
+Closed: autoclosed — PR #2691
 
 --- log ---
 2026-12-03T07:47Z Claude created
 2026-12-04T14:17Z reviewer receiving Imagine (raid 6a5c99): accepted with corrections; scientific points pending author. Facts: skills/replicate has no typology (rules.md section 7 is a flat list; :141 counts a fix as a robustness check). Duplicates: none. Owner: harness. Proposed corrections: B3 identification collides with 'a design change is a separate proposal' (robustness-menus.md:42-53, SKILL.md:577-580); B4 feeds the 1620 mechanism appraisal, no second verdict; A1 reporting errors are mostly reproduce-stage discrepancies; type labels must not collide with paper 3 check IDs C1-C13 or the undefined A7. Paper 3 branch ai-drafts-deep is not on the remote; plan v1 on ai-drafts is readable. Blind spot: replicate_decision.py:69-75 binds approvals to plan_sha256, so tagging an approved plan voids its approval.
+2026-12-04T14:28Z reviewer ruling author 2026-12-04: a change of identification design (for example local RD replacing a global comparison) stays a separate proposal as skills/replicate already says (robustness-menus.md:42-53, SKILL.md:577-580); the identification sensitivity type covers diagnostics and falsification under the same design (pre-trends, placebo cut-offs, balance, first stage).
+2026-12-04T14:28Z reviewer ruling author 2026-12-04: reporting errors count as robustness only when the correction is re-estimated in the challenge stage, cross-referencing the discrepancy record; otherwise they stay reproduce-stage discrepancies (discrepancies.md, Reproducibility Table, rules.md:12-19 boundary).
+2026-12-04T14:28Z reviewer ruling author 2026-12-04: mechanism checks feed the existing mechanism appraisal (ticket 1620, identification-review.md:218-240) and issue no second mechanism verdict.
+2026-12-04T14:28Z reviewer ruling author 2026-12-04: type labels distinct from check IDs: E1-E3 (error corrections: reporting, implementation, data), S1-S4 (sensitivity: inference, specification, identification, mechanism), X (outside robustness); C prefixes paper 3 check IDs and A7 is used undefined in robustness-menus.md, so neither is reused.
+2026-12-04T14:28Z reviewer ruling author 2026-12-04: the typology applies to plans written after it lands; approved plans are hash-bound (scripts/replicate_decision.py plan_sha256) and are not retro-tagged. The worked example is a separate reference table built read-only from paper 3 plan v1 (toulouse-games-2026, origin/ai-drafts; checks C1-C13, extras X1-X4).
+2026-12-04T14:32Z reviewer closed — autoclosed — PR #2691
 
 --- body ---
 
