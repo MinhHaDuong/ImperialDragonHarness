@@ -6,6 +6,7 @@ Author: Claude
 --- log ---
 2026-12-04T10:03Z Claude created filed from arena 1221
 2026-12-04T10:04Z reviewer Claude scope author 2026-12-04: the default-timeout firing must be machine-detectable; arena scores such a leg as a failure
+2026-12-04T10:06Z reviewer Claude scope author 2026-12-04 correction: harness timeouts are the contestant's own control and are not penalised; only arena rescues fail; marker downgraded to a readable message
 
 --- body ---
 
@@ -47,7 +48,7 @@ ask for longer. An explicit `timeout` keeps its meaning.
 
 - [ ] A bash call without `timeout` is bounded by a documented default; an explicit `timeout` overrides it.
 - [ ] On expiry the process group is killed and the agent receives an error result, not a hang.
-- [ ] The intervention is machine-detectable in the session record: the tool result carries a fixed, documented marker (e.g. `harness-default-timeout`), distinct from an agent-set `timeout` expiring.
+- [ ] The tool result says the default fired (not an agent-set `timeout`), so a reader of the session can tell which bound stopped the command.
 - [ ] A test covers both the default and the override.
 
 ## Notes for the receiver
@@ -55,9 +56,8 @@ ask for longer. An explicit `timeout` keeps its meaning.
 Arena measures and does not protect (stalls are DNF by runner timeout), so
 the fix belongs here, not in arena. A changed default changes contestant
 behaviour: arena will pick it up on its next pin, not mid-series.
-Scoring consequence (author, 2026-12-04): a default timeout is a rescue, not
-a pass. "When the inspector has to touch the wheel, the driving exam is
-usually a fail." Arena will score a leg in which the harness default fired as
-a failure, so the marker must make that intervention unambiguous; an
-agent-set `timeout` that expires is the agent's own control and is not an
-intervention.
+Scoring (author, 2026-12-04, correcting an earlier note on this ticket):
+the contestant is (harness, model version, environment), so a harness
+timeout is the contestant's own control and is fine; only an arena rescue
+(the runner's leg cap killing the leg) is a fail. The default timeout is
+therefore a harness improvement, not a penalty.
