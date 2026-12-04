@@ -2,6 +2,7 @@
 Title: zotero check-staging takes ~25 min on 373 files; publish-notes refuses a note published from another host
 Created: 2026-12-02
 Author: Minh Ha-Duong
+Closed: Author ruling 2026-12-04 ('Ferme'): criteria 1-2 met (doudou: 25 s sqlite vs 374 s API, 0 verdict diffs; PR 2673 trigger); criterion 3 waived, no real cross-host case to run
 
 --- log ---
 2026-12-02T10:35Z Minh Ha-Duong created
@@ -15,6 +16,9 @@ Author: Minh Ha-Duong
 2026-12-04T11:33Z reviewer claude measured doudou, climate-finance-het ef1ffe3d7, 305 files, PR 2683 head 1df5dfe: sqlite path 25 s wall (23.8 s report, 0 API requests, read 3.1 s, WAL empty, 0 unverified rows) vs API path same code 374 s (849 requests); verdicts 0 diffs (130 unidentified / 155 identical / 8 work_present_with_file / 12 candidates); one row's candidate list has one extra 25th entry on sqlite (API cap counts non-works: the red-team dissent). Baseline 2026-12-02: ~25 min. Criterion 1 met
 2026-12-04T11:33Z reviewer claude criterion 2 met by PR 2673 (extension-aware reconcile trigger); criterion 3 stays open: the only cross-host note (cpi2026-global-landscape) got a hand-added record on doudou 2026-12-02, so markup-tolerant adoption has no real-world run yet
 2026-12-04T11:33Z reviewer claude note verify-reroll — round 1: close claim on 1624 while exit criteria 1 (doudou timing + same verdicts) and 3 (cross-host publish-notes) carry no evidence
+2026-12-04T11:54Z reviewer Minh Ha-Duong ruling 2026-12-04: the sqlite schema gate checks the tables and columns it reads, not userdata version numbers (PR 2683 behaviour kept)
+2026-12-04T11:54Z reviewer claude filed climate-finance-het 3204 (config bib_paths + exclude), landed there as PRs 2428 and 2429; PRs 2673, 2680 (ticket 1647), 2683 landed here
+2026-12-04T11:54Z reviewer closed — Author ruling 2026-12-04 ('Ferme'): criteria 1-2 met (doudou: 25 s sqlite vs 374 s API, 0 verdict diffs; PR 2673 trigger); criterion 3 waived, no real cross-host case to run
 
 --- body ---
 ## Context
