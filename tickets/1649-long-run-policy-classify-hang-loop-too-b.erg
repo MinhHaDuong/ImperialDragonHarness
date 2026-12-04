@@ -5,6 +5,7 @@ Author: Claude
 
 --- log ---
 2026-12-04T10:18Z Claude created filed from arena 1221
+2026-12-04T10:25Z reviewer Claude ruling author 2026-12-04: outside observer reads the checkpoint; 30-minute runs are rare and each is worth an intervention
 
 --- body ---
 ## Context
@@ -70,7 +71,7 @@ no paid calls. The replay is arena work, requested from here by ticket.
 ## Exit criteria
 
 - [ ] Arena replay report on the four signals, with false-positive and miss counts per class.
-- [ ] Thresholds and checkpoint reader chosen from the report (author decision on the reader: outside observer recommended).
+- [ ] Thresholds chosen from the report. Reader settled: an outside observer (author, 2026-12-04).
 - [ ] hunt and raid apply the checkpoint and the Plan-time size and overspecification check.
 - [ ] A raid or hunt run past 30 minutes leaves a classified checkpoint record on its ticket.
 
@@ -78,3 +79,10 @@ no paid calls. The replay is arena work, requested from here by ticket.
 
 1648 (default bash timeout, the hang class). Existing doctrine this
 operationalises: "no guards on guards", "delete misfiring guards".
+
+## Ruling (author, 2026-12-04)
+
+"Outside observer; 30 mn runs are rare and worth an intervention." The
+checkpoint is read by an outside observer, never the agent alone, and its
+cost is accepted: a run past 30 minutes is rare enough that every one gets
+the intervention.
