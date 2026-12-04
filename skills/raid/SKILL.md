@@ -213,6 +213,9 @@ agent proposed to change and why.
 For each ticket that cleared Imagine, launch an agent (background; worker
 chosen per § Model policy):
 - Read ticket + actual source code
+- Apply hunt Plan's size and overspecification check (its Too-big bullet):
+  a ticket past about 30 minutes or with an overspecified criterion goes
+  back for decomposition or narrowing, not into Execute.
 - Write Actions, first test, dependencies
 - **Antipattern scan.** Tautological tests — would this test catch a
   wrong implementation, or only a different one? Annotate any hits

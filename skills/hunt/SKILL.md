@@ -68,7 +68,13 @@ its **Relevant files**, then decide what the ticket is and what it takes:
   criterion, anything irreversible or outward-facing) is asked before
   executing, by the same escalation protocol.
 - **Too big or multipart** (`rules/workflow.md` § Ticket discipline for
-  multi-request work; drafting: `references/decomposition.md`): return it, unsplit, to whoever launched the hunt with a
+  multi-request work; drafting: `references/decomposition.md`): estimate the
+  work against about 30 minutes of one agent; well past that, or past the
+  context bound of `rules/guards.md`, it is too big. Also read the exit
+  criteria for overspecification: "all cases of X", "every Y", pattern tables,
+  allowlists, edge-case chases. A judgment of the reader, not a counter or
+  pattern match; flagged, treat it as too big, or propose narrowing the
+  criterion to the cases the ticket's evidence shows. Return it, unsplit, to whoever launched the hunt with a
   proposed decomposition; execute only on "go as one". Found mid-Execute:
   commit the partial branch (push it where there is a forge), name it in the proposal, then remove
   your worktree (`references/worktree-lifecycle.md` § Clean up after yourself): the branch carries the work.
