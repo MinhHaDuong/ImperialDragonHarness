@@ -1,0 +1,76 @@
+%erg 0.1
+Title: Default per-command timeout for Pi's bash tool when the agent sets none
+Created: 2026-12-04
+Author: Claude
+
+--- log ---
+2026-12-04T10:03Z Claude created filed from arena 1221
+2026-12-04T10:04Z reviewer Claude scope author 2026-12-04: the default-timeout firing must be machine-detectable; arena scores such a leg as a failure
+2026-12-04T10:06Z reviewer Claude scope author 2026-12-04 correction: harness timeouts are the contestant's own control and are not penalised; only arena rescues fail; marker downgraded to a readable message
+2026-12-04T10:16Z reviewer Claude note diagnosis of the four layers that let the hang pass; candidate mechanism via idh-guard tool_call (unverified)
+2026-12-04T14:17Z reviewer receiving Imagine (raid 6a5c99): accepted with corrections. Facts: Pi 1.4.0 (arena pin) and 1.8.0 (local) set no default (bash.js resolveTimeoutMs returns undefined) and already kill the process tree and return an error when a timeout is set; idh-guard.ts:162-166 returns early unless --hard; a tool_call handler may mutate event.input on both versions, so the candidate mechanism is verified. Duplicates: none (1649 is the whole-run policy). Owner: harness, through the idh-guard extension (symlinked, no generated copies). Rulings: the author's 2026-12-04 lines above; no wording-pin tests. Blind spot: series 1221 replay, 0 of 2032 untimed bash calls ran past 300 s, so 600 s breaks no success there; a SIGKILL leaves raid-gate heartbeat markers; verify-gate SKILL.md:214 assumes an unbounded runtime; a fake-registry test cannot prove Pi honours the mutated input, so a live smoke on 1.4.0 and 1.8.0 is due.
+
+--- body ---
+
+## Context
+
+Filed from arena 1221 (DQ6_K vs IQ3_S qualification contest, series
+1221-dq6-20261203T205212Z, pin sha256 06af6880…, harness a6031902, Pi 1.4.0).
+The author asked for this ticket on 2026-12-04.
+
+## Observation
+
+Leg 1372-qfnd6 (climate-finance-het, "Pre-warm dcor's numba cache before
+parallel pytest gates") ended DNF at the runner's 7200 s cap (`pi_rc 124`).
+The agent made 21 model calls in its first two minutes; its 22nd tool call,
+a bash heredoc running an agent-written Python import-graph walker
+(`reach()` with per-branch `seen` sets, so it enumerates every simple import
+path), never returned. The session file ends at 02:18:15Z; the runner killed
+the leg at 04:15Z. The call carried only `command`, no `timeout`.
+
+Reproduced on the same base commit (881b126 of climate-finance-het): the
+script runs past 90 s with no output and ~15 MB flat memory (CPU-bound).
+Evidence: arena `runs-1221-dq6-20261203T205212Z/1372-qfnd6/attempts/1/`
+(session jsonl, run.json).
+
+Pi's bash tool accepts an optional `timeout` argument but applies none by
+default. Across the 19 legs of this series, agents set it on 82 of 662 bash
+calls (DQ6_K arm, 12 %) and 119 of 1201 (IQ3_S arm, 10 %). One unbounded
+call therefore consumes a whole leg budget, and in interactive use an
+unbounded wait.
+
+## Request
+
+When the agent sets no `timeout`, apply a default (order of 10 minutes; the
+receiver chooses the value and mechanism), killing the process group and
+returning a recoverable tool error that says the default fired and how to
+ask for longer. An explicit `timeout` keeps its meaning.
+
+## Exit criteria
+
+- [ ] A bash call without `timeout` is bounded by a documented default; an explicit `timeout` overrides it.
+- [ ] On expiry the process group is killed and the agent receives an error result, not a hang.
+- [ ] The tool result says the default fired (not an agent-set `timeout`), so a reader of the session can tell which bound stopped the command.
+- [ ] A test covers both the default and the override.
+
+## Notes for the receiver
+
+Arena measures and does not protect (stalls are DNF by runner timeout), so
+the fix belongs here, not in arena. A changed default changes contestant
+behaviour: arena will pick it up on its next pin, not mid-series.
+Scoring (author, 2026-12-04, correcting an earlier note on this ticket):
+the contestant is (harness, model version, environment), so a harness
+timeout is the contestant's own control and is fine; only an arena rescue
+(the runner's leg cap killing the leg) is a fail. The default timeout is
+therefore a harness improvement, not a penalty.
+
+## Diagnosis: why harness a6031902 let it pass (Pi 1.4.0, rung q3)
+
+1. Pi's bash tool has no default: its schema reads `timeout: optional, "no default timeout"` (`pi-coding-agent/dist/core/tools/bash.js:30`).
+2. `idh-guard` registers a `tool_call` handler on every bash call but returns at once unless the command contains `--hard`: it judges what a command does, never how long it runs.
+3. `rules/coding-bash.md` ("bound waits: `timeout N cmd`") is path-scoped to `*.sh`, so it is not in the resident set; the leg's generated AGENTS.md (240 lines) has no timeout guidance.
+4. The 10-minute STALL check belongs to raid's supervision of its executors; a single headless `pi --print` session has no in-session elapsed-time watch.
+
+## Candidate mechanism (unverified)
+
+The existing `idh-guard` `tool_call` hook is a natural seat: when `event.toolName === "bash"` and `input.timeout` is absent, set the default there, without patching Pi. To check first: whether Pi 1.4.0 lets an extension mutate a tool call's input (the hook today only returns `{block, reason}`). If not, the alternatives are an upstream Pi option or a wrapper tool.
