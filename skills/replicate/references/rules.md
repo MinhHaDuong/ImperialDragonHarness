@@ -138,7 +138,8 @@ the main result; the authorized approver may reject it for another explicit reas
 Proposal does not authorize execution. Examples:
 
 - undisclosed deviations from a pre-analysis plan;
-- fixing coding or data errors (a fix counts as a robustness check). Verify
+- fixing coding or data errors (a fix counts as a robustness check only
+  under the conditions of [section 7a](#7a-check-types)). Verify
   country identifiers and merge keys, for example when labels confuse the
   Republic of the Congo with the Democratic Republic of the Congo, Niger
   with Nigeria, Guinea with Guinea-Bissau or Equatorial Guinea, or Sudan
@@ -170,6 +171,65 @@ Proposal does not authorize execution. Examples:
 
 If the paper does not reproduce or its data are badly flawed, robustness may
 be impossible. Consult I4R.
+
+Each planned check carries a type from [section 7a](#7a-check-types).
+
+## 7a. Check types
+
+A check either corrects an error, where a right answer exists, or tests a
+sensitivity, where the check measures how far the conclusion depends on a
+defensible choice. I4R supports this error-versus-sensitivity distinction; the
+subdivision below is the author's. The type is a label on the plan's check, set
+once when the plan is written; it never replaces the check ID. Type labels are
+distinct from check IDs: a plan's IDs (for example C1, A7 or X1) are its own,
+and these labels are not reused as IDs.
+
+**E. Error corrections.** The paper does not do what it says. Classified by
+where the gap lies.
+
+- **E1 reporting**: between what the code computes and what is printed
+  (truncation, a bias-corrected estimate printed with a conventional standard
+  error, a slope printed as a jump, a copy error).
+- **E2 implementation**: between what the text says and what the code does
+  (state fixed effects announced and a linear state code run; controls in the
+  code differing from the table note).
+- **E3 data**: in the construction of variables or identifiers (overlapping
+  categories, pseudo-codes used as clusters, an outcome that cannot be rebuilt
+  from its stated source, country-code confusions).
+
+An E check belongs to the challenge plan only when it re-estimates the
+corrected specification in the challenge stage and cross-references its
+discrepancy record. A reporting or implementation gap that is only observed
+stays a discrepancy of the reproduce stage
+([discrepancies](discrepancies.md)) and appears in the Reproducibility Table,
+not among the robustness checks (the reproduction-versus-robustness boundary in the opening of this file).
+
+**S. Sensitivity analyses.** The paper does what it says; does the conclusion
+depend on defensible choices? Sensitivity shows dependence on assumptions, not
+a newly identified effect.
+
+- **S1 inference**: clustering, wild bootstrap, placebo calibration,
+  leave-one-cluster-out.
+- **S2 specification**, under the same identification: controls, estimator,
+  functional form, multiverse.
+- **S3 identification**: diagnostics and falsification under the paper's own
+  design (timing and pre-trends, placebo cut-offs and outcomes, whether the
+  instrument or cut-off moves treatment, balance, first stage, sensitivity to an
+  omitted confounder). A different identification design, such as a local
+  comparison replacing a global one, is not S3: it stays a separate proposal
+  with its own approved plan (rule 5, `SKILL.md` challenge step).
+- **S4 mechanism**: does the claimed channel hold. S4 checks feed the
+  mechanism appraisal of `identification-review.md` and issue no second
+  mechanism verdict.
+
+**X. Outside robustness.** Heterogeneity, extensions of scope, extensions with
+new data (rule 5, [acquisition](acquisition.md)), and a change of
+identification design awaiting its own proposal. X items are reported apart.
+
+A check that both corrects an error and tests a sensitivity takes its primary
+type and names the other in its note. Types apply to plans written after this
+section; an approved plan is bound by its hash and is not tagged afterwards. A
+worked mapping is in [robustness-types-example](robustness-types-example.md).
 
 ## 8. Summarise the method; split the day
 

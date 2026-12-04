@@ -587,7 +587,13 @@ approved plan precedes execution.
    authorize execution. For each give: the original
    estimate it is compared against, what changes, why that is a fair test,
    and who on the team runs it. Mark heterogeneity analyses and extensions as
-   extras (rule 5). Choose any drop-one unit from the design, assignment, and
+   extras (rule 5). Give each check one `type` from `references/rules.md`
+   section 7a (E1-E3, S1-S4, X). A check that corrects an error and tests a
+   sensitivity takes its primary type and names the other. An E check is
+   planned only with its re-estimation and a cross-reference to the discrepancy
+   record. A change of identification design takes type X, as a separate
+   proposal. The types bind plans written after the typology; an approved plan
+   is not retagged. Choose any drop-one unit from the design, assignment, and
    clustering structure; justify it rather than defaulting to observations.
    Keep case variables, thresholds, and unit choices in the paper folder.
    In the plan, fix the multiverse choices, compatibility rules, and comparison
