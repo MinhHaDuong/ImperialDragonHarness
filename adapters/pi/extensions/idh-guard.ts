@@ -49,7 +49,9 @@
  * remembers the call id so the `tool_result` handler can say, on a timeout
  * error, that the harness default fired. The default is DEFAULT_BASH_TIMEOUT_S,
  * overridable by IDH_PI_BASH_TIMEOUT_S (positive and at most 2147483, Pi's maximum; otherwise ignored).
- * An explicit agent `timeout` always wins.
+ * An explicit agent `timeout` always wins. A command that starts with its own
+ * `timeout [opts] N` (ticket 1653) gets a tool timeout just above N when that
+ * exceeds the default, and no note.
  */
 
 import { spawnSync } from "node:child_process";
@@ -94,6 +96,40 @@ function defaultBashTimeout(): number {
 	const raw = process.env.IDH_PI_BASH_TIMEOUT_S;
 	const value = raw === undefined || raw.trim() === "" ? Number.NaN : Number(raw);
 	return Number.isFinite(value) && value > 0 && value <= MAX_BASH_TIMEOUT_S ? value : DEFAULT_BASH_TIMEOUT_S;
+}
+
+/** Seconds of slack the tool timeout keeps above an inline shell `timeout`, so the shell's own bound fires first. */
+const INLINE_TIMEOUT_MARGIN_S = 5;
+const DURATION_UNIT_S: Record<string, number> = { "": 1, s: 1, m: 60, h: 3600, d: 86400 };
+
+/**
+ * Seconds the command bounds itself to when it starts with `timeout [options] N[s|m|h|d]`
+ * (ticket 1653), including a `-k DURATION` kill delay; otherwise null. Crude by design:
+ * only the leading form is read (no `cd x && timeout`, `env`, `sudo`, pipes, or `bash -c`).
+ */
+function inlineTimeoutSeconds(command: string): number | null {
+	const durationS = (token: string): number | null => {
+		const m = /^(\d+(?:\.\d+)?)([smhd]?)$/.exec(token);
+		return m ? Number(m[1]) * DURATION_UNIT_S[m[2]] : null;
+	};
+	const tokens = command.trim().split(/\s+/);
+	if (tokens[0] !== "timeout") return null;
+	let extra = 0;
+	let i = 1;
+	for (; i < tokens.length && tokens[i].startsWith("-"); i++) {
+		const opt = tokens[i];
+		if (opt === "-k" || opt === "--kill-after" || opt === "-s" || opt === "--signal") {
+			const value = tokens[++i];
+			if (value === undefined) return null;
+			if (opt === "-k" || opt === "--kill-after") extra = durationS(value) ?? 0;
+		} else if (opt.startsWith("--kill-after=")) {
+			extra = durationS(opt.slice("--kill-after=".length)) ?? 0;
+		} else if (opt.startsWith("-k") && opt.length > 2 && !opt.startsWith("--")) {
+			extra = durationS(opt.slice(2)) ?? 0;
+		}
+	}
+	const bound = tokens[i] === undefined ? null : durationS(tokens[i]);
+	return bound === null || bound <= 0 ? null : bound + extra;
 }
 
 export default function (pi: ExtensionAPI): void {
@@ -199,8 +235,16 @@ export default function (pi: ExtensionAPI): void {
 		const input = event.input as { command?: unknown; timeout?: unknown };
 		if (input.timeout === undefined || input.timeout === null) {
 			const seconds = defaultBashTimeout();
-			input.timeout = seconds;
-			defaulted.set(event.toolCallId, seconds);
+			const inline = typeof input.command === "string" ? inlineTimeoutSeconds(input.command) : null;
+			const wanted = inline === null ? 0 : Math.ceil(inline) + INLINE_TIMEOUT_MARGIN_S;
+			if (wanted > seconds) {
+				// The command carries its own longer bound: the default must not cut it.
+				// No note: a timeout error here is the agent's own bound, not the default.
+				input.timeout = Math.min(wanted, MAX_BASH_TIMEOUT_S);
+			} else {
+				input.timeout = seconds;
+				defaulted.set(event.toolCallId, seconds);
+			}
 		}
 		const command = input.command;
 		if (typeof command !== "string" || !command.includes("--hard")) {

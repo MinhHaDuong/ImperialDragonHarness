@@ -65,3 +65,35 @@ def test_override_at_pi_maximum_is_accepted():
 @pytest.mark.parametrize("bad", ["0", "-5", "abc", "Infinity", "", "1e9", "2147484"])
 def test_invalid_override_falls_back_to_600(bad):
     assert drive(bad)["untimed"]["timeout"] == 600
+
+
+def test_leading_inline_timeout_above_default_is_not_cut_at_default():
+    out = drive()["inline1200"]
+    assert 1200 < out["timeout"] <= 2147483
+    assert out["noted"] is False  # the agent's own bound applied, not the default
+
+
+def test_inline_timeout_with_options_and_minutes_unit():
+    out = drive()["inlineMinutes"]
+    assert 1200 + 10 < out["timeout"] <= 2147483
+
+
+def test_inline_timeout_shorter_than_default_keeps_default():
+    assert drive()["inline30"] == {"timeout": 600, "noted": True}
+
+
+def test_inline_timeout_beyond_pi_maximum_is_clamped():
+    assert drive()["inlineHuge"]["timeout"] == 2147483
+
+
+def test_explicit_tool_timeout_beats_inline_timeout():
+    assert drive()["inlineExplicit"] == {"timeout": 45, "noted": False}
+
+
+@pytest.mark.parametrize("key", ["inlineUnknownForm", "inlineNoBound"])
+def test_unrecognised_forms_keep_default(key):
+    assert drive()[key] == {"timeout": 600, "noted": True}
+
+
+def test_inline_timeout_scales_with_env_default_floor():
+    assert drive("7")["inline30"]["timeout"] > 30

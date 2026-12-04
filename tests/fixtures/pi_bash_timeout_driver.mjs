@@ -23,6 +23,13 @@ const out = {
   explicit: await run("b", "bash", { command: "echo hi", timeout: 30 }, timeoutError, true),
   untimedOk: await run("c", "bash", { command: "echo hi" }, [{ type: "text", text: "hi" }], false),
   ownTimeoutText: await run("e", "bash", { command: "curl x" }, [{ type: "text", text: "curl: (28) Connection timed out" }], true),
+  inline1200: await run("f", "bash", { command: "timeout 1200 uv run pytest tests/ -q" }, timeoutError, true),
+  inlineMinutes: await run("g", "bash", { command: "  timeout -k 10 --foreground 20m make check" }, timeoutError, true),
+  inline30: await run("h", "bash", { command: "timeout 30 sleep 100" }, timeoutError, true),
+  inlineHuge: await run("i", "bash", { command: "timeout 99999999 sleep 1" }, timeoutError, true),
+  inlineExplicit: await run("j", "bash", { command: "timeout 1200 make", timeout: 45 }, timeoutError, true),
+  inlineUnknownForm: await run("k", "bash", { command: "cd x && timeout 1200 make" }, timeoutError, true),
+  inlineNoBound: await run("l", "bash", { command: "echo timeout 1200" }, timeoutError, true),
   nonBash: await run("d", "read", { path: "/nonexistent" }, timeoutError, true),
 };
 console.log(JSON.stringify(out));
