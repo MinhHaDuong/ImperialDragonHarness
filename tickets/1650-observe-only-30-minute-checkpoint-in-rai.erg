@@ -1,0 +1,22 @@
+%erg 0.1
+Title: Observe-only 30-minute checkpoint in raid and hunt (1649 child B)
+Created: 2026-12-04
+Author: Claude
+Blocked-by: ../CNRS/code/arena/1231
+Label: deferred
+
+--- log ---
+2026-12-04T14:28Z Claude created
+2026-12-04T14:29Z reviewer filed by raid 6a5c99 as a child of 1649; deferred until arena 1231 reports
+
+--- body ---
+## Context
+
+Child of tracker 1649 (long-run policy), split by raid 6a5c99 on the author's ruling of 2026-12-04, "replay first": held until arena 1231's replay reports cases that harness 1648's bash default does not already catch.
+
+At 30 minutes a raid or hunt run writes a short state (exit criteria done and remaining, diff size, what blocks); an outside reader classifies it as hang, loop, too big, overspecified or advancing (author ruling 2026-12-04: an outside observer reads it). Observe-only: record and class, no enforced action. Reusable pieces: `scripts/raid-breaker.py --wait --deadline 1800` already exits 0 at a deadline; the raid log takes events (`skills/raid/references/sitrep.md`). Open: who observes when hunt runs in the author's own interactive session.
+
+## Exit criteria
+
+- [ ] hunt and raid apply the 30-minute checkpoint, observe-only.
+- [ ] A raid or hunt run past 30 minutes leaves a classified checkpoint record on its ticket.

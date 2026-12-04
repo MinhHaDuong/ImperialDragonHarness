@@ -1,0 +1,23 @@
+%erg 0.1
+Title: Long-run thresholds and per-class actions (1649 child D)
+Created: 2026-12-04
+Author: Claude
+Blocked-by: ../CNRS/code/arena/1231
+Blocked-by: 1650
+Label: deferred
+
+--- log ---
+2026-12-04T14:28Z Claude created
+2026-12-04T14:29Z reviewer filed by raid 6a5c99 as a child of 1649; deferred until arena 1231 reports
+
+--- body ---
+## Context
+
+Child of tracker 1649 (long-run policy), split by raid 6a5c99 on the author's ruling of 2026-12-04, "replay first": held until arena 1231's replay reports cases that harness 1648's bash default does not already catch.
+
+Thresholds, and the action per class: loop, stop and re-ticket; too big, land a first child and file the rest; overspecified, stop and re-scope to the crude rule; advancing, one 30-minute extension. Whether a hard cap (about 2 hours) is in scope waits for a risk the replay names (author ruling: delete misfiring guards; no guard without a named risk).
+
+## Exit criteria
+
+- [ ] Thresholds chosen from the arena 1231 replay report. Reader settled: an outside observer (author, 2026-12-04).
+- [ ] Per-class actions defined, applied after the observe-only records of 1650.
