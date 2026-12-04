@@ -8,6 +8,7 @@ Author: Claude
 2026-12-04T10:04Z reviewer Claude scope author 2026-12-04: the default-timeout firing must be machine-detectable; arena scores such a leg as a failure
 2026-12-04T10:06Z reviewer Claude scope author 2026-12-04 correction: harness timeouts are the contestant's own control and are not penalised; only arena rescues fail; marker downgraded to a readable message
 2026-12-04T10:16Z reviewer Claude note diagnosis of the four layers that let the hang pass; candidate mechanism via idh-guard tool_call (unverified)
+2026-12-04T14:17Z reviewer receiving Imagine (raid 6a5c99): accepted with corrections. Facts: Pi 1.4.0 (arena pin) and 1.8.0 (local) set no default (bash.js resolveTimeoutMs returns undefined) and already kill the process tree and return an error when a timeout is set; idh-guard.ts:162-166 returns early unless --hard; a tool_call handler may mutate event.input on both versions, so the candidate mechanism is verified. Duplicates: none (1649 is the whole-run policy). Owner: harness, through the idh-guard extension (symlinked, no generated copies). Rulings: the author's 2026-12-04 lines above; no wording-pin tests. Blind spot: series 1221 replay, 0 of 2032 untimed bash calls ran past 300 s, so 600 s breaks no success there; a SIGKILL leaves raid-gate heartbeat markers; verify-gate SKILL.md:214 assumes an unbounded runtime; a fake-registry test cannot prove Pi honours the mutated input, so a live smoke on 1.4.0 and 1.8.0 is due.
 
 --- body ---
 
