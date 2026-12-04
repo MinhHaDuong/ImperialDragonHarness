@@ -97,3 +97,14 @@ def test_unrecognised_forms_keep_default(key):
 
 def test_inline_timeout_scales_with_env_default_floor():
     assert drive("7")["inline30"]["timeout"] > 30
+
+
+@pytest.mark.parametrize("key,n", [("cdPrefix2400", 2400), ("cdParen1800", 1800), ("cdTwice", 900)])
+def test_cd_prefix_and_opening_paren_are_stripped_before_matching(key, n):
+    out = drive()[key]
+    assert n < out["timeout"] <= 2147483
+    assert out["noted"] is False
+
+
+def test_timeout_after_other_commands_stays_unrecognised():
+    assert drive()["cdNoTimeout"] == {"timeout": 600, "noted": True}
