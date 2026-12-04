@@ -7,6 +7,7 @@ Author: Claude
 2026-12-04T10:03Z Claude created filed from arena 1221
 2026-12-04T10:04Z reviewer Claude scope author 2026-12-04: the default-timeout firing must be machine-detectable; arena scores such a leg as a failure
 2026-12-04T10:06Z reviewer Claude scope author 2026-12-04 correction: harness timeouts are the contestant's own control and are not penalised; only arena rescues fail; marker downgraded to a readable message
+2026-12-04T10:16Z reviewer Claude note diagnosis of the four layers that let the hang pass; candidate mechanism via idh-guard tool_call (unverified)
 
 --- body ---
 
@@ -61,3 +62,14 @@ the contestant is (harness, model version, environment), so a harness
 timeout is the contestant's own control and is fine; only an arena rescue
 (the runner's leg cap killing the leg) is a fail. The default timeout is
 therefore a harness improvement, not a penalty.
+
+## Diagnosis: why harness a6031902 let it pass (Pi 1.4.0, rung q3)
+
+1. Pi's bash tool has no default: its schema reads `timeout: optional, "no default timeout"` (`pi-coding-agent/dist/core/tools/bash.js:30`).
+2. `idh-guard` registers a `tool_call` handler on every bash call but returns at once unless the command contains `--hard`: it judges what a command does, never how long it runs.
+3. `rules/coding-bash.md` ("bound waits: `timeout N cmd`") is path-scoped to `*.sh`, so it is not in the resident set; the leg's generated AGENTS.md (240 lines) has no timeout guidance.
+4. The 10-minute STALL check belongs to raid's supervision of its executors; a single headless `pi --print` session has no in-session elapsed-time watch.
+
+## Candidate mechanism (unverified)
+
+The existing `idh-guard` `tool_call` hook is a natural seat: when `event.toolName === "bash"` and `input.timeout` is absent, set the default there, without patching Pi. To check first: whether Pi 1.4.0 lets an extension mutate a tool call's input (the hook today only returns `{block, reason}`). If not, the alternatives are an upstream Pi option or a wrapper tool.
