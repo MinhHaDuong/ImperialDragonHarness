@@ -12,6 +12,9 @@ Author: Minh Ha-Duong
 2026-12-03T12:22Z reviewer unlabel needs-human
 2026-12-03T16:49Z reviewer Minh Ha-Duong ruling 2026-12-03: option A4 chosen for check-staging speed. Measured after PR 2673 on doudou: 6.5 min (371 files, 871 local-API requests), 8.6 min with the project config (305 files, 849 requests), ~0.45-0.6 s per request; time is per-request local-API latency. 'Accept as is' and the incremental record (B) rejected.
 2026-12-03T16:49Z reviewer Minh Ha-Duong ruling 2026-12-03: the 2026-10-16 'API only, never sqlite' ruling (ticket 1113) is NARROWED: report-only check-staging may read zotero.sqlite read-only (URI immutable=1 on the live file, no copy); anything that writes or guards a write (--apply, --edit, create-items, publish-notes) stays on the live local API. 'Never write zotero.sqlite' unchanged. Fallback to the API path is automatic (WAL non-empty is recorded, concurrent-write error retried once, unknown schema version).
+2026-12-04T11:33Z reviewer claude measured doudou, climate-finance-het ef1ffe3d7, 305 files, PR 2683 head 1df5dfe: sqlite path 25 s wall (23.8 s report, 0 API requests, read 3.1 s, WAL empty, 0 unverified rows) vs API path same code 374 s (849 requests); verdicts 0 diffs (130 unidentified / 155 identical / 8 work_present_with_file / 12 candidates); one row's candidate list has one extra 25th entry on sqlite (API cap counts non-works: the red-team dissent). Baseline 2026-12-02: ~25 min. Criterion 1 met
+2026-12-04T11:33Z reviewer claude criterion 2 met by PR 2673 (extension-aware reconcile trigger); criterion 3 stays open: the only cross-host note (cpi2026-global-landscape) got a hand-added record on doudou 2026-12-02, so markup-tolerant adoption has no real-world run yet
+2026-12-04T11:33Z reviewer claude note verify-reroll — round 1: close claim on 1624 while exit criteria 1 (doudou timing + same verdicts) and 3 (cross-host publish-notes) carry no evidence
 
 --- body ---
 ## Context
