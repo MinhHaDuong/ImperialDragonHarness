@@ -98,4 +98,4 @@ the intervention.
 - 1650: observe-only 30-minute checkpoint in raid and hunt; exit criterion 4 and the checkpoint part of 3. Released 2026-12-04.
 - 1651: Plan-time size and overspecification check; the Plan part of 3. Released 2026-12-04.
 - 1652: thresholds and per-class actions; exit criterion 2. Deferred, blocked by 1650.
-- 1654: 1648 follow-up, honour a shell-level timeout inside the command (replay finding).
+- 1653: 1648 follow-up, honour an inline shell timeout (replay finding; 1654 closed as its duplicate).

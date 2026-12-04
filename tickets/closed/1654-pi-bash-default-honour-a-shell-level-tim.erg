@@ -2,10 +2,12 @@
 Title: Pi bash default: honour a shell-level timeout inside the command (1648 follow-up)
 Created: 2026-12-04
 Author: Claude
+Closed: duplicate of 1653, filed minutes earlier from the same arena 1231 finding with a better scope (crude rule, README list of unrecognised forms)
 
 --- log ---
 2026-12-04T16:31Z Claude created
 2026-12-04T16:31Z reviewer filed from 1649/1648 on arena 1231's replay; author ruling 2026-12-04: fix forward now
+2026-12-04T16:32Z reviewer closed — duplicate of 1653, filed minutes earlier from the same arena 1231 finding with a better scope (crude rule, README list of unrecognised forms)
 
 --- body ---
 ## Context
