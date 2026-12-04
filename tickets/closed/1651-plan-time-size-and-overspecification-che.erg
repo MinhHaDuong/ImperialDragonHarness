@@ -2,6 +2,7 @@
 Title: Plan-time size and overspecification check in hunt (1649 child C)
 Created: 2026-12-04
 Author: Claude
+Closed: autoclosed — PR #2701
 
 --- log ---
 2026-12-04T14:28Z Claude created
@@ -9,6 +10,7 @@ Author: Claude
 2026-12-04T16:31Z reviewer released 2026-12-04 (author): arena 1231 delivered; replay shows edit and marker counts do not separate too-big or overspecified from progress, so the Plan check stays a judgment, not a counter
 2026-12-04T17:58Z reviewer note Imagine (raid d24f16, lead): exit criteria unchanged; add to hunt Plan's Too-big bullet a size estimate against about 30 minutes and the overspecification flag (all-cases or every-Y criteria, pattern tables, allowlists, edge-case chases) as reader judgment; raid applies it through hunt inline. Runs first; 1650 rebases on it (both edit skills/hunt/SKILL.md)
 2026-12-04T17:58Z reviewer note Plan (raid d24f16): prose only, skills/hunt/SKILL.md § Plan Too-big bullet (plus a pointer from skills/raid/SKILL.md Phase 3 if the raid's Plan agents need it); evidence is a read of the diff, no wording-pin test; feasibility PASS: paths exist, no open PR on the files, wave 1 alone
+2026-12-04T18:02Z reviewer closed — autoclosed — PR #2701
 
 --- body ---
 ## Context
