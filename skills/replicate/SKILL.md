@@ -593,7 +593,7 @@ approved plan precedes execution.
    planned only with its re-estimation and a cross-reference to the discrepancy
    record. A change of identification design takes type X, as a separate
    proposal. The types bind plans written after the typology; an approved plan
-   is not retagged. Choose any drop-one unit from the design, assignment, and
+   is not retagged (worked mapping: `references/robustness-types-example.md`). Choose any drop-one unit from the design, assignment, and
    clustering structure; justify it rather than defaulting to observations.
    Keep case variables, thresholds, and unit choices in the paper folder.
    In the plan, fix the multiverse choices, compatibility rules, and comparison
