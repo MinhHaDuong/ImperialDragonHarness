@@ -11,9 +11,16 @@ argument-hint:
 # Dashboard
 
 A dashboard is a concise, read-only snapshot across several aspects of one
-scope. Collect live evidence on each request. Lead with the table, timestamp
-it, and mark unavailable checks. Keep detail to changes, blockers, and
-anomalies that affect the next decision. After authorized fixes, recheck
+scope. Collect live evidence on each request. Lead with the table and
+timestamp it. Use 🟢 for a verified healthy check, 🔴 for a verified issue,
+and ⚪ for an unavailable check. Accompany each dot with a short status or
+measurement. Use dots for assessed health, where a pass or failure has a
+clear meaning.
+
+Add one compact **Exceptions and blockers** line below the table. Include
+only actionable anomalies, stalled dependencies, and unavailable checks.
+Give the affected item and the reason it needs attention. When the checks
+pass and there are no blockers, say so. After authorized fixes, recheck
 affected rows and show the updated table.
 
 Use the requested metrics, named entities, and conversation context to
@@ -32,9 +39,11 @@ remote exists, and query the forge for open PRs.
 ## Hosting infrastructure
 
 Use one row per resource or service group. Check CPU and load, RAM, GPUs,
-storage, and the relevant services on the requested host. Include current
-usage or health and flag anomalies. Use live host observations and report
-any access limits.
+storage, services, and backups on the requested host. For services, check
+runtime state and a cheap functional probe when available. For backups,
+check the last successful run or snapshot, its age against the expected
+schedule, and any recent failure. Report restore verification when there
+is a recorded result. Use live host observations and report access limits.
 
 ## Single-repository progress
 
