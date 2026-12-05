@@ -8,7 +8,7 @@ find what no per-change check can see.
 
 Name the commit (`git rev-parse HEAD`) in the report, then read:
 
-- the root docs: `README.md`, `INSTALL.md`, `AGENTS.md`, `CONTRIBUTING.md`,
+- the root docs: `README.md`, `INSTALL.md`, `AGENTS.md`, `CITATION.cff`,
   `ROADMAP.md`, `STATE.md`, `RTK.md`;
 - `rules/`, its `README.md` table included;
 - `design/README.md`, the index, but not the frozen records it lists;
