@@ -193,18 +193,7 @@ Run full repo housekeeping and act on every finding.
    Follow replacement lineage; log rejected or unavailable outcomes and keep
    them parked. Include local releases in step 3's housekeeping commit.
 
-2.4. **Report unpicked foreign tickets.** Apply `rules/workflow.md` § Cross-project work:
-
-   ```bash
-   python3 "$IDH_ROOT/scripts/foreign_tickets.py" --repo "$(git rev-parse --show-toplevel)"
-   ```
-
-   Include returned rows in the run summary for owner attention. This is a
-   report, not a new ticket or an automatic wake. Without the helper, inspect
-   provenance log dates, local and remote branch names, and worktree locks
-   by hand. A failed inspection is reported as unavailable.
-
-2.5. **Audit open-ticket exit criteria.** For each open ticket, apply
+2.4. **Audit open-ticket exit criteria.** For each open ticket, apply
    lightweight grep-able checks. Only check exit criteria that reduce to one of
    three crisp shapes:
 
@@ -227,14 +216,14 @@ Run full repo housekeeping and act on every finding.
    the ticket sweep for this repository.
 
    Current `erg` moves the file on close; older `erg` leaves it at the source
-   path until step 2.6 archives it. Log each closure as a fix-now
+   path until step 2.5 archives it. Log each closure as a fix-now
    action and include it in the step 3 commit. If *any* criterion is vague
    or cannot be reduced to these shapes → leave the ticket open.
 
    Process all open tickets unconditionally (not just candidates).
    Batch-closing is allowed here: close every qualifying ticket in one pass.
 
-2.6. **Archive closed tickets.** Skip if `tickets/` is absent.
+2.5. **Archive closed tickets.** Skip if `tickets/` is absent.
 
    ```bash
    bash "$IDH_ROOT/scripts/ticket-sweep.sh" archive
@@ -290,13 +279,13 @@ Run full repo housekeeping and act on every finding.
 
 6. **Open merge request.** Skip this step in a repository without a remote: step 7 case 2 keeps the branch for the author. Otherwise, if the run created commits: push the branch (`git push -u origin HEAD`), open a merge request titled `chore: housekeeping sweep <date>`, include a `**Ticket:**` line only if a ticket tracks the run, and land it: on a gated base write the gate record and merge by the recipe (`skills/merge/SKILL.md` § Gated base), as one background command (a record missing after the base moved: record again on the same head); elsewhere land it by `skills/merge/SKILL.md` step 6 (a direct merge or `--auto`, by what the repo allows). If no commits were created, skip the merge request; step 7 removes the worktree.
 
-7. **Report and release the worktree.** This step runs on **every** exit after step 1: the normal path, step 2.5's stop-and-report, and a failure in any other step. `worktree-gc.sh` never reclaims a locked worktree on an unpushed branch, so a worktree left without commits hangs until someone removes it by hand. Before reporting:
+7. **Report and release the worktree.** This step runs on **every** exit after step 1: the normal path, step 2.4's stop-and-report, and a failure in any other step. `worktree-gc.sh` never reclaims a locked worktree on an unpushed branch, so a worktree left without commits hangs until someone removes it by hand. Before reporting:
 
    Shell variables do not survive Bash calls: read the literal worktree path printed at step 1 and use it verbatim; never run `git -C "$W"` with `$W` unset or unchecked.
 
    Check the cases in this order; the first that matches applies.
 
-   1. **Dirty, blocked or holding scratch** (including step 2.5's stop, which leaves partial ticket edits): `<path>/.tmp` exists, or `"$IDH_ROOT/scripts/worktree-exit-preflight.sh" --removal --branch housekeeping-<date> <path>` exits non-zero. Keep the worktree and branch; name them and the blocker in the report. `.tmp/` is kept whatever the preflight says: a sweep's own notes there are unread until the report.
+   1. **Dirty, blocked or holding scratch** (including step 2.4's stop, which leaves partial ticket edits): `<path>/.tmp` exists, or `"$IDH_ROOT/scripts/worktree-exit-preflight.sh" --removal --branch housekeeping-<date> <path>` exits non-zero. Keep the worktree and branch; name them and the blocker in the report. `.tmp/` is kept whatever the preflight says: a sweep's own notes there are unread until the report.
    2. **Commits, merge request open or failed:** `git -C <path> rev-list --count <base>..HEAD` is above 0 and the branch is not yet merged. Keep the worktree and branch; name both as pending until the merge (roar cleans them), with the push or merge-request failure if there was one.
    3. **No commits** (`git -C <path> rev-list --count <base>..HEAD` is 0) and the preflight passed: from the primary checkout, `git worktree unlock <path> && git worktree remove <path> && git branch -d housekeeping-<date>`. If the sweep ran to the end, also record it for yawn check 8, which dates housekeeping from `git log` and sees no commit here: `touch "$(git rev-parse --path-format=absolute --git-common-dir)/molt-last-run"`. A stopped or crashed sweep records nothing: it did not finish.
    4. **Commits, merge request merged by step 6:** the branch is in `<base>` (`git merge-base --is-ancestor <head> <base>`). Remove as in case 3 (`git branch -d` also checks ancestry); roar's step 10 handles the remote branch.

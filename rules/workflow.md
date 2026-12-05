@@ -133,8 +133,8 @@ wake a live owner when timing matters. Reporter hands off at ticket/branch/PR.
 Receiver owns Imagine/execution: facts/framing, duplicates/overlap, ownership,
 rulings (conflicts → author question). Assess evidence, relevance, fit. Ticket-only
 merge accepts request into store, without implementation/priority authority; completion logs
-verify result/scope. Hunt/raid check pickup; molt/dashboard flag unpicked after
-a day. Askers park; molt verifies closure before release.
+verify result/scope. Hunt/raid check pickup. Askers park; molt verifies
+closure before release.
 Procedure: `skills/hunt/references/cross-project-work.md`.
 
 # Ticket discipline for multi-request work
