@@ -2,13 +2,15 @@
 Title: Dashboard finds infrastructure repositories by CITATION.cff keyword
 Created: 2026-12-05
 Author: Claude
-Label: deferred
+Closed: autoclosed — PR #2708
 
 --- log ---
 2026-12-05T14:10Z Claude created
 2026-12-05T14:10Z reviewer note filed from padme 0119
 2026-12-05T14:10Z reviewer accepted on the author's direct order (padme session, 2026-12-05). Premise checks: (1) facts: no CITATION.cff or repository keyword exists here; LICENSE presence read from the tree; (2) duplicates: none open; (3) ownership: this repository owns its root files; (4) rulings: author's forge-independence and no-root-growth rulings, recorded in the padme design note.
 2026-12-05T14:10Z reviewer label deferred
+2026-12-05T17:48Z reviewer unlabel deferred
+2026-12-05T17:59Z reviewer closed — autoclosed — PR #2708
 
 --- body ---
 ## Context

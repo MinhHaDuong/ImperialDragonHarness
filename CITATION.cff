@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite it as below."
+title: "Imperial Dragon Harness"
+type: software
+license: CECILL-2.1
+abstract: "A personal harness for AI-assisted research integrity, excellence and openness."
+authors:
+  - family-names: "Ha-Duong"
+    given-names: "Minh"
+repository-code: "https://github.com/MinhHaDuong/ImperialDragonHarness"
+keywords:
+  - idh-infrastructure
+  - ai-assisted-research
+  - claude-code
+  - agent-skills
