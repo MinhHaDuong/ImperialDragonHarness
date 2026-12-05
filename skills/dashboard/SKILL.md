@@ -3,7 +3,7 @@ metadata:
   category: session
   order: 3
 name: dashboard
-description: "Build a quick live status dashboard for several development repositories, one repository’s work in progress, or a hosting machine and its services. Infer the view from context or ask which dashboard the user wants."
+description: "Live dashboards for dev repos, hosting health and backups, or one repo’s tickets and PR progress."
 user-invocable: true
 argument-hint:
 ---
