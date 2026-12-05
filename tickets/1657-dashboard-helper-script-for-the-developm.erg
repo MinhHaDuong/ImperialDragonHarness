@@ -1,0 +1,47 @@
+%erg 0.1
+Title: Dashboard: helper script for the development-infrastructure view
+Created: 2026-12-05
+Author: Claude
+
+--- log ---
+2026-12-05T21:54Z Claude created
+
+--- body ---
+## Context
+
+`skills/dashboard/SKILL.md` describes three views but ships a script only for
+single-repository progress (`dashboard.sh`). On 2026-12-05 a "dashboards, all
+views" request took about twelve tool calls, all improvised. The
+development-infrastructure view was built from an ad-hoc script and a slow
+`find` over `/home` for `CITATION.cff` files. The output-compaction hook
+truncated the first `find`, so it had to be run again.
+
+Collecting the data is mechanical and the same every time; only the
+judgment needs a model (red vs green, the exceptions line). A script makes
+the view one call of a few seconds and makes successive runs comparable.
+
+## Scope
+
+- `skills/dashboard/dev-infra.sh`, read-only apart from `git fetch`.
+- Discovery: local checkouts whose root `CITATION.cff` lists the keyword
+  `idh-infrastructure`, skipping `.claude/worktrees/`. Accept the repositories
+  as arguments instead. The discovery search must stay bounded (known roots or
+  a cached inventory) rather than walking all of `/home`.
+- Per repository, one parseable block: checkout path, dirty-file count,
+  open-ticket count from `origin/main`, open PRs through `scripts/forge.py`
+  (keeping its exit-code contract: 3 = no forge, 2 = could not look), each
+  registered worktree with its own dirty count and whether it is
+  missing or prunable, and each local branch with upstream state, unpushed
+  commits and whether it has a worktree.
+- Plumbing only (`rev-parse`, `rev-list --count`, `merge-base --is-ancestor`),
+  never counts parsed from output a proxy may rewrite.
+- `SKILL.md` § Development infrastructure names the script.
+
+## Exit criteria
+
+- [ ] One call prints the full view for the four current infrastructure
+      repositories in under ~30 s on padme.
+- [ ] An unreadable repository and a signed-out forge each print an
+      explicit "not inspected" line, never a silent zero.
+- [ ] Positive control: a scratch repository with a dirty file, an unpushed
+      branch and a branch without a worktree shows all three.
