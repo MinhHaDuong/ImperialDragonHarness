@@ -1,0 +1,3 @@
+# Dashboard discovery and live checks
+
+[PR #2704](https://github.com/MinhHaDuong/ImperialDragonHarness/pull/2704) exposed three dashboard views in the skill catalog: development repositories, hosting health, and single-repository progress. A live trial exercised all three. The first merge-gate run found that the expanded description put the resident skills inventory at 6,388 characters against the 6,300 limit. Commit `4c8330a39` shortened the description while retaining all three views. The exact-head gate and the post-merge check on `f62d29f7e` passed. The host inventory was kept in the host project.
