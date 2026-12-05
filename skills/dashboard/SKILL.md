@@ -29,12 +29,15 @@ the answer, ask one short question naming the plausible views.
 
 ## Development infrastructure
 
+Use the repositories the user names or the infrastructure inventory
+documented for the current host or workspace. If the set is unclear, ask
+which repositories to include. Resolve their checkout paths.
+
 Use one row per repository with checkout path, dirty files, open tickets,
-open PRs, worktrees, and local branches. On Padme, the default development
-set is Padme, Arena, IDH, and git-erg. Resolve the checkout paths. Check every
-registered worktree and flag unpushed branches and branches without a
-worktree. Read the ticket count from a verified live main snapshot when a
-remote exists, and query the forge for open PRs.
+open PRs, worktrees, and local branches. Check every registered worktree and
+flag unpushed branches and branches without a worktree. Read the ticket
+count from a verified live main snapshot when a remote exists, and query
+the forge for open PRs.
 
 ## Hosting infrastructure
 
