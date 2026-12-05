@@ -1,0 +1,30 @@
+%erg 0.1
+Title: Dashboard finds infrastructure repositories by CITATION.cff keyword
+Created: 2026-12-05
+Author: Claude
+Label: deferred
+
+--- log ---
+2026-12-05T14:10Z Claude created
+2026-12-05T14:10Z reviewer note filed from padme 0119
+2026-12-05T14:10Z reviewer accepted on the author's direct order (padme session, 2026-12-05). Premise checks: (1) facts: no CITATION.cff or repository keyword exists here; LICENSE presence read from the tree; (2) duplicates: none open; (3) ownership: this repository owns its root files; (4) rulings: author's forge-independence and no-root-growth rulings, recorded in the padme design note.
+2026-12-05T14:10Z reviewer label deferred
+
+--- body ---
+## Context
+Filed from padme 0119 (design: padme
+`design/2026-12-05-infrastructure-membership-citation-cff.md`, accepted by
+the author 2026-12-05). The development-infrastructure repositories are
+marked by a `CITATION.cff` at the repository root: its `abstract` is the
+repository's one-line description, and its `keywords` include
+`idh-infrastructure`. The dashboard (IDH 1655) finds the set by that keyword
+in local checkouts. Deferred by the author to a later day.
+
+## Exit criteria
+- [ ] `CITATION.cff` at the repository root, valid CFF 1.2.0 (`cffconvert --validate` or equivalent)
+- [ ] The repository root file count does not grow (author, 2026-12-05). This repository has no LICENSE file to replace: fold an existing root file into `CITATION.cff`, or ask the author which file it retires
+- [ ] `abstract`: one line saying what the repository is
+- [ ] `keywords` includes `idh-infrastructure`
+- [ ] `skills/dashboard/SKILL.md` § Development infrastructure: when the user names no repositories, the set is the local checkouts whose root `CITATION.cff` lists `idh-infrastructure`; the checkout path is that directory; worktrees under `.claude/worktrees/` are not separate repositories
+- [ ] The search stays local and forge-free, and reports a repository it cannot read as unavailable
+- [ ] Wait for padme 0120, arena 1233 and git-erg 0315 to land, or report the missing ones as unavailable, before relying on the keyword

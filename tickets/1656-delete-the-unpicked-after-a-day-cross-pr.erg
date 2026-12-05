@@ -1,0 +1,27 @@
+%erg 0.1
+Title: Delete the unpicked-after-a-day cross-project rule
+Created: 2026-12-05
+Author: Claude
+
+--- log ---
+2026-12-05T14:10Z Claude created
+2026-12-05T14:10Z reviewer note filed from padme 0119
+2026-12-05T14:10Z reviewer accepted on the author's direct order (padme session, 2026-12-05): delete the rule, not refine it. Premise checks: (1) facts: foreign_tickets.py read; it skips only closed tickets and those with an owner branch or lock; (2) duplicates: none open; (3) ownership: IDH owns rules/workflow.md and the script; (4) rulings: this ruling supersedes the workflow clause.
+
+--- body ---
+## Context
+Filed from padme 0119. `rules/workflow.md` § Cross-project work says
+"molt/dashboard flag unpicked after a day", and
+`scripts/foreign_tickets.py` applies it: an open request carrying a
+`filed from` log line, older than 24 hours, with no branch or lock naming its
+number, is listed as overdue. It ignores acceptance and the `deferred` label,
+so a request the receiver accepted and deferred on purpose shows as an
+exception on every dashboard. The author has no scheduling system and ruled
+on 2026-12-05: delete the rule, not refine it.
+
+## Exit criteria
+- [ ] `rules/workflow.md` § Cross-project work: the "flag unpicked after a day" clause removed
+- [ ] `scripts/foreign_tickets.py` and `tests/test_foreign_tickets.py` deleted
+- [ ] `skills/dashboard/dashboard.sh`, `skills/dashboard/SKILL.md` and `skills/molt/SKILL.md` no longer call or describe it
+- [ ] No other caller remains (`grep -rn foreign_tickets` outside tickets and journal is empty)
+- [ ] Test suite passes
