@@ -3,16 +3,42 @@ metadata:
   category: session
   order: 3
 name: dashboard
-description: "Ticket dashboard: open tickets, branches and merge requests; full state plus a delta led by the ticket count. Read-only."
+description: "Build a quick live status dashboard for several development repositories, one repository’s work in progress, or a hosting machine and its services. Infer the view from context or ask which dashboard the user wants."
 user-invocable: true
 argument-hint:
 ---
 
 # Dashboard
 
-Read-only. Never checks out, commits, merges or launches workers: the
-dashboard inspects, it does not drive the work. Steps run sequentially, each
-feeding the next.
+A dashboard is a concise, read-only snapshot across several aspects of one
+scope. Collect live evidence on each request. Lead with the table, timestamp
+it, and mark unavailable checks. Keep detail to changes, blockers, and
+anomalies that affect the next decision. After authorized fixes, recheck
+affected rows and show the updated table.
+
+Use the requested metrics, named entities, and conversation context to
+choose the view. If more than one view fits and the choice would change
+the answer, ask one short question naming the plausible views.
+
+## Development infrastructure
+
+Use one row per repository with checkout path, dirty files, open tickets,
+open PRs, worktrees, and local branches. On Padme, the default development
+set is Padme, Arena, IDH, and git-erg. Resolve the checkout paths. Check every
+registered worktree and flag unpushed branches and branches without a
+worktree. Read the ticket count from a verified live main snapshot when a
+remote exists, and query the forge for open PRs.
+
+## Hosting infrastructure
+
+Use one row per resource or service group. Check CPU and load, RAM, GPUs,
+storage, and the relevant services on the requested host. Include current
+usage or health and flag anomalies. Use live host observations and report
+any access limits.
+
+## Single-repository progress
+
+Use the workflow below for a project's ticket queue, branches, and PRs.
 
 ## 1. Collect
 
@@ -40,9 +66,8 @@ Every call prints the **full state**: one table of open tickets grouped as
 in progress (branch or merge request), takeable, blocked, deferred; then the
 open merge requests. The delta never replaces it.
 
-From the second call on, put a **delta table** above the full state: changed
-rows only (item | before | after), then one summary line. Unchanged state:
-say so in one line, then print the full state anyway.
+When a previous dashboard is available, put changed rows (item | before |
+after) below the fresh table. If the state is unchanged, say so in one line.
 
 - **Lead the summary with the open-ticket count trend.** A good delta is a
   falling count; flag growth and name what created tickets.

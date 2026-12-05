@@ -22,7 +22,7 @@
 |---------|-------------|
 | [`/yawn`](skills/yawn/SKILL.md) | Repo morning health check, read-only: git hygiene, test status, doc freshness; degrades without project conventions. Usually suggests /molt to fix findings. |
 | [`/molt`](skills/molt/SKILL.md) | Repo housekeeping: git sync, yawn, fix-now repairs, tickets for findings. Safe interactively or in automated sweeps. Everything /roar missed. |
-| [`/dashboard`](skills/dashboard/SKILL.md) | Ticket dashboard: open tickets, branches and merge requests; full state plus a delta led by the ticket count. Read-only. |
+| [`/dashboard`](skills/dashboard/SKILL.md) | Build a quick live status dashboard for several development repositories, one repository’s work in progress, or a hosting machine and its services. Infer the view from context or ask which dashboard the user wants. |
 | [`/perch`](skills/perch/SKILL.md) | Mid-session orientation: summarize what's done, surface unresolved points, assess clear-readiness. Read-only. |
 | [`/lair`](skills/lair/SKILL.md) | End-of-day wrap-up: housekeeping, push branches, run tests, refresh STATE. Run it last: parallel sessions are only partly protected. |
 
