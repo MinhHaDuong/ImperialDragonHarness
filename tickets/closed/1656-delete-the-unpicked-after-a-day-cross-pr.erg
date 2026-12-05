@@ -2,11 +2,13 @@
 Title: Delete the unpicked-after-a-day cross-project rule
 Created: 2026-12-05
 Author: Claude
+Closed: autoclosed — PR #2707
 
 --- log ---
 2026-12-05T14:10Z Claude created
 2026-12-05T14:10Z reviewer note filed from padme 0119
 2026-12-05T14:10Z reviewer accepted on the author's direct order (padme session, 2026-12-05): delete the rule, not refine it. Premise checks: (1) facts: foreign_tickets.py read; it skips only closed tickets and those with an owner branch or lock; (2) duplicates: none open; (3) ownership: IDH owns rules/workflow.md and the script; (4) rulings: this ruling supersedes the workflow clause.
+2026-12-05T17:49Z reviewer closed — autoclosed — PR #2707
 
 --- body ---
 ## Context
