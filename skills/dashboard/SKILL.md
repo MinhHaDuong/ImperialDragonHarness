@@ -3,16 +3,54 @@ metadata:
   category: session
   order: 3
 name: dashboard
-description: "Ticket dashboard: open tickets, branches and merge requests; full state plus a delta led by the ticket count. Read-only."
+description: "Live dashboards for dev repos, hosting health and backups, or one repo’s tickets and PR progress."
 user-invocable: true
 argument-hint:
 ---
 
 # Dashboard
 
-Read-only. Never checks out, commits, merges or launches workers: the
-dashboard inspects, it does not drive the work. Steps run sequentially, each
-feeding the next.
+A dashboard is a concise, read-only snapshot across several aspects of one
+scope. Collect live evidence on each request. Lead with the table and
+timestamp it. Use 🟢 for a verified healthy check, 🔴 for a verified issue,
+and ⚪ for an unavailable check. Accompany each dot with a short status or
+measurement. Use dots for assessed health, where a pass or failure has a
+clear meaning.
+
+Add one compact **Exceptions and blockers** line below the table. Include
+only actionable anomalies, stalled dependencies, and unavailable checks.
+Give the affected item and the reason it needs attention. When the checks
+pass and there are no blockers, say so. After authorized fixes, recheck
+affected rows and show the updated table.
+
+Use the requested metrics, named entities, and conversation context to
+choose the view. If more than one view fits and the choice would change
+the answer, ask one short question naming the plausible views.
+
+## Development infrastructure
+
+Use the repositories the user names or the infrastructure inventory
+documented for the current host or workspace. If the set is unclear, ask
+which repositories to include. Resolve their checkout paths.
+
+Use one row per repository with checkout path, dirty files, open tickets,
+open PRs, worktrees, and local branches. Check every registered worktree and
+flag unpushed branches and branches without a worktree. Read the ticket
+count from a verified live main snapshot when a remote exists, and query
+the forge for open PRs.
+
+## Hosting infrastructure
+
+Use one row per resource or service group. Check CPU and load, RAM, GPUs,
+storage, services, and backups on the requested host. For services, check
+runtime state and a cheap functional probe when available. For backups,
+check the last successful run or snapshot, its age against the expected
+schedule, and any recent failure. Report restore verification when there
+is a recorded result. Use live host observations and report access limits.
+
+## Single-repository progress
+
+Use the workflow below for a project's ticket queue, branches, and PRs.
 
 ## 1. Collect
 
@@ -40,9 +78,8 @@ Every call prints the **full state**: one table of open tickets grouped as
 in progress (branch or merge request), takeable, blocked, deferred; then the
 open merge requests. The delta never replaces it.
 
-From the second call on, put a **delta table** above the full state: changed
-rows only (item | before | after), then one summary line. Unchanged state:
-say so in one line, then print the full state anyway.
+When a previous dashboard is available, put changed rows (item | before |
+after) below the fresh table. If the state is unchanged, say so in one line.
 
 - **Lead the summary with the open-ticket count trend.** A good delta is a
   falling count; flag growth and name what created tickets.
