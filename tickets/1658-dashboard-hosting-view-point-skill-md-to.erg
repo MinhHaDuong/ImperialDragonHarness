@@ -1,0 +1,34 @@
+%erg 0.1
+Title: Dashboard hosting view: point SKILL.md to padme's tools/report-host-health.sh
+Created: 2026-12-06
+Author: Claude
+
+--- log ---
+2026-12-06T08:21Z Claude created
+2026-12-06T08:21Z reviewer filed from padme 0121
+2026-12-06T08:58Z reviewer reviewer accepted (receiver checks 2026-12-06): facts: tools/report-host-health.sh present on padme main (sha c624ae4), contract as stated (header spells ÉTAT); skill § Hosting infrastructure has no script today. Overlap: none; 1657 (dev-infra.py, PR 2711) covers the development view only. Owner: harness, skills/dashboard. Rulings: none conflict; the skill should name the probe by repository, not a host path (no padme checkout under ~ on this host). Ticket-only acceptance, no priority set.
+
+--- body ---
+## Context
+
+Filed from padme 0121. The hosting view in `skills/dashboard/SKILL.md`
+(§ Hosting infrastructure) has no script; the host health table was rebuilt by
+hand in about five calls on 2026-12-05. The host-specific probe now lives in
+the padme repository: `tools/report-host-health.sh` (tickets/0121 there).
+Contract: stdout lines `RESSOURCE<TAB>ETAT<TAB>VALEUR<TAB>DETAIL`, state
+`ok` / `problème` / `non vérifié`, exit 1 on any problem, 2 on none but some
+unverified, 0 otherwise; read-only, no sudo, on demand, under 1 s measured.
+
+## Scope
+
+- `skills/dashboard/SKILL.md` § Hosting infrastructure: name the probe for
+  padme (run it on the host, read its lines as the rows) and say that any other
+  host supplies its own probe with the same line contract. Judgment (red vs
+  green, exceptions) stays with the model.
+- Ticket-only filing: this ticket records the request; the skill edit is the
+  harness owner's, in its own merge request.
+
+## Exit criteria
+
+- [ ] `SKILL.md` § Hosting infrastructure names `tools/report-host-health.sh`
+      of the padme checkout and its output contract.
