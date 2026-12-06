@@ -57,6 +57,17 @@ check the last successful run or snapshot, its age against the expected
 schedule, and any recent failure. Report restore verification when there
 is a recorded result. Use live host observations and report access limits.
 
+For padme, when it is the host you are on and its checkout carries the probe,
+run `tools/report-host-health.sh` from that checkout (found as in
+§ Development infrastructure, keyword `idh-infrastructure`) and read each
+stdout line as a row: `RESSOURCE<TAB>ÉTAT<TAB>VALEUR<TAB>DÉTAIL`, with `ok`,
+`problème`, `non vérifié` shown as 🟢, 🔴, ⚪ and DÉTAIL verbatim. Exit 1 means
+some problem, 2 none but something unverified, 0 all clear: all three are
+results, and only empty or malformed stdout is a probe failure. You still judge
+the dots and the blockers line. Another host supplies its own probe with the
+same line contract; with none, or off-host, use the checks above and mark what
+you could not reach ⚪ with the reason.
+
 ## Single-repository progress
 
 Use the workflow below for a project's ticket queue, branches, and PRs.
