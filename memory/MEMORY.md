@@ -9,11 +9,11 @@ in the Smelt skill. Provenance: [inventory](../design/memory-v8/source-inventory
 - [User rulings](topics/user-rulings.md) — contextual decisions and author edits persist;
   Brood integrates and retires integrated rulings.
 - [Git, worktrees, sessions](topics/git-worktree-session-guards.md) — primary
-  is the author's workspace; clean up your own tree; force-push alone in its call.
+  is the author's workspace; clean up your own tree; merge main in, not force-push.
 - [Raids, review, merging](topics/raid-review-and-merge.md) — records bind
-  base/head; a refused gated landing waits for the author's "Land <PR>".
-- [CI, tests, doctors](topics/ci-and-test-suite.md) — check and check-fast on
-  workers; on an after-merge red, read after-merge.log before blaming main.
+  base/head; received tickets get premise checks; a refused landing waits for "Land <PR>".
+- [CI, tests, doctors](topics/ci-and-test-suite.md) — on an after-merge red,
+  read after-merge.log and the runner's environment before blaming main.
 - [Hosts and services](topics/host-environment.md) — one transcript archive;
   Zotero identity by attachment md5, then identifiers, title last.
 - [Runtimes and models](topics/runtime-observations.md) — context ceilings live
@@ -25,11 +25,10 @@ in the Smelt skill. Provenance: [inventory](../design/memory-v8/source-inventory
 
 ## Smelts
 
-- [Eighth](smelts/2026-11-10-eighth-smelt.md) — proposed, awaiting the author.
-- [Seventh](smelts/2026-11-08-seventh-smelt.md) — accepted by the author
-  2026-11-08; PR #2263.
+- [Ninth](smelts/2026-12-06-ninth-smelt.md) — proposed, awaiting the author.
+- [Eighth](smelts/2026-11-10-eighth-smelt.md) — accepted, PR #2445 (2026-11-12).
+- [Seventh](smelts/2026-11-08-seventh-smelt.md) — accepted 2026-11-08, PR #2263.
 - [Sixth](smelts/2026-11-01-sixth-smelt.md) — accepted 2026-11-05 (PR #2197).
-- [Fifth](smelts/2026-10-30-fifth-smelt.md) — accepted (PR #2049).
 
 History: `journal/YYYY/`, reports and git; attribution: `evidence/attribution/`.
 Native store: Claude Code auto-memory keyed by the primary checkout; inventory

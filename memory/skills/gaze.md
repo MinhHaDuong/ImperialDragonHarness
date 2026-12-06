@@ -1,18 +1,18 @@
 # gaze — cases
-Updated: 2026-11-10 · sources are observed review episodes, not new policy
+Updated: 2026-12-06 · sources are observed review episodes, not new policy
 
 ## Other-family seat failed to start, PR 2399 — 2026-11-10
-Context: receipts for the Zotero staging check. What happened: the codex seat failed ("cannot prepare the seat: No such file or directory") and the run reported REVIEWED on a self seat alone. Reaction: the raid re-ran gaze for the other-family read. Outcome: that seat found a file-name-only receipt match that would attach a replaced file to the old work, reproduced red before the fix. Source: memory/journal/2026/2026-11-10-raid-f7aac3-staging-recognition-and-receipts.md.
+Context: receipts for the Zotero staging check. What happened: the codex seat failed to start and the run reported REVIEWED on a self seat alone. Reaction: the raid re-ran gaze for the other-family read. Outcome: that seat found a file-name-only receipt match, reproduced red before the fix. Source: memory/journal/2026/2026-11-10-raid-f7aac3-staging-recognition-and-receipts.md.
 Use: a REVIEWED with a planned seat missing is not the planned review; rerun before gating.
 
-## Seat cited the wrong tree, PR 2423 — 2026-11-10
-Context: a Codex seat launched with `-m gpt-6-luna` reported `gpt-6.1-sol`. What happened: its one finding cited a line of the lead's session worktree (old main), not the PR head, where the check is conditional and tested. Reaction: not adopted; the gate weighed and upheld the rejection. Source: memory/journal/2026/2026-11-10-roar-raid-45e130-fleet-audit-trace-runtimes.md.
-Use: check a seat's finding against the reviewed head before adopting it, and record the model the seat reports.
+## Red-team seat lost at close, PR 2702 — 2026-12-04
+Context: four gaze rounds with an OpenAI red-team seat (gpt-6.2-sol via codex) found the blocking record-loss defects. What happened: `gaze_close.py` exited 2 every round ("seat redteam: model not observed"); the captured attribution kept only the self seats. The same exit recurred on PRs 2628, 2633, 2635, 2675, 2678 and 2681. Source: memory/journal/2026/2026-12-04-raid-d24f16-long-run-checkpoint.md; memory/journal/2026/2026-12-03-roar-i4r-comparison-rulings.md.
+Use: pass `--session-model` or `--masked-evidence` for a seat whose served model is not observed, or its findings vanish from attribution.
 
-## Cleanup's apparent safe copy, PR 2216 — 2026-11-05
-Context: cleanup treated setup copies and primary links as expendable. What happened: first gaze reproduced a primary counterpart pointing back to the only copy in the tree being removed. Reaction: the fix rejected counterparts resolving inside that tree. Outcome: second gaze confirmed. Source: memory/journal/2026/2026-11-05-t1406-worktree-copy-review.md.
-Use: a counterpart's apparent primary location did not prove that removing the candidate preserved a copy.
+## "panel" on a self read, PRs 2484 and 2711 — 2026-11-13, 2026-12-06
+What happened: a coder's gaze answer read `seats: panel` while its plan line said "check plus self read", `agents=0`, `attribution: []`, written 38 s after the request; capture printed "not derivable: reviewers". Source: memory/journal/2026/2026-11-13-roar-raid-2f4a88-doifetch-named-shadow-source.md; memory/journal/2026/2026-12-06-raid-81bb57-dev-infra-helper.md.
+Use: read the plan line, `agents=` and attribution before calling an answer a panel.
 
-## Neighboring leak after each scrub fix, PR 2054 — 2026-10-30
-Context: seat-output scrubbing underwent six gaze rounds. What happened: each fix exposed a neighboring leak; the author authorized extensions after rounds 3 and 5. Reaction: round 6 found another blocker; the PR was parked and redesign ticket 1378 filed. Source: memory/journal/2026/2026-10-30-raid-80974c.md.
-Use: repeated neighboring failures were evidence about the approach; those author extensions were scoped to this PR.
+## Rounds converged once the lifecycle was a table, PR 2473 — 2026-11-12
+Context: the C1 intake lifecycle. What happened: six gaze rounds each found a neighbouring gap after the last local fix. Reaction: the drafter restated the lifecycle as one state table with a tip invariant per state; rounds then converged. Earlier, PR 2054 (six rounds of neighbouring leaks) was parked for redesign. Source: memory/journal/2026/2026-11-12-guichet-design-red-team-to-c1.md; memory/journal/2026/2026-10-30-raid-80974c.md.
+Use: repeated neighbouring findings are evidence about the shape; restate the whole before the next local fix.
