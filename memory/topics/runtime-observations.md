@@ -4,22 +4,21 @@ Dated observations on named versions; unprobed current behavior stays unknown. R
 no grid here. Rules loading per runtime: `rules/README.md` § Loading per runtime.
 
 ## Current guidance
-- Claude Code levers (2026-09-10, v2.1.267): a skill's `model:` never reaches children; `Agent`/`Workflow` inherit the session model unless each launch passes a short token; `effort:` pins the child; `Workflow opts.effort` per-call. [levers][source1]. Codex `spawn_agent` honours `model`/`reasoning_effort` (2026-10-09); read the session header, not the self-report.
-- **Context ceilings** (author, 2026-11-09/10; 1497, 1499): `skills/route/ceilings.json` holds 230K by default, 450K for an interface session on Sol or Opus, 550K on Astra or Fable; workers, team leads and unattended runs keep 230K. Context length is the whole prompt. The status line prints `prompt NNNK` [2358][1499]. Open: whether an attended raid is an interface session, and what it may do at its ceiling [2365].
-- **Context audit** (`scripts/trace-compact-audit.py`) reads Claude Code, Codex (`exec` held to the default, `cli` to its model's ceiling) and Pi (live and seat spool, spool at the default), and names the runtimes it read [2402][2407][2397]. `trace-stats`, `trace-friction`, `trace-wall-time` share the roots of `transcript_spool.py` [075f].
-- **Rules reach every runtime** (re-probe 2026-11-01): resident rules in generated `~/.codex/AGENTS.md` and `~/.pi/agent/AGENTS.md`; conditional rules wired for Codex and Pi (1424). [ruleset review][source2]
-- `pi --print` hangs on an open stdin; run with `</dev/null`. Pi 1.4.0 reads skills from `~/.agents/skills`; agents projected to `~/.pi/agent/agents` with no `model:` line, so an unpinned Pi child takes the dispatcher's model ([wave 3][source4], [Albert][source5]).
-- Headless `vibe -p` (2.26.0) works as a read-only gaze seat; needs `</dev/null`. [1279][source6]
-- padme's local LLM service changes within days; never name one model as "the" padme route (PR 2065). Strata v0.1.43 rejects `xhigh`, ignores `port` [xfam][source7]; [switch][source8]
-- Codex supplies other-family gaze seats; a usage-limit failure leaves none [source9]; its headless door pins `model_reasoning_effort="medium"` [1365][source10]. `runtime.py wake` must not key on `CLAUDE_CODE_CHILD_SESSION` [source11]. A seat launched `-m gpt-6-luna` reported `gpt-6.1-sol` (2026-11-10) [45e1].
-- Author rulings: design for all three runtimes, none staged last (2026-10-21); the gaze orchestrator model changes only from arena data (2026-10-29).
+- Claude Code levers (v2.1.267): a skill's `model:` never reaches children; `Agent`/`Workflow` inherit the session model unless each launch passes a short token; `effort:` pins the child; `Workflow opts.effort` is per call [source1]. Codex `spawn_agent` honours `model`/`reasoning_effort`; read the session header, not the self-report.
+- **Context ceilings** (author, 1497, 1499): `skills/route/ceilings.json`: 230K default, 450K for an interface session on Sol or Opus, 550K on Astra or Fable; workers, leads and unattended runs keep 230K [2358][1499]. Open: whether an attended raid is an interface session [2365].
+- **Routing** (author, 2026-12-02, option B): Sol 6.2 is the workhorse, Opus stays listed; the grid carries `gpt-6.2-sol` on Sol 6.1 measurements by the author's choice, with `measured_as` provenance, until arena benches 6.2 [sol][5930]. `codex exec -m gpt-6.2-sol` served gpt-6.2-sol [adb6]. The Opus 5.5/Fable 5.x safeguard fallback is in route § Safeguard fallback; the first-hand page read corrected an aggregator's "frontier-LLM-development classifier" [adb6][sol]. Trace cost tables were refreshed (1632): Haiku had been priced at ten times list [sol].
+- **Context audit** reads Claude Code, Codex and Pi and names the runtimes it read [2402][2407][2397]; trace tools share `transcript_spool.py` roots [075f]. **Rules reach every runtime** (re-probe 2026-11-01, 1424) [source2].
+- Pi: `pi --print` hangs on an open stdin (`</dev/null`). Pi 1.4.0 reads `~/.agents/skills`; unpinned children take the dispatcher's model [source4][source5]. Pi bash calls default to 600 s (1648); an inline `timeout N`, also after leading `cd x &&`, extends it to N+5 s (1653); an override above 2147483 s broke every call [6a5c][1653].
+- Headless `vibe -p` works as a read-only seat with `</dev/null` [source6]. padme's local LLM service changes within days [source7][source8].
+- Codex supplies other-family seats; a usage limit leaves none [source9]; its headless door pins `medium` [source10]. Seats launched as Luna reported Sol (2026-11-10, 1600) [45e1][1600].
+- Author rulings: design for all three runtimes (2026-10-21); the gaze orchestrator changes only from arena data (2026-10-29).
 ## Hazards
-- Pi loads only the first of `AGENTS.override.md`/`AGENTS.md`/`CLAUDE.md` per directory; an unknown model gets another's settings. The earlier Pi setup had no Agent tool: its raids ran inline, DEGRADED. `pi-haiku -p` hangs without `</dev/null`; padme's `~/.pi/agent/agents/code-reviewer.md` is a FOREIGN file until removed. Pi defaults drift when the model is missing from enabled lists (PR #1390).
-- Wrappers do not unset a caller-exported OpenRouter key (open, 2026-10-28). Vibe cannot report a provider-qualified model id; record it as runtime-masked.
-- In a long session, `--help` or reload a helper before a mutating call (1307). Gaze run inside a coder returned self-only 5/5; explicit panel briefs fixed it (2026-10-27).
-- Native contexts expose no served full model ID or verified effort; requested pins are not observed identities [masked]. A hook injected gaze memory notes into a Codex seat's review context (2351) [2351].
+- Native contexts expose no served model ID or effort; requested pins are not observed identities [masked]. Native slots cap at four: a gaze seat could not start until a coder freed one (2594, 2541) [d471][menus].
+- Automatic approval refused sending code to Anthropic or an external CLI when the child's context lacked the user's authorization (2527, 2582, 2594) [8484][rul][d471].
+- Pi loads only the first of `AGENTS.override.md`/`AGENTS.md`/`CLAUDE.md`; an unknown model gets another's settings; padme's `~/.pi/agent/agents/code-reviewer.md` is a FOREIGN file. Wrappers do not unset a caller's OpenRouter key. Vibe cannot report a provider-qualified id.
+- Reload a helper's `--help` in a long session (1307). A hook injected gaze notes into a Codex seat (2351) [2351].
 ## Open questions
-- Pi's 195-minute gaze on a local 27B (2026-10-03, one run): recurs? Untested. Faster gaze orchestrator (20-30 s of ~3 min): hypothesis. The audit's session counts differed from the design note's ad hoc scan; cause not investigated [1499].
+- Pi's 195-minute gaze on a local 27B recurs? Untested. Faster gaze orchestrator: hypothesis. One `timeout 300` call ran 820 s, cause not established [1653].
 
 ## Sources
 
@@ -41,6 +40,17 @@ no grid here. Rules loading per runtime: `rules/README.md` § Loading per runtim
 [075f]: ../journal/2026/2026-11-10-roar-raid-075fa8-one-roots-definition.md
 [45e1]: ../journal/2026/2026-11-10-roar-raid-45e130-fleet-audit-trace-runtimes.md
 [2351]: ../journal/2026/2026-11-09-roar-pr2351-government-cooldown-review.md
+[sol]: ../journal/2026/2026-12-02-sol-workhorse-ruling-and-price-refresh.md
+[5930]: ../journal/2026/2026-12-02-raid-5930f3-sol-6-2-relabel.md
+[adb6]: ../journal/2026/2026-12-02-raid-adb67b-padme-day.md
+[6a5c]: ../journal/2026/2026-12-04-raid-6a5c99-receive-three-tickets.md
+[1653]: ../journal/2026/2026-12-04-raid-6a5c99-1653-inline-timeout.md
+[1600]: ../journal/2026/2026-11-29-roar-raid1600-parallel-handoffs.md
+[d471]: ../journal/2026/2026-11-30-raid1593-1599-delivery.md
+[menus]: ../journal/2026/2026-11-27-raid-ebfa91-probe-menus.md
+[8484]: ../journal/2026/2026-11-26-raid-8484af-auto-disabled.md
+[rul]: ../journal/2026/2026-11-27-roar-1575-author-rulings.md
+- Off the page, in their episodes: strata `xhigh`/`port` [source7], `runtime.py wake` and `CLAUDE_CODE_CHILD_SESSION` [source11], Pi DEGRADED raids and `pi-haiku`, Pi defaults drift (PR #1390), gaze in a coder self-only 5/5, the audit's session-count difference [1499], a Fable route smoke reporting `claude-fable-5-2` [d471].
 
 [source1]: ../feedback_subagent_model_effort_levers.md
 [source2]: ../journal/2026/2026-11-01-ruleset-review-and-diet.md

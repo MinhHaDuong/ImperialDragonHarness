@@ -5,19 +5,19 @@ Scope: checkouts, cleanup and shared refs. Authority: `rules/git.md`,
 
 ## Current guidance
 
-- The primary is the author's workspace; agents commit on branches. The per-command backdoor is `ALLOW_MAIN_COMMIT=1 git -c idh.mainGuard=warn commit`; pre-commit also refuses main in the primary (1372, PRs 2129/2131) [workspace]. Author-open files: only in an author-started turn, after taking the pen. Autosave off prompts once; the setting changes only on a yes (padme `afterDelay`, PR 2130).
-- Isolation uses plain worktrees: add && lock, then `cd`; `$PPID-$RANDOM` distinguishes children. An unchained failed add locked the spawner's tree [adoption]. `EnterWorktree` is retired [isolation]. A restart resets cwd to primary; a subagent's `cd` may not persist between calls, so a bare `git push … HEAD` once ran from the primary and pushed nothing [f7aa]. Use `git -C` or a `(cd … && …)` subshell.
-- rtk excludes git on both hosts (1078); SHA reads still follow `rules/git.md`. The 1373/1366 exception is limited to `<oid>:<ref>` pushes; a ref-name push can send nothing after a rewind and still exit 0 [push]. Sync local main after each merge: primary helpers otherwise rerun old code.
-- Cleanup follows git's contract since 1500 (PR 2394): the ignored-residue rule and the `.tmp` citation gate are retired, so ignored files and `.tmp/` go with the tree (porcelain can miss them, 1095/1640); a tree holding a nested registered worktree is kept, by the preflight, roar's after-exit and `raid_land.py --cleanup` (1512, PR 2428) [1500][ce1c]. Author, 2026-11-10: prose incites cleaning up after oneself, never recycling a tree [1500]. A dead-pid tree, clean and at its upstream, is reclaimed with its branch kept (1495). GC lazily reads live cwds; owner-less locks expire after 72 h idle. Dissent: a live sandboxed session idle 72 h can lose its tree; a pid in a name proves no liveness (1096, 1638/1640).
-- Classifier: compound force-push calls (with `;`, `&&`, `-q`, a redirect or `cd`) were refused; `git push --force-with-lease origin <branch>` alone in its call passed. Merging main into the branch plus a plain push keeps the reviewed head an ancestor and needs no force [ce1c][2358]. `update-ref -d` and `branch -d` after merge replace `-D`, which needed author authority (1644). A new denial follows `rules/claude-code.md`, never a verbatim retry.
+- The primary is the author's workspace; agents commit on branches. Backdoor: `ALLOW_MAIN_COMMIT=1 git -c idh.mainGuard=warn commit`; pre-commit refuses main in the primary (1372) [workspace]. Author-open files: only in an author-started turn.
+- Isolation uses plain worktrees: add && lock, then `cd`; `$PPID-$RANDOM` distinguishes children [adoption]. `EnterWorktree` is retired [isolation]. A restart resets cwd; a subagent's `cd` may not persist, so a bare push once ran from the primary [f7aa]. Use `git -C` or a subshell. Children inherit the spawner's cwd: two wave coders worked in the session worktree and one's `git add -A` swept the other's staged edit [adb6]; another coder's first write there was refused [2f4a].
+- rtk excludes git (1078); SHA reads follow `rules/git.md`. The commit-id push exception covers `<oid>:<ref>` only; a ref-name push can send nothing and exit 0 [push]. Sync local main after each merge.
+- Cleanup follows git's contract (1500): ignored files and `.tmp/` go with the tree (porcelain can miss them); a tree holding a nested registered worktree is kept (1512) [1500][ce1c]. Author: clean up after oneself, never recycle a tree [1500]. A dead-pid tree, clean at upstream, is reclaimed with its branch kept (1495). Owner-less locks expire after 72 h idle; dissent: a live sandboxed session idle 72 h can lose its tree; a pid in a name proves no liveness (1096, 1638/1640).
+- Classifier: `git push --force-with-lease` was refused even alone in its call (2026-11-12; twice 2026-12-04), after passing alone on 2026-11-10. Recovery: merge `origin/main` into the branch and push plain, or land unrebased when files are disjoint (gate record on the current base) [guic][d24f][ce1c]. `update-ref -d`/`branch -d` replace `-D` (1644). A denial is never retried verbatim.
 
 ## Hazards
 
-- `worktree-exit-preflight.sh --removal` removes: it purged `.panel/` on 2026-11-08 and mid-gaze on 2026-11-09; the guard script alone deletes nothing. PR 2275 moved the purge after the residue check [tmpg][632b]. Read a script before running a "read-only" reproduction from another session.
-- Outer `git worktree remove` deleted an inner registered tree's uncommitted file when `.claude/worktrees/` was ignored [1500]. A setup link is expendable only if its primary counterpart resolves outside the candidate (1406) [copy].
-- Shared checkout: untracked ticket files written in the primary blocked the local main sync [4afd]; local main carried commits into a peer PR (#1145); broad ticket adds swept a peer file; a reviewer switched primary (#1183); one VS Code window shares its tree. Untracked private skill links alter tests (1091); installed-primary edits reach live sessions (0887). In JETP-observer and climate-finance-het, `core.hooksPath` points into the primary's tracked `.githooks`, so `install --hooks` from a worktree rewrites the primary's file [1478].
-- Shared refs: a forced notes fetch rewinds local appends; forked gaze resolves PRs in its base repo. Main guard remains enforcing on both hosts [pins].
-- Idle branch names do not establish scope or redundancy: two held unlanded filings, another held harness tickets [stranded]. A locked orphan's unpushed commit surfaced only through its ahead count [orphan]. Uncommitted split drafts blocked sync and their IDs were reused [split].
+- `worktree-exit-preflight.sh --removal` removes (purged `.panel/` twice); read a script before a "read-only" reproduction [tmpg][632b]. Outer `git worktree remove` deleted an inner tree's file [1500]; a setup link is expendable only if its counterpart resolves outside (1406) [copy].
+- Yawn's "merged, remove" list reads ancestry, not dirtiness: two such trees held stale staged edits rolling back closed tickets [hk]. Molt's live-peer check: prove it by a session process's cwd, not a ListAgents row [hk].
+- Shared checkout: untracked author tickets in the primary blocked the main sync twice; backed up, removed on the author's yes [4afd][9b9a]. Local main carried commits into a peer PR (#1145); a reviewer switched primary (#1183); one VS Code window shares its tree; private skill links alter tests (1091); installed-primary edits reach live sessions (0887); in two projects `core.hooksPath` points into the primary [1478].
+- `raid_land.py` refuses a cwd on another branch name; a PR branch held by a live peer's tree landed by hand from a same-SHA review tree, by an idle clean one from that tree [2f4a][5b23].
+- A forced notes fetch rewinds local appends; forked gaze resolves PRs in its base repo; main guard enforcing [pins]. Idle branch names prove no scope; a locked orphan's commit surfaced only by its ahead count; split drafts blocked sync [stranded][orphan][split].
 
 ## Open questions
 
@@ -50,5 +50,13 @@ None exposed in this pass.
 [632b]: ../journal/2026/2026-11-09-raid-632b19-wave2-projects-untrack.md
 [4afd]: ../journal/2026/2026-11-09-raid-4afdb3-post-skill-gaze-close.md
 [1478]: ../journal/2026/2026-11-09-1478-fanout-claims-rollout.md
+[adb6]: ../journal/2026/2026-12-02-raid-adb67b-padme-day.md
+[2f4a]: ../journal/2026/2026-11-13-roar-raid-2f4a88-doifetch-named-shadow-source.md
+[guic]: ../journal/2026/2026-11-12-guichet-design-red-team-to-c1.md
+[d24f]: ../journal/2026/2026-12-04-raid-d24f16-long-run-checkpoint.md
+[hk]: ../journal/2026/2026-12-04-roar-housekeeping-sweep.md
+[9b9a]: ../journal/2026/2026-11-26-raid-9b9a7a-replicate.md
+[5b23]: ../journal/2026/2026-12-06-raid-5b2305-padme-host-probe.md
+- Off the page, in their episodes: autosave prompt (PR 2130) [workspace], unchained add locking the spawner's tree [adoption], GC lazy cwd reads (PR 1583), ten draft branches deleted outright on the author's ruling [hk].
 
 ## Fallback
