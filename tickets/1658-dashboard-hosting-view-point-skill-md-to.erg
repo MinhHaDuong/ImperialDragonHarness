@@ -7,6 +7,8 @@ Author: Claude
 2026-12-06T08:21Z Claude created
 2026-12-06T08:21Z reviewer filed from padme 0121
 2026-12-06T08:58Z reviewer reviewer accepted (receiver checks 2026-12-06): facts: tools/report-host-health.sh present on padme main (sha c624ae4), contract as stated (header spells ÉTAT); skill § Hosting infrastructure has no script today. Overlap: none; 1657 (dev-infra.py, PR 2711) covers the development view only. Owner: harness, skills/dashboard. Rulings: none conflict; the skill should name the probe by repository, not a host path (no padme checkout under ~ on this host). Ticket-only acceptance, no priority set.
+2026-12-06T09:01Z reviewer reviewer correction to the acceptance line: a padme checkout exists on this host at ~/CNRS/projets/actifs/padme (main, CITATION.cff keyword idh-infrastructure, so inside dev-infra.py's discovery roots); the earlier search was too shallow. Probe run there 2026-12-06: 0.55 s, exit 2 (restore-drill non vérifié), contract as stated.
+2026-12-06T09:01Z reviewer reviewer raid 5b2305 picked up (author: raid it). Imagine: reimagine skipped (one-paragraph doc edit). Plan: add one paragraph to skills/dashboard/SKILL.md § Hosting infrastructure, same shape as § Development infrastructure: on padme run tools/report-host-health.sh from the padme checkout and read its lines as rows; state the contract (RESSOURCE<TAB>ÉTAT<TAB>VALEUR<TAB>DÉTAIL, ok/problème/non vérifié → 🟢/🔴/⚪, exit 1/2/0); the model still judges dots and blockers; another host supplies its own probe with the same contract, else the manual checks below stand. No test: wording-pin tests are banned; existing catalog/drift gates suffice.
 
 --- body ---
 ## Context
