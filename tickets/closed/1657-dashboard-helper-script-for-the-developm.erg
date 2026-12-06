@@ -2,9 +2,13 @@
 Title: Dashboard: helper script for the development-infrastructure view
 Created: 2026-12-05
 Author: Claude
+Closed: autoclosed — PR #2711
 
 --- log ---
 2026-12-05T21:54Z Claude created
+2026-12-06T08:15Z reviewer Imagine (raid 81bb57): roots bounded explicitly ~/.agents, ~/CNRS/code/*, ~/CNRS/projets/actifs/* (padme lives outside code/); env override and arguments allowed, no stored inventory (1655: stored lists go stale). Script is Python (dev-infra.py), stdlib helper per authoring-skills, JSON from forge.py and per-worktree/branch loops. forge.py run with cwd=repo, exit 2 = could not look, 3 = no forge, each an explicit line. Explicit lines for: origin/main missing or fetch failed, detached worktree, upstream gone, no tickets/. Repos run in parallel with per-repo timeout; real run timed on padme. Test beside test_forge_status_scripts.py: positive control, unreadable repo, forge cannot look.
+2026-12-06T08:17Z reviewer implemented as skills/dashboard/dev-infra.py; real run on padme: 4 repos, 1.4 s wall
+2026-12-06T08:20Z reviewer closed — autoclosed — PR #2711
 
 --- body ---
 ## Context
@@ -22,7 +26,7 @@ the view one call of a few seconds and makes successive runs comparable.
 
 ## Scope
 
-- `skills/dashboard/dev-infra.sh`, read-only apart from `git fetch`.
+- `skills/dashboard/dev-infra.py` (Python, see log), read-only apart from `git fetch`.
 - Discovery: local checkouts whose root `CITATION.cff` lists the keyword
   `idh-infrastructure`, skipping `.claude/worktrees/`. Accept the repositories
   as arguments instead. The discovery search must stay bounded (known roots or

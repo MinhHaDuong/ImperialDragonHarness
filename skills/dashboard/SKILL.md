@@ -29,13 +29,18 @@ the answer, ask one short question naming the plausible views.
 
 ## Development infrastructure
 
-Use the repositories the user names. Otherwise the set is the local
-checkouts whose root `CITATION.cff` lists the keyword `idh-infrastructure`;
-the directory holding that file is the checkout path. Search local disk
-only, never a forge, and skip copies under `.claude/worktrees/`: they are
-worktrees of a checkout, not separate repositories. Report a repository
-you cannot read as unavailable. If the search finds none, say so and ask
-which repositories to include.
+One call collects the data: `python3 "$IDH_ROOT/skills/dashboard/dev-infra.py" [repo ...]`
+(`$IDH_ROOT` as in § 1). It prints one block per repository, runs the
+repositories in parallel and marks anything it could not read `NOT inspected`
+(unreadable checkout, no `origin/main`, failed fetch, no forge, forge unable
+to look, no `tickets/`). Discovery is bounded to `~/.agents`, `~/CNRS/code/*`
+and `~/CNRS/projets/actifs/*`; `IDH_DEV_INFRA_ROOTS` (colon-separated globs)
+overrides it. Judge the dots and the blockers line from its output.
+
+Use the repositories the user names; otherwise those whose root `CITATION.cff` lists the keyword `idh-infrastructure`. Skip copies under `.claude/worktrees/`:
+they are worktrees of a checkout, not separate repositories. Search local disk
+only, never a forge. If the search finds none, say so and ask which
+repositories to include.
 
 Use one row per repository with checkout path, dirty files, open tickets,
 open PRs, worktrees, and local branches. Check every registered worktree and

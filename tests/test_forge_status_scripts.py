@@ -87,3 +87,92 @@ def test_sitrep_no_forge_is_none_not_an_empty_list(repo, monkeypatch):
     sitrep = load("sitrep_t1319", "raid-sitrep.py")
     monkeypatch.chdir(repo)
     assert sitrep.open_prs() is None
+
+
+# Ticket 1657: the development-infrastructure dashboard helper.
+DEV_INFRA = ROOT / "skills" / "dashboard" / "dev-infra.py"
+
+
+def run_dev_infra(*repos, path=None, cwd=None):
+    env = dict(child_env(), PATH=path) if path else child_env()
+    done = subprocess.run([sys.executable, str(DEV_INFRA), *map(str, repos)], cwd=cwd, env=env,
+                          capture_output=True, text=True, timeout=120)
+    assert done.returncode == 0, done.stderr
+    return done.stdout
+
+
+def test_dev_infra_positive_control_dirty_unpushed_and_orphan_branch(repo, tmp_path):
+    origin = tmp_path / "origin.git"
+    subprocess.run(["git", "clone", "-q", "--bare", str(repo), str(origin)], check=True, env=child_env())
+    git(repo, "remote", "add", "origin", str(origin))
+    git(repo, "fetch", "-q", "origin")
+    git(repo, "branch", "--set-upstream-to=origin/main", "main")
+    git(repo, "switch", "-q", "-c", "unpushed")
+    (repo / "f").write_text("x")
+    git(repo, "add", "f")
+    git(repo, "commit", "-q", "-m", "ahead")
+    git(repo, "switch", "-q", "main")
+    git(repo, "branch", "orphan")
+    (repo / "dirty.txt").write_text("d")
+    out = run_dev_infra(repo, path=no_gh_path(tmp_path))
+    assert "dirty: 1" in out
+    assert "tickets-open: 1" in out
+    assert "open-prs: NOT inspected (forge could not look" in out
+    assert "branch: unpushed | upstream=none | unpushed=1 | worktree=none" in out
+    assert "branch: orphan | upstream=none | unpushed=0 | worktree=none" in out
+    assert f"branch: main | upstream=origin/main | unpushed=0 | worktree={repo}" in out
+
+
+def test_dev_infra_unreadable_repository_is_not_inspected(tmp_path):
+    out = run_dev_infra(tmp_path / "nowhere")
+    assert "checkout: NOT inspected" in out
+
+
+def test_dev_infra_no_origin_says_so(repo, tmp_path):
+    out = run_dev_infra(repo, path=no_gh_path(tmp_path))
+    assert "fetch: NOT fetched (no origin remote)" in out
+    assert "origin/main: missing" in out
+    assert "tickets-open: NOT inspected (no origin/main)" in out
+    assert "open-prs: NOT inspected (no forge)" in out
+
+
+def test_dev_infra_discovers_by_keyword_in_bounded_roots(repo, tmp_path):
+    (repo / "CITATION.cff").write_text("keywords:\n  - idh-infrastructure\n")
+    other = tmp_path / "other"
+    other.mkdir()
+    (other / "CITATION.cff").write_text("keywords:\n  - something\n")
+    env = dict(child_env(), IDH_DEV_INFRA_ROOTS=f"{tmp_path}/*")
+    done = subprocess.run([sys.executable, str(DEV_INFRA)], env=env, capture_output=True, text=True, timeout=120)
+    assert f"== repo {repo}" in done.stdout
+    assert str(other) not in done.stdout
+
+
+def test_dev_infra_detached_worktree_and_gone_upstream(repo, tmp_path):
+    origin = tmp_path / "origin.git"
+    subprocess.run(["git", "clone", "-q", "--bare", str(repo), str(origin)], check=True, env=child_env())
+    git(repo, "remote", "add", "origin", str(origin))
+    git(repo, "push", "-q", "origin", "main:topic")
+    git(repo, "fetch", "-q", "origin")
+    git(repo, "branch", "topic", "--track", "origin/topic")
+    git(origin, "branch", "-q", "-D", "topic")
+    detached = tmp_path / "det"
+    git(repo, "worktree", "add", "-q", "--detach", str(detached))
+    out = run_dev_infra(repo, path=no_gh_path(tmp_path))
+    assert "upstream=gone" in out
+    assert f"worktree: {detached} | branch=- | dirty=0 | state=detached HEAD" in out
+
+
+def test_dev_infra_repository_without_tickets_directory_says_so(tmp_path):
+    root = tmp_path / "bare"
+    root.mkdir()
+    git(root, "init", "-q", "-b", "main")
+    git(root, "config", "user.email", "t@example.com")
+    git(root, "config", "user.name", "T")
+    (root / "a").write_text("a")
+    git(root, "add", "-A")
+    git(root, "commit", "-q", "-m", "seed")
+    origin = tmp_path / "origin.git"
+    subprocess.run(["git", "clone", "-q", "--bare", str(root), str(origin)], check=True, env=child_env())
+    git(root, "remote", "add", "origin", str(origin))
+    out = run_dev_infra(root, path=no_gh_path(tmp_path))
+    assert "no tickets/ directory" in out
