@@ -160,3 +160,19 @@ def test_dev_infra_detached_worktree_and_gone_upstream(repo, tmp_path):
     out = run_dev_infra(repo, path=no_gh_path(tmp_path))
     assert "upstream=gone" in out
     assert f"worktree: {detached} | branch=- | dirty=0 | state=detached HEAD" in out
+
+
+def test_dev_infra_repository_without_tickets_directory_says_so(tmp_path):
+    root = tmp_path / "bare"
+    root.mkdir()
+    git(root, "init", "-q", "-b", "main")
+    git(root, "config", "user.email", "t@example.com")
+    git(root, "config", "user.name", "T")
+    (root / "a").write_text("a")
+    git(root, "add", "-A")
+    git(root, "commit", "-q", "-m", "seed")
+    origin = tmp_path / "origin.git"
+    subprocess.run(["git", "clone", "-q", "--bare", str(root), str(origin)], check=True, env=child_env())
+    git(root, "remote", "add", "origin", str(origin))
+    out = run_dev_infra(root, path=no_gh_path(tmp_path))
+    assert "no tickets/ directory" in out

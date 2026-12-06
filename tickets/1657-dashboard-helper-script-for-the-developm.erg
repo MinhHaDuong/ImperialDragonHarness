@@ -24,7 +24,7 @@ the view one call of a few seconds and makes successive runs comparable.
 
 ## Scope
 
-- `skills/dashboard/dev-infra.sh`, read-only apart from `git fetch`.
+- `skills/dashboard/dev-infra.py` (Python, see log), read-only apart from `git fetch`.
 - Discovery: local checkouts whose root `CITATION.cff` lists the keyword
   `idh-infrastructure`, skipping `.claude/worktrees/`. Accept the repositories
   as arguments instead. The discovery search must stay bounded (known roots or
