@@ -2,6 +2,7 @@
 Title: Dashboard hosting view: point SKILL.md to padme's tools/report-host-health.sh
 Created: 2026-12-06
 Author: Claude
+Closed: autoclosed — PR #2714
 
 --- log ---
 2026-12-06T08:21Z Claude created
@@ -10,6 +11,7 @@ Author: Claude
 2026-12-06T09:01Z reviewer reviewer correction to the acceptance line: a padme checkout exists on this host at ~/CNRS/projets/actifs/padme (main, CITATION.cff keyword idh-infrastructure, so inside dev-infra.py's discovery roots); the earlier search was too shallow. Probe run there 2026-12-06: 0.55 s, exit 2 (restore-drill non vérifié), contract as stated.
 2026-12-06T09:01Z reviewer reviewer raid 5b2305 picked up (author: raid it). Imagine: reimagine skipped (one-paragraph doc edit). Plan: add one paragraph to skills/dashboard/SKILL.md § Hosting infrastructure, same shape as § Development infrastructure: on padme run tools/report-host-health.sh from the padme checkout and read its lines as rows; state the contract (RESSOURCE<TAB>ÉTAT<TAB>VALEUR<TAB>DÉTAIL, ok/problème/non vérifié → 🟢/🔴/⚪, exit 1/2/0); the model still judges dots and blockers; another host supplies its own probe with the same contract, else the manual checks below stand. No test: wording-pin tests are banned; existing catalog/drift gates suffice.
 2026-12-06T09:02Z reviewer reviewer Blind-Spot (3 findings, folded into plan): (1) the probe measures the host it runs on: word it 'when the requested host is the one you are on and its checkout carries the probe'; no hardcoded home path; other runtimes/hosts (Codex, Pi, doudou) fall back to the manual checks, ⚪ with reason when unreachable. (2) exit 1 and 2 are valid results, not probe failure; only empty or malformed stdout is a failure. (3) write the three literal tokens ok / problème / non vérifié with their dots; show DÉTAIL verbatim.
+2026-12-06T09:04Z reviewer closed — autoclosed — PR #2714
 
 --- body ---
 ## Context
