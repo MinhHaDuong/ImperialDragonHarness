@@ -79,7 +79,7 @@ no paid calls. The replay is arena work, requested from here by ticket.
 ## Exit criteria
 
 - [x] Arena replay report on the four signals, with false-positive and miss counts per class. Delivered: arena 1231, `reports/1231-long-run-replay/README.md` (arena 56eaa59).
-- [ ] Thresholds chosen from the report. Reader settled: an outside observer (author, 2026-12-04).
+- [x] Thresholds chosen from the report. Reader settled: an outside observer (author, 2026-12-04).
 - [x] hunt and raid apply the checkpoint and the Plan-time size and overspecification check.
 - [x] A raid or hunt run past 30 minutes leaves a classified checkpoint record on its ticket.
 
@@ -100,5 +100,5 @@ the intervention.
 - arena 1231 (`../CNRS/code/arena`): replay report, delivered and closed 2026-12-04 (`reports/1231-long-run-replay/README.md`); exit criterion 1.
 - 1650: observe-only 30-minute checkpoint in raid and hunt; exit criterion 4 and the checkpoint part of 3. Closed 2026-12-04, PR 2702 (`skills/raid/references/checkpoint.md`).
 - 1651: Plan-time size and overspecification check; the Plan part of 3. Closed 2026-12-04, PR 2701.
-- 1652: thresholds and per-class actions; exit criterion 2. Deferred; no longer blocked (1650 closed), waits for 1650's observe-only records.
+- 1652: thresholds and per-class actions; exit criterion 2. Calibrated using the Arena 1231 replay and two live Arena 1111 checkpoint captures.
 - 1653: 1648 follow-up, honour an inline shell timeout (replay finding; 1654 closed as its duplicate). Closed 2026-12-04, PR 2697.

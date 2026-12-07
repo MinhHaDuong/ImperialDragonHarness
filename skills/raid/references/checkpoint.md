@@ -3,12 +3,9 @@
 Loaded from `skills/raid/SKILL.md` § Checkpoint and `skills/hunt/SKILL.md`
 § Detach. Tracker 1649, ticket 1650; evidence: arena 1231's long-run replay.
 
-A run still going 30 minutes after launch is read once by an outside observer,
-classed, and recorded. **Observe-only**: the checkpoint records and classes; it
-kills nothing, caps nothing and triggers no action. The circuit breakers
-(`references/circuit-breakers.md`) keep their own windows and act on their own.
-What each class should lead to is deferred to ticket 1652, which reads these
-records.
+An outside observer reads, classifies, and records a run still going 30 minutes
+after launch. If the run is still active, apply the action
+below. The existing circuit breakers retain their own windows and authority.
 
 ## Who observes
 
@@ -47,7 +44,7 @@ at whichever comes first:
   checkpoint was missed, not passed.
 
 A wake for a run already recorded, or already returned within 30 minutes, is
-dropped. A checkpoint wake is not a sitrep wake: it is not re-armed. No
+dropped. A checkpoint wake is not a sitrep wake: the initial checkpoint does not repeat. No
 disarm: in a raid `wake disarm` would also cancel the sitrep cadence. On a
 `NOOP` runtime a run still going is also read at the observer's next boundary
 past 30 minutes (wave boundary, sitrep, breaker event). Known limit: a
@@ -86,6 +83,39 @@ One class per reading, from the author's ruling (2026-12-04):
 | `advancing` | progress toward the exit criteria, nearly done or plainly on course |
 
 `missed` is not a class: it marks a record with no reading (§ The arm).
+
+## Thresholds and actions
+
+Record the classification before intervening. In a self-check, the outside
+reader returns the class and the inline hunt carries out the corresponding
+action at the phase boundary. For a late reading after the
+executor returns, or for a missed checkpoint, record only.
+
+| Class | Threshold or evidence | Observer action |
+|---|---|---|
+| `hang` | At least 20 minutes without a new transcript entry. Check whether a tool is still making progress before intervening. | Apply the existing stall and tool-timeout procedure. |
+| `loop` | In the last 10 minutes, at least five turns, no edits, and the same command or result tail at least three times. Confirm that the attempts made no progress toward an exit criterion. | Stop the run, preserve its work, and re-ticket with the repeated failure and diagnosis. |
+| `too_big` | Work is moving, and the remaining exit criteria need another run. | Preserve and verify a coherent first child for landing, then file the remainder under the tracker. |
+| `overspecified` | The diff adds edge-case handling or tooling beyond what the core case requires. | Stop and re-scope around the simplest rule that covers the observed case. Record the cases it leaves and check whether they occur. |
+| `slow_model` | Sparse turns with minutes between them and little progress. Check that model turnaround accounts for the delay. | Preserve the state and propose a route change through the existing relaunch procedure. |
+| `advancing` | Recent progress and a concrete, bounded remainder. | Allow one 30-minute extension. If still running at expiry, review the remainder and decide through the existing escalation procedure. |
+
+For an extension, schedule the follow-up for 30 minutes from the reading
+using the observer's wake mechanism and a distinct
+`CHECKPOINT_FOLLOWUP` marker with the same ticket and launch epoch. On receipt,
+review the remainder rather than recording a second initial classification.
+If the runtime cannot deliver a wake
+while busy, check at the first observer boundary after expiry. Drop the
+follow-up if the run has returned.
+
+Arena 1231 fitted the 20-minute silence threshold on one hang. Its loop signal
+caught all three labelled loops and also flagged one overspecified run. Tool
+and edit counts did poorly on size and overspecification, so those classes
+require the observer's judgment. Arena 1111 supplied two live advancing cases:
+0452 Q3 was checking commit placement after implementation and testing, and
+0673 Q3 was reviewing the final state after committing and cleaning up. Both
+finished OK a few minutes after the checkpoint. These cases support allowing
+bounded work to finish. The 30-minute extension is an operating choice.
 
 ## The record
 
