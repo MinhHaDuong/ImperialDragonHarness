@@ -2,6 +2,7 @@
 Title: Long-run policy: classify hang, loop, too big and overspecified at a 30-minute checkpoint
 Created: 2026-12-04
 Author: Claude
+Closed: Integrated all children and verified the long-run policy
 
 --- log ---
 2026-12-04T10:18Z Claude created filed from arena 1221
@@ -14,6 +15,8 @@ Author: Claude
 2026-12-04T17:58Z reviewer child arena 1231 closed by local merge 56eaa59 on 2026-12-04; replay report ../CNRS/code/arena/reports/1231-long-run-replay/README.md; tracker update due (exit criterion 1); 1650-1652 releasable
 2026-12-04T18:36Z reviewer note raid d24f16: children 1651 (PR 2701) and 1650 (PR 2702) merged 2026-12-04; exit criteria 3 and 4 ticked; 1652 stays deferred until 1650's records accumulate
 2026-12-06T08:11Z reviewer note raid 8de0eb: exit criterion 1 ticked (arena 1231 delivered); criterion 2 waits on 1652, deferred; raid log holds 0 CHECKPOINT records since 1650 merged, so 1652 has nothing to calibrate on yet
+2026-12-07T08:57Z reviewer note integration review verified Arena 1231 replay, IDH children 1650–1653, and both hunt and raid checkpoint call sites. Full post-merge suite on e194b45be: 4052 passed, 4 skipped. Repository sweep found the observe-only wording in historical records only.
+2026-12-07T08:57Z reviewer closed — Integrated all children and verified the long-run policy
 
 --- body ---
 ## Context
@@ -100,5 +103,5 @@ the intervention.
 - arena 1231 (`../CNRS/code/arena`): replay report, delivered and closed 2026-12-04 (`reports/1231-long-run-replay/README.md`); exit criterion 1.
 - 1650: observe-only 30-minute checkpoint in raid and hunt; exit criterion 4 and the checkpoint part of 3. Closed 2026-12-04, PR 2702 (`skills/raid/references/checkpoint.md`).
 - 1651: Plan-time size and overspecification check; the Plan part of 3. Closed 2026-12-04, PR 2701.
-- 1652: thresholds and per-class actions; exit criterion 2. Calibrated using the Arena 1231 replay and two live Arena 1111 checkpoint captures.
+- 1652: thresholds and per-class actions; exit criterion 2. Closed 2026-12-07, PR 2717. Calibrated using the Arena 1231 replay and two live Arena 1111 checkpoint captures.
 - 1653: 1648 follow-up, honour an inline shell timeout (replay finding; 1654 closed as its duplicate). Closed 2026-12-04, PR 2697.
