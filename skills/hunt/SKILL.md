@@ -41,8 +41,10 @@ Arguments are `<ticket-id> [inline]`; `$ID` is the ticket id.
 A launcher that wants a wake on silence arms `python3 "$IDH_ROOT/scripts/raid-breaker.py" --wait` through `python3 "$IDH_ROOT/scripts/runtime.py" wake arm --after 0 --cmd "<that command>"` (flags in `skills/raid/references/circuit-breakers.md`; how to read the answer in `skills/raid/references/sitrep.md` § Wake sources).
 
 The launcher also observes the run's 30-minute checkpoint: its own wake, or
-the run's return when that comes first, then one call to a cheap model per the route skill to class the run, recorded and
-nothing enforced (`skills/raid/references/checkpoint.md`).
+the run's return when that comes first. The launcher asks a cheap model per
+the route skill to classify the run, records the class, and applies the
+corresponding action if the executor is still active
+(`skills/raid/references/checkpoint.md`).
 
 ## Plan
 
@@ -160,7 +162,9 @@ message or a headless command, with no agent's launch brief, at the first phase
 boundary past 30 minutes since the hunt started (or at the end of the run when
 it passed 30 minutes with no later boundary, before the final push), hand that state, the diff stat and the last
 turns to one cheap model per the route skill; record the class it returns as
-that reference says. Record only: the class changes nothing in the run.
+that reference says. Apply its action at a live phase boundary. If the run
+reached the end-of-run fallback, record the reading before the final push and
+finish closeout.
 
 When the work shows the plan was wrong, replan and announce why.
 

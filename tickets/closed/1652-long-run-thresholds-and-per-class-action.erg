@@ -2,13 +2,14 @@
 Title: Long-run thresholds and per-class actions (1649 child D)
 Created: 2026-12-04
 Author: Claude
-Label: deferred
+Closed: autoclosed — PR #2717
 
 --- log ---
 2026-12-04T14:28Z Claude created
 2026-12-04T14:29Z reviewer filed by raid 6a5c99 as a child of 1649; deferred until arena 1231 reports
 2026-12-04T16:31Z reviewer arena 1231 delivered (hang >= 20 min, loop signal usable; slow_model added by author ruling); still deferred behind 1650's observe-only records (author 2026-12-04)
 2026-12-04T18:31Z reviewer note blocker 1650 closed — Blocked-by removed.
+2026-12-07T08:53Z reviewer closed — autoclosed — PR #2717
 
 --- body ---
 ## Context
@@ -19,5 +20,18 @@ Thresholds, and the action per class: loop, stop and re-ticket; too big, land a 
 
 ## Exit criteria
 
-- [ ] Thresholds chosen from the arena 1231 replay report. Reader settled: an outside observer (author, 2026-12-04).
-- [ ] Per-class actions defined, applied after the observe-only records of 1650.
+- [x] Thresholds chosen from the arena 1231 replay report. Reader settled: an outside observer (author, 2026-12-04).
+- [x] Per-class actions defined, applied after the observe-only records of 1650.
+
+## Calibration evidence
+
+Arena 1231, `reports/1231-long-run-replay/README.md`, supports the provisional
+20-minute hang and 10-minute loop thresholds. Arena 1111 supplied live
+transcript captures at 1804.50 s (0452 Q3) and 1800.67 s (0673 Q3). An outside
+Codex reading classified both as advancing based on the captured state. Runner
+logs recorded OK for both, at 1970.0 s and 2084.9 s respectively. The capture
+and runner logs are in the Arena launch worktree under
+`runs/1111-campaign-preparation/`.
+
+The shared policy is in `skills/raid/references/checkpoint.md`. Its actions
+are carried out by the observer through the existing intervention procedures.
