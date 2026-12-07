@@ -162,8 +162,9 @@ message or a headless command, with no agent's launch brief, at the first phase
 boundary past 30 minutes since the hunt started (or at the end of the run when
 it passed 30 minutes with no later boundary, before the final push), hand that state, the diff stat and the last
 turns to one cheap model per the route skill; record the class it returns as
-that reference says. Apply its action if the run is still active. At return,
-record the late reading.
+that reference says. Apply its action at a live phase boundary. If the run
+reached the end-of-run fallback, record the reading before the final push and
+finish closeout.
 
 When the work shows the plan was wrong, replan and announce why.
 

@@ -69,27 +69,15 @@ The executor's worktree is found with `git worktree list` (hunt names it
 `t<id>-...`). Record which sources were read; a class from the diff alone is
 weak and says so by its `evidence=diff`.
 
-## Classes
+## Classes, thresholds, and actions
 
-One class per reading, from the author's ruling (2026-12-04):
+Choose one class per reading, using the table below. Use `missed` when no
+reading was possible (§ The arm).
 
-| Class | Reading |
-|---|---|
-| `hang` | no new turn for 20 minutes or more |
-| `loop` | turns continue, no edit; the same command, failure or file read repeats |
-| `too_big` | real progress, but the exit criteria left would take another run |
-| `overspecified` | the diff grows in edge cases: regexes, allowlists, classification tables, "except when" branches, tooling to settle what a crude rule plus a measurement would |
-| `slow_model` | few turns, minutes apart, little done; the model is the bottleneck |
-| `advancing` | progress toward the exit criteria, nearly done or plainly on course |
-
-`missed` is not a class: it marks a record with no reading (§ The arm).
-
-## Thresholds and actions
-
-Record the classification before intervening. In a self-check, the outside
-reader returns the class and the inline hunt carries out the corresponding
-action at the phase boundary. For a late reading after the
-executor returns, or for a missed checkpoint, record only.
+Record the classification before intervening. In a self-check at a live phase
+boundary, the outside reader returns the class and the inline hunt carries out
+the corresponding action. For an end-of-run fallback, a late reading after the
+executor returns, or a missed checkpoint, record only.
 
 | Class | Threshold or evidence | Observer action |
 |---|---|---|
