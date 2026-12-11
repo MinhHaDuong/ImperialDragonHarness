@@ -6,6 +6,7 @@ Author: claude
 --- log ---
 2026-12-11T15:56Z claude created
 2026-12-11T15:56Z reviewer note filed from arena 1224 (readout 1236, arena main 68a7b11)
+2026-12-11T20:29Z reviewer filed from arena 1224 (final readout): Albert gemma seats filled 2026-12-11, readout no longer INTERIM (arena main 283909e, docs/1224-1227-bench/readout.md + tables.json). Changed full-panel medians: sol62m 20.50 -> 17.75 (10/10), dsv4p 15.00 -> 18.00 (10/10), sol62l 18.00 unchanged (now 10/10); ast62m, fab52m, qw4 unchanged. Pairs: ast62m vs sol62m -1.75 (n=10, CI [-4.75,-0.25] excludes 0); sol62l vs e2 -1.02 (n=10); sol62m vs e3 -2.00 (n=6); dsv4p vs ds17 -1.25 (n=10). Sol 6.2 default: not confirmed non-inferior, not shown inferior. Use tables.json at 283909e, not the interim rows.
 
 --- body ---
 
