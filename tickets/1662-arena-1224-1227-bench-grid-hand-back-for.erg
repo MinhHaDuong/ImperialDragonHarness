@@ -1,0 +1,53 @@
+%erg 0.1
+Title: Arena 1224-1227 bench: grid hand-back for Sol 6.2, Astra, Fable 5.2, DeepSeek V4 Pro, Qwen 4
+Created: 2026-12-11
+Author: claude
+
+--- log ---
+2026-12-11T15:56Z claude created
+2026-12-11T15:56Z reviewer note filed from arena 1224 (readout 1236, arena main 68a7b11)
+
+--- body ---
+
+## Context
+
+Filed from arena 1224 (with 1226, 1227, 1235; readout 1236). Answers harness 1626 (the grid names gpt-6.2-sol on
+Sol 6.1 numbers, `measured_as`) and 1627 (Sol 6.2 default worker). Readout: arena main 68a7b11,
+`docs/1224-1227-bench/readout.md` §9 (grid rows), data `docs/1224-1227-bench/tables.json`. The
+`docs/1224-1227-bench/analysis/results/analysis.json` produced by tournament-analysis.py is DEGENERATE (every leg
+read as pending because the runs are missing from the artifact index; cause not established): do not ingest it.
+
+**Status: INTERIM.** 40 gemma seats are pending (Albert daily cap): 7 bench legs (6 Sol, 1 dsv4p) and 33 rescored
+predecessor legs. The author conditioned an OpenRouter-free gemma fill on an agreement study. Rows marked
+provisional below may move; none is final.
+
+## Proposed rows (median judge score, coverage, median wall per leg, median USD per leg)
+
+- sol62l = gpt-6.2-sol @low (replaces e2; drop `measured_as` once final): 18.00, 8/10 full panel (two-seat 18.00 on
+  10/10), 2.45 min, 0.159 USD. Provisional.
+- sol62m = gpt-6.2-sol @medium (replaces e3): 20.50, 6/10 full panel (two-seat 14.25 on 10/10), 4.90 min, 0.378 USD.
+  Provisional.
+- ast62m = gpt-6.2-astra @medium (new): 14.25, 10/10, 3.47 min, 0.750 USD; lost both killer tickets vs sol62m.
+- fab52m = claude-fable-5-2 @medium (new): 25.50, 10/10, 13.51 min, 1.876 USD.
+- dsv4p = deepseek-v4-pro @high (new): 15.00, 9/10, 12.57 min, 0.460 USD (peak-rate upper bound); not above
+  deepseek-flash (ds17) at 5.9x cost.
+- qw4 = qwen/qwen4-35b-a3b on OpenRouter (Alibaba host, quantization unknown) @xhigh (new): 25.50 read on gemma and
+  nemoultra only (flashnext is conflicted), 10/10, 18.58 min, 0.051 USD.
+- GLM-5.4: verified (release, price, OpenRouter Z.AI fp8 route) and smoke only; author ruled the bench not worth the
+  real cash (estimate USD 50-75). No row.
+
+## Notes for the grid owner
+
+- Sol 6.2 default (1627): neither re-confirmed nor lapsed. sol62l vs e2 (rescored on the current panel) is -1.50 on
+  the full panel and -0.97 on two seats, with CIs spanning 0; sol62m vs e3 has too few paired tickets.
+- e2 23.25 in the grid is the uncorrected (pre-tariff) snapshot median; the corrected recomputation gives 20.25
+  (`archives/2026-10-13-arithmetic-correction/publication-impact/snapshot-recomputed.json` in arena).
+- Every pair with an October predecessor is hosted cross-date, so it is confounded by serving drift as well as by the
+  model version.
+- The arena edits no harness file; this ticket is the hand-back.
+
+## Exit criteria
+
+- [ ] Grid rows updated from the arena readout once it is final (or provisional rows marked as such)
+- [ ] `measured_as` exception for e2/e3 removed, or kept with a reason
+- [ ] 1627 default re-confirmed or lapsed on the final read
