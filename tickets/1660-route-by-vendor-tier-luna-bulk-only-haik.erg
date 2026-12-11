@@ -1,0 +1,82 @@
+%erg 0.1
+Title: Route by vendor tier: Luna bulk only, Haiku bulk under 100K, Terra cheap cross-family seat
+Created: 2026-12-11
+Author: Claude
+
+--- log ---
+2026-12-11T11:53Z Claude created
+2026-12-11T14:34Z reviewer harness received from arena (PR #2719): accepted after premise checks; framing correction on arena 1116
+
+--- body ---
+## Request
+
+Filed from arena (2026-12-11, interface session of the 1224-1227 bench), on an
+author ruling given in that session. Ticket-only handoff: the harness owns the
+route skill and decides the change.
+
+### Author ruling (2026-12-11)
+
+- Vendor tiers: Claude has three rings (Haiku, Sonnet, Opus/Fable); GPT has
+  four (Luna, Terra, Sol, Astra). Terra is Haiku's peer; Luna is a tier below.
+- Arena 1116 (hosted Q0-Q3 ladder, closed 2026-12-10) showed Luna losing to
+  Haiku. The author reads that as expected (Luna is the bulk tier), not as a
+  defect: "Luna for bulk, Terra compares to Haiku otherwise."
+- Haiku may take bulk work only when confident the job fits under 100K input
+  tokens (Haiku 5.5 list price is 0.10/0.50 per M up to 100K input, five
+  times that above; arena runner.py PRICE_TABLE "hl" tiers).
+
+### Proposed route changes
+
+1. Bulk (search, extraction, bulk reading): Haiku when the input is confidently
+   under 100K tokens; Luna when larger or unknown. "Confident" should be decided
+   on input size measurable before the call (e.g. bytes / 4 plus output
+   headroom); unmeasurable goes to Luna.
+2. Cheap work that needs judgment (triage, mechanical checks): Terra (GPT side)
+   or Haiku, not Luna.
+3. Cheap cross-family seat from Claude Code: `codex exec -m gpt-6.1-terra`
+   instead of `gpt-6-luna` (routes-recommendations-claude-code.md:23 and :117).
+   Note routes.json Codex effort finding (ticket 1365): pin medium.
+4. Remove the stale grid claim that quality is "tied with Luna on the arena
+   sample" (routes-recommendations-claude-code.md:95); 1116 contradicts it.
+
+Affected surfaces: skills/route/SKILL.md:111 (ÉCONOMIQUES default),
+routes-recommendations-codex.md:23-24, routes-recommendations-pi.md:22,
+routes-recommendations-claude-code.md:23, :95, :117, grid.json, routes.json.
+
+### Evidence status
+
+- Terra 6.1 is unbenched. Arena opens a bench for it (Pi + API, ten tickets),
+  queued after the 1224-1227 series; treat Terra routes as provisional until
+  that readout lands. Price per routes.json note: 1.00/5.00 per M up to 272K
+  input.
+- The 1224-1227 bench (Sol 6.2 @low/@medium, Astra 6.2, Fable 5.2, DeepSeek V4
+  Pro, Qwen 4 35B-A3B) is judging today; its grid hand-back arrives as a
+  separate harness ticket.
+
+## Exit criteria
+
+- [ ] Route skill reflects the tier rule above (or the harness records why not).
+- [ ] Terra routes marked provisional until the arena Terra readout, then
+      confirmed or revised.
+
+## Receiver review (harness, 2026-12-11)
+
+Disposition: accepted. Premise checks against origin/main 6b6a96358:
+
+1. Facts against framing: every cited surface reads as stated
+   (SKILL.md:111 names Luna the ÉCONOMIQUES default; codex :23-24, pi :22,
+   claude-code :23, :95, :117). The medium effort pin is routes.json:124
+   (harness ticket 1365, closed). Correction: "1116" is the arena ticket; the
+   harness 1116 is an unrelated Zotero ticket. Terra 6.1 is priced but
+   unbenched (routes.json note, ticket 1639), so the Terra rows stay
+   provisional as the request says.
+2. Duplicates and overlap: none. No open ticket or PR touches skills/route
+   (open PRs: 2716 memory smelt only); 1639 (Terra exists) is closed and
+   priced it; 1640 (Sol 6.2 default worker) is complementary, not overlapping.
+3. Ownership: harness, the route skill and its grid; arena owns the Terra
+   bench and the 1224-1227 hand-back ticket.
+4. Standing rulings: the request rests on the author's 2026-12-11 tier ruling,
+   which supersedes "Luna is the default absent a reason" (SKILL.md:111) for
+   judgment work; no conflict to raise.
+
+Implementation and priority follow the harness's normal planning.
