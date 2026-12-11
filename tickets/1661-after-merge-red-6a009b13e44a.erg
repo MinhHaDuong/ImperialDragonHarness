@@ -1,0 +1,29 @@
+%erg 0.1
+Title: After-merge red on main 6a009b13e44a: pytest-guard
+Created: 2026-12-11
+Author: merge-gate
+
+--- log ---
+2026-12-11T14:36Z merge-gate created
+
+--- body ---
+## Context
+
+Opened by `merge-gate.py run-after --open-ticket` (ticket 1251): the full
+declared set failed on main after a merge.
+
+Tip: 6a009b13e44a6dc3fd46cf48967da61734a1016d
+Failing checks: pytest-guard
+Last green after-merge tip: 6b6a963588f22fcf2b506c5299ff47bf5f99eabf
+Merges since (first parent, newest first):
+- 6a009b13e44a Merge pull request #2719 from MinhHaDuong/route-luna-tiers
+
+Failed tests (check, test id):
+- pytest-guard tests/test_perch_discovery.py::test_a_clean_codex_profile_gains_perch_only_after_install
+
+## Exit criteria
+
+- [ ] The checks named above pass on the repairing request's candidate, or the
+      red is shown to be environmental, its cause quoted from the after-merge log.
+
+Monitor, not a criterion: the after-merge record on the tip that lands the repair.
