@@ -108,9 +108,14 @@ General recommendations:
   reports, the default is re-confirmed or lapses. Opus
   stays listed with its measured rows.
 - Spend the least that the task tolerates. Smoke, routine, bulk and
-  cheap-to-verify work goes to the ÉCONOMIQUES cluster; Luna is the default
-  absent a reason, and Haiku 5.5 is its peer inside Claude Code. Keep a
-  Haiku worker under 100K prompt tokens (price x5 above).
+  cheap-to-verify work goes to the ÉCONOMIQUES cluster, by vendor tier (author
+  ruling, ticket 1660; arena 1116 showed Luna below Haiku, read as expected:
+  Luna is the bulk tier, Terra is Haiku's peer). Bulk work (search,
+  extraction, bulk reading): Haiku 5.5 when the input is measurably under
+  100K tokens (bytes / 4 plus output headroom; price x5 above), Luna when
+  larger or unmeasurable. Cheap work that needs judgment (triage, mechanical
+  checks): Terra (`gpt-6.1-terra`, provisional until the arena Terra bench
+  reads out) or Haiku, not Luna.
 - Review seats of gaze (correctness and red team included) start in the
   ÉCONOMIQUES cluster; gaze's plan
   raises a seat when the what needs it (`skills/gaze/references/plan.md`), and

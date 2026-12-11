@@ -19,8 +19,10 @@ Arena) is Sol 6.2 at low or medium (author ruling 1627; Sol 6.1 numbers under
 ticket 1626's exception, `measured_as`; when Arena 1224 reports, the default
 is re-confirmed or lapses), where the host's
 Pi reaches an OpenAI door; otherwise Codex launches it. For cheap
-work prefer the cluster default, Luna, or Haiku 5.5 when the Anthropic
-credentials are loaded. When a review of Claude-produced work must be
+work follow the tier rule (`SKILL.md`): bulk under 100K input tokens goes to
+Haiku 5.5 when the Anthropic credentials are loaded, larger or unmeasurable
+bulk to Luna, and cheap judgment work to Terra (provisional until the arena
+Terra bench) or Haiku, not Luna. When a review of Claude-produced work must be
 independent (high risk, `references/decorrelation.md`), choose a non-Anthropic
 model.
 

@@ -128,7 +128,8 @@
         "seat_rails_status": "flags read from --help 2026-10-27 (ticket 1256): read tools only, no shell, no write tool; codex holds the seat by its read-only sandbox instead. gaze_seat.py inserts them after the program and subcommand",
         "families": ["OpenAI"],
         "note": "Under a ChatGPT-account login every non-OpenAI model is rejected (HTTP 400). Read the 'model:' line of the session header; the model's own self-report is wrong (it said gpt-6.1-sol while running gpt-6-luna).",
-        "status": "verified 2026-10-08 (-m gpt-6-luna accepted; -m claude-haiku-5-5 rejected)"
+        "status": "verified 2026-10-08 (-m gpt-6-luna accepted; -m claude-haiku-5-5 rejected)",
+        "terra_status": "verified 2026-12-11 (codex-cli 0.177.1, --skip-git-repo-check --ignore-user-config -s read-only -m gpt-6.1-terra -c model_reasoning_effort=medium): header model gpt-6.1-terra, reasoning effort medium, answered; positive control gpt-6-luna same shape. Terra routes stay provisional until the arena Terra bench (ticket 1660)"
       }
     },
     "aider": {
