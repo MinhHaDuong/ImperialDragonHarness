@@ -5,6 +5,7 @@ Author: Claude
 
 --- log ---
 2026-12-11T11:53Z Claude created
+2026-12-11T14:34Z reviewer harness received from arena (PR #2719): accepted after premise checks; framing correction on arena 1116
 
 --- body ---
 ## Request
@@ -57,3 +58,25 @@ routes-recommendations-claude-code.md:23, :95, :117, grid.json, routes.json.
 - [ ] Route skill reflects the tier rule above (or the harness records why not).
 - [ ] Terra routes marked provisional until the arena Terra readout, then
       confirmed or revised.
+
+## Receiver review (harness, 2026-12-11)
+
+Disposition: accepted. Premise checks against origin/main 6b6a96358:
+
+1. Facts against framing: every cited surface reads as stated
+   (SKILL.md:111 names Luna the ÉCONOMIQUES default; codex :23-24, pi :22,
+   claude-code :23, :95, :117). The medium effort pin is routes.json:124
+   (harness ticket 1365, closed). Correction: "1116" is the arena ticket; the
+   harness 1116 is an unrelated Zotero ticket. Terra 6.1 is priced but
+   unbenched (routes.json note, ticket 1639), so the Terra rows stay
+   provisional as the request says.
+2. Duplicates and overlap: none. No open ticket or PR touches skills/route
+   (open PRs: 2716 memory smelt only); 1639 (Terra exists) is closed and
+   priced it; 1640 (Sol 6.2 default worker) is complementary, not overlapping.
+3. Ownership: harness, the route skill and its grid; arena owns the Terra
+   bench and the 1224-1227 hand-back ticket.
+4. Standing rulings: the request rests on the author's 2026-12-11 tier ruling,
+   which supersedes "Luna is the default absent a reason" (SKILL.md:111) for
+   judgment work; no conflict to raise.
+
+Implementation and priority follow the harness's normal planning.
