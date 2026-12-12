@@ -30,6 +30,11 @@ work.
   carry `gpt-6.2-sol` on Sol 6.1 measurements, recorded per arm as
   `measured_as` in `grid-coverage.json`. An arena `--grid` refresh rewrites
   both: the refresher re-applies them until an arena cycle measures 6.2.
+- Standing exception (author rulings 2026-12-11, ticket 1660): Terra
+  (`gpt-6.1-terra` @medium) is routed for cheap judgment work and gaze review
+  seats before it has a grid row, despite the two "never route" rules below.
+  It stays provisional, with no grid row, until the arena Terra bench reports;
+  that readout confirms or revises the Terra routes.
 
 Arena protocol, runner, analysis and reports live in the independent repository.
 See [the integration contract](../../design/arena-integration.md) for locations,
@@ -108,11 +113,18 @@ General recommendations:
   reports, the default is re-confirmed or lapses. Opus
   stays listed with its measured rows.
 - Spend the least that the task tolerates. Smoke, routine, bulk and
-  cheap-to-verify work goes to the ÉCONOMIQUES cluster; Luna is the default
-  absent a reason, and Haiku 5.5 is its peer inside Claude Code. Keep a
-  Haiku worker under 100K prompt tokens (price x5 above).
+  cheap-to-verify work goes to the ÉCONOMIQUES cluster, by vendor tier (author
+  ruling, ticket 1660; arena 1116 showed Luna below Haiku, read as expected:
+  Luna is the bulk tier, Terra is Haiku's peer). Bulk work (search,
+  extraction, bulk reading): Haiku 5.5 when the input is measurably under
+  100K tokens (bytes / 4 plus output headroom; price x5 above), Luna when
+  larger or unmeasurable. Cheap work that needs judgment (triage, mechanical
+  checks): Terra (`gpt-6.1-terra`, provisional until the arena Terra bench
+  reads out) or Haiku, not Luna.
 - Review seats of gaze (correctness and red team included) start in the
-  ÉCONOMIQUES cluster; gaze's plan
+  ÉCONOMIQUES cluster as judgment work (author ruling 2026-12-11, ticket
+  1660): Terra (`gpt-6.1-terra`, provisional until the arena Terra bench)
+  for an OpenAI seat, Haiku 5.5 for an Anthropic one, never Luna; gaze's plan
   raises a seat when the what needs it (`skills/gaze/references/plan.md`), and
   that overrides the ASSURANCE rule for judgment work, below, for those seats.
 - An advisor call (a one-shot question on a deep, well-defined problem: `raid`'s

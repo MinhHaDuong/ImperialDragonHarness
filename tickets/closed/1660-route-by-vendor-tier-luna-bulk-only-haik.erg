@@ -2,10 +2,13 @@
 Title: Route by vendor tier: Luna bulk only, Haiku bulk under 100K, Terra cheap cross-family seat
 Created: 2026-12-11
 Author: Claude
+Closed: autoclosed — PR #2721
 
 --- log ---
 2026-12-11T11:53Z Claude created
 2026-12-11T14:34Z reviewer harness received from arena (PR #2719): accepted after premise checks; framing correction on arena 1116
+2026-12-12T13:27Z reviewer author ruled review seats are judgment: Terra now, provisional (raid 28e70c)
+2026-12-12T13:32Z reviewer closed — autoclosed — PR #2721
 
 --- body ---
 ## Request
@@ -55,9 +58,12 @@ routes-recommendations-claude-code.md:23, :95, :117, grid.json, routes.json.
 
 ## Exit criteria
 
-- [ ] Route skill reflects the tier rule above (or the harness records why not).
-- [ ] Terra routes marked provisional until the arena Terra readout, then
+- [x] Route skill reflects the tier rule above (or the harness records why not).
+- [x] Terra routes marked provisional until the arena Terra readout, then
       confirmed or revised.
+      Provisional marking done (PR #2721); the confirm-or-revise step is the
+      revisit written into skills/route/SKILL.md (Terra standing exception),
+      triggered by the arena Terra readout's hand-back ticket, as for Sol (1626).
 
 ## Receiver review (harness, 2026-12-11)
 
@@ -80,3 +86,43 @@ Disposition: accepted. Premise checks against origin/main 6b6a96358:
    judgment work; no conflict to raise.
 
 Implementation and priority follow the harness's normal planning.
+
+## Imagine (raid 28e70c, 2026-12-11)
+
+Reimagine skipped (narrow, author-ruled). Blind-Spot pass (Sonnet 5.5,
+read-only) found three omissions; dispositions:
+
+1. Gaze review seats "start in the ÉCONOMIQUES cluster" (SKILL.md:112) and
+   the cross-family seat in decorrelation.md:36,:46 is Luna. The ruling does
+   not say whether review is bulk or judgment; Terra is ~10x Luna per token.
+   Held for the author: this change leaves the review-seat rule as is.
+2. Terra has no grid row; `gaze_seat.py` `grid_family` answers `unknown`
+   for it, and `test_route_grid.py` requires every row to join a coverage
+   arm. Decision: no new grid row; Terra appears in prose and routes only,
+   marked provisional, and a Terra seat launch passes `--family OpenAI`
+   explicitly where the docs show one.
+3. Codex door for Terra: probed 2026-12-11, codex-cli 0.177.1,
+   `codex exec --skip-git-repo-check --ignore-user-config -s read-only -m
+   gpt-6.1-terra -c 'model_reasoning_effort="medium"'`: header `model:
+   gpt-6.1-terra`, `reasoning effort: medium`, answered; positive control
+   gpt-6-luna same shape. Record it in routes.json beside :131.
+
+## Plan
+
+- SKILL.md:110-113: ÉCONOMIQUES rule becomes the tier rule (bulk: Haiku when
+  measurably under 100K input, else Luna; cheap judgment: Terra
+  (provisional) or Haiku, not Luna). Review-seat sentence: see the ruling below.
+- routes-recommendations-codex.md:23-24, -pi.md:22, -claude-code.md:23,
+  :93-97, :117: same rule per runtime; drop "tied with Luna/Haiku" claims
+  (arena 1116 contradicts; grid rows stay as measured).
+- grid.json ECONOMIQUES: Luna loses "(default)"; add a `when`/note carrying
+  the tier rule and Terra's provisional status, no member row for Terra.
+- routes.json: Terra door verification line (item 3).
+- Run tests/test_route_grid.py and the route-related tests; make check-fast.
+
+## Author ruling on review seats (2026-12-11)
+
+Asked in raid 28e70c: is code review bulk or judgment? Answer: "Terra now
+(provisional)". Gaze review seats are judgment work: Terra for an OpenAI
+seat, Haiku for an Anthropic one, never Luna (SKILL.md review-seat bullet).
+Supersedes Imagine item 1's hold.

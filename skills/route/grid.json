@@ -207,13 +207,14 @@
     },
     "ECONOMIQUES": {
       "members": [
-        "gpt-6-luna @medium (default)",
+        "gpt-6-luna @medium (bulk tier)",
         "claude-haiku-5-5 @medium",
         "deepseek-flash @high",
         "glm-5.3-flash @high*",
         "mimo-v2.6-flash @medium*"
       ],
-      "when": "routine, cheap-to-verify, bulk triage",
+      "when": "routine, cheap-to-verify, bulk; by vendor tier (ticket 1660)",
+      "tier_rule": "Bulk (search, extraction, bulk reading): claude-haiku-5-5 when the input is measurably under 100K tokens, gpt-6-luna when larger or unmeasurable. Cheap work needing judgment (triage, mechanical checks): gpt-6.1-terra (provisional until the arena Terra bench; no member row, unbenched) or claude-haiku-5-5, not Luna.",
       "caveat": "GLM Flash and Mimo remain provisional pending quota replay; no model-abandonment conclusion is supported by quota errors."
     },
     "LOCAL-PRIVE": {
