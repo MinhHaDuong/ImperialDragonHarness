@@ -2,11 +2,13 @@
 Title: Route by vendor tier: Luna bulk only, Haiku bulk under 100K, Terra cheap cross-family seat
 Created: 2026-12-11
 Author: Claude
+Closed: autoclosed — PR #2721
 
 --- log ---
 2026-12-11T11:53Z Claude created
 2026-12-11T14:34Z reviewer harness received from arena (PR #2719): accepted after premise checks; framing correction on arena 1116
 2026-12-12T13:27Z reviewer author ruled review seats are judgment: Terra now, provisional (raid 28e70c)
+2026-12-12T13:32Z reviewer closed — autoclosed — PR #2721
 
 --- body ---
 ## Request
@@ -56,9 +58,12 @@ routes-recommendations-claude-code.md:23, :95, :117, grid.json, routes.json.
 
 ## Exit criteria
 
-- [ ] Route skill reflects the tier rule above (or the harness records why not).
-- [ ] Terra routes marked provisional until the arena Terra readout, then
+- [x] Route skill reflects the tier rule above (or the harness records why not).
+- [x] Terra routes marked provisional until the arena Terra readout, then
       confirmed or revised.
+      Provisional marking done (PR #2721); the confirm-or-revise step is the
+      revisit written into skills/route/SKILL.md (Terra standing exception),
+      triggered by the arena Terra readout's hand-back ticket, as for Sol (1626).
 
 ## Receiver review (harness, 2026-12-11)
 
