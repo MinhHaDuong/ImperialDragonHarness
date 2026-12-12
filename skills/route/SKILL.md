@@ -117,7 +117,9 @@ General recommendations:
   checks): Terra (`gpt-6.1-terra`, provisional until the arena Terra bench
   reads out) or Haiku, not Luna.
 - Review seats of gaze (correctness and red team included) start in the
-  ÉCONOMIQUES cluster; gaze's plan
+  ÉCONOMIQUES cluster as judgment work (author ruling 2026-12-11, ticket
+  1660): Terra (`gpt-6.1-terra`, provisional until the arena Terra bench)
+  for an OpenAI seat, Haiku 5.5 for an Anthropic one, never Luna; gaze's plan
   raises a seat when the what needs it (`skills/gaze/references/plan.md`), and
   that overrides the ASSURANCE rule for judgment work, below, for those seats.
 - An advisor call (a one-shot question on a deep, well-defined problem: `raid`'s

@@ -6,6 +6,7 @@ Author: Claude
 --- log ---
 2026-12-11T11:53Z Claude created
 2026-12-11T14:34Z reviewer harness received from arena (PR #2719): accepted after premise checks; framing correction on arena 1116
+2026-12-12T13:27Z reviewer author ruled review seats are judgment: Terra now, provisional (raid 28e70c)
 
 --- body ---
 ## Request
@@ -113,3 +114,10 @@ read-only) found three omissions; dispositions:
   the tier rule and Terra's provisional status, no member row for Terra.
 - routes.json: Terra door verification line (item 3).
 - Run tests/test_route_grid.py and the route-related tests; make check-fast.
+
+## Author ruling on review seats (2026-12-11)
+
+Asked in raid 28e70c: is code review bulk or judgment? Answer: "Terra now
+(provisional)". Gaze review seats are judgment work: Terra for an OpenAI
+seat, Haiku for an Anthropic one, never Luna (SKILL.md review-seat bullet).
+Supersedes Imagine item 1's hold.
