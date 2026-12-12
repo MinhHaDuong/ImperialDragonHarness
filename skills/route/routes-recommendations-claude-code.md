@@ -91,13 +91,15 @@ effort: low`, and the worker wrote the requested file.
 
 ## Which model for which work
 
-- Search, extraction, triage, mechanical checks, bulk reading: `haiku`
+- Search, extraction, bulk reading: `haiku`
   (Haiku 5.5), only when the input is confidently under 100K prompt tokens,
   decided on a size measurable before the call (bytes / 4 plus output
   headroom), because the price multiplies by 5 above that. Larger or
   unmeasurable bulk goes to Luna (`codex exec -m gpt-6-luna`); otherwise
   split the task, or promote to `sonnet` and state why in the launch line.
   Arena 1116 ranked Luna below Haiku: Luna is the bulk tier, not a peer.
+- Triage and mechanical checks (cheap judgment): `haiku`, or Terra out of
+  Claude Code (below); never Luna.
 - Ordinary implementation and review: a Sol worker by default (ruling 1627,
   above); as an `Agent` child, `sonnet` at effort high.
 - Unattended implementation (batches, overnight), as an `Agent` child:

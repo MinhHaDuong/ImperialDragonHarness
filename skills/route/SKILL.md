@@ -30,6 +30,11 @@ work.
   carry `gpt-6.2-sol` on Sol 6.1 measurements, recorded per arm as
   `measured_as` in `grid-coverage.json`. An arena `--grid` refresh rewrites
   both: the refresher re-applies them until an arena cycle measures 6.2.
+- Standing exception (author rulings 2026-12-11, ticket 1660): Terra
+  (`gpt-6.1-terra` @medium) is routed for cheap judgment work and gaze review
+  seats before it has a grid row, despite the two "never route" rules below.
+  It stays provisional, with no grid row, until the arena Terra bench reports;
+  that readout confirms or revises the Terra routes.
 
 Arena protocol, runner, analysis and reports live in the independent repository.
 See [the integration contract](../../design/arena-integration.md) for locations,
