@@ -25,7 +25,7 @@ in the Smelt skill. Provenance: [inventory](../design/memory-v8/source-inventory
 
 ## Smelts
 
-- [Eighth](smelts/2026-11-10-eighth-smelt.md) — proposed, awaiting the author.
+- [Eighth](smelts/2026-11-10-eighth-smelt.md) — accepted, PR #2445 (2026-11-12).
 - [Seventh](smelts/2026-11-08-seventh-smelt.md) — accepted by the author
   2026-11-08; PR #2263.
 - [Sixth](smelts/2026-11-01-sixth-smelt.md) — accepted 2026-11-05 (PR #2197).
