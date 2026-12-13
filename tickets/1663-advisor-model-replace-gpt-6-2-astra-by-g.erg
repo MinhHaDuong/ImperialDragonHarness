@@ -1,0 +1,44 @@
+%erg 0.1
+Title: Advisor model: replace GPT-6.2 Astra by GPT-6.3 Astra in the route data
+Created: 2026-12-13
+Author: claude
+
+--- log ---
+2026-12-13T15:11Z claude created
+2026-12-13T15:12Z reviewer filed from arena 1247 (author request 2026-12-13); evidence in arena docs/1247-bench-astra63/readout.md
+2026-12-13T15:17Z reviewer received by harness: Arena 1247 readout confirms 10 Pi/API legs, 5 wins and 5 losses, no established quality gain or Codex availability. Current ASSURANCE lists only Opus 5.5. The 6.2 Astra mention in routes.json records a dated probe. Preserve that history and verify an active 6.3 advisor route rather than doing a text replacement.
+2026-12-13T15:17Z reviewer accepted for intake: 1662 (PR #2722) covers the earlier 6.2 benchmark. Coordinate grid edits there. No duplicate 6.3 request found in recent tickets, route commits or open PRs. Harness owns routing and runtime verification, Arena owns the benchmark. Apply the 2026-12-13 advisor ruling while retaining contested-call family separation, the Sol worker default (1627), and existing ceilings pending separate evidence. Implementation remains open.
+
+--- body ---
+## Context
+Filed from arena 1247 (bench of GPT-6.3 Astra), at the author's request of 2026-12-13:
+"Bon on remplace en tout cas dans le harnais en advisory model". The author's ruling is to replace
+GPT-6.2 Astra by GPT-6.3 Astra wherever the harness names Astra as the advisor (ASSURANCE cluster,
+`skills/route/SKILL.md` § Escalation: advisor first, `skills/route/routes.json`, `grid.json`,
+`ceilings.json`, recommendations files). This ticket is the proposal; the harness owns the change.
+
+## Evidence (arena, `docs/1247-bench-astra63/readout.md`, main at fdce290c)
+- Model id `gpt-6.3-astra`, served by the OpenAI API since 2026-12-11 (`GET /v1/models/gpt-6.3-astra` 200).
+  Price read on OpenAI's model page 2026-12-13: input 8, cached 0.40, output 40 USD per million tokens,
+  the same as 6.2; above 272K input tokens the request bills 16 / 0.80 / 60; context 1.05M.
+- Ten legs at medium effort, 10/10 OK: full-panel leg median 15.75 against 14.25 for 6.2 (0-30);
+  paired difference +0.75 [-2.75, +3.25], 5 wins / 5 losses. Not distinguishable at ten legs.
+- Cost USD 0.93 per leg against 1.00; summed wall time 1918 s against 2111 s.
+- The three judge seats disagree on the sign; a drift-anchor pass of 2026-12-13 found no seat drift.
+- Cross-date pair (6.2 served 2026-12-11, 6.3 on 2026-12-13): hosted serving drift is a confounder.
+
+So the replacement is a like-for-like version move, not a measured upgrade: same price, no detectable
+quality difference, slightly cheaper and faster on this sample. Sol 6.2 still reads 1.75 points above
+on the full panel; this ticket does not ask to change the Sol/Astra split.
+
+## Not checked by the reporter
+- Whether the Codex CLI on the author's hosts already serves `gpt-6.3-astra` on the subscription
+  (the bench went through the API with Pi, where the model had to be added to `~/.pi/agent/models.json`
+  by hand because Pi 1.8.0's catalogue lacks it).
+- Whether the context ceiling for Astra in `ceilings.json` should move with the 1.05M window.
+
+## Exit criteria
+- [ ] Every route-data mention of Astra as advisor names `gpt-6.3-astra`, with its date and source
+- [ ] The id is verified against the runtime that launches the advisor (Codex CLI and/or Pi)
+- [ ] Route tests and the grid coverage check pass
+- [ ] Arena 1247's hand-off criterion can cite this ticket
