@@ -1,6 +1,7 @@
 """Slow-ticket classification for lair step 15 (ticket 1239): synthetic records, no gh, no waiting."""
 
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
@@ -123,3 +124,14 @@ def test_nonsolve_matches_the_close_reason_not_a_passing_mention():
     assert st.nonsolve_of('Title: x\nClosed: duplicate of 1200\n') is not None
     assert st.nonsolve_of("Title: x\nClosed: won't do — author keeps 1126\n") is not None
     assert st.nonsolve_of('Title: x\nClosed: 2026-10-30 wontfix\n') is not None
+
+
+def test_multi_word_actor_close_counts_and_a_note_mentioning_closed_does_not(tmp_path):
+    since = datetime(2026, 11, 1, tzinfo=timezone.utc)
+    (tmp_path / '0001-a.erg').write_text(
+        '--- log ---\n2026-11-20T10:00Z Minh Ha-Duong created\n'
+        '2026-11-25T13:47Z Minh Ha-Duong closed — fixed — PR #2504\n')
+    (tmp_path / '0002-b.erg').write_text(
+        '--- log ---\n2026-11-20T10:00Z claude created\n'
+        '2026-11-21T10:00Z reviewer note closed the gap in the probe\n')
+    assert [t for t, _, _ in st._closed_since(tmp_path, since)] == ['0001']
