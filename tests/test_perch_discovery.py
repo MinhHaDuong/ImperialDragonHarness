@@ -110,7 +110,7 @@ def _claude_commands(home: Path) -> list[dict]:
     raise AssertionError("no Claude initialization response")
 
 
-def _codex_prompt(home: Path) -> str:
+def _codex_skills(home: Path) -> str:
     done = subprocess.run(
         ["codex", "debug", "prompt-input"],
         capture_output=True,
@@ -119,7 +119,10 @@ def _codex_prompt(home: Path) -> str:
         env=_env(home, CODEX_HOME=str(home / ".codex")),
     )
     assert done.returncode == 0, done.stderr[-2000:]
-    return done.stdout
+    _, start, rest = done.stdout.partition("<skills_instructions>")
+    skills, end, _ = rest.partition("</skills_instructions>")
+    assert start and end and "- " in skills, "Codex must report a skills list"
+    return skills
 
 
 def _pi_commands(home: Path) -> list[dict]:
@@ -156,19 +159,16 @@ def test_a_clean_claude_profile_gains_perch_only_after_install(profile):
 
 @pytest.mark.skipif(shutil.which("codex") is None, reason="codex CLI not installed")
 def test_a_clean_codex_profile_gains_perch_only_after_install(profile):
-    before = _codex_prompt(profile)
-    assert "perch" not in before.lower(), "negative control failed: perch already there"
-    assert "skills_instructions" in before, (
-        "positive control for the probe itself: codex must be reporting *some* "
-        "skills, or an empty result would prove nothing"
-    )
+    before = _codex_skills(profile)
+    assert "- perch:" not in before, "negative control failed: perch already there"
 
     perch.install("codex", "perch")
 
-    after = _codex_prompt(profile)
+    # Codex can list just the name and an aliased file path, without a description.
+    after = _codex_skills(profile)
     assert "- perch:" in after
-    description = perch.frontmatter(REPO / "skills" / "perch" / "SKILL.md")["description"]
-    assert description.split(".")[0] in after
+    installed = perch.target_path("codex", "perch") / "SKILL.md"
+    assert installed.samefile(REPO / "skills" / "perch" / "SKILL.md")
 
 
 @pytest.mark.skipif(shutil.which("pi") is None, reason="pi CLI not installed")
