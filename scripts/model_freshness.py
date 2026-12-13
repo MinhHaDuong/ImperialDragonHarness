@@ -36,7 +36,7 @@ def norm(model: str) -> str:
 def door_of(model: str) -> str | None:
     if model.startswith("gpt-oss"):  # open weights, served by other doors under aliases
         return None
-    return FAMILY_DOOR.get(re.split(r"[-.\d]", model, 1)[0])
+    return FAMILY_DOOR.get(re.split(r"[-.\d]", model, maxsplit=1)[0])
 
 
 def line_of(path: Path, needle: str) -> int:
@@ -92,9 +92,26 @@ def named_models(root: Path) -> dict[str, tuple[str, int]]:
     grid = route / "grid.json"
     for row in json.loads(grid.read_text())["grid"]:
         add(row["model"], grid)
-    for path in [route / "routes.json", *sorted(route.glob("routes-recommendations-*.md"))]:
-        for m in MODEL_ID.findall(path.read_text(encoding="utf-8")):
-            add(m, path)
+    # Route notes and verification transcripts contain retired model IDs.
+    # Read structured selections and the commands in recommendation docs.
+    def selections(value):
+        if isinstance(value, dict):
+            for key, child in value.items():
+                if key in {"model", "models", "default_model", "fallback_model"}:
+                    for model in MODEL_ID.findall(json.dumps(child)):
+                        add(model, routes)
+                else:
+                    selections(child)
+        elif isinstance(value, list):
+            for item in value:
+                selections(item)
+
+    routes = route / "routes.json"
+    selections(json.loads(routes.read_text(encoding="utf-8")))
+    for path in sorted(route.glob("routes-recommendations-*.md")):
+        for code in re.findall(r"`([^`]+)`", path.read_text(encoding="utf-8")):
+            for model in MODEL_ID.findall(code):
+                add(model, path)
     trace = root / "scripts" / "trace_events.py"
     if trace.exists():
         block = re.search(r"OPENAI_PRICING = \{(.*?)\n\}", trace.read_text(), re.S)
