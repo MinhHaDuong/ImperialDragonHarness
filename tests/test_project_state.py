@@ -657,3 +657,22 @@ def test_erg_legacy_block_alone_is_silent(tmp_path, monkeypatch):
     proj = _erg_proj(tmp_path, monkeypatch)
     _hook(proj, "# --- git-erg --- begin\nerg_bin=tickets/erg\n# --- git-erg --- end\n")
     assert ps.erg_state(proj)["legacy_block"] is None
+
+
+@pytest.mark.integration
+def test_molt_fingerprint_ignores_only_own_worktree(tmp_path):
+    repo = tmp_path / "primary"
+    _git(tmp_path, "init", "-q", "-b", "main", str(repo))
+    _git(repo, "-c", "user.name=Test", "-c", "user.email=test@example.org",
+         "commit", "--allow-empty", "-qm", "base")
+    before = ps.state_fingerprint(repo)
+    sweep = tmp_path / "housekeeping-22-33"
+    _git(repo, "worktree", "add", "-b", "housekeeping-20261213", str(sweep))
+    _git(repo, "worktree", "lock", "--reason", "molt housekeeping (pid 22)", str(sweep))
+    assert before and ps.state_fingerprint(sweep) == before
+    assert ps.state_fingerprint(repo) != before
+    (repo / "untracked").touch()
+    assert ps.state_fingerprint(sweep) != before
+    (repo / "untracked").unlink()
+    _git(repo, "worktree", "add", "-b", "other", str(tmp_path / "other"))
+    assert ps.state_fingerprint(sweep) != before
