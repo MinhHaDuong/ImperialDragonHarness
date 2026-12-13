@@ -5,6 +5,7 @@ Author: merge-gate
 
 --- log ---
 2026-12-11T14:36Z merge-gate created
+2026-12-13T15:14Z reviewer Imagine and plan: reproduced the after-merge description failure with Codex 0.177.1. Blind-spot review confirmed pilot-support requires discovery. Check the skills block before and after install and verify canonical file identity. Run the failing probe and make check-tests. No dependencies.
 
 --- body ---
 ## Context
