@@ -7,45 +7,51 @@ Author: claude
 2026-12-11T15:56Z claude created
 2026-12-11T15:56Z reviewer note filed from arena 1224 (readout 1236, arena main 68a7b11)
 2026-12-11T20:29Z reviewer filed from arena 1224 (final readout): Albert gemma seats filled 2026-12-11, readout no longer INTERIM (arena main 283909e, docs/1224-1227-bench/readout.md + tables.json). Changed full-panel medians: sol62m 20.50 -> 17.75 (10/10), dsv4p 15.00 -> 18.00 (10/10), sol62l 18.00 unchanged (now 10/10); ast62m, fab52m, qw4 unchanged. Pairs: ast62m vs sol62m -1.75 (n=10, CI [-4.75,-0.25] excludes 0); sol62l vs e2 -1.02 (n=10); sol62m vs e3 -2.00 (n=6); dsv4p vs ds17 -1.25 (n=10). Sol 6.2 default: not confirmed non-inferior, not shown inferior. Use tables.json at 283909e, not the interim rows.
+2026-12-13T16:02Z reviewer received by harness: checked Arena 283909e tables and section 9. All six arms have ten judged legs. Corrected the interim body. No duplicate found in recent tickets, grid history or open PRs. Ticket 1663 covers the distinct Astra 6.3 advisor role. Arena owns measurement, harness owns integration. Accepted for intake with 1626 and 1627 pending reassessment and 1663 preserved. No default or priority change.
 
 --- body ---
 
 ## Context
 
-Filed from arena 1224 (with 1226, 1227, 1235; readout 1236). Answers harness 1626 (the grid names gpt-6.2-sol on
-Sol 6.1 numbers, `measured_as`) and 1627 (Sol 6.2 default worker). Readout: arena main 68a7b11,
-`docs/1224-1227-bench/readout.md` §9 (grid rows), data `docs/1224-1227-bench/tables.json`. The
-`docs/1224-1227-bench/analysis/results/analysis.json` produced by tournament-analysis.py is DEGENERATE (every leg
-read as pending because the runs are missing from the artifact index; cause not established): do not ingest it.
+Arena 1224, 1226, 1227, and 1235 delivered their final results on 2026-12-11.
+Use Arena commit `283909e`, `docs/1224-1227-bench/readout.md` §9 and
+`docs/1224-1227-bench/tables.json` (readout ticket 1236). Albert supplied
+the remaining 40 Gemma judgments. Ignore the interim figures and the
+`analysis/results/analysis.json` export that marked every leg pending.
 
-**Status: INTERIM.** 40 gemma seats are pending (Albert daily cap): 7 bench legs (6 Sol, 1 dsv4p) and 33 rescored
-predecessor legs. The author conditioned an OpenRouter-free gemma fill on an agreement study. Rows marked
-provisional below may move; none is final.
+## Proposed grid rows
 
-## Proposed rows (median judge score, coverage, median wall per leg, median USD per leg)
+Each row reports medians over ten completed legs with zero failures.
+Qwen uses only Gemma and Nemoultra because Flashnext has a family conflict.
+The other rows use three judges. Compare models on shared judges.
 
-- sol62l = gpt-6.2-sol @low (replaces e2; drop `measured_as` once final): 18.00, 8/10 full panel (two-seat 18.00 on
-  10/10), 2.45 min, 0.159 USD. Provisional.
-- sol62m = gpt-6.2-sol @medium (replaces e3): 20.50, 6/10 full panel (two-seat 14.25 on 10/10), 4.90 min, 0.378 USD.
-  Provisional.
-- ast62m = gpt-6.2-astra @medium (new): 14.25, 10/10, 3.47 min, 0.750 USD; lost both killer tickets vs sol62m.
-- fab52m = claude-fable-5-2 @medium (new): 25.50, 10/10, 13.51 min, 1.876 USD.
-- dsv4p = deepseek-v4-pro @high (new): 15.00, 9/10, 12.57 min, 0.460 USD (peak-rate upper bound); not above
-  deepseek-flash (ds17) at 5.9x cost.
-- qw4 = qwen/qwen4-35b-a3b on OpenRouter (Alibaba host, quantization unknown) @xhigh (new): 25.50 read on gemma and
-  nemoultra only (flashnext is conflicted), 10/10, 18.58 min, 0.051 USD.
-- GLM-5.4: verified (release, price, OpenRouter Z.AI fp8 route) and smoke only; author ruled the bench not worth the
-  real cash (estimate USD 50-75). No row.
+| Arm | Model | Effort | Score / 30 | Wall time | Cost per leg |
+|---|---|---|---:|---:|---:|
+| sol62l | gpt-6.2-sol | low | 18.00 | 2.45 min | 0.1588 USD |
+| sol62m | gpt-6.2-sol | medium | 17.75 | 4.90 min | 0.3782 USD |
+| ast62m | gpt-6.2-astra | medium | 14.25 | 3.47 min | 0.7500 USD |
+| fab52m | claude-fable-5-2 | medium | 25.50 | 13.51 min | 1.8755 USD |
+| dsv4p | deepseek-v4-pro | high | 18.00 | 12.57 min | 0.4602 USD |
+| qw4 | qwen/qwen4-35b-a3b (OpenRouter, Alibaba) | xhigh | 25.50 | 18.58 min | 0.0513 USD |
+
+DeepSeek cost is a peak-rate upper bound. Qwen quantization is unknown.
+GLM-5.4 had a smoke test only. The author declined the full benchmark.
+Keep it out of the measured rows.
 
 ## Notes for the grid owner
 
-- Sol 6.2 default (1627): neither re-confirmed nor lapsed. sol62l vs e2 (rescored on the current panel) is -1.50 on
-  the full panel and -0.97 on two seats, with CIs spanning 0; sol62m vs e3 has too few paired tickets.
-- e2 23.25 in the grid is the uncorrected (pre-tariff) snapshot median; the corrected recomputation gives 20.25
-  (`archives/2026-10-13-arithmetic-correction/publication-impact/snapshot-recomputed.json` in arena).
-- Every pair with an October predecessor is hosted cross-date, so it is confounded by serving drift as well as by the
-  model version.
-- The arena edits no harness file; this ticket is the hand-back.
+- Review sol62l and sol62m against e2 and e3 (1626). The paired median
+  differences were −1.02 (10 pairs, 95% CI −2.21 to +4.17) and −2.00
+  (6 pairs, 95% CI −6.50 to +4.75). Both intervals include zero. Runs on
+  different dates confound model changes with serving drift. The evidence
+  establishes neither non-inferiority nor inferiority for Sol 6.2.
+- The harness and author still need to decide the default under 1627.
+  The main conversation remains outside that ruling.
+- The October e2 snapshot reports 23.25 before the tariff correction.
+  The corrected value is 20.25 (Arena
+  `archives/2026-10-13-arithmetic-correction/publication-impact/snapshot-recomputed.json`).
+- Keep Astra 6.2 as benchmark evidence. The separate Astra 6.3 advisor
+  decision and its ast63m row remain in force (1663).
 
 ## Exit criteria
 
