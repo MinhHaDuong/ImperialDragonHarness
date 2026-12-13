@@ -183,13 +183,14 @@ executing, new tickets in the same project. Irreversible calls always wait.
 1. **Ask up first**: use the ASSURANCE advisor route in Choosing a worker.
    If no eligible advisor is reachable, take step 2. If the advisor agrees
    with your pick and the call is reversible, act and report.
-2. **Otherwise ask the author**, advisor's view beside your pick, and keep
-   working. Reversible options worth building → build each on its own
-   branch in ≤5 min, gaze it (merge § Gating tiers); no merge.
+2. **Otherwise ask the author** and keep working. Include the advisor's view
+   beside your pick when available. Reversible options worth building → build
+   each on its own branch in ≤5 min, gaze it (merge § Gating tiers); no merge.
 3. **Author back within 5 minutes** → their pick; delete the other branch.
    Still away, or no author in the loop → the advisor picks on the built
    evidence (a cross-family seat if stakes are high); keep the loser
-   until the author sees the report.
+   until the author sees the report. If no eligible advisor is reachable,
+   defer the decision and continue unrelated work.
 
 ## Safeguard fallback (Opus 5.5, Fable 5.x)
 
