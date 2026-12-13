@@ -2,6 +2,7 @@
 Title: Arena 1224-1227 bench: grid hand-back for Sol 6.2, Astra, Fable 5.2, DeepSeek V4 Pro, Qwen 4
 Created: 2026-12-11
 Author: claude
+Closed: autoclosed — PR #2731
 
 --- log ---
 2026-12-11T15:56Z claude created
@@ -12,6 +13,7 @@ Author: claude
 2026-12-13T16:21Z reviewer Plan: Start with a six-arm comparison against Arena 283909e tables.json and section 9, then run route tests. Replace e2/e3, update matching coverage, recommendations, door notes and STATE. Preserve all unrelated rows and policy. Respect Qwen conflicts even when a score is present, and the DeepSeek upper bound. Describe a historical-only scratch refresh in design/arena-integration.md because the legacy reader assumes every arm is present. No Arena edits or paid calls.
 2026-12-13T16:22Z reviewer Feasibility WARN: CORRECTION to Imagine. Arena 283909e docs/1224-1227-bench/preregistration.md H1 explicitly says the default lapses unless paired medians are nonnegative with no added failures. The full-panel estimates of -1.02 and -2.00 miss that rule. The readout leaves policy to the harness and author. Ruling requested. Do not treat the initial continuity advice as a decision. Independent data integration is feasible. Qwen uses conflict metadata and the older command needs scratch isolation. No overlapping implementation.
 2026-12-13T16:55Z coder note Author ruling (2026-12-13, option A): let the automatic Sol 6.2 default under 1627 lapse per preregistration H1. Both paired full-panel medians were negative, both intervals span zero, and there were zero added failures. Choose implementation and ordinary review workers by task. Sol 6.2 remains eligible at low and medium. The ruling covers launched workers and review seats, with the main conversation excluded.
+2026-12-13T17:08Z reviewer closed — autoclosed — PR #2731
 
 --- body ---
 
