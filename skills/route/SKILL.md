@@ -26,14 +26,10 @@ work.
   `provisional`; they are not routing-grade until the cycle closes.
 - After each cycle: refresh the grid AND `routes.json` (status, prices, caps,
   `last_verified`), in the same pass as the cycle verdict.
-- Standing exception (author ruling 2026-12-02, ticket 1626): the Sol rows
-  carry `gpt-6.2-sol` on Sol 6.1 measurements, recorded per arm as
-  `measured_as` in `grid-coverage.json`. An arena `--grid` refresh rewrites
-  both: the refresher re-applies them until an arena cycle measures 6.2.
-- When refreshing from a historical series, carry forward the Arena 1247
-  `ast63m` row, its matching coverage, and the ASSURANCE `advisor` entry in
-  `grid.json` if the refresh omits them. The 2026-12-13 readout in the coverage
-  entry gives the source for that row.
+- Arena 1224–1227 measured Sol 6.2 at low and medium, replacing the Sol 6.1
+  proxy rows and retiring ticket 1626. Integrate new series from their pinned
+  readouts. Use the historical refresh in the integration contract only for
+  October data, with its scratch grid and coverage inputs.
 - Standing exception (author rulings 2026-12-11, ticket 1660): Terra
   (`gpt-6.1-terra` @medium) is routed for cheap judgment work and gaze review
   seats before it has a grid row, despite the two "never route" rules below.

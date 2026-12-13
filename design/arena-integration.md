@@ -15,15 +15,37 @@ provisional cycle-3 candidates (f1x and f2m); their pinned readout, metric
 definitions and coverage limits are recorded in the route grid and coverage
 files. Existing legacy rows and role clusters remain unchanged.
 
-To prepare an explicit refresh in a harness review branch, set both roots:
+Arena 1224–1227 replaced the Sol 6.1 proxy rows `e2` and `e3` with
+`sol62l` and `sol62m`, retiring ticket 1626. It also added `ast62m`,
+`fab52m`, `dsv4p`, and `qw4`. Arena commit `283909e`,
+`docs/1224-1227-bench/tables.json` and `readout.md` §9 give the final arm
+and leg data. For Qwen, drop seats flagged in each leg's `conflicted`
+list before computing the score. Gemma and Nemoultra contribute their
+mean scaled to 30. Compare against arms scored on those same seats.
+DeepSeek's per-leg cost uses its peak rate. Carry forward the Astra 6.3
+row, matching coverage, and the ASSURANCE advisor entry from Arena 1247
+when integrating subsequent series.
+
+To reproduce the **historical** October grid from an Arena checkout with
+the old raw runs, set `ARENA_ROOT` and run from the harness worktree:
 
 ```bash
-python3 "$ARENA_ROOT/scripts/tournament-analysis.py" --arena "$ARENA_ROOT" \
-  --grid "$IDH_ROOT/skills/route/grid.json"
+mkdir -p .tmp/arena-legacy &&
+cp "$ARENA_ROOT/tests/fixtures/route/"{grid.json,grid-coverage.json} .tmp/arena-legacy/ &&
+PYTHONDONTWRITEBYTECODE=1 python3 "$ARENA_ROOT/scripts/tournament-analysis.py" \
+  --legacy --arena "$ARENA_ROOT" --grid .tmp/arena-legacy/grid.json \
+  > .tmp/arena-legacy/analysis.json
 ```
 
-Review coverage/provisional marks and update `routes.json` in the same pass.
-This command writes the specified grid and its sibling coverage file.
+The legacy reader joins every input row to its historical report by arm
+and rewrites the scratch grid and its sibling coverage file. Use the
+scratch output for historical checks. The archived tariff recomputation
+at `archives/2026-10-13-arithmetic-correction/publication-impact/snapshot-recomputed.json`
+gives e2 a corrected median of 20.25/30 for the October panel (the legacy
+reported median was 23.25/30). Use the same-panel predecessor rescoring in
+the December readout for Sol comparisons. Integrate current series from
+their reviewed readouts into the live grid and coverage, and record
+verified door changes in `routes.json` in the same pass.
 
 Open tickets transferred with their original IDs and complete journals:
 1048, 1049, 1050, 1051, 1058, 1061, 1087, 1093. Their current files live in
