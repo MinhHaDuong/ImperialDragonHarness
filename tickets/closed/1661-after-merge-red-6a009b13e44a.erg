@@ -2,10 +2,13 @@
 Title: After-merge red on main 6a009b13e44a: pytest-guard
 Created: 2026-12-11
 Author: merge-gate
+Closed: autoclosed — PR #2725
 
 --- log ---
 2026-12-11T14:36Z merge-gate created
 2026-12-13T15:14Z reviewer Imagine and plan: reproduced the after-merge description failure with Codex 0.177.1. Blind-spot review confirmed pilot-support requires discovery. Check the skills block before and after install and verify canonical file identity. Run the failing probe and make check-tests. No dependencies.
+2026-12-13T15:17Z reviewer Checkpoint raid 34c30c: a33b642cf passes make check-tests (4052 passed, 4 skipped). Gaze reproduced the old failure and passed the new test on Codex 0.177.1.
+2026-12-13T15:17Z reviewer closed — autoclosed — PR #2725
 
 --- body ---
 ## Context
@@ -24,7 +27,7 @@ Failed tests (check, test id):
 
 ## Exit criteria
 
-- [ ] The checks named above pass on the repairing request's candidate, or the
+- [x] The checks named above pass on the repairing request's candidate, or the
       red is shown to be environmental, its cause quoted from the after-merge log.
 
 Monitor, not a criterion: the after-merge record on the tip that lands the repair.
