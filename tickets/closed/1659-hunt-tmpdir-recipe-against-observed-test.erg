@@ -2,9 +2,12 @@
 Title: Hunt TMPDIR recipe against observed test failures
 Created: 2026-12-06
 Author: smelt
+Closed: fixed — hunt § Worktree keeps the default TMPDIR for tests
 
 --- log ---
 2026-12-06T09:30Z smelt created
+2026-12-13T23:02Z reviewer closed — fixed — hunt § Worktree keeps the default TMPDIR for tests
+2026-12-13T23:03Z reviewer note night ruling (author asleep, reversible): advisor Fable agreed. Keep $W/.tmp for explicit scratch paths, default TMPDIR for tests. Evidence 2026-12-13 on padme at a20f95f: suite stuck at 99 % for over 4 min with TMPDIR=$W/.tmp, 4056 passed in 50 s by default; merge-gate.py:603-611 already strips TMPDIR (ticket 1498)
 
 --- body ---
 ## Context
