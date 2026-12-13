@@ -1,21 +1,19 @@
 # Architecture: skills, catalog, docs, hooks and instructions
 
 ## Current guidance
-- **Catalog is generated** from `SKILL.md` frontmatter by `scripts/gen_skills_catalog.py`; after a name/description/category/order change run `make skills-catalog`. `Not for`/`Use for`/`Use to`/`Keyword(s):` stay in `description:` as routing hints; a hand edit fails the drift check ([1861][source1]); category under `metadata.category` ([catalog][source2]).
-- **Skill names** ([rulings][source14]): lifecycle names stay dragon-themed; object skills carry their directory's name (`/paper`, `/mission`, `/post`, 2026-11-09); only user-invoked skills get a name and resident card; internal step = script, else runbook, else reference ([1228][source3]). Cards: budget 7000 chars ([1129][source4]). The tracked skills census caps at 6300: `/post` took it to 6323 and three description trims to 6248, cap not raised [4afd][source15].
-- **Skill case notes** (`memory/skills/<skill>.md`) are pushed at skill load and re-selected by smelt each run (tickets 1431, 1432); example `memory/skills/merge.md` ([design][source6], [raid 3d5ae7][source7]).
-- **Rules loading per runtime** is measured in `rules/README.md` § Loading per runtime (re-probe 2026-11-01): Claude Code loads the resident rules every session and strips HTML comments; Codex and Pi get them via generated AGENTS.md files plus conditional (`paths:`) rules (1424) ([ruleset review][source8]).
-- **Resident budgets are composed.** `tests/test_rules_resident_budget.py` caps loaded rules at 15186 chars, raised from 15100 only with a ticket (1497, the interface-ceiling sentence in `rules/guards.md`) [2358][source16]; a budget can pass per base and fail after a sibling merge: rebase, re-set, re-gate ([6958fe][source9]).
-- **Rules diet** (PR 2137, 1410): procedure lives in `skills/hunt/references/`, route § Escalation and harness-doctor's diagnosis discipline; § Cycle holds Imagine → Plan → Execute → Verify → Celebrate. guards.md (PR 2142): tickets are the only channel into another project ([ruleset review][source10]).
-- **No Imagine skill** (author, 1415/1417 closed 2026-11-10): raid Phase 2 runs the per-ticket reimagine at the lead's judgment and the Blind-Spot pass always; `design/design-note-template.md` gained a status line, a `needs-human` rule for a proposed note's ticket and "reproduce each number before recommending" [morn][source17].
-- **Docs.** `docs/` is git-ignored staging; design history in `design/` (renamed from `conception/` by PR 2310, 1477; byte-identical blobs); the editorial-brief glob and gaze prose panel keep a transitional `design/ or conception/` until the projects' alignment tickets close (check ~2026-11-23) [1477][source18]. STATE capped at 40 lines. Propagation enforced: catalog drift, STATE cap, `tests/test_root_doc_paths.py` ([1945][source11]).
-- **Instruction sweep.** 24 of 94 findings confirmed; rulings: no model names in instructions, no private memory store ([1622][source12]). **Hooks** output is declarative ([1545][source13]).
-- **Taxonomy (author, 2026-10-30).** Rules are law, skills/scripts apply them, configuration regulates, memory is jurisprudence. A skill cites another skill or rule instead of paraphrasing its contract (1438) [rulings]. The government memo's cooldown ended with the author's triage (1369) [morn][source17].
-- Wording pins in tests are removed on sight in a PR's diff (PRs 2367, 2386); some remain in `tests/test_ticket_sweep.py::test_skills_call_the_script` [2367][source19].
+- **Catalog is generated** from `SKILL.md` frontmatter (`scripts/gen_skills_catalog.py`); after a name/description/category/order change run `make skills-catalog`; routing hints stay in `description:`; a hand edit fails the drift check; category under `metadata.category` [source1][source2].
+- **Skill names** ([rulings][source14]): lifecycle names stay dragon-themed; object skills carry their directory's name (`/paper`, `/mission`, `/post`); only user-invoked skills get a name and resident card; internal step = script, else runbook, else reference [source3]. Cards: budget 7000 chars [source4].
+- **The tracked skills census caps at 6300 chars** (`tests/test_resident_census.py`) and is always nearly full: `/post`, `/replicate` (1555, then 2633) and `/dashboard` (6388, PR 2704) each forced trims of their own or other descriptions; the cap was never raised [source15][1552][doc][dash].
+- **Skill case notes** (`memory/skills/<skill>.md`) are pushed at skill load and re-selected by smelt [source6][source7].
+- **Rules loading** is measured in `rules/README.md` § Loading per runtime (1424) [source8]. **Resident budgets are composed**: `tests/test_rules_resident_budget.py` caps loaded rules at 15186 chars, raised only with a ticket [source16]; a budget can fail after a sibling merge: rebase, re-set, re-gate [source9].
+- **Rules diet** (1410): procedure lives in hunt references, route § Escalation and harness-doctor's diagnosis discipline; tickets are the only channel into another project [source10]. No Imagine skill (1415/1417): raid Phase 2 covers it; the design-note template gained a status line, `needs-human` for a proposed note's ticket and "reproduce each number" [source17].
+- **A skill defines generic organization; projects implement** (author, 1555): `/replicate` takes its folder from the caller [1552]. `/replicate` grew to 61 commits in two weeks of received tickets; the doctor visit cut SKILL.md 734 → 640 body lines (1621) [hd][doc].
+- **Agnostic check** (`scripts/check-agnostic.sh`) refuses absolute home paths in ticket logs and committed evidence (REROLLs on PRs 2464, 2552, 2567, 2593) and `github.com` even as plain text: cite repository and commit [gui][1575][96ff][d471][i4r].
+- **Docs.** `docs/` is git-ignored staging; design history in `design/` (1477); gaze's prose panel still names `conception/` for unrenamed projects [source18]. STATE capped at 40 lines; propagation enforced [source11].
+- **Taxonomy (author, 2026-10-30).** Rules are law, skills/scripts apply them, configuration regulates, memory is jurisprudence; a skill cites another's contract rather than paraphrasing [rulings]. Wording pins in tests are removed on sight [source19]. Instruction-sweep rulings: no model names in instructions, no private memory store [source12]. Hooks output is declarative [source13].
 ## Hazards
-
-- Route skill lines 67 and 115 and `routes-recommendations-claude-code.md:24` still call 230K a hard floor without the interface-session exception; `rules/guards.md` does not define "interface session" (gaze considers, not fixed) [2358][source16].
-
+- Route says "hard floor" for 230K and states the interface exception lines later; `rules/guards.md` does not define "interface session" [source16].
+- `claude doctor` (2.1.333) reports install health only, no per-skill section; `claude plugin validate` checks a skill copy; `skill_text_lint.py` crashes on a directory argument [hd].
 ## Open questions
 - Stop-hook ship state unverified (1164 closed).
 
@@ -47,5 +45,15 @@
 [source17]: ../journal/2026/2026-11-10-roar-morning-landings-1369-1417-1465-1504-1505-1506.md
 [source18]: ../journal/2026/2026-11-09-conception-to-design-rename-pr2310.md
 [source19]: ../journal/2026/2026-11-10-roar-pr2367-housekeeping-notes-pins-removed.md
+[1552]: ../journal/2026/2026-11-25-roar-1552-replicate-decomposition.md
+[doc]: ../journal/2026/2026-12-01-roar-replicate-doctor-1621.md
+[hd]: ../journal/2026/2026-12-01-harness-doctor-replicate.md
+[dash]: ../journal/2026/2026-12-05-dashboard-views.md
+[gui]: ../journal/2026/2026-11-12-guichet-1541-publish-notes-collection.md
+[1575]: ../journal/2026/2026-11-27-raid1575-receiving.md
+[96ff]: ../journal/2026/2026-11-27-roar-raid96ff36-cumulative-replication.md
+[d471]: ../journal/2026/2026-11-30-raid1593-1599-delivery.md
+[i4r]: ../journal/2026/2026-12-03-roar-i4r-comparison-rulings.md
+- Off the page, in their episodes: the instruction sweep (24 of 94) [source12], `docs/` and `design/` renames, government memo triage (1369) [source17], `ticket_sweep` pins [source19], dashboard's dev-infra helper ([81bb](../journal/2026/2026-12-06-raid-81bb57-dev-infra-helper.md)), the replicate data-forensics and Makefile raids ([f6eb](../journal/2026/2026-12-03-raid-f6eb95-replicate-data-forensics.md), [fc18](../journal/2026/2026-12-03-raid-fc18a7-replicate-makefile.md)), [1619](../journal/2026/2026-12-01-raid-053cf6-1619-extension-mandate.md).
 
 ## Fallback

@@ -6,22 +6,21 @@ drives. Rules: `rules/guards.md`, `rules/coding-python.md`, `rules/zotero.md`.
 
 ## Current guidance
 Hosts (dated measurements and author statements).
-- padme: Threadripper PRO 3975WX, 32 physical cores / 64 threads (`lscpu`, 2026-10-30); shared with arena coders. State concurrent load with any timing. padme runs no sshd.
-- padme disk: `/` and `/home` one btrfs; `/scratch` unsnapshotted ext4 (TMPDIR); snapper held no home snapshots 2026-10-30, timeline timer stopped until the backup disk. `tmp-sweep.timer` (6 h) deletes `/tmp` entries idle > 24 h; skips worktree `.tmp/`.
-- doudou alone runs the Nextcloud client; padme syncs nothing; sync problems are doudou's (author, 2026-10-30). The CNRS carnet, missions and papers folders live on doudou, outside git: their pointer lines are author acts [4afd][source13]. Non-login `ssh` PATH omits `~/.local/bin` [source1]; uv: one subvolume for cache+env or `UV_LINK_MODE=clone`.
+- padme: Threadripper PRO 3975WX, 32 cores / 64 threads (2026-10-30), shared with arena coders; state load with any timing. No sshd. `/` and `/home` one btrfs; `/scratch` ext4 (TMPDIR); no home snapshots, timeline timer stopped until the backup disk (2026-10-30). `tmp-sweep.timer` (6 h) deletes `/tmp` entries idle > 24 h. Its non-interactive `~/.bashrc` returns before `~/.local/bin/env` [adb6].
+- padme's project checkout is `~/CNRS/projets/actifs/padme`, outside `~/CNRS/code/`; a `find ~ -maxdepth 4` missed it [5b23]. Arena lives only on padme, no remote: tickets filed over ssh, landed by local `merge --no-ff` [sol][1231].
+- doudou alone runs Nextcloud; the CNRS carnet, missions and papers folders live there, outside git [source13]. Non-login `ssh` PATH omits `~/.local/bin` [source1]. The automatic harness refresh is purged: doudou's `claude-refresh` units deleted, nothing replaces them (author) [purge].
 
-Data (author ruling 2026-10-31, tracker 1401): `DATASETS_DIR` both hosts, `MIRRORS_DIR` padme only, in `~/.config/environment.d/50-datasets.conf`. Transcript archive `$DATASETS_DIR/ours/agent-sessions` (`raw/<host>/<runtime>/`, `launches.jsonl`, `spool/<host>/`) [source2][source3]; doudou rsyncs to padme (PR 2120). The runtime roots have one definition, `scripts/transcript_spool.py` (1520); the context audit reads this host live and other hosts from the archive, with no ssh (1519) [075f][source14].
+Data (author, tracker 1401): `DATASETS_DIR` both hosts, `MIRRORS_DIR` padme only (`~/.config/environment.d/50-datasets.conf`). Transcript archive `$DATASETS_DIR/ours/agent-sessions`; doudou rsyncs to padme; roots defined once in `scripts/transcript_spool.py` [source2][source14].
 
-Credentials. Agent sessions use `GH_CONFIG_DIR=~/.config/gh-agent`, a narrow token: no settings writes, no workflow-file pushes, no issue close or delete [erg][source15]; expires ~2027-10-27, then sync `~/.config/keys/github.env` per host and re-login. Secrets to `curl` via stdin, never argv. A bench passing its environment to `sudo --preserve-env` logged a token in padme's system journal; the author left it as is [erg][source15].
+Credentials. Agents use `GH_CONFIG_DIR=~/.config/gh-agent`, a narrow token (no settings, workflow pushes, issue close) [source15]; expires ~2027-10-27. Secrets to `curl` via stdin. A bench logged a token in padme's journal (left as is) [source15]; a coder listing `~/.config/keys/` printed non-key lines into its transcript [adb6].
 
-Zotero (`scripts/zotero.py`, live local API for writes and guards, immutable SQLite available for report-only `check-staging` since ticket 1624. Live tests use a private Xvfb or skip) [source6][source7]. Identity: Zotero's own attachment md5 first, then identifiers (.bib, url/eprint, page text), title last (1502); identifier inequality alone is no proof of another work; embedded titles are hints ([rulings][source16]). Receipts: `<staging>/.receipts.jsonl` (1503) [f7aa][source17]. The project-specific filename suffix list left the shared helper (PR 2370). Writes reach existing items only as reports; reconcile on demand, not in Molt. Zotero 10 takes local writes (9.x not); ask the author to open Zotero [source9]. DOIfetch: not in `idh install`; `scripts/doifetch.sh` pins v0.4.0 (PR 2492; one plain spec, no `shadow` extra since DOIfetch dropped bs4 [source19]) via `uvx`; pass `--output-dir` on every launch; failed download exits 69; batch `.txt` only [source10][fc10][source18].
+Zotero (`scripts/zotero.py`): writes and guards on the live local API; report-only `check-staging` reads `zotero.sqlite` with `immutable=1` (`mode=ro` refused "locked"): doudou, 305 files, 25 s vs 374 s and 849 requests, 0 verdict changes (1624). It probes tables and columns, not version numbers (author); attachment full text is never credited to the parent; `docs/` is canonical for PDFs and always searched [1624]. Zotero launched over ssh with `DISPLAY=:0` did not answer in 90 s on either host; open it at the desk [1624]. Identity: attachment md5, then identifiers, title last; embedded titles are hints [source16]. Receipts: `<staging>/.receipts.jsonl` [source17]. Writes reach existing items only as reports; reconcile on demand, not in Molt. Zotero 10 takes local writes (9.x not) [source9]. DOIfetch (not in `idh install`): `scripts/doifetch.sh` pins v0.4.0, one plain spec; a named `scihub`/`libgen` source exits 2 (shadow sources only after open channels fail, 1448); pass `--output-dir`; failed download exits 69; batch `.txt` only [source19][2f4a][source10].
 
 ## Hazards
-- `ssh host bash -s < script`: a stdin-reading command swallows the script, exit 0; use `< /dev/null` [source12].
-- `grep` is a ripgrep function honouring `.gitignore`; use `/usr/bin/grep` for credential sweeps. Use `python3 -m pytest`.
-- A sweep is blind when positive `-g` globs drop `-t py`; fire a positive control first. Dotfile "to EOF" replacement dropped lines; use an end marker. A tool output once displayed an API key (rotated). The local API ignores an `md5=` filter on attachments; `report-duplicates` took 63 s for 8,850 attachments [f7aa][source17].
+- `ssh host bash -s < script`: a stdin reader swallows the script, exit 0; use `< /dev/null` [source12]. `grep` is a ripgrep function honouring `.gitignore`; use `/usr/bin/grep` for credential sweeps. Use `python3 -m pytest`.
+- A sweep is blind when `-g` globs drop `-t py`; fire a positive control first. The local API ignores an `md5=` filter; a doudou run's request latency varied 0.45-0.61 s [source17][1624].
 ## Open questions
-- Silent fallback to `~/data` if `/data/datasets/ours` vanished on padme (gaze note, PR 2086), below the floor.
+- Silent fallback to `~/data` if `/data/datasets/ours` vanished (PR 2086), below the floor. DOIfetch v0.4.1 bump left to the author [source19].
 
 ## Sources
 
@@ -46,5 +45,13 @@ Zotero (`scripts/zotero.py`, live local API for writes and guards, immutable SQL
 [source17]: ../journal/2026/2026-11-10-raid-f7aac3-staging-recognition-and-receipts.md
 [source18]: ../journal/2026/2026-11-10-raid-fc1083-doifetch-pin-v0-3-0.md
 [source19]: ../journal/2026/2026-11-13-roar-pr2492-doifetch-pin-v0-4-0.md
+[adb6]: ../journal/2026/2026-12-02-raid-adb67b-padme-day.md
+[5b23]: ../journal/2026/2026-12-06-raid-5b2305-padme-host-probe.md
+[sol]: ../journal/2026/2026-12-02-sol-workhorse-ruling-and-price-refresh.md
+[1231]: ../journal/2026/2026-12-04-1231-replay-corrects-1648-premise.md
+[purge]: ../journal/2026/2026-11-18-purge-auto-harness-refresh.md
+[1624]: ../journal/2026/2026-12-04-roar-1624-check-staging-sqlite.md
+[2f4a]: ../journal/2026/2026-11-13-roar-raid-2f4a88-doifetch-named-shadow-source.md
+- Off the page, in their episodes: uv link mode, the context audit reading other hosts from the archive (1519) [source14], filename-suffix list leaving the helper (PR 2370), dotfile end markers, a displayed key (rotated), `report-duplicates` timing [source17], `publish-notes --collection` (PR 2464, [guichet](../journal/2026/2026-11-12-guichet-1541-publish-notes-collection.md)).
 
 ## Fallback

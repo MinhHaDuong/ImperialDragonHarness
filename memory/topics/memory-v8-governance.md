@@ -1,27 +1,27 @@
 # Architecture: the memory system
 
-Scope: repository memory and runtime access, checked 2026-11-10.
+Scope: repository memory and runtime access, checked 2026-12-06.
 Authority: the Smelt skill and `rules/guards.md`.
 
 ## Current guidance
 
-- The as-built description of the system (stores, lifecycle, budgets, delivery per runtime, gaps, open design questions) is [the blueprint](../../design/memory-v8/README.md); this page keeps only what a session acts on beyond it.
-- Fifth accepted smelt PR #2049 closed 1349 [accepted]; sixth accepted PR #2197 is the size baseline; seventh accepted PR #2263. Interrupted trial pass 3 and unmerged hoard PR #1975 remain unaccepted. A retirement citation is intentionally still listed on rerun [followup]; migration refuses an untracked or edited prompt [prompt].
-- Native auto-memory stays by author choice (1350 option b). Nomination is for Brood, without destination, section or wording; promotion discussion needs a separate explicit request (1461/PR 2259) [brood]. The [User rulings][source1] register preserves contextual decisions and author edits.
-- Native stores of v8 projects were pruned on both hosts on 2026-11-09 (1481: 265 notes on padme, 354 on doudou), each note deleted only when its blob was reachable from a repository and a project page disposed of it; audience-excluded notes stay. Native stores do not sync between hosts. Review at each project's next smelt or by 2026-11-23: regrowth reopens R4 of the 2026-10-29 audit [1481].
-- The harness no longer tracks `projects/` (1480: 1,085 native copies of 44 projects); nothing moved into `memory/`. Those notes' only backup is the public history; a history scrub would void it and is the author's call [632b][1481].
-- Archiving a ticket moves its file: before a close, grep `memory/` and `design/` for its open path and run `tests/test_memory_v8_pilot.py` (1506) [morn].
-- Attribution capture is `attribution_record.py --capture-pr N` or `--capture-unit`; merge-commit capture was closed by the author [capture]. Failed-output retention landed as 1464; 1465 closed by the author's ruling 2026-11-10, to be re-filed when a consumer needs it [morn].
+- The as-built description (stores, lifecycle, budgets, delivery per runtime, gaps, open design questions) is [the blueprint](../../design/memory-v8/README.md); this page keeps only what a session acts on beyond it.
+- Accepted smelts: fifth PR #2049, sixth PR #2197, seventh PR #2263, eighth PR #2445 (merged 2026-11-12). Trial pass 3 and hoard PR #1975 remain unaccepted. A retirement citation is still listed on rerun; migration refuses an untracked or edited prompt [prompt][followup].
+- Native auto-memory stays by author choice (1350 option b). Nomination is for Brood, without destination or wording [brood]. The [User rulings][source1] register preserves contextual decisions and author edits.
+- Native stores of v8 projects were pruned on both hosts on 2026-11-09 (1481); they do not sync between hosts. The harness store held 47 notes at the eighth smelt and 52 on 2026-12-06; the 2026-11-23 regrowth check (R4 of the 2026-10-29 audit) has no recorded outcome [1481]. The harness no longer tracks `projects/` (1480); those notes' only backup is public history [632b].
+- Archiving a ticket moves its file: before a close, grep `memory/` and `design/` for its open path and run `tests/test_memory_v8_pilot.py` (1506) [morn]. `erg close` archives already; a following `erg archive` answers "no ticket found" [1231].
+- Attribution capture: `attribution_record.py --capture-pr N` or `--capture-unit`. It writes nothing ("not derivable: reviewers") for a self-only, script-only or line-less gaze answer (PRs 2464, 2484, 2500, 2616, 2711, 2714) [gui][2f4a][purge][zero][81bb][5b23]. When a seat's served model is not observed, `gaze_close.py` exits 2 unless `--session-model` or `--masked-evidence` is passed, and that seat's lines are lost (2628, 2633, 2635, 2675, 2678, 2681, 2702) [1618][doc][053c][f6eb][i4r][fc18][d24f]. Replaying with other requested ids changed the identity until PR 2607 [zero].
 
 ## Hazards
 
-- Naming a path is not reading it: the 1346 census corrected 77% to 25% for Codex; Claude reads repo memory in 1/148 padme and 0/5 doudou sessions [census].
-- A planted contradicting native note reached every probed runtime: Claude flagged it, Codex adopted it [trial]. Native-store figures (41% working rules, 52% uncaptured knowledge) are dated audit results.
-- Capture writes nothing when gaze notes carry no `reviewer:` line or no `writer:` was recorded, and has marked `adopted:` wrongly both ways; read a record against the commits before trusting it [2365][2397]. Missing evidence stays unknown.
+- Naming a path is not reading it: Claude reads repo memory in 1/148 padme sessions [census]. A planted contradicting native note: Claude flagged it, Codex adopted it [trial].
+- `seats: panel` is no evidence of other seats: a 38 s "check plus self read" answer carried it twice (2484, 2711); read the plan line, `agents=` and the attribution list [2f4a][81bb]. Requested pins are not observed identities; generated records rendered them (2527, 2551) [8484][1575].
+- Commissioned defect backfill returned appended 0 against 344-370 unresolved in every November run: no reviewed-revision coordinates exist for old records [2b68][1575].
+- A blind triager missed a ruling sitting in `host-environment.md` at its cutoff [tri].
 
 ## Open questions
 
-- Ticket 1443 closed 2026-11-10 as a parking decision; its questions live in the blueprint's Open design questions, deferred until the author reopens the design [2442]. The verbatim-journal comparison (95/180 vs 89/180, p=.52) remains inconclusive (1354). Append-in-place remains unresolved.
+- Ticket 1443's questions live in the blueprint, deferred until the author reopens the design [2442]. The verbatim-journal comparison stays inconclusive (1354). Append-in-place unresolved.
 
 ## Sources
 
@@ -45,6 +45,25 @@ Authority: the Smelt skill and `rules/guards.md`.
 [2365]: ../journal/2026/2026-11-10-roar-pr2365-context-length-design-note.md
 [2397]: ../journal/2026/2026-11-10-roar-pr2397-audit-names-runtimes-read.md
 [2442]: ../journal/2026/2026-11-10-pr2442-gate-needs-author-on-conversation-ruling.md
+[1231]: ../journal/2026/2026-12-04-1231-replay-corrects-1648-premise.md
+[gui]: ../journal/2026/2026-11-12-guichet-1541-publish-notes-collection.md
+[2f4a]: ../journal/2026/2026-11-13-roar-raid-2f4a88-doifetch-named-shadow-source.md
+[purge]: ../journal/2026/2026-11-18-purge-auto-harness-refresh.md
+[zero]: ../journal/2026/2026-11-30-zero-replication-review.md
+[81bb]: ../journal/2026/2026-12-06-raid-81bb57-dev-infra-helper.md
+[5b23]: ../journal/2026/2026-12-06-raid-5b2305-padme-host-probe.md
+[1618]: ../journal/2026/2026-11-30-roar-t1618-replicate-findings-15-26.md
+[doc]: ../journal/2026/2026-12-01-roar-replicate-doctor-1621.md
+[053c]: ../journal/2026/2026-12-01-raid-053cf6-1619-extension-mandate.md
+[f6eb]: ../journal/2026/2026-12-03-raid-f6eb95-replicate-data-forensics.md
+[i4r]: ../journal/2026/2026-12-03-roar-i4r-comparison-rulings.md
+[fc18]: ../journal/2026/2026-12-03-raid-fc18a7-replicate-makefile.md
+[d24f]: ../journal/2026/2026-12-04-raid-d24f16-long-run-checkpoint.md
+[8484]: ../journal/2026/2026-11-26-raid-8484af-auto-disabled.md
+[1575]: ../journal/2026/2026-11-27-raid1575-receiving.md
+[2b68]: ../journal/2026/2026-11-13-roar-raid-2b6800-review-notes-deleted-base.md
+[tri]: ../journal/2026/2026-11-12-guichet-triage-trial.md
+- Off the page, in their episodes: native-store prune counts (265/354) [1481], merge-commit capture closure [capture], 1464/1465 [morn], capture's wrong `adopted:` flags [2365][2397], README memory summary (PR 2525, [roar](../journal/2026/2026-11-26-roar-molt-2525.md)), native-store audit figures [trial], audience-excluded native notes kept by the prune [1481], a history scrub voiding the `projects/` backup being the author's call [632b].
 - Superseded identity limit, in its episode: [PR 2217](../journal/2026/2026-11-05-pr2217-attribution-capture.md).
 - Current dispositions: [1350](../../tickets/closed/1350-settle-the-two-memory-stores-in-claude-c.erg), [1354](../../tickets/closed/1354-memory-outcome-trial-on-dreambench-swe-a.erg), [1377](../../tickets/closed/1377-forward-structured-review-constraints-th.erg), [1443](../../tickets/closed/1443-repenser-la-m-moire-statut-de-premier-ra.erg), [1465](../../tickets/closed/1465-evidence-structured-review-constraints-a.erg), [1480](../../tickets/closed/1480-stop-publishing-per-project-native-memor.erg), [1481](../../tickets/closed/1481-prune-the-native-claude-memory-stores-of.erg).
 

@@ -4,21 +4,22 @@ All timings are padme (32 cores, shared with parallel sessions and arena coders)
 
 ## Current guidance
 
-- **Gate speed.** `make check` and, since 2026-11-10, `make check-fast` take `-n N` from `scripts/pytest_workers.py` (CPUs available, clamped 2..24); `lint` stays serial near its 2 s collection floor. check-fast went from ~29 s serial to 6-7 s warm (PR 2441). `make check` median 41 s over 7 days (76 s on 2026-10-29); CPU sharing is a hypothesis, not an isolated cause. [visit][source18]; [contention][source1]
-- **Smart-testing helper retired** (held 38% of the gate); testmon only when the author says. [wall time][source2]
-- **Testing doctor** (`/test-doctor`, kit `gate_traces.py`, `gate_profile.py`): author-called, never self-started; probes one at a time; `--project` takes a path. Reruns probe: 5 chains in 7 days, 0 red again (2026-11-10) [visit][source18]; [reruns][source3]. Revisit after ~30 sessions: check-fast median near 10 s; a fast-tier flake reruns at `IDH_TEST_WORKERS=0` before blaming workers; a ~181 s wait cluster in coder worktrees is unexplained [visit][source18].
-- **CI install.** Forge: `astral-sh/setup-uv` then `uv sync --locked`; `ubuntu-latest` ships no uv/ruff/pytest (2026-10-22; recheck at the 26.04 move). [baseline][source7]
-- **Local CI.** `scripts/local-ci.sh` is not `make check` (exits 3 SKIP); `act -j` honours only the last `-j`, drops `.git`. `scripts/scoped-check.py` errors here: the harness has no `.idh-checks.json` [act][source8]; [1488][source19]
-- **After-merge red.** Read `.git/idh/after-merge.log` (the `tmp_path`/`mktemp` paths) and the runner's `/proc/<pid>/environ` before treating main as broken. The after-merge-red ticket criterion was reworded (PR 2370): no gate can read a post-merge record [false red][source20].
-- New dependency, measurement, language, wrapper and test-target probes are on-demand doctor diagnostics, outside routine gates [diagnostics].
+- **Gate speed.** `make check` and `make check-fast` take `-n N` from `scripts/pytest_workers.py` (2..24); check-fast ~6-7 s warm (PR 2441); `make check` median 41 s (2026-11-10); after-merge pytest 44-52 s late November [visit][source18]; [96ff][d471]. CPU sharing is a hypothesis.
+- **Testing doctor** (`/test-doctor`): author-called; probes one at a time. Revisit after ~30 sessions: check-fast median near 10 s; a fast-tier flake reruns at `IDH_TEST_WORKERS=0`; a ~181 s wait cluster in coder worktrees is unexplained [visit][source18]. Smart-testing helper retired; testmon only on the author's word [source2].
+- **CI install.** `astral-sh/setup-uv` then `uv sync --locked`; `ubuntu-latest` ships no uv/ruff/pytest (recheck at 26.04) [source7]. `scripts/local-ci.sh` is not `make check`; `scoped-check.py` errors here (no `.idh-checks.json`) [source8][source19]. A docs-only diff's touched selection reads `none/fallback none/skipped`: not a pass [96ff].
+- **After-merge red.** Read `.git/idh/after-merge.log` and the runner's `/proc/<pid>/environ` before blaming main. The detached runner inherits the mover's environment: TMPDIR (dropped by PR 2362) and PATH (padme's non-interactive shell lacked uv; the hook adds `~/.local/bin`, PR 2658) [source20][adb6]. A red with `gh` timing out at 5 s could not open its ticket; the next tip passed, cause not isolated [adb6].
+- Tests that drive a red run set `IDH_NO_POPUP` by an autouse fixture only; base sent 22 real popups (PR 2489) [004d]. Tests asserting git output pin `LC_ALL=C`: the host locale is French (PR 2628) [1618]. check-fast misses `test_skill_reference_pointers`; `make check` caught it (PR 2691) [6a5c].
+
 ## Hazards
-- `TMPDIR` inside a worktree (hunt's per-command recipe) fails or hangs five "outside a git repository" tests; they pass with the default `TMPDIR` [1483][source21]. A runner inherited a roar agent's `TMPDIR` and recorded `fail` on eight sound tips (1498); PR 2362's `runner_env()` drops it. The before-merge form stays open, below the floor [false red][source20].
-- Live Zotero tests skip "no display" in every gate; one failed under a green `make check`. Run them by hand with `DISPLAY=:0` before landing `scripts/zotero.py` changes [13f6][source22].
-- Flakes, cause not established: pool/kill-group tests, two `idh` lifecycle tests at 60 s [1322][source11]; `test_guard_destructive_bash` pgrep once [ce1c][source23]; a `make check` stalled at 98% for 9 min once [f7aa][source24].
-- The after-merge runner deletes inherited `IDH_SESSION_*` (PR 2097) [leak][source12]. A stuck required check: do not block on `--watch` [velocity][source14].
-- Killed test runs leave `idh-tracked-*` in TMPDIR, below the floor. Skill-card size counts only once tracked [1541][source15]. `close-and-clean.sh:67` names the check from the last printed note, wrong after an untagged `bump` (open `consider:`, 1381) [source16]. run_pool waits on its own pids (PR 2105); an over-limit race on a 127 return remains [source10]. Snapshotting a target FIFO once hung the test-target probe [diagnostics].
+
+- `TMPDIR` inside a worktree, as hunt § Worktree prescribes per command: five "outside a git repository" tests fail [1483][source21]; a `make check` hung at ~99% for 20 min, one worker spinning (`test_review_trajectory.py::test_unreadable_repo_is_not_checked`, 0 s default vs 90 s timeout) [2b68]; recurred in raid 96ff36 [96ff]. Default `TMPDIR` passes. Hunt and this hazard disagree: [ticket 1659](../../tickets/1659-hunt-tmpdir-recipe-against-observed-test.erg).
+- Sandboxed runs fail socket fixtures; the same target passes elevated [96ff][1580].
+- Live Zotero tests skip in every gate; run them with `DISPLAY=:0` before landing `scripts/zotero.py` [source22].
+- Flakes, cause not established: pool/kill-group tests, two `idh` lifecycle tests [source11]; a guard pgrep [source23]; a 9-min stall at 98% [source24]. Killed runs leave `idh-tracked-*`, below the floor [source15]. run_pool's 127-return race remains [source10].
+
 ## Open questions
-- Is the forge ruleset still seven required checks, no bypass? Unverified. Gaze wall time is model turns (~67 s orchestrator, derived). On a project with no declared check set, verify-gate ran pytest twice (cadens PR 63) [monitoring][source17].
+
+- Forge ruleset still seven required checks? Unverified. Verify-gate ran pytest twice on a project with no declared check set (cadens PR 63) [source17].
 
 ## Sources
 
@@ -49,5 +50,14 @@ All timings are padme (32 cores, shared with parallel sessions and arena coders)
 [source22]: ../journal/2026/2026-11-10-roar-raid-13f6d8-zotero-attach-licence-and-embedded-title.md
 [source23]: ../journal/2026/2026-11-10-roar-raid-ce1c5a-raid-land-nested-worktree.md
 [source24]: ../journal/2026/2026-11-10-raid-f7aac3-staging-recognition-and-receipts.md
+[96ff]: ../journal/2026/2026-11-27-roar-raid96ff36-cumulative-replication.md
+[d471]: ../journal/2026/2026-11-30-raid1593-1599-delivery.md
+[adb6]: ../journal/2026/2026-12-02-raid-adb67b-padme-day.md
+[004d]: ../journal/2026/2026-11-13-roar-raid-004d93-test-popups-opt-out.md
+[1618]: ../journal/2026/2026-11-30-roar-t1618-replicate-findings-15-26.md
+[6a5c]: ../journal/2026/2026-12-04-raid-6a5c99-receive-three-tickets.md
+[2b68]: ../journal/2026/2026-11-13-roar-raid-2b6800-review-notes-deleted-base.md
+[1580]: ../journal/2026/2026-11-27-raid1580-report-contracts.md
+- Off the page, in their episodes: the act/`-j` details [source8], `close-and-clean.sh:67` consider [source16], the after-merge criterion rewording (PR 2370) [source20], the run_pool pid fix (PR 2105), the session-identity strip (PR 2097) [source12], `--watch` on a stuck check [source14], the FIFO probe hang [diagnostics], skill-card size counting only once tracked [source15], the reruns probe (0 red in 7 days) [source3], gaze wall time as model turns (~67 s orchestrator, derived) [source17].
 
 ## Fallback

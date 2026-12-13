@@ -1,0 +1,38 @@
+%erg 0.1
+Title: Hunt TMPDIR recipe against observed test failures
+Created: 2026-12-06
+Author: smelt
+
+--- log ---
+2026-12-06T09:30Z smelt created
+
+--- body ---
+## Context
+
+Contradiction exposed by the ninth smelt (2026-12-06), filed for discussion
+with the author. It states the question and picks no side.
+
+- Claim A, `skills/hunt/SKILL.md` § Worktree: scratch files go in `$W/.tmp/`;
+  "set `TMPDIR="$W/.tmp"` per command".
+- Claim B, repository memory, `memory/topics/ci-and-test-suite.md` § Hazards:
+  with `TMPDIR` inside a worktree, five "outside a git repository" tests fail
+  (memory/journal/2026/2026-11-09-raid-1483-paper-skill.md), a full
+  `make check` hung at ~99% for 20 minutes
+  (memory/journal/2026/2026-11-13-roar-raid-2b6800-review-notes-deleted-base.md),
+  and the failures recurred in raid 96ff36
+  (memory/journal/2026/2026-11-27-roar-raid96ff36-cumulative-replication.md);
+  the default `TMPDIR` passes. Native memory advises briefing workers to use the
+  default `TMPDIR`.
+
+Exposing page: `memory/topics/ci-and-test-suite.md`; report:
+`memory/smelts/2026-12-06-ninth-smelt.md`.
+
+## Question
+
+Which statement should hold for test runs in a worktree session, and where
+should the answer live?
+
+## Exit criteria
+
+- [ ] The author has ruled; the hunt skill and the memory page no longer give
+      contradictory advice.
