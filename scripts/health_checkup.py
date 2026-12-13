@@ -143,15 +143,15 @@ def ticket_solve(ctx):
 
 THROUGHPUT = {'tickets.closed': 'tickets', 'tickets.opened': 'tickets', 'tickets.backlog_net': 'tickets',
               'tickets.open_now': 'tickets'}
-LOG_EVENT = re.compile(r'^(\d{4}-\d\d-\d\dT\d\d:\d\dZ) \S+ (created|closed)\b', re.M)
 
 
 def throughput(ctx):
     src = 'ticket logs (created / closed entries) under tickets/'
     tickets = ctx.root / 'tickets'
     opened = closed = 0
+    log_event = _load('slow_tickets').LOG_EVENT
     for p in [*tickets.glob('*.erg'), *(tickets / 'closed').glob('*.erg')]:
-        events = LOG_EVENT.findall(p.read_text(errors='replace'))
+        events = log_event.findall(p.read_text(errors='replace'))
         made = [parse_ts(t) for t, k in events if k == 'created']
         shut = [parse_ts(t) for t, k in events if k == 'closed']
         opened += bool(made) and ctx.since <= made[0] <= ctx.until

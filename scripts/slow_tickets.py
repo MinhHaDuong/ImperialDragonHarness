@@ -142,12 +142,19 @@ def _gh_record(ticket, pr):
     return rec
 
 
+# A log line is `{timestamp} {actor} {verb} [{detail}]` (erg spec v1), and the actor may hold spaces
+# ("Minh Ha-Duong"): match up to three actor words, none of them a verb, so a `note` or `status`
+# line whose detail says "closed" is not read as a close.
+LOG_EVENT = re.compile(r'^(\d{4}-\d\d-\d\dT\d\d:\d\dZ) '
+                       r'(?:(?!(?:created|closed|reopened|claimed|note|status|bump)\b)\S+ ){1,3}'
+                       r'(created|closed)\b', re.M)
+
 def _closed_since(root, since):
     """(ticket, pr, nonsolve reason) of every ticket under `root` whose last close falls at or after `since`."""
     out = []
     for p in sorted(Path(root).glob('*.erg')):
         text = p.read_text()
-        m = re.findall(r'^(\d{4}-\d\d-\d\dT\d\d:\d\dZ) \S+ closed\b', text, re.M)
+        m = [t for t, k in LOG_EVENT.findall(text) if k == 'closed']
         if not m or datetime.fromisoformat(m[-1].replace('Z', '+00:00')) < since:
             continue
         out.append((p.name.split('-')[0], pr_of(text), nonsolve_of(text)))
