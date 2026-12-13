@@ -30,6 +30,10 @@ work.
   carry `gpt-6.2-sol` on Sol 6.1 measurements, recorded per arm as
   `measured_as` in `grid-coverage.json`. An arena `--grid` refresh rewrites
   both: the refresher re-applies them until an arena cycle measures 6.2.
+- When refreshing from a historical series, carry forward the Arena 1247
+  `ast63m` row, its matching coverage, and the ASSURANCE `advisor` entry in
+  `grid.json` if the refresh omits them. The 2026-12-13 readout in the coverage
+  entry gives the source for that row.
 - Standing exception (author rulings 2026-12-11, ticket 1660): Terra
   (`gpt-6.1-terra` @medium) is routed for cheap judgment work and gaze review
   seats before it has a grid row, despite the two "never route" rules below.
@@ -128,8 +132,10 @@ General recommendations:
   raises a seat when the what needs it (`skills/gaze/references/plan.md`), and
   that overrides the ASSURANCE rule for judgment work, below, for those seats.
 - An advisor call (a one-shot question on a deep, well-defined problem: `raid`'s
-  Advisor role, `rules/workflow.md` § Escalation protocol) goes to ASSURANCE, from a
-  different family than the asker when the call is contested.
+  Advisor role, `rules/workflow.md` § Escalation protocol) uses the ASSURANCE
+  `advisor` entry. Choose its preferred identity, then its fallback, among
+  reachable doors and eligible families. Contested calls require a different
+  family from the asker. Uncleared content forces LOCAL/PRIVÉ.
 - Concrete implementation goes to MILIEU SOLIDE; judgment, consistency or
   monster work to ASSURANCE. Uncleared content forces LOCAL/PRIVÉ (Albert counts as PRIVÉ by author ruling 2026-10-28; its seats are not in the grid and serve single-shot calls only, `routes-recommendations-pi.md` § Albert seats stay out of the grid). Ambiguous
   tasks wait for a human before any spend; when `rules/workflow.md` batches
@@ -174,8 +180,9 @@ autonomous) the advisor may take a scope or money call: up to $10 of spend
 per night beyond what the task agreed, and scope up to filing, never
 executing, new tickets in the same project. Irreversible calls always wait.
 
-1. **Ask up first**: an advisor model. It agrees with your pick and the call
-   is reversible → act and report.
+1. **Ask up first**: use the ASSURANCE advisor route in Choosing a worker.
+   If no eligible advisor is reachable, take step 2. If the advisor agrees
+   with your pick and the call is reversible, act and report.
 2. **Otherwise ask the author**, advisor's view beside your pick, and keep
    working. Reversible options worth building → build each on its own
    branch in ≤5 min, gaze it (merge § Gating tiers); no merge.

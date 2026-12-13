@@ -17,8 +17,9 @@ oversize context, uncleared content, or a cross-family need).
 | Implementation run unattended | `haiku` @high | Anthropic | when a Sol worker is not launched; provisional (arena 1098): Opus-level, ~1/8 cost, slow |
 | Ordinary review | `sonnet` | Anthropic | when a Sol worker is not launched; same family: replication, not independence |
 | Hard implementation, cross-cutting judgment | `opus` | Anthropic | |
-| One-shot deep problem, adversarial judgment | `fable` | Anthropic | never orchestration or bulk |
-| Independent review of a risky change | `codex exec -m` (OpenAI), `vibe` (Mistral) | other | headless seat from bash; on padme `pi -p` serves only the local seats and huggingface |
+| Advisor call on a deep, well-defined problem | ASSURANCE advisor entry in the grid | OpenAI, with Anthropic fallback | for Astra, use the configured Pi OpenAI door described in the Pi recommendations |
+| Adversarial judgment | `fable` | Anthropic | never orchestration or bulk |
+| Independent review of a risky change | `codex exec -m` (OpenAI), `vibe` (Mistral) | other | headless seat from bash; check `pi --list-models` for the host's configured providers |
 | Implementation by a Sol worker (other family from the session) | `codex exec -m gpt-6.2-sol` @low or @medium | OpenAI | headless worker from bash; see Launching a Sol worker; default worker for AI-related work (harness, Arena) by ruling 1627; basis and revisit below |
 | Cheap work needing judgment, different family wanted | `codex exec -m gpt-6.1-terra` | OpenAI | headless seat; provisional until the arena Terra bench; effort pinned medium (ticket 1365) |
 | Bulk over 100K input tokens, or size unmeasurable | `codex exec -m gpt-6-luna` | OpenAI | headless seat; the bulk tier, not for judgment |

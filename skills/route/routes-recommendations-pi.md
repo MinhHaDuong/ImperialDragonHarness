@@ -5,13 +5,21 @@ Launch forms are in `routes.json` under `launch_doors.pi`.
 
 ## What Pi can reach
 
-Run `pi --list-models` first: Pi only reaches the providers configured on the host. On padme it lists huggingface and the local padme seats; Albert (`albert/openweight-code`, `albert/openweight-large`) is reachable only through `pi-albert` (`scripts/pi-albert`), which loads its key into the Pi process; OpenRouter (`openrouter-deepseek`, `openrouter-minimax`) only through `pi-openrouter` (`scripts/pi-openrouter`), which requires a declared `--provider` and `--model` and bills `OPENROUTER_API_KEY_PI`; Anthropic is reachable only through `pi-haiku` (`scripts/pi-haiku`), which fixes Haiku 5.5 and refuses any other model.
+Run `pi --list-models` first: Pi reaches the providers configured on the host. On padme, the 2026-10-28 listing included huggingface and the local padme seats. Albert (`albert/openweight-code`, `albert/openweight-large`) is reachable only through `pi-albert` (`scripts/pi-albert`), which loads its key into the Pi process; OpenRouter (`openrouter-deepseek`, `openrouter-minimax`) only through `pi-openrouter` (`scripts/pi-openrouter`), which requires a declared `--provider` and `--model` and bills `OPENROUTER_API_KEY_PI`; Anthropic is reachable only through `pi-haiku` (`scripts/pi-haiku`), which fixes Haiku 5.5 and refuses any other model.
 
 - Pi names a model by provider and id: `pi --session-dir <spool> -p --model <provider>/<id> "<prompt>"` (the door fills the archive spool, ticket 1383).
 - A gaze seat on the Pi door also names its thinking level, `<provider>/<id>:<level>`, a level the model supports (grid pins carry none: add it when planning the seat): `gaze_seat.py` refuses a bare id, so the host `defaultThinkingLevel` never sets it.
 - A Pi subagent (the `subagent` extension, relinked by `scripts/pi-subagent-link`) takes the model pinned by a `model:` line in its agent file in `~/.pi/agent/agents/`, else the dispatcher's. Since PR #2189 (ticket 1426) no Pi agent rendering pins one, so only a hand-written agent file does (verified on padme for the Haiku-pinned `haiku-scout`); the orchestrator picks which agent file to launch.
 
 ## Which model for which work
+
+For an eligible ASSURANCE advisor call, use `pi --session-dir <spool> -p
+--model openai/gpt-6.3-astra --thinking medium` on a host with authorized OpenAI
+API access and the model declared. Arena 1247 ran this pin on Pi 1.8.0
+on 2026-12-13 and records its catalogue entry in
+`docs/1247-bench-astra63/pi-models-entry.json` in the Arena repository.
+For a contested call by an OpenAI asker, use Opus 5.5 at medium through a
+reachable Anthropic door.
 
 Follow the general recommendations in `SKILL.md` and the grid. The default
 worker for implementation and ordinary review of AI-related work (harness and

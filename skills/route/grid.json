@@ -185,6 +185,15 @@
       "cost": "0.3597 USD",
       "arm": "sh",
       "family": "Anthropic"
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "effort": "medium",
+      "quality": "15.75 /30 (10/10; descriptive)",
+      "time": "3.03 min",
+      "cost": "0.6074 USD",
+      "arm": "ast63m",
+      "family": "OpenAI"
     }
   ],
   "clusters": {
@@ -192,6 +201,11 @@
       "members": [
         "claude-opus-5-5 @medium"
       ],
+      "advisor": {
+        "preferred": "gpt-6.3-astra @medium",
+        "fallback": "claude-opus-5-5 @medium",
+        "basis": "Author ruling 2026-12-13 (ticket 1663), with descriptive Arena 1247 measurements in grid-coverage.json."
+      },
       "when": "Judgment/consistency work; measured quality guides selection but no guarantee of no failure."
     },
     "MILIEU SOLIDE": {
