@@ -106,12 +106,13 @@ maps a level to a model. Inputs:
 
 General recommendations:
 
-- Default worker for implementation and ordinary review of AI-related work
-  (harness and Arena): Sol 6.2 at @low or @medium, the MILIEU SOLIDE
-  `default` in the grid (author ruling, ticket 1627). Basis: Sol 6.1 numbers
-  under the dated exception above (`measured_as`); when Arena 1224
-  reports, the default is re-confirmed or lapses. Opus
-  stays listed with its measured rows.
+- Choose workers for implementation and ordinary review of AI-related work
+  (harness and Arena) by task. The author let the automatic Sol 6.2 default
+  under 1627 lapse on 2026-12-13 (1662). Arena H1 required nonnegative
+  paired medians with no added failures. Both full-panel medians were
+  negative and both intervals spanned zero. Sol 6.2 remains eligible at
+  low and medium, and Opus stays routable. This decision covers launched
+  workers and review seats. The main conversation is outside its scope.
 - Spend the least that the task tolerates. Smoke, routine, bulk and
   cheap-to-verify work goes to the ÉCONOMIQUES cluster, by vendor tier (author
   ruling, ticket 1660; arena 1116 showed Luna below Haiku, read as expected:

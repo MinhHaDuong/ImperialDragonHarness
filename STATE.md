@@ -1,11 +1,11 @@
 # Imperial Dragon Harness — State
 
-Last updated: 2026-12-04T13:30Z
+Last updated: 2026-12-13T16:55Z
 
 Live counts: `erg ready tickets/` · `erg list` · `/dashboard`.
 
 ## Handoff
-Routing for AI-related work (1627) lists Sol 6.2 as the default worker and keeps Opus available. The ruling excludes the main conversation. The grid still uses Sol 6.1 measurements for Sol 6.2 under the exception in 1626. Arena completed the 1224 series on 2026-12-11. Use its final tables at Arena commit `283909e` to reassess the exception and the default (1662). One-shot advisor calls prefer Astra 6.3 at medium effort, subject to clearance and family constraints (1663).
+Choose implementation and ordinary review workers for AI-related work by task. The author let the 1627 Sol 6.2 default lapse after Arena 1224 (1662). Sol 6.2 remains eligible at measured low and medium effort, and Opus stays routable. The decision covers launched workers and review seats. One-shot advisor calls prefer Astra 6.3 at medium effort, subject to clearance and family constraints (1663).
 The model freshness probe shipped (1628–1631). Release checks 1633–1639 are closed. The author ruled out a Google connection on 2026-12-03 (1636).
 On padme, the after-merge hook adds `~/.local/bin` to PATH so non-interactive shells can find uv (1625).
 The revised replication reports and missing-source guidance apply to future runs. The frozen batch keeps its recorded revision and scientific delegation stays OFF. The author waived the real delegation trial for that freeze alone. A future delegated decision requires a new mandate and a record of the decision when made. See closed tickets 1589 and 1599.

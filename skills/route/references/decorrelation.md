@@ -41,7 +41,7 @@ Before launching a worker, write one line: `worker | family | effort | risk row 
 
 ## When the producer is Sol
 
-Ruling 1627 (author, 2026-12-02) makes Sol 6.2 (family OpenAI) the default worker for implementation and ordinary review, with Opus kept routable. A Sol producer who also does the ordinary review gives replication only: same family, not independent. The rule is lineage, so no model is pinned here.
+Sol 6.2 (OpenAI) remains eligible at low and medium when selected for the task. Its automatic default for implementation and ordinary review lapsed by author ruling on 2026-12-13 (1662). An OpenAI review seat for a Sol producer supplies same-family replication. Choose another lineage when the risk calls for independent review.
 
 - **The independent seat is any family other than OpenAI**, taken from the grid `family` of the model actually served. Where the risk row asks for one, take the cheapest reachable seat of another family; the choice among them is the grid's and `routes.json`'s, not this file's.
 - **An Anthropic seat still counts as independent for a Sol producer**: it is a different lineage. Ruling 1627 judged Fable and Opus unsuitable as *producers* of AI-related work (harness, Arena); it does not address them as reviewers. For AI-related work, though, an Anthropic seat may be served by a different Anthropic model than the one requested, so read the served model from the transcript or session header (`skills/route/SKILL.md` § Safeguard fallback; the evidence there is partial, and this file asserts no trigger). It is still Anthropic lineage, so it stays independent; a seat that returns no report or an unobserved model is recorded `no report` or `model=not observed`, never counted.

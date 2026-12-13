@@ -11,6 +11,7 @@ Author: claude
 2026-12-13T16:20Z reviewer Imagine: Rechecked intake against 283909e and main. PR 2722 landed the ticket only, 1663 covers the distinct advisor and no other grid change is open. Harness owns routing. Astra 6.3 medium advised retaining the Sol 6.2 implementation and ordinary review default on policy grounds. Reconfirm under 1627 as a reversible continuity decision, no new author ruling. Both intervals span zero and paired costs rose. Retire the 1626 proxy. Preserve the main session exclusion, Opus, Terra and ast63m. Blind spots include historical refresh and Qwen panel comparability.
 2026-12-13T16:21Z reviewer Plan: Start with a six-arm comparison against Arena 283909e tables.json and section 9, then run route tests. Replace e2/e3, update matching coverage, recommendations, door notes and STATE. Preserve all unrelated rows and policy. Respect Qwen conflicts even when a score is present, and the DeepSeek upper bound. Describe a historical-only scratch refresh in design/arena-integration.md because the legacy reader assumes every arm is present. No Arena edits or paid calls.
 2026-12-13T16:22Z reviewer Feasibility WARN: CORRECTION to Imagine. Arena 283909e docs/1224-1227-bench/preregistration.md H1 explicitly says the default lapses unless paired medians are nonnegative with no added failures. The full-panel estimates of -1.02 and -2.00 miss that rule. The readout leaves policy to the harness and author. Ruling requested. Do not treat the initial continuity advice as a decision. Independent data integration is feasible. Qwen uses conflict metadata and the older command needs scratch isolation. No overlapping implementation.
+2026-12-13T16:55Z coder note Author ruling (2026-12-13, option A): let the automatic Sol 6.2 default under 1627 lapse per preregistration H1. Both paired full-panel medians were negative, both intervals span zero, and there were zero added failures. Choose implementation and ordinary review workers by task. Sol 6.2 remains eligible at low and medium. The ruling covers launched workers and review seats, with the main conversation excluded.
 
 --- body ---
 
@@ -48,8 +49,9 @@ Keep it out of the measured rows.
   (6 pairs, 95% CI −6.50 to +4.75). Both intervals include zero. Runs on
   different dates confound model changes with serving drift. The evidence
   establishes neither non-inferiority nor inferiority for Sol 6.2.
-- The harness and author still need to decide the default under 1627.
-  The main conversation remains outside that ruling.
+- On 2026-12-13 the author let the 1627 automatic default lapse under H1.
+  Select workers by task. Sol 6.2 remains eligible at low and medium. The
+  ruling covers launched workers and review seats.
 - The October e2 snapshot reports 23.25 before the tariff correction.
   The corrected value is 20.25 (Arena
   `archives/2026-10-13-arithmetic-correction/publication-impact/snapshot-recomputed.json`).

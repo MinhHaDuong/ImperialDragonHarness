@@ -13,14 +13,14 @@ oversize context, uncleared content, or a cross-family need).
 |---|---|---|---|
 | Search, extraction, bulk reading | `haiku` | Anthropic | only when the input is measurably under 100K tokens (bytes / 4 plus output headroom); larger or unmeasurable goes to Luna below |
 | Triage, mechanical checks, smoke runs | `haiku` | Anthropic | cheap to verify; judgment work, not Luna |
-| Ordinary implementation, interactive | `sonnet` @high | Anthropic | the `Agent`-child coder when a Sol worker is not launched; never @medium for code |
-| Implementation run unattended | `haiku` @high | Anthropic | when a Sol worker is not launched; provisional (arena 1098): Opus-level, ~1/8 cost, slow |
-| Ordinary review | `sonnet` | Anthropic | when a Sol worker is not launched; same family: replication, not independence |
+| Ordinary implementation, interactive | `sonnet` @high | Anthropic | `Agent`-child option at high effort |
+| Implementation run unattended | `haiku` @high | Anthropic | `Agent`-child option; provisional (arena 1098): Opus-level, ~1/8 cost, slow |
+| Ordinary review | `sonnet` | Anthropic | `Agent`-child option; same-family replication |
 | Hard implementation, cross-cutting judgment | `opus` | Anthropic | |
 | Advisor call on a deep, well-defined problem | ASSURANCE advisor entry in the grid | OpenAI, with Anthropic fallback | for Astra, use the configured Pi OpenAI door described in the Pi recommendations |
 | Adversarial judgment | `fable` | Anthropic | never orchestration or bulk |
 | Independent review of a risky change | `codex exec -m` (OpenAI), `vibe` (Mistral) | other | headless seat from bash; check `pi --list-models` for the host's configured providers |
-| Implementation by a Sol worker (other family from the session) | `codex exec -m gpt-6.2-sol` @low or @medium | OpenAI | headless worker from bash; see Launching a Sol worker; default worker for AI-related work (harness, Arena) by ruling 1627; basis and revisit below |
+| Implementation by a Sol worker (other family from the session) | `codex exec -m gpt-6.2-sol` @low or @medium | OpenAI | headless worker from bash, eligible when selected for the task (1662) |
 | Cheap work needing judgment, different family wanted | `codex exec -m gpt-6.1-terra` | OpenAI | headless seat; provisional until the arena Terra bench; effort pinned medium (ticket 1365) |
 | Bulk over 100K input tokens, or size unmeasurable | `codex exec -m gpt-6-luna` | OpenAI | headless seat; the bulk tier, not for judgment |
 | Uncleared content | local model via `pi -p`, or Albert via `pi-albert` | local; Albert: Qwen (`openweight-code`), OpenAI lineage (`openweight-large`), DINUM-hosted | Albert is PRIVÉ by author ruling 2026-10-28, not yet in the grid: smoke and spot check (arena) before routing work to it; never another hosted door |
@@ -44,13 +44,9 @@ oversize context, uncleared content, or a cross-family need).
 
 ## Launching a Sol worker
 
-A Sol worker is a headless `codex exec` run, not an `Agent` child. Author
-ruling 1627 (2026-12-02: "Sol becomes the new workhorse, Opus remains on the
-list") makes it the default worker for implementation and ordinary review of
-AI-related work (harness and Arena); Opus stays listed with its rows. Basis:
-Sol 6.1 numbers under the dated exception of ticket 1626 (`measured_as`).
-Revisit: when Arena 1224 reports, the default is re-confirmed or lapses.
-Only @low and @medium are routed, the efforts the grid carries. Smoke test
+Launch a Sol worker through headless `codex exec`. Select it by task at low
+or medium effort, both measured in Arena 1224–1227. The author let the
+automatic default lapse (1662). Opus stays routable. Smoke test
 2026-12-02 on padme (ticket 1641): `codex exec -m gpt-6.2-sol -c
 'model_reasoning_effort="low"' -s workspace-write -C <worktree> -o <outfile> -
 < <promptfile>` exited 0, the header read `model: gpt-6.2-sol`, `reasoning
@@ -101,8 +97,8 @@ effort: low`, and the worker wrote the requested file.
   Arena 1116 ranked Luna below Haiku: Luna is the bulk tier, not a peer.
 - Triage and mechanical checks (cheap judgment): `haiku`, or Terra out of
   Claude Code (below); never Luna.
-- Ordinary implementation and review: a Sol worker by default (ruling 1627,
-  above); as an `Agent` child, `sonnet` at effort high.
+- Ordinary implementation and review: choose by task. For ordinary
+  implementation through an `Agent` child, use `sonnet` at high effort.
 - Unattended implementation (batches, overnight), as an `Agent` child:
   `haiku` at effort high.
   On the arena 1098 sweep (ten coding tickets, one run per cell) it matched
