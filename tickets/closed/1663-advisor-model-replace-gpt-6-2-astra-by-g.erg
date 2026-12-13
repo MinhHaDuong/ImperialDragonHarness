@@ -2,6 +2,7 @@
 Title: Advisor model: replace GPT-6.2 Astra by GPT-6.3 Astra in the route data
 Created: 2026-12-13
 Author: claude
+Closed: autoclosed — PR #2727
 
 --- log ---
 2026-12-13T15:11Z claude created
@@ -11,6 +12,7 @@ Author: claude
 2026-12-13T15:25Z reviewer Imagine: Rechecked Arena 1247 and the intake disposition against main. PR 2722 remains ticket-only. Blind-spot review found general ASSURANCE scope and unpriced Codex traces. Keep Astra advisor-only, preserve Opus for contested OpenAI calls and check cost impact. Codex CLI 0.177.4 on padme, 2026-12-13, listed and completed a fresh-context spawn_agent trial. Child turn_context recorded gpt-6.3-astra at medium effort, without independent serving attestation.
 2026-12-13T15:26Z reviewer Plan: Start with tests/test_route_grid.py and check advisor scenarios separately. Add ast63m medium and joined coverage from Arena 1247, documenting how to retain the arm across historical refreshes. Scope the choice to advisors, check both contested directions and record Codex evidence. Preserve the 550K ceiling and historical probe. Trace pricing is separate and stays unknown without verified cache-write rates. No dependency on 1662 or paid run.
 2026-12-13T15:27Z reviewer Feasibility WARN: Files and benchmark available under ~/CNRS/code/arena. Use grid medians for time and cost, distinguish a descriptive comparison from a quality gain, and keep the advisor choice separate from general work. No shared implementation in flight.
+2026-12-13T15:41Z reviewer closed — autoclosed — PR #2727
 
 --- body ---
 ## Context
