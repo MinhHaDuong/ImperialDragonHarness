@@ -11,11 +11,12 @@ Rulings: [User rulings][source1]. Tags refer to source episodes.
 - Raid Phase 2: per-ticket reimagine at the lead's judgment; the Blind-Spot pass always runs (author, 1417). It changed most plans: a closed ruling deciding the outcome (1448 for 1549), deleted-base paths, a replay, checkpoint record conflicts [2f4a][2b68][6a5c][d24f]. A plan figure from one series was wrong for the store (1648 then 1653); a fix tested on invented fixtures matched no real command: real cases became fixtures [6a5c][1653].
 - **Receiving another project's ticket**: receiving Imagine with four premise checks, a ticket-only receipt PR before execution, sender branches preserved; a harness ticket whose work lives elsewhere was re-ticketed there after the author asked why (1552) [1552][1575]. The author kept the status quo plus owner wake (`filed from` log), premise check at pickup and parked askers (1544, PRs 2494-2497); doctor revisit at 20 foreign tickets or 2026-12-25 [tri][xobs]. Pickup corrected filed premises in 1548, 1549, 1624, 1648 and 1658 [2b68][2f4a][1624][1231][5b23].
 - Gaze of gate, merge or review machinery plans an other-family seat (`decorrelation.md`); family is a preference [xfam]. A seat that fails to start leaves a self-only answer: rerun [f7aa]. Review's bar is fixed before rounds; a third fix round is the author's; the fix-and-regate breaker parked a doc-only fix, and the author then ruled "KISS and drop" [cost][fc18]. Gaze rounds kept finding neighbouring gaps until the lifecycle was a state table [guic].
+- Record `writer:` on notes before `raid_land.py`; without it the landing prints `attribution: not derivable: writer` and the record is written at roar or not at all [88e7][61f5].
 - Verify-gate rules NEEDS-AUTHOR on a conversation-only ruling; a PR comment quoting the turns settled 2442 [2442].
 
 ## Hazards
 
-- The classifier refused gated `raid_land.py` landings as "Merge Without Review" irregularly: refused with gaze and gate in the same session (2464, 2492), unrefused elsewhere (2489, 2633 with no "Land", 2675, 2714); a delegate's merge over NEEDS-AUTHOR was refused (cfh 2429). Each ran after the author typed "land <PR>". The "Harness Gated Merge" allow rule is in settings; its effect is not established [gui][2492][004d][doc][1624][5c2a].
+- The classifier refused gated `raid_land.py` landings as "Merge Without Review" irregularly: refused with gaze and gate in the same session (2464, 2492), unrefused elsewhere, same-session gaze and gate included (2402, 2428, 2436, 2489, 2633 with no "Land", 2675, 2714); a delegate's merge over NEEDS-AUTHOR was refused (cfh 2429). Each ran after the author typed "land <PR>". The "Harness Gated Merge" allow rule is in settings; its effect is not established [gui][2492][004d][doc][1624][5c2a][ce1c][61f5][f6eb][5b23].
 - Piped exit codes pushed a half rebase; a rebase replays annotation commits [fold][1483]. Automatic approval refused a cross-project branch without explicit authorization; nothing retried [1580].
 
 ## Open questions
@@ -93,6 +94,7 @@ Seat-level attribution is lost in several forms: see the memory page. Gaze setup
 [1624]: ../journal/2026/2026-12-04-roar-1624-check-staging-sqlite.md
 [1231]: ../journal/2026/2026-12-04-1231-replay-corrects-1648-premise.md
 [5b23]: ../journal/2026/2026-12-06-raid-5b2305-padme-host-probe.md
+[f6eb]: ../journal/2026/2026-12-03-raid-f6eb95-replicate-data-forensics.md
 [fc18]: ../journal/2026/2026-12-03-raid-fc18a7-replicate-makefile.md
 [guic]: ../journal/2026/2026-11-12-guichet-design-red-team-to-c1.md
 [gui]: ../journal/2026/2026-11-12-guichet-1541-publish-notes-collection.md

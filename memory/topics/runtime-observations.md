@@ -10,7 +10,7 @@ no grid here. Rules loading per runtime: `rules/README.md` § Loading per runtim
 - **Context audit** reads Claude Code, Codex and Pi and names the runtimes it read [2402][2407][2397]; trace tools share `transcript_spool.py` roots [075f]. **Rules reach every runtime** (re-probe 2026-11-01, 1424) [source2].
 - Pi: `pi --print` hangs on an open stdin (`</dev/null`). Pi 1.4.0 reads `~/.agents/skills`; unpinned children take the dispatcher's model [source4][source5]. Pi bash calls default to 600 s (1648); an inline `timeout N`, also after leading `cd x &&`, extends it to N+5 s (1653); an override above 2147483 s broke every call [6a5c][1653].
 - Headless `vibe -p` works as a read-only seat with `</dev/null` [source6]. padme's local LLM service changes within days [source7][source8].
-- Codex supplies other-family seats; a usage limit leaves none [source9]; its headless door pins `medium` [source10]. Seats launched as Luna reported Sol (2026-11-10, 1600) [45e1][1600].
+- Codex supplies other-family seats; a usage limit leaves none [source9]; its headless door pins `medium` [source10]. Seats launched as Luna reported Sol (2026-11-10, 1600); that seat's one finding cited the lead's old-main worktree, not the PR head: check a finding against the reviewed head before adopting it (2423) [45e1][1600].
 - Author rulings: design for all three runtimes (2026-10-21); the gaze orchestrator changes only from arena data (2026-10-29).
 ## Hazards
 - Native contexts expose no served model ID or effort; requested pins are not observed identities [masked]. Native slots cap at four: a gaze seat could not start until a coder freed one (2594, 2541) [d471][menus].

@@ -112,7 +112,7 @@ Blob ids at the start ref (pages, index and case notes are the pre-smelt revisio
 - Raids: claims parse literally; a post-review commit needs a narrow gaze; deleted-base `--base-ref`; receiving procedure and the five premise corrections at pickup; the 1648/1653 population and fixture lessons; the breaker and "KISS and drop".
 - Runtimes: Sol 6.2 workhorse and grid relabel; Pi 600 s default and inline timeouts; native slot cap; automatic approval refusing transmission.
 - Skills: census cap pressure (three trims); agnostic check on home paths and `github.com`; the generic-organization ruling; the replicate doctor visit's tool limits.
-- Register: five rulings added (output path, "KISS and drop", refresh purge, guichet outcome, Zotero 1624 narrowing with "as little Google as possible", replication run limits), under a new "On cross-project work" heading for the guichet one.
+- Register: six rulings added (output path, "KISS and drop", refresh purge, guichet outcome, Zotero 1624 narrowing with "as little Google as possible", replication run limits), under a new "On cross-project work" heading for the guichet one.
 
 **Pruned to journal pointers** (still in their episodes, listed under each page's Sources): the reruns probe, act/`-j` detail, autosave prompt, GC lazy reads, uv link mode, suffix list, strata, `runtime.py wake`, Pi DEGRADED, the instruction-sweep rate, the November replicate raids' receipts and step clocks.
 
@@ -134,7 +134,7 @@ total                                          net  -540
 
 Measured by `memory_sizes.py memory/topics --before a758d5408` (values after
 the second pass; host's "before" is the accepted page, which a later PR grew to
-3782). All department pages are under 4096. Growth: the register gained five
+3782). All department pages are under 4096. Growth: the register gained six
 reviewed rulings and stays over its byte budget (reported, not cut); the memory
 page gained the merged attribution-loss statement (+7). Index: 36 lines.
 
@@ -163,7 +163,7 @@ Native notes used as sources in topics: none; every new claim cites a journal ep
 ## Case notes
 
 - merge.md: updated the "Merge Without Review" case with 2464/2492 (refused in the same session) and the unrefused landings; added PR 2492 (post-review commit refused at the gate); merged the claim-parsing cases (2223, 2628, 2650). Dropped the 1506 close-link case (on the memory and raid pages; native note proposed for deletion earlier).
-- gaze.md: added PR 2702 (red-team seat lost at close, the case most likely to change a launch), PRs 2484/2711 (`panel` on a self read), PR 2473 (rounds converged on a state table, absorbing the PR 2054 case). Dropped PR 2423 (one occurrence, now on the runtime page) and PR 2216 (illustrative). Kept PR 2399.
+- gaze.md: added PR 2702 (red-team seat lost at close, the case most likely to change a launch), PRs 2484/2711 (`panel` on a self read), PR 2473 (rounds converged on a state table, absorbing the PR 2054 case). Dropped PR 2423 (one occurrence; its model mismatch and its check-against-the-reviewed-head lesson now on the runtime page) and PR 2216 (illustrative). Kept PR 2399.
 - raid.md: Blind-Spot case extended (2f4a88, d24f16); added 1648/1653 (plan figure population and invented fixtures); the coder-in-session-worktree case extended with adb67b; the annotation case gained d24f16's clean landing. Dropped the skipped `writer:` case (no recurrence since 2026-11-10).
 
 ## Second pass
