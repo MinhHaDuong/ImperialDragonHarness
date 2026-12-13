@@ -1,6 +1,6 @@
 {
-  "_comment": "Cumulative arena identities; preliminary 0188 excluded. Model failures score 0/30 with consumed time/cost retained. Infrastructure failures and incomplete panels stay pending. Numeric fields are refreshed from the arena directory by $ARENA_ROOT/scripts/tournament-analysis.py --grid (earlier arms: arena:docs/2026-10-06-tournament-corrected-summary.json; arm n, Haiku 5.5: arena:docs/tournament-graphs/haiku55-results.csv). `family` is the model lineage, independent of provider or door. Local electricity converted at 1.08 USD/EUR; hosted API USD. Per-arm coverage and role notes: grid-coverage.json, keyed by arm.",
-  "updated": "2026-10-19",
+  "_comment": "Cumulative Arena identities; preliminary 0188 excluded. Model failures score 0/30 with consumed time/cost retained. Infrastructure failures and incomplete panels stay pending. Evidence and panel notes live in grid-coverage.json, keyed by arm. See design/arena-integration.md for historical refreshes. `family` is the model lineage, independent of provider or door. Local electricity converted at 1.08 USD/EUR; hosted API USD.",
+  "updated": "2026-12-13",
   "grid": [
     {
       "model": "claude-opus-5-5",
@@ -32,19 +32,19 @@
     {
       "model": "gpt-6.2-sol",
       "effort": "low",
-      "quality": "23.25 (final, failures=0/10)",
-      "time": "5.10 min",
-      "cost": "0.2066 USD",
-      "arm": "e2",
+      "quality": "18.00 (final, failures=0/10)",
+      "time": "2.45 min",
+      "cost": "0.1588 USD",
+      "arm": "sol62l",
       "family": "OpenAI"
     },
     {
       "model": "gpt-6.2-sol",
       "effort": "medium",
-      "quality": "25.00 (final, failures=0/10)",
-      "time": "9.40 min",
-      "cost": "0.3349 USD",
-      "arm": "e3",
+      "quality": "17.75 (final, failures=0/10)",
+      "time": "4.90 min",
+      "cost": "0.3782 USD",
+      "arm": "sol62m",
       "family": "OpenAI"
     },
     {
@@ -194,6 +194,42 @@
       "cost": "0.6074 USD",
       "arm": "ast63m",
       "family": "OpenAI"
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "effort": "medium",
+      "quality": "14.25 (final, failures=0/10)",
+      "time": "3.47 min",
+      "cost": "0.7500 USD",
+      "arm": "ast62m",
+      "family": "OpenAI"
+    },
+    {
+      "model": "claude-fable-5-2",
+      "effort": "medium",
+      "quality": "25.50 (final, failures=0/10)",
+      "time": "13.51 min",
+      "cost": "1.8755 USD",
+      "arm": "fab52m",
+      "family": "Anthropic"
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "effort": "high",
+      "quality": "18.00 (final, failures=0/10)",
+      "time": "12.57 min",
+      "cost": "0.4602 USD (peak-rate upper bound)",
+      "arm": "dsv4p",
+      "family": "DeepSeek"
+    },
+    {
+      "model": "qwen/qwen4-35b-a3b",
+      "effort": "xhigh",
+      "quality": "25.50 (final; Gemma + Nemoultra, failures=0/10)",
+      "time": "18.58 min",
+      "cost": "0.0513 USD",
+      "arm": "qw4",
+      "family": "Qwen"
     }
   ],
   "clusters": {
@@ -215,9 +251,7 @@
         "zai-glm-5-3 @high"
       ],
       "when": "real implementation work; hosted is fine",
-      "default": "gpt-6.2-sol @low/@medium: default worker for implementation and ordinary review of AI-related work (harness and Arena). Author ruling, ticket 1627, 2026-12-02. Opus and its rows stay listed, unchanged.",
-      "default_basis": "Sol 6.1 measurements under the dated exception of ticket 1626 (`measured_as` in grid-coverage.json); only efforts the grid carries are routed.",
-      "default_revisit": "When Arena 1224 reports, the default is re-confirmed or lapses."
+      "selection": "Select by task. Sol 6.2 at low or medium remains eligible. The automatic default under ticket 1627 lapsed by author ruling on 2026-12-13 (ticket 1662)."
     },
     "ECONOMIQUES": {
       "members": [
@@ -241,8 +275,8 @@
     },
     "BANNIS": {
       "members": [
-        "35b-a3b",
-        "coder-30b"
+        "qwen3.6-35b-a3b (local, arm c)",
+        "qwen3-coder-30b (local, arm c2)"
       ],
       "when": "never route real work here"
     }
