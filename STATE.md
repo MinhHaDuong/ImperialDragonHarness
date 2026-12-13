@@ -5,8 +5,9 @@ Last updated: 2026-12-04T13:30Z
 Live counts: `erg ready tickets/` · `erg list` · `/dashboard`.
 
 ## Handoff
-Routing (author, 2026-12-02): Sol 6.2 becomes the workhorse for AI-related work, Opus stays listed, the main conversation session is out of scope (1627, landed by PR #2671). The grid carries `gpt-6.2-sol` on Sol 6.1 numbers under a dated exception (1626) until Arena 1224 benches it, queued after Arena 1221 on padme. Model freshness probe: shipped (tracker 1628 closed, children 1629-1631). Release-check gaps 1633-1639: all closed; no Google door (1636 closed, author 2026-12-03: data policy is as little Google as possible).
-Work moves to padme (2026-12-02). Padme's after-merge runner recorded red on 67a8eb68 with python and uv absent, while doudou passed the same tip (1625): check padme's runner environment first.
+Routing for AI-related work (1627) lists Sol 6.2 as the default worker and keeps Opus available. The ruling excludes the main conversation. The grid still uses Sol 6.1 measurements for Sol 6.2 under the exception in 1626. Arena completed the 1224 series on 2026-12-11. Use its final tables at Arena commit `283909e` to reassess the exception and the default (1662). One-shot advisor calls prefer Astra 6.3 at medium effort, subject to clearance and family constraints (1663).
+The model freshness probe shipped (1628–1631). Release checks 1633–1639 are closed. The author ruled out a Google connection on 2026-12-03 (1636).
+On padme, the after-merge hook adds `~/.local/bin` to PATH so non-interactive shells can find uv (1625).
 The revised replication reports and missing-source guidance apply to future runs. The frozen batch keeps its recorded revision and scientific delegation stays OFF. The author waived the real delegation trial for that freeze alone. A future delegated decision requires a new mandate and a record of the decision when made. See closed tickets 1589 and 1599.
 Main-update guard (1045): enforce on padme and doudou since 2026-10-27 16:20Z (1268 whitelists git's pack-refs). Watch window closed 2026-11-03: no refused row on doudou; padme's journal not read. Back out with `git config --unset idh.mainGuard`.
 Merging: the before-merge record is the cheap set; the main-update hook starts the full after-merge run (1226, 1265).
