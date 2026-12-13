@@ -1,7 +1,8 @@
 <!-- Scope: this file is the harness repository's own bylaws, read only when a
-session works on the harness itself. Law for every project lives in rules/:
-four resident files (workflow.md, git.md, claude-code.md, guards.md) load in
-every Claude Code session (Codex and Pi load none yet, ticket 1413), the others when a session touches matching files (paths:).
+session works on the harness itself. Shared rules live in rules/.
+Claude Code loads all four resident files directly. Codex and Pi load generated
+copies of workflow.md, git.md, and guards.md (ticket 1413). For conditional
+rules and the paths each runtime detects, see rules/README.md (ticket 1424).
 Each research project keeps its own AGENTS.md.
 Policy here that binds all projects belongs in rules/ or a skill (ticket 1412). -->
 # Harness agent profiles
