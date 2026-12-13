@@ -545,6 +545,21 @@ def state_fingerprint(project):
         if r.returncode != 0:
             return None
         parts.append(r.stdout)
+    # A linked sweep adds a whole porcelain record, including its lock.
+    # Only normalize our own record when the primary is still clean.
+    primary, *linked = parts[3].rstrip("\n").split("\n\n")
+    for record in linked:
+        lines = record.splitlines()
+        if (lines[0] == f"worktree {Path(project).resolve()}"
+                and any(re.fullmatch(r"branch refs/heads/housekeeping-\d{8}", line) for line in lines)
+                and any(line.startswith("locked molt housekeeping ") for line in lines)):
+            original = primary.splitlines()[0].removeprefix("worktree ")
+            status = run(["git", "status", "--porcelain"], original)
+            if status.returncode or status.stdout:
+                return None
+            linked.remove(record)
+            parts[3] = "\n\n".join([primary, *linked]) + "\n\n"
+            break
     parts[2] = "".join(
         line + "\n"
         for line in parts[2].splitlines()

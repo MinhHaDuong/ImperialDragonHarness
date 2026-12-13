@@ -1,5 +1,5 @@
 {
-  "_comment": "Arena coverage detail for skills/route/grid.json, keyed by arm; not read at choice time. coverage = completion counts, failures, pending, spread statistics from $ARENA_ROOT/scripts/tournament-analysis.py --grid (rewritten with the grid). role = hand-written evidence note per arm. family repeats the grid row's so the files join on arm.",
+  "_comment": "Arena evidence and coverage detail for skills/route/grid.json, keyed by arm. Coverage records completion counts, failures, pending, and spread statistics. Family repeats the grid lineage so the files join on arm. See design/arena-integration.md for historical refreshes.",
   "arms": {
     "d": {
       "family": "Anthropic",
@@ -55,43 +55,53 @@
         "final": true
       }
     },
-    "e2": {
+    "sol62l": {
       "family": "OpenAI",
-      "measured_as": "gpt-6.1-sol, arena cycles to 2026-10-19. Relabelled gpt-6.2-sol by author ruling 2026-12-02 (ticket 1626): Sol 6.2 is the Codex default and is unbenched; the numbers are 6.1's until an arena cycle re-measures. An arena --grid refresh rewrites the id and this field: the refresher re-applies both until a cycle measures 6.2.",
-      "role": "Paired quality vs @medium: 5 wins, 5 losses; median difference zero. Faster 9/10, cheaper 10/10; no per-ticket quality dominance.",
+      "role": "Replaces Sol 6.1 proxy e2. Paired median against e2 on the current panel: −1.02/30 (10 pairs, 95% CI [−2.21, +4.17]); the runs span serving dates.",
+      "panel": [
+        "flashnext",
+        "gemma",
+        "nemoultra"
+      ],
       "coverage": {
         "expected": 10,
         "evaluated": 10,
         "ok": 10,
         "failures": 0,
         "pending": 0,
-        "quality_median": 23.25,
-        "quality_mean": 22.65,
-        "seconds_median": 306.1,
-        "cost_usd_median": 0.20655,
+        "quality_median": 18.0,
+        "quality_mean": 19.45,
+        "seconds_median": 146.95,
+        "cost_usd_median": 0.15885,
         "time_observed": 10,
         "cost_observed": 10,
         "final": true
-      }
+      },
+      "evidence": "Arena 1224–1227 (2026-12-11), 283909e: docs/1224-1227-bench/tables.json and readout.md §9."
     },
-    "e3": {
+    "sol62m": {
       "family": "OpenAI",
-      "measured_as": "gpt-6.1-sol, arena cycles to 2026-10-19. Relabelled gpt-6.2-sol by author ruling 2026-12-02 (ticket 1626): Sol 6.2 is the Codex default and is unbenched; the numbers are 6.1's until an arena cycle re-measures. An arena --grid refresh rewrites the id and this field: the refresher re-applies both until a cycle measures 6.2.",
-      "role": "Complete-coverage hosted quality reference.",
+      "role": "Replaces Sol 6.1 proxy e3. Paired median against e3 on the current panel: −2.00/30 (6 pairs, 95% CI [−6.50, +4.75]); the runs span serving dates.",
+      "panel": [
+        "flashnext",
+        "gemma",
+        "nemoultra"
+      ],
       "coverage": {
         "expected": 10,
         "evaluated": 10,
         "ok": 10,
         "failures": 0,
         "pending": 0,
-        "quality_median": 25.0,
-        "quality_mean": 21.9,
-        "seconds_median": 564.25,
-        "cost_usd_median": 0.3349,
+        "quality_median": 17.75,
+        "quality_mean": 18.4,
+        "seconds_median": 293.85,
+        "cost_usd_median": 0.3782,
         "time_observed": 10,
         "cost_observed": 10,
         "final": true
-      }
+      },
+      "evidence": "Arena 1224–1227 (2026-12-11), 283909e: docs/1224-1227-bench/tables.json and readout.md §9."
     },
     "a": {
       "family": "Qwen",
@@ -367,6 +377,120 @@
         "cost_observed": 10,
         "final": false
       }
+    },
+    "ast63m": {
+      "family": "OpenAI",
+      "role": "Advisor only, by the author ruling of 2026-12-13 (ticket 1663). Ten Pi 1.8.0 OpenAI API legs at medium. The full-panel paired median against Astra 6.2 was +0.75/30 (95% interval [-2.75, +3.25], 5 wins, 5 losses). Seats disagreed on direction and the arms ran on different dates.",
+      "coverage": {
+        "expected": 10,
+        "evaluated": 10,
+        "ok": 10,
+        "failures": 0,
+        "pending": 0,
+        "quality_median": 15.75,
+        "quality_mean": 16.95,
+        "seconds_median": 182,
+        "cost_usd_median": 0.60735,
+        "time_observed": 10,
+        "cost_observed": 10,
+        "final": true
+      },
+      "evidence": "Arena 1247 (2026-12-13), fdce290c: docs/1247-bench-astra63/readout.md and pairs-out.json. Time and cost medians use the ten displayed leg values in the readout; quality uses the full-panel scores in pairs-out.json."
+    },
+    "ast62m": {
+      "family": "OpenAI",
+      "role": "Benchmark evidence. Paired median against Sol 6.2 medium on the same panel and series: −1.75/30 (10 pairs, 95% CI [−4.75, −0.25]).",
+      "panel": [
+        "flashnext",
+        "gemma",
+        "nemoultra"
+      ],
+      "coverage": {
+        "expected": 10,
+        "evaluated": 10,
+        "ok": 10,
+        "failures": 0,
+        "pending": 0,
+        "quality_median": 14.25,
+        "quality_mean": 16.65,
+        "seconds_median": 208.15,
+        "cost_usd_median": 0.74995,
+        "time_observed": 10,
+        "cost_observed": 10,
+        "final": true
+      },
+      "evidence": "Arena 1224–1227 (2026-12-11), 283909e: docs/1224-1227-bench/tables.json and readout.md §9."
+    },
+    "fab52m": {
+      "family": "Anthropic",
+      "role": "Benchmark evidence. Arena recorded zero fallback turns on these ten legs.",
+      "panel": [
+        "flashnext",
+        "gemma",
+        "nemoultra"
+      ],
+      "coverage": {
+        "expected": 10,
+        "evaluated": 10,
+        "ok": 10,
+        "failures": 0,
+        "pending": 0,
+        "quality_median": 25.5,
+        "quality_mean": 23.75,
+        "seconds_median": 810.45,
+        "cost_usd_median": 1.8755,
+        "time_observed": 10,
+        "cost_observed": 10,
+        "final": true
+      },
+      "evidence": "Arena 1224–1227 (2026-12-11), 283909e: docs/1224-1227-bench/tables.json and readout.md §9."
+    },
+    "dsv4p": {
+      "family": "DeepSeek",
+      "role": "Benchmark evidence. Per-leg cost uses DeepSeek's peak rate (an upper bound).",
+      "panel": [
+        "flashnext",
+        "gemma",
+        "nemoultra"
+      ],
+      "coverage": {
+        "expected": 10,
+        "evaluated": 10,
+        "ok": 10,
+        "failures": 0,
+        "pending": 0,
+        "quality_median": 18.0,
+        "quality_mean": 18.4,
+        "seconds_median": 754.5,
+        "cost_usd_median": 0.4602,
+        "time_observed": 10,
+        "cost_observed": 10,
+        "final": true
+      },
+      "evidence": "Arena 1224–1227 (2026-12-11), 283909e: docs/1224-1227-bench/tables.json and readout.md §9."
+    },
+    "qw4": {
+      "family": "Qwen",
+      "role": "Benchmark evidence from OpenRouter, served by Alibaba as qwen/qwen4-35b-a3b-20261203. Quantization unknown. Flashnext has a family conflict. Compare on shared Gemma and Nemoultra scores only.",
+      "panel": [
+        "gemma",
+        "nemoultra"
+      ],
+      "coverage": {
+        "expected": 10,
+        "evaluated": 10,
+        "ok": 10,
+        "failures": 0,
+        "pending": 0,
+        "quality_median": 25.5,
+        "quality_mean": 23.85,
+        "seconds_median": 1114.95,
+        "cost_usd_median": 0.05125,
+        "time_observed": 10,
+        "cost_observed": 10,
+        "final": true
+      },
+      "evidence": "Arena 1224–1227 (2026-12-11), 283909e: docs/1224-1227-bench/tables.json and readout.md §9."
     }
   }
 }

@@ -19,7 +19,8 @@ Launch forms are in `routes.json` under `launch_doors.vibe`.
 
 ## Which model for which work
 
-Use the models of the configured agent. For anything the grid ranks above
-that, or for a cross-family review, launch another runtime's headless CLI
+Choose by task using `SKILL.md` and the grid. Use the configured agent
+when its model fits. For a different worker or a cross-family review, launch
+another runtime's headless CLI
 from bash (`claude -p`, `codex exec`, or `pi -p` for the providers the host's Pi
 declares) as listed in `routes.json`.

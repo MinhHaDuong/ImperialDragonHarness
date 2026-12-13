@@ -20,7 +20,7 @@ def tree(tmp_path, verified="2026-11-20"):
         {"model": "claude-opus-5-5", "cost": "0.8 USD"},
         {"model": "gpt-6.2-sol", "cost": "0.2 USD"}]}))
     (route / "routes.json").write_text(
-        '{\n "routes": {\n  "anthropic": {\n   "note": "claude-opus-5-5, claude-old-1",\n'
+        '{\n "routes": {\n  "anthropic": {\n   "model": "claude-old-1", "note": "once used claude-retired-2",\n'
         f'   "last_verified": "{verified}"\n  }}\n }}\n}}\n')
     (route / "routes-recommendations-pi.md").write_text("Use `claude-opus-5-5`.\n")
     (tmp_path / "scripts" / "trace_events.py").write_text(
@@ -76,3 +76,13 @@ def test_model_served_by_another_door_is_not_unserved(tmp_path):
     res = run(root, {"anthropic": ["claude-opus-5-5"], "openai": ["gpt-6.2-sol"]})
     assert any("gpt-6.9" in x for x in res["flags"]["b"])
     assert mf.door_of("gpt-oss-120b") is None
+
+
+def test_historical_mentions_do_not_create_route_alerts(tmp_path):
+    root = tree(tmp_path)
+    (root / "skills/route/routes-recommendations-pi.md").write_text(
+        "Formerly claude-obsolete-3. Use `pi -m claude-current-4`.\n")
+    result = run(root, {"anthropic": ["claude-opus-5-5"]})
+    alerts = "\n".join(result["flags"]["b"] + result["flags"]["c"])
+    assert "claude-old-1" in alerts and "claude-current-4" in alerts
+    assert "claude-retired-2" not in alerts and "claude-obsolete-3" not in alerts

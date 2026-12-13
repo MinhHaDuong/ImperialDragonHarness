@@ -297,8 +297,8 @@ behind is removed with the wave's. No later wave left: report the split to
 the author instead.
 
 At each launch, arm the executor's 30-minute checkpoint, one background wake
-per executor (`references/checkpoint.md`): observe-only, the orchestrator reads and classes
-the run and records it.
+per executor (`references/checkpoint.md`). The orchestrator reads and records
+the class, then applies the corresponding action if the executor is still active.
 
 Wait for wave to complete.
 

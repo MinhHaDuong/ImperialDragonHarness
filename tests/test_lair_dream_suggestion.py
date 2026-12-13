@@ -44,7 +44,7 @@ TIMER = re.compile(r"\btimer|\bsleep\b|\bcron|\bschedul|\bremind|\balarm\b|\bwak
 def step_12() -> str:
     """The smelt-suggestion step, up to any later step or heading."""
     step = LAIR_SKILL.split(STEP_12_HEADING, 1)[1]
-    return re.split(r"\n(?=\d+\. |# )", step, 1)[0]
+    return re.split(r"\n(?=\d+\. |# )", step, maxsplit=1)[0]
 
 
 def instruction_residue(text: str) -> str:

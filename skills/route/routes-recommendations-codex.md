@@ -20,16 +20,25 @@ Launch forms are in `routes.json` under `launch_doors.codex`.
 
 ## Which model for which work
 
-- Search, extraction, triage, mechanical checks, bulk reading: Luna
-  (`gpt-6-luna`), the default of the cheap cluster. Quality tied with
-  Haiku 5.5 on the arena sample (n = 10, not a ranking).
-- Real implementation and ordinary review: Sol 6.2 at low or medium effort,
-  the default for AI-related work (harness and Arena) by author ruling 1627.
-  Basis: grid rows measured on Sol 6.1 (`grid-coverage.json`, `measured_as`,
-  ticket 1626). Revisit: when Arena 1224 reports, re-confirm or lapse.
-  Opus rows stay listed.
-- Judgment-heavy work: Sol 6.2, and say that the reviewer shares the
-  producer's family when it does.
+- Bulk search, extraction and reading: Luna (`gpt-6-luna`), the bulk tier,
+  when the input exceeds 100K tokens or its size is unmeasurable (below
+  that, Haiku 5.5 is better where the Anthropic credentials are loaded;
+  arena 1116 ranked Luna below Haiku).
+- Cheap work that needs judgment (triage, mechanical checks): Terra
+  (`gpt-6.1-terra`), Haiku 5.5's peer; provisional until the arena Terra
+  bench reads out. Not Luna.
+- Real implementation and ordinary review: choose by task using
+  `SKILL.md` and the grid. Sol 6.2 at low or medium remains eligible
+  following the lapse of the automatic default (1662). Opus stays
+  routable through an Anthropic door.
+- One-shot advisor calls use the ASSURANCE advisor entry in the grid.
+  For `gpt-6.3-astra` at medium, use a fresh-context subagent and supply the
+  question and its evidence in the brief. The 2026-12-13 Codex launch is
+  recorded in `routes.json` under `launch_doors.codex.subagent`. For a
+  contested call by an OpenAI asker, the fallback is Opus 5.5 at medium
+  through a reachable Anthropic door.
+- Judgment-heavy work: Sol 6.2 at low or medium remains an option when it
+  fits the task. Record a shared producer and reviewer family when it occurs.
 
 ## Which model a launch gets
 

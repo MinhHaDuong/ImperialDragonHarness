@@ -1,5 +1,8 @@
 """Test-session hooks shared by every test file."""
+import os
 import re
+import stat
+import tempfile
 from pathlib import Path
 
 
@@ -38,6 +41,24 @@ Path.read_text = _split_contract_read_text
 # No test may write the real store: every test gets its own root, and a test that wants a
 # specific one overrides it with monkeypatch.setenv.
 import pytest  # noqa: E402
+
+
+def pytest_configure(config):
+    """Keep pytest's numbered runs and cleanup separate from other projects.
+
+    The default per-user pool contains read-only Arena fixtures. Keep the
+    harness pool outside the checkout because relocation tests copy it.
+    """
+    if config.option.basetemp or os.environ.get("PYTEST_DEBUG_TEMPROOT"):
+        return
+    root = Path(tempfile.gettempdir()) / f"idh-pytest-{os.getuid()}"
+    root.mkdir(mode=0o700, exist_ok=True)
+    info = root.lstat()
+    if not stat.S_ISDIR(info.st_mode) or info.st_uid != os.getuid() or info.st_mode & 0o077:
+        raise pytest.UsageError(f"Expected a private pytest directory at {root}")
+    patch = pytest.MonkeyPatch()
+    patch.setenv("PYTEST_DEBUG_TEMPROOT", str(root))
+    config.add_cleanup(patch.undo)
 
 
 @pytest.fixture(autouse=True)
