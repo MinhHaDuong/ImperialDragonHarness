@@ -367,6 +367,25 @@
         "cost_observed": 10,
         "final": false
       }
+    },
+    "ast63m": {
+      "family": "OpenAI",
+      "role": "Advisor only, by the author ruling of 2026-12-13 (ticket 1663). Ten Pi 1.8.0 OpenAI API legs at medium. The full-panel paired median against Astra 6.2 was +0.75/30 (95% interval [-2.75, +3.25], 5 wins, 5 losses). Seats disagreed on direction and the arms ran on different dates.",
+      "coverage": {
+        "expected": 10,
+        "evaluated": 10,
+        "ok": 10,
+        "failures": 0,
+        "pending": 0,
+        "quality_median": 15.75,
+        "quality_mean": 16.95,
+        "seconds_median": 182,
+        "cost_usd_median": 0.60735,
+        "time_observed": 10,
+        "cost_observed": 10,
+        "final": true
+      },
+      "evidence": "Arena 1247 (2026-12-13), fdce290c: docs/1247-bench-astra63/readout.md and pairs-out.json. Time and cost medians use the ten displayed leg values in the readout; quality uses the full-panel scores in pairs-out.json."
     }
   }
 }

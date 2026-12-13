@@ -1,6 +1,6 @@
 {
   "_comment": "Route-state cache owned by skills/route. Key NAMES only, never values. Update on every route state change; stale cache burns attempts and money.",
-  "updated": "2026-12-02",
+  "updated": "2026-12-13",
   "routes": {
     "anthropic": {
       "endpoint": "api.anthropic.com (pi built-in)",
@@ -12,9 +12,9 @@
     "openai": {
       "endpoint": "api.openai.com (pi built-in)",
       "key_env": "OPENAI_API_KEY",
-      "status": "live where the host's Pi declares this provider; not on padme, whose Pi serves its local seats and huggingface only (pi --list-models, 2026-10-28): launch this family through its own CLI door",
-      "note": "gpt-6.2-sol (Codex default since 2026-12; gpt-6.1-sol still served), gpt-6-luna. Hit 'no credits remaining' wall 2026-10-06 03:00Z, topped up same morning. GPT-6.1 Terra exists (ticket 1639): the door lists gpt-6.1-terra, and the OpenAI pricing page read 2026-12-02 prices it at 1.00/5.00 per M in/out up to 272K input tokens (cached 0.05), 2.00/7.50 above. Door re-probe 2026-12-02: /v1/models answered 200 with 43 gpt-5/6 and codex ids, among them gpt-6.2-astra, gpt-6.2-sol, gpt-6.1-sol, gpt-6.1-terra, gpt-6-luna (0.10/0.50), gpt-6-astra, gpt-6-sol and the 5.6 trio; account credit not tested. Codex ids gpt-5.3-codex-spark and gpt-5.2-codex are not on the pricing page (only gpt-5.3-codex, 1.75/14.00), so they stay cost unknown.",
-      "last_verified": "2026-12-02"
+      "status": "live where the host's Pi declares this provider and has API access; Arena added a Pi catalogue entry for the 2026-12-13 Astra run on padme",
+      "note": "gpt-6.2-sol (Codex default since 2026-12; gpt-6.1-sol still served), gpt-6-luna. Hit 'no credits remaining' wall 2026-10-06 03:00Z, topped up same morning. GPT-6.1 Terra exists (ticket 1639): the door lists gpt-6.1-terra, and the OpenAI pricing page read 2026-12-02 prices it at 1.00/5.00 per M in/out up to 272K input tokens (cached 0.05), 2.00/7.50 above. Door re-probe 2026-12-02: /v1/models answered 200 with 43 gpt-5/6 and codex ids, among them gpt-6.2-astra, gpt-6.2-sol, gpt-6.1-sol, gpt-6.1-terra, gpt-6-luna (0.10/0.50), gpt-6-astra, gpt-6-sol and the 5.6 trio; account credit not tested. Astra advisor (ticket 1663): Arena 1247 recorded ten successful gpt-6.3-astra @medium legs on the OpenAI API via Pi 1.8.0 on 2026-12-13, with an explicit Pi catalogue entry. See the Arena 1247 readout in grid-coverage.json and launch_doors.codex.subagent.astra_advisor_status. Codex ids gpt-5.3-codex-spark and gpt-5.2-codex are not on the pricing page (only gpt-5.3-codex, 1.75/14.00), so they stay cost unknown.",
+      "last_verified": "2026-12-13"
     },
     "mistral": {
       "endpoint": "api.mistral.ai (pi built-in)",
@@ -116,7 +116,8 @@
     "codex": {
       "subagent": {
         "form": "spawn_agent tool (multi_agent feature, stable and on). Per 'codex debug prompt-input', it accepts model and reasoning_effort overrides only when fork_turns is not 'all' (full-history forks inherit the parent model and reject overrides), and only when the user, AGENTS.md or a skill asks for it. The parent model is the machine config's (gpt-6.2-sol on doudou and padme since 2026-12-02; the verification below ran under gpt-6.1-sol); there is no [agents] config.",
-        "status": "verified 2026-10-09 (Codex 0.161.0, parent gpt-6.1-sol): spawn_agent {model, reasoning_effort} is honoured; with fork_turns none the child rollout turn_context shows gpt-6-luna/low; with fork_turns omitted the child also ran on gpt-6-luna but carries an inherited parent turn_context first; fork_turns all: 109 spawn_agent calls in ~/.codex/sessions (46 with a model override) were accepted, but the child turn_context.model was not read, so whether the override is honoured under 'all' is unmeasured. Evidence: ~/.codex/sessions rollout turn_context.model of the child (parent_thread_id links it)."
+        "status": "verified 2026-10-09 (Codex 0.161.0, parent gpt-6.1-sol): spawn_agent {model, reasoning_effort} is honoured; with fork_turns none the child rollout turn_context shows gpt-6-luna/low; with fork_turns omitted the child also ran on gpt-6-luna but carries an inherited parent turn_context first; fork_turns all: 109 spawn_agent calls in ~/.codex/sessions (46 with a model override) were accepted, but the child turn_context.model was not read, so whether the override is honoured under 'all' is unmeasured. Evidence: ~/.codex/sessions rollout turn_context.model of the child (parent_thread_id links it).",
+        "astra_advisor_status": "2026-12-13, padme, Codex CLI 0.177.4 (ticket 1663): fresh-context spawn_agent with gpt-6.3-astra and reasoning_effort medium completed. The child rollout records model gpt-6.3-astra and effort medium in turn_context. This verifies the completed Codex launch and its recorded settings; independent serving attestation is unavailable."
       },
       "headless": {
         "template": "codex exec --ignore-user-config -s read-only -m <openai-model-id> -c 'model_reasoning_effort=\"medium\"' -o <outfile> - < <promptfile>",

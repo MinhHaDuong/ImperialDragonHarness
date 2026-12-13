@@ -32,6 +32,12 @@ Launch forms are in `routes.json` under `launch_doors.codex`.
   Basis: grid rows measured on Sol 6.1 (`grid-coverage.json`, `measured_as`,
   ticket 1626). Revisit: when Arena 1224 reports, re-confirm or lapse.
   Opus rows stay listed.
+- One-shot advisor calls use the ASSURANCE advisor entry in the grid.
+  For `gpt-6.3-astra` at medium, use a fresh-context subagent and supply the
+  question and its evidence in the brief. The 2026-12-13 Codex launch is
+  recorded in `routes.json` under `launch_doors.codex.subagent`. For a
+  contested call by an OpenAI asker, the fallback is Opus 5.5 at medium
+  through a reachable Anthropic door.
 - Judgment-heavy work: Sol 6.2, and say that the reviewer shares the
   producer's family when it does.
 
