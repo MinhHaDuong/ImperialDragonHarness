@@ -140,7 +140,7 @@ page gained the merged attribution-loss statement (+7). Index: 36 lines.
 
 ## Unresolved questions and exposed contradictions
 
-- **Hunt's `TMPDIR="$W/.tmp"` recipe vs the observed test failures** recorded on the CI page: [ticket 1659](../../tickets/1659-hunt-tmpdir-recipe-against-observed-test.erg). It states the question and picks no side.
+- **Hunt's `TMPDIR="$W/.tmp"` recipe vs the observed test failures** recorded on the CI page: [ticket 1659](../../tickets/closed/1659-hunt-tmpdir-recipe-against-observed-test.erg). It states the question and picks no side.
 - Native regrowth check (R4) after 2026-11-23: no outcome recorded; the author's call whether to reopen.
 - Whether an attended raid is an interface session (carried).
 
