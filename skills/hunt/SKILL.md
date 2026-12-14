@@ -140,10 +140,11 @@ worktree name, phase and opening line: `references/session-start.md`.
 - **Register and enter.** `python3 "$IDH_ROOT/scripts/worktree-tmp-guard.py" register "$W"`,
   then `cd "$W"`. Work only there: absolute paths under it, `git -C "$W"` for git.
   Evidence and deliverables never live in a git-ignored path: removal deletes ignored files.
-  Scratch files go in `$W/.tmp/`, named by explicit path. Tests, make targets and other
-  tools run with the default `TMPDIR`: one inside the worktree hangs the suite and fails tests
-  that need a path outside a repository (ticket 1659). Evidence and deliverables stay outside
-  `.tmp/`, which goes with the tree.
+  Name agent scratch explicitly under `$W/.tmp/`. Leave `TMPDIR`, `TEMP`, and `TMP`
+  at system defaults for tests, make targets, and other tools. Tool-managed temporary
+  directories belong outside Git repositories (tickets 1659 and 1665). If overriding
+  pytest's `--basetemp`, give each run its own external directory. Pytest clears it
+  before use. Evidence and deliverables stay outside `.tmp/`, which goes with the tree.
 
 ### Carry out the plan
 

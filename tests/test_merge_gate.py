@@ -654,3 +654,34 @@ def test_a_remote_that_drops_on_the_retry_keeps_the_unpublished_record_reachable
         module.append_and_push(head, "second\nresult: fail", "origin")
     kept = real("notes", "--ref=refs/notes/gate", "show", head).stdout
     assert "second" in kept
+
+
+@pytest.mark.parametrize("stage", ["run", "run-after"])
+@pytest.mark.parametrize("variable", ["TMPDIR", "TEMP", "TMP"])
+def test_gate_temporary_paths_outside_git(repo, tmp_path, stage, variable):
+    scratch = repo / ".tmp"
+    scratch.mkdir()
+    git(scratch, "rev-parse", "--git-dir")
+    # Exercise both children from inside the new worktree while its parent still exists.
+    probe = """
+import os, subprocess, sys, tempfile
+from pathlib import Path
+def inside(path):
+    return subprocess.run(["git", "-C", path, "rev-parse", "--git-dir"], capture_output=True).returncode == 0
+with tempfile.TemporaryDirectory() as test:
+    Path(sys.argv[1]).write_text(str((inside("."), inside(".."), inside(test), os.getenv("VIRTUAL_ENV"))))
+"""
+    (tmp_path / "probe.py").write_text(probe)
+
+    def item(name):
+        return {"name": name, "argv": ["python3", str(tmp_path / "probe.py"), str(tmp_path / name)]}
+
+    set_base_config(repo, json.dumps({**CONFIG, "checks": [item("check")], "versions": [item("version")]}))
+    git(repo, "push", "-q", "origin", "main")
+    env = {k: v for k, v in child_env().items() if k not in ("TMPDIR", "TEMP", "TMP")}
+    env.update({variable: str(scratch), "VIRTUAL_ENV": "sentinel"})
+    args = ["--no-push", "--base", "main", "--head", "feature"] if stage == "run" else ["--ref", "main"]
+    result = gate(repo, stage, *args, env=env)
+    assert result.returncode == 0, result.stderr
+    for name in ("check", "version"):
+        assert (tmp_path / name).read_text() == str((True, False, False, "sentinel" if stage == "run" else None))

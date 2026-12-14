@@ -515,9 +515,9 @@ def append_and_push(oid, text, remote):
 # ── commands ──────────────────────────────────────────────────────────────────
 
 
-def first_line(argv, cwd):
+def first_line(argv, cwd, env):
     try:
-        proc = subprocess.run(argv, cwd=cwd, capture_output=True, text=True)
+        proc = subprocess.run(argv, cwd=cwd, capture_output=True, text=True, env=env)
     except OSError:
         return "absent"
     first = (proc.stdout or proc.stderr).strip().split("\n", 1)[0]
@@ -599,16 +599,33 @@ def environment_only(config, results):
     return bool(failing) and all(any(r.startswith(f"{ENV_MARK}{n} ") for r in results) for n in failing)
 
 
-def runner_env():
-    """The runner's environment without the triggering shell's VIRTUAL_ENV and TMPDIR.
+def gate_root():
+    """Choose an external parent before tempfile can cache a worktree path."""
+    for value in (os.getenv("TMPDIR"), os.getenv("TEMP"), os.getenv("TMP"), "/tmp"):
+        if not value:
+            continue
+        try:
+            root = Path(value).resolve(strict=True)
+        except (OSError, RuntimeError):
+            continue
+        if not root.is_dir() or not os.access(root, os.W_OK | os.X_OK):
+            continue
+        # Probe the path itself, independent of Git variables inherited from a hook.
+        probe = subprocess.run(["git", "-C", root, "rev-parse", "--git-dir"],
+                               env={"PATH": os.getenv("PATH", os.defpath), "LC_ALL": "C"}, capture_output=True)
+        if probe.returncode == 128 and probe.stderr.startswith(b"fatal: not a git repository ("):
+            return root
+    raise GateError("No writable temporary directory outside Git repositories")
 
-    An inherited VIRTUAL_ENV empties the Makefile's RUN, so the checks would run
-    in that shell's venv instead of the locked environment of the tip (ticket 1288).
-    An inherited TMPDIR may point into a worktree (hunt no longer sets one there,
-    ticket 1659): the detached run outlives that tree, and temporary files inside a
-    repository break the tests that need a path outside one (ticket 1498).
-    """
-    return {k: v for k, v in os.environ.items() if k not in ("VIRTUAL_ENV", "TMPDIR")}
+
+def runner_env(root, *, after):
+    """The detached run also drops VIRTUAL_ENV to select the tip's lock (1288)."""
+    env = {k: v for k, v in os.environ.items() if k not in ("TMPDIR", "TEMP", "TMP")}
+    if root != Path("/tmp"):
+        env["TMPDIR"] = str(root)
+    if after:
+        env.pop("VIRTUAL_ENV", None)
+    return env
 
 
 def cmd_run(args):
@@ -623,12 +640,14 @@ def cmd_run(args):
     if not single_line(actor) or not single_line(command):
         raise ValueError("actor or command holds a line break or control character")  # before any check runs
     started = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    with tempfile.TemporaryDirectory(prefix="merge-gate-") as tmp:
+    root = gate_root()
+    env = runner_env(root, after=False)
+    with tempfile.TemporaryDirectory(prefix="merge-gate-", dir=root) as tmp:
         tree = Path(tmp) / "candidate"
         git("worktree", "add", "-q", "--detach", str(tree), oid)
         try:
-            ok, results = run_checks(config, tree)
-            versions = " · ".join(f"{v['name']} {first_line(v['argv'], tree)}" for v in config.get("versions", []))
+            ok, results = run_checks(config, tree, env)
+            versions = " · ".join(f"{v['name']} {first_line(v['argv'], tree, env)}" for v in config.get("versions", []))
         finally:
             git("worktree", "remove", "--force", str(tree), check=False)
     entry = format_entry(
@@ -1000,7 +1019,7 @@ def open_red_ticket(report, results, tip, forge, remote, base, config=None):
     blocked = sorted(set(key) & {c["name"] for c in before_set(config)["checks"]}) if config else []
     lander = raid_land()
     start = fetch_tip(remote, base)
-    with tempfile.TemporaryDirectory(prefix="merge-gate-red-") as tmp:
+    with tempfile.TemporaryDirectory(prefix="merge-gate-red-", dir=gate_root()) as tmp:
         tree = Path(tmp) / "red"
         git("worktree", "add", "-q", "-B", branch, str(tree), start)
         try:
@@ -1049,12 +1068,14 @@ def run_after_once(tip, remote, actor, command):
     config = after_config(config)
     note_attempt(tip)  # a tip with no gate is not an attempt: it never gets a record
     started = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    with tempfile.TemporaryDirectory(prefix="merge-gate-after-") as tmp:
+    root = gate_root()
+    env = runner_env(root, after=True)
+    with tempfile.TemporaryDirectory(prefix="merge-gate-after-", dir=root) as tmp:
         tree = Path(tmp) / "tip"
         git("worktree", "add", "-q", "--detach", str(tree), tip)
         try:
-            ok, results = run_checks(config, tree, runner_env())
-            versions = " · ".join(f"{v['name']} {first_line(v['argv'], tree)}" for v in config.get("versions", []))
+            ok, results = run_checks(config, tree, env)
+            versions = " · ".join(f"{v['name']} {first_line(v['argv'], tree, env)}" for v in config.get("versions", []))
         finally:
             git("worktree", "remove", "--force", str(tree), check=False)
     env_only = not ok and environment_only(config, results)

@@ -2,6 +2,7 @@
 import os
 import re
 import stat
+import subprocess
 import tempfile
 from pathlib import Path
 
@@ -43,22 +44,57 @@ Path.read_text = _split_contract_read_text
 import pytest  # noqa: E402
 
 
-def pytest_configure(config):
-    """Keep pytest's numbered runs and cleanup separate from other projects.
+def _outside_git(path):
+    # A new --basetemp may not exist yet. Git discovers the same repository
+    # from its closest existing parent. Ignore the caller's GIT_DIR and friends.
+    path = path.resolve()
+    while not path.exists():
+        path = path.parent
+    probe = subprocess.run(["git", "-C", path, "rev-parse", "--git-dir"],
+                           env={"PATH": os.getenv("PATH", os.defpath), "LC_ALL": "C"}, capture_output=True)
+    return probe.returncode == 128 and probe.stderr.startswith(b"fatal: not a git repository (")
 
-    The default per-user pool contains read-only Arena fixtures. Keep the
-    harness pool outside the checkout because relocation tests copy it.
-    """
-    if config.option.basetemp or os.environ.get("PYTEST_DEBUG_TEMPROOT"):
+
+@pytest.hookimpl(tryfirst=True)
+def pytest_configure(config):
+    """Keep the per-user pool and test subprocesses outside Git (1665)."""
+    patch = pytest.MonkeyPatch()
+    config.add_cleanup(patch.undo)
+    for name in ("TMPDIR", "TEMP", "TMP"):
+        value = os.getenv(name)
+        if value:
+            try:
+                path = Path(value).resolve()
+            except (OSError, RuntimeError):
+                patch.delenv(name)
+                continue
+            if path.is_dir() and os.access(path, os.W_OK | os.X_OK) and _outside_git(path):
+                patch.setenv(name, str(path))
+            else:
+                patch.delenv(name)
+    # A plugin may have populated the cache before this hook.
+    patch.setattr(tempfile, "tempdir", None)
+    base = Path(tempfile.gettempdir())
+    if not _outside_git(base):
+        raise pytest.UsageError(f"Expected a temporary directory outside Git at {base}")
+
+    given = config.option.basetemp
+    debug = os.environ.get("PYTEST_DEBUG_TEMPROOT")
+    # Match pytest's lexical normalization before it clears --basetemp.
+    if given and not _outside_git(Path(os.path.abspath(given))):
+        raise pytest.UsageError(f"--basetemp must be outside Git repositories: {given}")
+    if debug and not _outside_git(Path(debug)):
+        raise pytest.UsageError(f"PYTEST_DEBUG_TEMPROOT must be outside Git repositories: {debug}")
+    if given or debug:
         return
-    root = Path(tempfile.gettempdir()) / f"idh-pytest-{os.getuid()}"
+    root = base / f"idh-pytest-{os.getuid()}"
+    if not _outside_git(root):
+        raise pytest.UsageError(f"Expected a pytest pool outside Git at {root}")
     root.mkdir(mode=0o700, exist_ok=True)
     info = root.lstat()
     if not stat.S_ISDIR(info.st_mode) or info.st_uid != os.getuid() or info.st_mode & 0o077:
         raise pytest.UsageError(f"Expected a private pytest directory at {root}")
-    patch = pytest.MonkeyPatch()
     patch.setenv("PYTEST_DEBUG_TEMPROOT", str(root))
-    config.add_cleanup(patch.undo)
 
 
 @pytest.fixture(autouse=True)
