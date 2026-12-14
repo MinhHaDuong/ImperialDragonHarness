@@ -7,6 +7,8 @@ Without arguments the repositories are discovered in bounded roots: ~/.agents,
 ~/CNRS/code/* and ~/CNRS/projets/actifs/* (override: IDH_DEV_INFRA_ROOTS, a
 colon-separated list of directories or globs). A repository qualifies when its
 root CITATION.cff lists the keyword `idh-infrastructure`. No inventory is stored.
+Repositories print in root order, each once: list exact directories before a
+glob to choose the display order.
 
 Read-only apart from `git fetch --prune origin`. Counts come from git plumbing
 (rev-parse, rev-list --count, merge-base --is-ancestor, status --porcelain -z).
@@ -55,7 +57,7 @@ def discover():
     for pat in patterns:
         for d in sorted(glob.glob(os.path.expanduser(pat))):
             cff = Path(d) / "CITATION.cff"
-            if ".claude/worktrees" in d or not cff.is_file():
+            if d in found or ".claude/worktrees" in d or not cff.is_file():
                 continue
             try:
                 text = cff.read_text(errors="replace")

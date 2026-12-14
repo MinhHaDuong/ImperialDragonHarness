@@ -147,6 +147,16 @@ def test_dev_infra_discovers_by_keyword_in_bounded_roots(repo, tmp_path):
     assert str(other) not in done.stdout
 
 
+def test_dev_infra_prints_in_root_order_without_duplicates(tmp_path):
+    for name in ("a", "b", "c"):
+        (tmp_path / name).mkdir()
+        (tmp_path / name / "CITATION.cff").write_text("keywords:\n  - idh-infrastructure\n")
+    env = dict(child_env(), IDH_DEV_INFRA_ROOTS=f"{tmp_path}/c:{tmp_path}/*")
+    done = subprocess.run([sys.executable, str(DEV_INFRA)], env=env, capture_output=True, text=True, timeout=120)
+    heads = [line for line in done.stdout.splitlines() if line.startswith("== repo ")]
+    assert heads == [f"== repo {tmp_path}/{n}" for n in ("c", "a", "b")]
+
+
 def test_dev_infra_detached_worktree_and_gone_upstream(repo, tmp_path):
     origin = tmp_path / "origin.git"
     subprocess.run(["git", "clone", "-q", "--bare", str(repo), str(origin)], check=True, env=child_env())
