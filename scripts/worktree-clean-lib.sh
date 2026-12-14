@@ -51,3 +51,47 @@ worktree_nested() {
     done <<<"$list"
     return 0
 }
+
+# Liveness rail: snapshot every live process's cwd once (Linux /proc), on the
+# first removal candidate — a quiet repo never pays for it. One python3 call
+# for all entries, not one fork per process: a host with ~10k processes spent
+# ~20 s in the per-process loop. Links it cannot read (other users' entries,
+# kernel threads) are skipped and the remaining rails still apply.
+# NUL-separated so a newline in a path cannot split an entry. It returns fully
+# resolved paths, so candidates are realpath'd before comparison.
+declare -a live_cwds=()
+live_cwds_loaded=0
+load_live_cwds() {
+    [ "$live_cwds_loaded" -eq 1 ] && return 0
+    live_cwds_loaded=1
+    # Not `readlink /proc/[0-9]*/cwd`: uutils readlink stops at the first
+    # unreadable link (/proc/1/cwd sorts first), so the batch returned no
+    # cwd at all and the live-session rail saw nothing (2026-10-23).
+    mapfile -d '' -t live_cwds < <(python3 -I -c '
+import glob, os, sys
+for link in glob.glob("/proc/[0-9]*/cwd"):
+    try:
+        sys.stdout.write(os.readlink(link) + "\0")
+    except OSError:
+        pass
+' 2>/dev/null || true)
+}
+
+# After load_live_cwds, print the reason to retain a live tree. A scan
+# must at least see its own process. An unreadable scan is a separate error.
+worktree_activity() {
+    local tree lc
+    if [ "${#live_cwds[@]}" -eq 0 ]; then
+        echo "live-cwd scan read nothing — cannot rule out an active session"
+        return 1
+    fi
+    tree=$(realpath "$1") || { echo "cannot resolve worktree path"; return 1; }
+    for lc in "${live_cwds[@]}"; do
+        case "$lc" in
+            "$tree"|"$tree"/*)
+                echo "live process cwd inside — active session"
+                return 0 ;;
+        esac
+    done
+    return 0
+}

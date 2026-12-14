@@ -226,6 +226,32 @@ def attribution_body(body: str) -> str:
     return out if done.returncode == 0 and out else (out or "unchecked")
 
 
+def registration(primary: Path, cwd: Path) -> tuple[bool | None, str | None]:
+    """Registration (None if unreadable) and lock reason (empty for a bare lock)."""
+    listing = git(primary, "worktree", "list", "--porcelain", "-z")
+    if listing.returncode or not listing.stdout:
+        return None, None
+    for entry in listing.stdout.split("\0\0"):
+        path, *fields = entry.split("\0")
+        if path == f"worktree {cwd}":
+            reason = next((f.partition(" ")[2] for f in fields if f.partition(" ")[0] == "locked"), None)
+            return True, reason
+    return False, None
+
+
+def removal_failure(primary: Path, cwd: Path, reason: str | None, error: str) -> str:
+    # Git can unregister the tree even after deleting only some of its files.
+    registered, _ = registration(primary, cwd)
+    state = {True: "registered", False: "unregistered", None: "registration unknown"}[registered]
+    if registered and reason is not None:
+        lock = git(primary, "worktree", "lock", "--reason", reason, str(cwd))
+        state += ", lock restoration failed" if lock.returncode else ", lock restored"
+    path = "path remains" if cwd.exists() else "path missing or inaccessible"
+    return (f"cleanup failed: {cwd} ({state}, {path}): {error.strip()}. "
+            "Branch retained. Before retrying, inspect git worktree list and save any remaining files. "
+            "If unregistered, recreate from the branch at a fresh path.")
+
+
 def cleanup(cwd: Path, branch: str, head: str, base: str, base_ref: str | None = None) -> str:
     """Remove the merged worktree from outside it; retain on any doubt."""
     base_ref = base_ref or f"origin/{base}"
@@ -245,9 +271,19 @@ def cleanup(cwd: Path, branch: str, head: str, base: str, base_ref: str | None =
     if nested.stdout.strip():
         paths = ", ".join(line.removeprefix("nested worktree: ") for line in nested.stdout.splitlines())
         return f"cleanup skipped: {cwd} holds another worktree ({paths})"
-    git(primary, "worktree", "unlock", str(cwd))
-    if git(primary, "worktree", "remove", str(cwd)).returncode != 0:
-        return f"cleanup skipped: worktree {cwd} not removed"
+    registered, reason = registration(primary, cwd)
+    if not registered:
+        return f"cleanup skipped: cannot confirm registration of {cwd}"
+    activity = subprocess.run(
+        ["bash", "-c", 'source "$1" && load_live_cwds && worktree_activity "$2"', "_", str(lib), str(cwd)],
+        capture_output=True, text=True)
+    if activity.returncode or activity.stdout.strip():
+        return f"cleanup skipped: {cwd}: {activity.stdout.strip() or 'cannot check live processes'}"
+    if reason is not None and git(primary, "worktree", "unlock", str(cwd)).returncode:
+        return f"cleanup skipped: cannot unlock {cwd}"
+    removed = git(primary, "worktree", "remove", str(cwd))
+    if removed.returncode:
+        return removal_failure(primary, cwd, reason, removed.stderr)
     if git(primary, "branch", "-d", branch).returncode != 0:
         return f"cleanup: branch {branch} retained"
     return f"cleaned {cwd} ({branch})"

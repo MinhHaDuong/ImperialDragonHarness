@@ -405,3 +405,63 @@ def test_cleanup_removes_a_merged_worktree_holding_only_ignored_files(tmp_path, 
     assert not wt.exists()
     assert git(work, "rev-parse", "--verify", "-q", "feat", check=False) == ""
     assert any(line.startswith("cleaned ") for line in out), out
+
+
+@pytest.mark.parametrize("busy", ["worker", "shell", None])
+def test_cleanup_from_target_respects_another_process(tmp_path, monkeypatch, busy):
+    work, wt, _ = make_repo(tmp_path, monkeypatch, remote=False)
+    _ignore_worktrees(work)
+    scratch = wt / ".claude" / "worktrees" / "measurement"
+    scratch.mkdir(parents=True)
+    git(work, "worktree", "lock", "--reason", "hunt fixture", str(wt))
+    # An exec leaves only the lander in the target. An enclosing shell
+    # that still has work to do there must keep its cwd too.
+    launch = 'cd "$1" && shift && ' + ('"$@"; exit $?' if busy == "shell" else 'exec "$@"')
+    with subprocess.Popen(["sleep", "60"], cwd=scratch if busy == "worker" else work) as worker:
+        try:
+            result = subprocess.run(
+                ["bash", "-c", launch, "_", str(wt), sys.executable,
+                 str(SCRIPTS / "raid_land.py"), "branch:feat base=main", "--ruled-head",
+                 git(wt, "rev-parse", "HEAD"), "--ruled-claims", "-", "--cleanup"],
+                cwd=work, env=env(), capture_output=True, text=True, timeout=30)
+            assert result.returncode == 0, result
+            assert git(work, "rev-parse", "main^2")
+            listing = git(work, "worktree", "list", "--porcelain")
+            if busy:
+                assert wt.is_dir(), result.stdout
+                assert (wt / "b.txt").read_text() == "b\n"
+                assert f"worktree {wt}" in listing and "locked hunt fixture" in listing
+                assert "live process" in result.stdout
+            else:
+                assert not wt.exists() and f"worktree {wt}" not in listing
+        finally:
+            worker.terminate()
+
+
+@pytest.mark.parametrize("partial", [True, False])
+def test_cleanup_reports_failed_removal(tmp_path, monkeypatch, partial):
+    work, wt, _ = make_repo(tmp_path, monkeypatch, remote=False)
+    git(work, "worktree", "lock", "--reason", "hunt fixture", str(wt))
+    real_git = rl.git
+
+    def fail_remove(cwd, *args):
+        if args[:2] != ("worktree", "remove"):
+            return real_git(cwd, *args)
+        if partial:
+            assert real_git(cwd, *args).returncode == 0
+            (wt / ".tmp").mkdir(parents=True)  # remnants after failed deletion
+        return subprocess.CompletedProcess(args, 1, "", "permission denied")
+
+    monkeypatch.setattr(rl, "git", fail_remove)
+    monkeypatch.chdir(wt)
+    code, out = land(wt, do_cleanup=True)
+    assert code == 0 and git(work, "rev-parse", "main^2")
+    assert git(work, "rev-parse", "feat")
+    listing = git(work, "worktree", "list", "--porcelain")
+    if partial:
+        assert f"worktree {wt}" not in listing and (wt / ".tmp").is_dir()
+        assert "unregistered" in out[-1] and "inspect" in out[-1], out[-1]
+    else:
+        assert (wt / "b.txt").exists() and "locked hunt fixture" in listing
+        assert "registered" in out[-1], out[-1]
+    assert "permission denied" in out[-1]
