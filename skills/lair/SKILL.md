@@ -22,6 +22,12 @@ Run when the user ends a work session ("done for today", "let's stop", "wrap up"
 
 1. **Housekeeping** — load the molt skill (git sync, yawn, eager fix-now repairs, ticket creation).
 2. **Celebrate the day** (`rules/workflow.md` § Cycle) — summarize work done. `git log --since="6am" --oneline` as starting point.
+   On a host with Codex, inventory this project's remaining review threads
+   across tasks. Report eligible and kept counts with reasons, including any
+   errors. An unavailable inventory is unknown. Leave archival to roar.
+   ```bash
+   python3 "$IDH_ROOT/scripts/codex_reviews.py" --repo "$(git rev-parse --show-toplevel)"
+   ```
    Then run the report-only temporary-candidate scan for the host, using the
    exact current runtime name and session id from its live metadata:
    ```bash

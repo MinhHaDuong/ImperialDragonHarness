@@ -100,6 +100,17 @@ general usefulness and acceptance of a memory PR do not grant it.
    Reading the report: `runbooks/tmp-report.md`.
 2-3. **Review completed merges and capture**: follow `runbooks/capture.md` in the
    wrap-up worktree; a refused or pending capture is reported in step 11.
+   For each merged gaze review with local Codex seats, reconcile that review
+   once. Use its recorded review ID or resolve the exact merged request from
+   the project with `python3 "$IDH_ROOT/scripts/review_notes.py" find --unit "pr:$PR"`.
+   Skip and report uncertain ownership. Never guess from a branch or title.
+   ```bash
+   python3 "$IDH_ROOT/scripts/codex_reviews.py" --repo "$PROJECT_REPO" --review "$REVIEW_ID" --apply
+   ```
+   The helper checks the launch, answer, raw report and completed transcript.
+   It verifies a private backup before invoking Codex and checks retrieval
+   afterward. Include kept seats and any failure in step 11. Leave unresolved
+   threads to their owner. Never move files or repair the index by hand.
 4-5. **Sweep and report findings**: follow `runbooks/sweep.md`; follow-up tickets go
    in the single wrap-up bundle.
 6. **Propagate the change to the docs.** Trigger: the change altered
