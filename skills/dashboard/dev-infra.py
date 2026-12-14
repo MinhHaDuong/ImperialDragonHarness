@@ -55,7 +55,7 @@ def discover():
     for pat in patterns:
         for d in sorted(glob.glob(os.path.expanduser(pat))):
             cff = Path(d) / "CITATION.cff"
-            if ".claude/worktrees" in d or not cff.is_file():
+            if (Path(d) / ".git").is_file() or not cff.is_file():
                 continue
             try:
                 text = cff.read_text(errors="replace")

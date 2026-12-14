@@ -147,6 +147,18 @@ def test_dev_infra_discovers_by_keyword_in_bounded_roots(repo, tmp_path):
     assert str(other) not in done.stdout
 
 
+def test_dev_infra_discovery_skips_linked_worktrees(repo, tmp_path):
+    (repo / "CITATION.cff").write_text("keywords:\n  - idh-infrastructure\n")
+    git(repo, "add", "CITATION.cff")
+    git(repo, "commit", "-q", "-m", "cff")
+    linked = tmp_path / "linked"
+    git(repo, "worktree", "add", "-q", str(linked), "-b", "side")
+    env = dict(child_env(), IDH_DEV_INFRA_ROOTS=f"{tmp_path}/*")
+    done = subprocess.run([sys.executable, str(DEV_INFRA)], env=env, capture_output=True, text=True, timeout=120)
+    heads = [line for line in done.stdout.splitlines() if line.startswith("== repo ")]
+    assert heads == [f"== repo {repo}"]
+
+
 def test_dev_infra_detached_worktree_and_gone_upstream(repo, tmp_path):
     origin = tmp_path / "origin.git"
     subprocess.run(["git", "clone", "-q", "--bare", str(repo), str(origin)], check=True, env=child_env())

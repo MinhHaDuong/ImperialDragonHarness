@@ -35,10 +35,12 @@ repositories in parallel and marks anything it could not read `NOT inspected`
 (unreadable checkout, no `origin/main`, failed fetch, no forge, forge unable
 to look, no `tickets/`). Discovery is bounded to `~/.agents`, `~/CNRS/code/*`
 and `~/CNRS/projets/actifs/*`; `IDH_DEV_INFRA_ROOTS` (colon-separated globs)
-overrides it. Judge the dots and the blockers line from its output.
+overrides it. Order the rows by Parnas's *uses* hierarchy, most fundamental
+first: each `CITATION.cff` lists what its repository uses under `references`,
+and a repository comes after everything it uses. Judge the dots and the blockers line from its output.
 
-Use the repositories the user names; otherwise those whose root `CITATION.cff` lists the keyword `idh-infrastructure`. Skip copies under `.claude/worktrees/`:
-they are worktrees of a checkout, not separate repositories. Search local disk
+Use the repositories the user names; otherwise those whose root `CITATION.cff` lists the keyword `idh-infrastructure`. Skip linked worktrees
+(their `.git` is a file): they belong to a checkout, not separate repositories. Search local disk
 only, never a forge. If the search finds none, say so and ask which
 repositories to include.
 
