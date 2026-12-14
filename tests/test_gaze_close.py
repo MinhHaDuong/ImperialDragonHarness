@@ -260,7 +260,8 @@ def test_preexisting_untracked_primary_file_is_not_contamination(tmp_path):
 def test_primary_root_of_a_repo_nested_under_a_worktree_path(tmp_path):
     """A repo whose own path holds `/.claude/worktrees/` is its own primary.
 
-    Hunt puts TMPDIR in `<primary>/.claude/worktrees/<name>/.tmp`; cutting the
+    A TMPDIR in `<primary>/.claude/worktrees/<name>/.tmp` (hunt's recipe until
+    ticket 1659) put fixtures there; cutting the
     toplevel at the first such segment resolved a fixture repo there to the
     outer checkout, and gaze_setup made `review-<pr>` in the real repository.
     """

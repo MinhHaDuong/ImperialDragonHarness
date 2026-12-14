@@ -103,7 +103,7 @@ def _run_hook(project: Path, hook: Path = HOOK, home: Path | None = None) -> str
         ["bash", str(hook)],
         capture_output=True, text=True, timeout=60, check=True,
         # The fixture is not a git repository: stop git from walking up into the
-        # repository that holds the temp folder (hunt sets TMPDIR inside a worktree).
+        # repository that holds the temp folder (a TMPDIR inside a worktree).
         env={**child_env(), "CLAUDE_PROJECT_DIR": str(project),
              "HOME": str(home or project.parent), "BASH_ENV": "",
              "GIT_CEILING_DIRECTORIES": str(project.parent)},
