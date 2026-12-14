@@ -274,16 +274,6 @@ def test_content_replaced_under_an_unchanged_id_is_rejected(world):
     assert '"FINDINGS"' in raw_note(a, rid) and '"REVIEWED"' not in raw_note(a, rid)
 
 
-def test_findings_open_set_over_the_whole_history(world):
-    _, a, _, _ = world
-    rid = rn.open_review(a, "feature", "origin/main")
-    rn.add(a, "report", rid, {"run_id": "gz-1", "seat_id": "gz-1:x", "status": "ran", "text": "t",
-                              "findings": [{"finding_id": "gz-1/x/1"}, {"finding_id": "gz-1/x/2"}]})
-    rn.request(a, rid, "feature", "origin/main", responses=[{"finding_id": "gz-1/x/1", "disposition": "fixed"}])
-    rn.request(a, rid, "feature", "origin/main", responses=[])
-    assert [f["finding_id"] for f in rn.open_findings(a, rid)] == ["gz-1/x/2"]
-
-
 def test_find_takes_the_latest_request_naming_the_branch(world):
     _, a, _, _ = world
     first = rn.open_review(a, "feature", "origin/main")
@@ -296,11 +286,12 @@ def test_export_import_round_trip(world, tmp_path):
     _, a, b, _ = world
     rid = rn.open_review(a, "feature", "origin/main")
     rn.add(a, "plan", rid, {"run_id": "gz-1", "manifest": "m"})
+    rn.add(a, "report", rid, {"findings": [{"finding_id": "old/1"}]})
     dump = tmp_path / "x.jsonl"
     dump.write_text(rn.export(a, rid))
-    assert rn.import_file(b, dump) == 2
+    assert rn.import_file(b, dump) == 3
     assert rn.import_file(b, dump) == 0
-    assert [e["id"] for e in rn.entries(b, rid)] == [e["id"] for e in rn.entries(a, rid)]
+    assert rn.export(b, rid) == dump.read_text()
 
 
 def test_prune_is_refused(world):

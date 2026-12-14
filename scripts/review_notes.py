@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""The one door to refs/notes/review: review requests, plans, reports, answers and
+"""The one door to refs/notes/review: review requests, gaze answers and
 verdicts stored in git, no forge needed (ticket 1273; design
 design/2026-10-27-notes-review-spec.md, accepted 2026-10-27).
 
     review_notes.py [-C <repo>] [--remote origin] <command> ...
 
 Layout (spec §1, §3). Each review owns one note, on the fixed anchor
-`git hash-object` of "idh-review <review_id>", never on a reviewed commit, so a
+`git hash-object` of "idh-review <review_id>" plus a newline, never on a reviewed commit, so a
 rebase moves nothing. A note holds one JSON object per line, `ts` first; readers
 skip blank lines (`git notes append` separates entries with one). Every entry
 names `head`, `base`, `base_ref`, `merge_base` and `range_patch_id` (the
@@ -64,7 +64,7 @@ Identity (ticket 1281). `add --request <request_id>` binds an entry to the
 request its run was launched on, else to the latest request; an entry whose
 `--head` is not that request's head is refused, never bound to another round.
 
-Integrity (spec §6a, 1273 log). Each sync compares the remote with what this
+Integrity (spec §6, 1273 log). Each sync compares the remote with what this
 clone last saw (<git-common-dir>/idh-review-seen.json): a remote tip that does
 not descend from the last seen one is reported as rewritten, an entry id that
 disappeared is reported missing and re-published by the merge, a review-head
@@ -79,13 +79,13 @@ alike (synced first), plus one; the gate runs only when the latest `answer` is
 not ESCALATE and an answer covers the head (`coverage`: equal, or an equal
 non-empty verbatim patch-id after a rebase), or the head adds only
 bookkeeping to the latest reviewed one, or it is the round-2 re-gate
-of a REROLL fix descending from the rerolled head;
+of a REROLL fix carrying the rerolled commits by descent or by verbatim patch-id;
 never past a recorded ESCALATE verdict. `verdict` appends the gate's ruling
 with the round it derives itself, only on an admitted head: never a third
 round, never a REROLL on round 2; `add` refuses `verdict`. Both take `--base-ref`, the
 request's current forge base (ticket 1548): an answer bound to a base since deleted or
-retargeted admits only when its merge base is unchanged against it (a squash-landed base
-is refused), and without it a base that no longer resolves refuses, naming the option.
+retargeted needs an unchanged merge base or an equal non-empty verbatim range patch-id.
+An unresolved base refuses admission.
 
 Readers (ticket 1301). The answers are the review evidence of a PR unit too; its PR comment is
 a one-line pointer. `answers --unit pr:<n>` prints every answer's text (attribution's seat
@@ -100,7 +100,7 @@ its original binding. This describes listing state only; it adds no merge/gate
 veto. Later requests do not inherit an earlier request's abandonment.
 
 Commands: setup, open, request, abandon, add, sync, refresh, publish, push-landing, show, history, find,
-answers, findings, coverage, gate, verdict, keep-head, export, import, prune (refused).
+answers, coverage, gate, verdict, keep-head, export, import, prune (refused).
 Exit: 0 ok, 1 refused or below retrievable, 2 usage or tamper.
 """
 
@@ -129,7 +129,6 @@ FETCH_HEADS = f"{HEADS}/*:{HEADS}/*"
 KINDS = ("request", "plan", "report", "answer", "verdict", "link", "writer", "abandon")  # writer: ticket 1307
 REQUIRED = ("ts", "id", "v", "kind", "review_id", "request_id", "author", "publisher",
             "head", "base", "base_ref", "merge_base", "range_patch_id", "links")
-CLOSED = ("fixed", "rejected", "wontfix", "withdrawn", "resolved", "invalid")
 ATTEMPTS = 5
 VERDICTS = ("APPROVED", "REROLL", "ESCALATE", "NEEDS-AUTHOR")
 MAX_ROUNDS = 2
@@ -453,7 +452,7 @@ def _fetch(cwd, remote):
 
 
 def _check_remote(cwd, remote, tip, warnings):
-    """Compare the fetched remote with what this clone last saw (spec §6a)."""
+    """Compare the fetched remote with what this clone last saw (spec §6)."""
     seen = _load_state(cwd, remote)
     old = seen.get("tip")
     if old and old != tip:
@@ -791,14 +790,14 @@ def _request_what(cwd, base, branch, remote):
 
 
 def request(cwd, review_id, branch, base_ref="origin/main", why="", intent="", tickets=(),
-            responses=(), author=None, skill="hunt", remote="origin", head=None, unit=None):
+            *, author=None, skill="hunt", remote="origin", head=None, unit=None):
     """A new request (round) on the branch's current head, or on `head` when the caller already
     pinned the commit under review (gaze setup, ticket 1281); keeps the head. `unit` (`pr:<n>`,
     ticket 1300) is stored on the request; a later request of the review inherits it."""
     binding = _binding(cwd, head or branch, base_ref)
     prior = [e for e in entries(cwd, review_id) if e["kind"] == "request"]
     extra = {"branch": branch, "what": _request_what(cwd, binding["base"], branch, remote),
-             "why": why, "intent": intent, "tickets": list(tickets), "responses": list(responses)}
+             "why": why, "intent": intent, "tickets": list(tickets)}
     unit = unit or next((e["unit"] for e in reversed(prior) if e.get("unit")), None)
     if unit:
         extra["unit"] = unit
@@ -948,22 +947,11 @@ def latest_answer(cwd, review_id):
             "seats": e.get("seats"), "reviewed_head_sha": e["head"], "ts": e.get("ts")}
 
 
-def open_findings(cwd, review_id):
-    """Findings whose latest disposition (by (ts, id)) is not a closing one."""
-    found, state = {}, {}
-    for e in entries(cwd, review_id):
-        for f in e.get("findings", []) if e["kind"] == "report" else []:
-            found.setdefault(f["finding_id"], f)
-        for r in e.get("responses", []) if e["kind"] == "request" else []:
-            state[r["finding_id"]] = r.get("disposition", "")
-    return [f for fid, f in found.items() if state.get(fid, "") not in CLOSED]
-
-
 def coverage(cwd, review_id, head, base_ref=None):
     """Does `head` carry the review? match: equal | patch-id | none, with the answer. An old
     entry's `coverage` field is ignored (ticket 1305 deleted the scope label). `base_ref` is the
     request's current base (default: the latest answer's); an answer bound to another base
-    covers an equal head only with an unchanged merge base (ticket 1548, `_range_kept`)."""
+    needs an unchanged merge base for an equal-head match. Patch-id matching still applies."""
     head = _rev(cwd, head)
     answers = [e for e in entries(cwd, review_id) if e["kind"] == "answer"]
     if not answers:
@@ -1172,7 +1160,6 @@ def main(argv=None):
         s.add_argument("--why", default="")
         s.add_argument("--intent", default="")
         s.add_argument("--tickets", nargs="*", default=[])
-        s.add_argument("--responses", default="[]", help="JSON list of {finding_id, disposition}")
         s.add_argument("--skill", default="hunt")
     s = sub.add_parser("abandon")
     s.add_argument("--review", required=True)
@@ -1197,7 +1184,6 @@ def main(argv=None):
     s = sub.add_parser("find")
     s.add_argument("branch", nargs="?")
     s.add_argument("--unit", help="pr:<n>: a forge merge request's review, never matched by branch")
-    sub.add_parser("findings").add_argument("review")
     s = sub.add_parser("answers", help="a PR review's gaze answers (resolved after refresh)")
     s.add_argument("--unit", required=True, help="pr:<n>")
     s.add_argument("--latest", action="store_true", help="only the newest answer's result, seats and head")
@@ -1244,8 +1230,7 @@ def main(argv=None):
             if a.cmd == "open":
                 print(open_review(cwd, a.branch, a.base_ref, **kw))
             else:
-                print(request(cwd, a.review, a.branch, a.base_ref, responses=json.loads(a.responses),
-                              **kw)["id"])
+                print(request(cwd, a.review, a.branch, a.base_ref, **kw)["id"])
         elif a.cmd == "abandon":
             print(abandon(cwd, a.review, a.request, a.reason)["id"])
         elif a.cmd == "add":
@@ -1295,9 +1280,6 @@ def main(argv=None):
                 latest["current"] = latest["reviewed_head_sha"] == _rev(cwd, a.head)
             print(json.dumps(latest) if a.json else
                   " ".join(f"{k}={v}" for k, v in latest.items()))
-        elif a.cmd == "findings":
-            for f in open_findings(cwd, a.review):
-                print(json.dumps(f))
         elif a.cmd == "coverage":
             print(json.dumps(coverage(cwd, a.review, a.head, a.base_ref)))
         elif a.cmd == "gate":
