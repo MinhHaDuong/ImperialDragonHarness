@@ -8,6 +8,7 @@ Author: reviewer
 2026-12-14T18:08Z reviewer note Paired with Arena 1249 for direct judge launches. Independent delivery.
 2026-12-14T23:23Z reviewer note Imagine: reuse launches.jsonl and the recorded gaze answer. Blind spot: a failed seat can leave raw output with exit zero. Require a ran seat and completed exec transcript, protect resumed, pinned and descendant-bearing threads. Scope remains Codex gaze.
 2026-12-14T23:24Z reviewer note Plan: one Codex-only helper and one review-scoped action. Start with a hermetic pilot exercising inventory, one successful archive, protected cases, unchanged history on repeat, and false success. Join exact launch, successful answer, raw bytes and completed rollout. Use supported UUID archive plus byte readback. Roar applies by review, lair inventories only. No additional registry.
+2026-12-14T23:25Z reviewer note Feasibility WARN: 18 IDH launch and head matches on Padme, 17 confirmed seats, 13 existing nightly backups. Check for alternate Codex index locations, refuse ambiguous stores. Prefer a verified transcript copy before archival. No shared registry or API key. Pilot in a disposable home only.
 
 --- body ---
 ## Context
