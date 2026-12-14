@@ -2,12 +2,14 @@
 Title: Protect active worktrees from partial cleanup
 Created: 2026-12-14
 Author: chatgpt
+Closed: autoclosed — PR #2744
 
 --- log ---
 2026-12-14T11:46Z chatgpt created
 2026-12-14T12:41Z reviewer note imagine — raid 5bf4d1: reported partial cleanup warrants reproduction. Distinguish launch shell from a second live process and preserve the lock on refusal.
 2026-12-14T12:41Z reviewer note plan — first run a worker in a locked fixture subdirectory, then test idle cleanup. Check activity before unlock and verify remnants and registration on failure.
 2026-12-14T12:42Z reviewer note feasibility — PASS. Check the real shell launch and restore the lock on registered failures.
+2026-12-14T12:49Z reviewer closed — autoclosed — PR #2744
 
 --- body ---
 ## Context
