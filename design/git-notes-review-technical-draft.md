@@ -49,9 +49,10 @@ The harness stores newline-delimited JSON in a note on a deterministic anchor
 derived from the review ID. The note lives under `refs/notes/review`. The anchor
 is an identifier, rather than a reviewed commit, so rebasing a branch does not
 move the note. Blank separator lines are ignored. A request captures the
-proposal and intent; later requests contain a range-diff. Reports preserve
-findings and their seat/run identity, answers summarize review results, and
-verdicts record the gate's decision. Other implemented entry kinds include
+proposal and intent. Later requests include a range-diff when available.
+Gaze records observations in each answer's text. The gate reads all answers
+and appends a verdict. The example uses optional report entries to exercise
+concurrent writes. Other implemented entry kinds include
 links, writer attribution, and explicit request abandonment.
 
 `add --request` binds a late report to the request the reviewer actually

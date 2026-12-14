@@ -177,8 +177,9 @@ the attribution lines, as one `answer` entry of the review in
 `refs/notes/review` through the `review_notes.py` helper, the store verify-gate
 reads. The write is local, with no network call; a remote gets a detached
 background sync whose result nobody waits for (the landing push delivers). A PR's
-review is keyed `pr:<n>`, never by its branch name, which merge may reuse. The
-answer is the one evidence path (F1, ticket 1301): verify-gate, raid's polling
+review is keyed `pr:<n>`, never by its branch name, which merge may reuse. Include
+every finding and its location in the answer text. The gate reads all answers
+even when a later run covers only a fix. The answer is the one evidence path (F1, ticket 1301): verify-gate, raid's polling
 and attribution read it. On a PR the script then posts one pointer line,
 `/gaze review on notes: <review_id>, verdict <V>`, best-effort: a failed post
 is printed and changes nothing. On `branch:<name>` nothing goes to a forge. The

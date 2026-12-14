@@ -1,6 +1,7 @@
 """Ticket 1227: one call cleans, reports containment and records the result; since ticket
 1301 the result lives on notes and the PR comment is a one-line pointer to it."""
 
+import json
 import re
 from pathlib import Path
 
@@ -684,6 +685,38 @@ def test_pr_answer_written_to_notes_and_pointer(tmp_path):
     assert len(answers) == 1 and answers[0]["result"] == "REVIEWED"
     assert answers[0]["request_id"] == f["request_id"] and answers[0]["run_id"] == f["run_id"]
     assert answers[0]["head"] == f["head"]
+
+
+def test_gate_can_read_earlier_findings_after_a_focused_review(tmp_path):
+    primary, env, first = opened(tmp_path)
+    notes = CLOSE.with_name("review_notes.py")
+    rid = first["review_id"]
+    comment = tmp_path / "review.md"
+
+    def close(review, result, observation):
+        comment.write_text(f"result: {result}\nreviewed_head_sha: {review['head']}\n"
+                           f"{observation}\n{{{{plan_check}}}}\n{{{{seats}}}}\n")
+        done = run(CLOSE, ["7", "--branch", "feature", *ATTR(tmp_path),
+                           "--comment-file", str(comment)], primary, env)
+        assert done.returncode == 0, done.stdout + done.stderr
+
+    close(first, "FINDINGS", "Check the missing boundary case in f.txt")
+    setup = run(SETUP, ["7"], primary, env)
+    assert setup.returncode == 0, setup.stderr
+    second = fields(setup.stdout)
+    assert second["review_id"] == rid
+    close(second, "REVIEWED", "Focused review of formatting only")
+
+    # The gate checks all observations even when its admission uses the latest answer.
+    gate = run(notes, ["gate", rid, second["head"], "--base-ref", "origin/main"], primary, env)
+    assert gate.returncode == 0, gate.stdout + gate.stderr
+    history = run(notes, ["show", rid], primary, env)
+    assert history.returncode == 0, history.stderr
+    entries = [json.loads(line) for line in history.stdout.splitlines() if line.strip()]
+    earlier, latest = [e for e in entries if e["kind"] == "answer"]
+    assert json.loads(gate.stdout)["answer"] == latest["id"]
+    assert earlier["result"] == "FINDINGS" and "missing boundary case" in earlier["text"]
+    assert latest["result"] == "REVIEWED" and "formatting only" in latest["text"]
 
 
 NETWORK_GIT = {("fetch",), ("push",), ("ls-remote",), ("pull",), ("remote", "update"),

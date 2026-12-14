@@ -445,16 +445,11 @@ The caller owns the gate session; gaze has no part in it.
 - **Caller enforcement.** The caller invokes the gate at most twice per
   session: round 1, then one re-gate after the fix. Raid never launches a
   third run and never opens a new session to escape the cap.
-- **No gate without a completed review.** Standalone or from a caller, the gate
-  is not run when the review's latest gaze answer on notes is ESCALATE, or when no
-  gaze result was accepted for the current head (its `reviewed_head_sha` is
-  stale). A moved head is not stale when what it adds since
-  `reviewed_head_sha` is bookkeeping or nothing:
-  `merge-gate.py tier --base origin/<base-branch> --head HEAD --since <reviewed_head_sha>`
-  answers 0 (`skills/merge/SKILL.md` § Gating tiers). The only other
-  documented caller path past a moved head is the round-2 re-gate of the fix
-  for a round-1 REROLL (`skills/raid/SKILL.md` § Phase 6). Otherwise the gate
-  answers ESCALATE without ruling the criteria, and the author decides.
+- **No gate without a completed review.** Standalone or from a caller,
+  use `review_notes.py gate` (§ Notes review) to check admission. If the
+  latest gaze answer on notes is ESCALATE or no gaze result was accepted
+  for the current head, the gate answers ESCALATE without ruling the criteria.
+  A head change alone does not establish that the review is stale.
   The gate reads the review's gaze answers on notes, the artifact raid polls,
   never a PR comment: a PR with no notes review (gazed before notes evidence)
   has no completed review, so gaze runs on it again. A refusal spends no gate
@@ -542,24 +537,28 @@ never `git notes` by hand.
   the request's current base: `origin/<base-branch>` from the forge on a PR; on
   `branch:`, the `base` that `forge.py resolve` prints, already a ref
   (`origin/main`), unchanged. It rebinds a review whose base branch landed and
-  was deleted, or was retargeted: the old answer admits the head only when its
-  merge base is unchanged against `<base>` (ticket 1548). It reads the remote first when
+  was deleted, or was retargeted: an equal head needs an unchanged merge base
+  for an exact match. An equal non-empty verbatim range patch-id also
+  preserves coverage (ticket 1548). It reads the remote first when
   `origin` exists, so verdicts and answers of other clones count; a non-empty
   `stale` says that read failed and the round may be undercounted: write
   `notes: stale (<stale>)` in the verdict text. `round` is the
   recorded verdicts of the review, every session, plus one. It applies
   § Gate sessions' admission itself: an answer covers the head (its head
-  equals the tip, or a rebased tip has the same non-empty verbatim patch-id),
+  equals the tip, or the range has the same non-empty verbatim patch-id),
   or the tip adds only bookkeeping to the latest reviewed head
   (`match: bookkeeping`), or it is the round-2
-  re-gate of a round-1 REROLL fix descending from the rerolled head
-  (`match: reroll-fix`). It refuses with no answer, an ESCALATE answer,
+  re-gate of a round-1 REROLL fix (`match: reroll-fix`). The fix may descend
+  from the rerolled head or carry its non-merge commits after a rebase,
+  matched by verbatim patch-id. Both exceptions require the prior range
+  to survive a change of base. The helper refuses with no answer, an
+  ESCALATE on the latest or covering answer,
   a recorded ESCALATE verdict, or past two rounds. On a refusal answer
   ESCALATE with its `reason`, record nothing, spend no round.
 - **Review comments.** Non-negotiable 3's gaze findings are the `text` of
-  every `answer` entry (`review_notes.py show <review_id>`) plus the open
-  findings (`review_notes.py findings <review_id>`); attribution lines are in
-  each answer's `attribution`. Commits after the answer's `ts` play the role
+  every `answer` entry (`review_notes.py show <review_id>`). Check each
+  observation against the changes and resolutions. A later REVIEWED
+  result alone resolves nothing. Use each answer's `attribution` for credit. Commits after the answer's `ts` play the role
   of commits after a comment. On a PR, human and Copilot reviews and comments
   on the forge stay a read (§ Review evidence step 3) and bind as before.
 - **Review evidence.** On `branch:`, step 2's body file is the branch's trailer lines,

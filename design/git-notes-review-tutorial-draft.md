@@ -87,7 +87,9 @@ Setup preserves branch fetching and adds review-specific fetch mappings.
 Refresh fetches and integrates evidence without publishing. The retained head
 must equal the head in the request. A real reviewer must inspect that code,
 then record evidence tied to that request; a declared reach line alone proves
-no inspection. The sample deliberately fabricates its reports instead.
+no inspection. The sample fabricates two report entries to test synchronization.
+In regular use, Gaze puts findings in the answer text and the gate reads
+every answer in the review.
 
 ### Append review evidence from both clones
 

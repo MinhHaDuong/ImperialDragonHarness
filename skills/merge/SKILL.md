@@ -50,17 +50,16 @@ it is on main.
 
 **The review evidence is on notes** (F1, ticket 1301): a gaze record is the
 review's latest `answer` entry (`review_notes.py answers --unit pr:<n> --latest`)
-and a verdict is its `verdict` entry; the PR comments are one-line pointers to
-them. **A gaze record with `seats: self-only`, or with no `seats:` line, is a
+for polling. The gate checks observations from every answer and appends
+its own `verdict` entry. PR comments point to the records. **A gaze record with `seats: self-only`, or with no `seats:` line, is a
 review like any other** (author ruling 2026-11-01; definition:
 `skills/gaze/SKILL.md` § 4): the gate takes it, and reuse follows its result
 and its head. A panel is preferred, never required.
 
-**A branch review carries over to the PR** (ticket 1379). A gaze answered on
-`branch:<name>` before the PR existed is the PR's review when its reviewed
-head is the head that lands, or the PR adds bookkeeping to it
-(`review_notes.open_review` adopts it when the `pr:<n>` review is opened);
-any other delta discards it and the PR gets a fresh review. One gaze per
+**A branch review carries over to the PR** (ticket 1379).
+`review_notes.open_review` adopts a branch review if the reviewed range
+survives any base change and the PR carries the latest reviewed head
+or adds only bookkeeping to it. Otherwise the PR gets a fresh review. One gaze per
 request at a time still holds.
 
 This is what lets an escalation's built option be reviewed before the author
