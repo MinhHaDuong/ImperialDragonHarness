@@ -6,6 +6,7 @@ Author: reviewer
 --- log ---
 2026-12-14T18:07Z reviewer created
 2026-12-14T18:08Z reviewer note Paired with Arena 1249 for direct judge launches. Independent delivery.
+2026-12-14T23:23Z reviewer note Imagine: reuse launches.jsonl and the recorded gaze answer. Blind spot: a failed seat can leave raw output with exit zero. Require a ran seat and completed exec transcript, protect resumed, pinned and descendant-bearing threads. Scope remains Codex gaze.
 
 --- body ---
 ## Context
