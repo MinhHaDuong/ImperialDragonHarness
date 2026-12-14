@@ -6,6 +6,7 @@ Author: chatgpt
 --- log ---
 2026-12-14T11:46Z chatgpt created
 2026-12-14T12:41Z reviewer note imagine — raid 5bf4d1: reported partial cleanup warrants reproduction. Distinguish launch shell from a second live process and preserve the lock on refusal.
+2026-12-14T12:41Z reviewer note plan — first run a worker in a locked fixture subdirectory, then test idle cleanup. Check activity before unlock and verify remnants and registration on failure.
 
 --- body ---
 ## Context
