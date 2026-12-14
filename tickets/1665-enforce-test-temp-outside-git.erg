@@ -1,0 +1,30 @@
+%erg 0.1
+Title: Enforce test temporary isolation outside Git worktrees
+Created: 2026-12-14
+Author: chatgpt
+
+--- log ---
+2026-12-14T11:46Z chatgpt created
+
+--- body ---
+## Context
+Ticket 1659 and PR #2737 settled the doctrine: explicit agent scratch in $W/.tmp, default system temporary location for tests. Keep that decision. The audit found that inherited TMPDIR can still resolve inside a repository; Python also consults TEMP and TMP. tests/conftest.py derives its private pytest pool from tempfile.gettempdir() and bypasses it for explicit pytest overrides. merge-gate.py runner_env strips TMPDIR for after-merge checks, but cmd_run calls run_checks without it and the parent creates TemporaryDirectory before applying that child environment. PR #2738 reports a chmod-000 fixture left behind. The causal contribution of each path needs a reproduction.
+
+## Relevant files
+- scripts/merge-gate.py
+- tests/conftest.py
+- tests/test_merge_gate.py, tests/test_merge_gate_plan.py
+- skills/hunt/SKILL.md
+- memory/topics/ci-and-test-suite.md
+
+## Test
+Use disposable Git fixtures and contaminated temporary environment variables to exercise before-merge and after-merge entry points and the pytest pool. Verify actual resolved paths and Git discovery, not source wording. Check a permission-denied fixture and two overlapping runs in the existing pool; record any separate residual cleanup issue rather than broadening the fix without evidence.
+
+## Exit criteria
+- [ ] Before-merge and after-merge candidate creation and checks use writable temporary roots outside Git repositories and independent of the triggering worktree; targeted regression demonstrates the contaminated TMPDIR case.
+- [ ] TEMP/TMP fallbacks and explicit pytest overrides are handled or rejected with a clear diagnostic when they violate the invariant; safe external overrides remain usable.
+- [ ] Existing per-user pytest isolation is preserved; overlapping runs do not delete each other's active resources. Document observed retention and permission-error behaviour, including interruption limitations.
+- [ ] Hunt distinguishes explicit scratch from tool-managed temporaries; memory records the invariant and historical resolution without rewriting history.
+- [ ] make check passes; record revision, dependencies, worker count and results, with no machine-specific 50-second correctness threshold.
+
+Scope: enforce the existing doctrine, prefer existing mechanisms over a new temp manager. Active worktree removal is ticket 1664. Sources: https://github.com/MinhHaDuong/ImperialDragonHarness/pull/2737 and https://github.com/MinhHaDuong/ImperialDragonHarness/pull/2738/files
