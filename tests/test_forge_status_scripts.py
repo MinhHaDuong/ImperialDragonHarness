@@ -147,6 +147,15 @@ def test_dev_infra_discovers_by_keyword_in_bounded_roots(repo, tmp_path):
     assert str(other) not in done.stdout
 
 
+def test_dev_infra_stack_order_bottom_up_unknown_last():
+    spec = importlib.util.spec_from_file_location("dev_infra_stack", DEV_INFRA)
+    dev_infra = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(dev_infra)
+    found = ["/c/arena", "/x/zeta", "/h/.agents", "/c/git-erg", "/a/padme", "/x/alpha"]
+    assert dev_infra.stack_order(found) == [
+        "/a/padme", "/c/git-erg", "/h/.agents", "/c/arena", "/x/zeta", "/x/alpha"]
+
+
 def test_dev_infra_detached_worktree_and_gone_upstream(repo, tmp_path):
     origin = tmp_path / "origin.git"
     subprocess.run(["git", "clone", "-q", "--bare", str(repo), str(origin)], check=True, env=child_env())

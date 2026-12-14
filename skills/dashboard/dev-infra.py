@@ -6,7 +6,10 @@
 Without arguments the repositories are discovered in bounded roots: ~/.agents,
 ~/CNRS/code/* and ~/CNRS/projets/actifs/* (override: IDH_DEV_INFRA_ROOTS, a
 colon-separated list of directories or globs). A repository qualifies when its
-root CITATION.cff lists the keyword `idh-infrastructure`. No inventory is stored.
+root CITATION.cff lists the keyword `idh-infrastructure`. No inventory is stored:
+discovered repositories print in stack order (STACK, by directory name, bottom
+layer first), unknown names after them; repositories named on the command line
+keep the order given.
 
 Read-only apart from `git fetch --prune origin`. Counts come from git plumbing
 (rev-parse, rev-list --count, merge-base --is-ancestor, status --porcelain -z).
@@ -26,6 +29,8 @@ from pathlib import Path
 FORGE = Path(__file__).resolve().parents[2] / "scripts" / "forge.py"
 KEYWORD = "idh-infrastructure"
 DEFAULT_ROOTS = ["~/.agents", "~/CNRS/code/*", "~/CNRS/projets/actifs/*"]
+# The stack, bottom up: host, forge, harness, its users.
+STACK = ["padme", "git-erg", ".agents", "arena"]
 FETCH_TIMEOUT = 25
 READ_TIMEOUT = 15
 ENV = dict(os.environ, GIT_TERMINAL_PROMPT="0", GIT_OPTIONAL_LOCKS="0", LC_ALL="C")
@@ -63,7 +68,13 @@ def discover():
                 continue
             if re.search(r"^\s*-\s*" + re.escape(KEYWORD) + r"\s*$", text, re.M):
                 found.append(d)
-    return found
+    return stack_order(found)
+
+
+def stack_order(paths):
+    """Sort by layer in STACK; names not in it follow, in their given order."""
+    rank = {name: i for i, name in enumerate(STACK)}
+    return sorted(paths, key=lambda d: rank.get(Path(d).name, len(STACK)))
 
 
 def tickets_line(repo, have_main):
