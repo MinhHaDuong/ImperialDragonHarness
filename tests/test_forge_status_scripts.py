@@ -147,14 +147,15 @@ def test_dev_infra_discovers_by_keyword_in_bounded_roots(repo, tmp_path):
     assert str(other) not in done.stdout
 
 
-def test_dev_infra_prints_in_root_order_without_duplicates(tmp_path):
-    for name in ("a", "b", "c"):
+def test_dev_infra_prints_stack_top_down_by_layer_keyword(tmp_path):
+    for name, kw in (("hw", "idh-layer-1"), ("app", "idh-layer-4"), ("mid", "idh-layer-2"), ("none", "")):
         (tmp_path / name).mkdir()
-        (tmp_path / name / "CITATION.cff").write_text("keywords:\n  - idh-infrastructure\n")
-    env = dict(child_env(), IDH_DEV_INFRA_ROOTS=f"{tmp_path}/c:{tmp_path}/*")
+        extra = f"  - {kw}\n" if kw else ""
+        (tmp_path / name / "CITATION.cff").write_text("keywords:\n  - idh-infrastructure\n" + extra)
+    env = dict(child_env(), IDH_DEV_INFRA_ROOTS=f"{tmp_path}/*")
     done = subprocess.run([sys.executable, str(DEV_INFRA)], env=env, capture_output=True, text=True, timeout=120)
     heads = [line for line in done.stdout.splitlines() if line.startswith("== repo ")]
-    assert heads == [f"== repo {tmp_path}/{n}" for n in ("c", "a", "b")]
+    assert heads == [f"== repo {tmp_path}/{n}" for n in ("app", "mid", "hw", "none")]
 
 
 def test_dev_infra_discovery_skips_linked_worktrees(repo, tmp_path):

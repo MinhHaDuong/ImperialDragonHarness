@@ -35,8 +35,9 @@ repositories in parallel and marks anything it could not read `NOT inspected`
 (unreadable checkout, no `origin/main`, failed fetch, no forge, forge unable
 to look, no `tickets/`). Discovery is bounded to `~/.agents`, `~/CNRS/code/*`
 and `~/CNRS/projets/actifs/*`; `IDH_DEV_INFRA_ROOTS` (colon-separated globs)
-overrides it; rows follow its order, so an exact directory listed before a
-glob sets the display order. Judge the dots and the blockers line from its output.
+overrides it. Rows run top-down like a protocol stack: highest `idh-layer-N`
+keyword in the repository's `CITATION.cff` first, hardware (layer 1) at the
+bottom. Judge the dots and the blockers line from its output.
 
 Use the repositories the user names; otherwise those whose root `CITATION.cff` lists the keyword `idh-infrastructure`. Skip linked worktrees
 (their `.git` is a file): they belong to a checkout, not separate repositories. Search local disk
