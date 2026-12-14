@@ -1,0 +1,39 @@
+%erg 0.1
+Title: Archive completed Codex reviews without losing IDH evidence
+Created: 2026-12-14
+Author: reviewer
+
+--- log ---
+2026-12-14T18:07Z reviewer created
+2026-12-14T18:08Z reviewer note Paired with Arena 1249 for direct judge launches. Independent delivery.
+
+--- body ---
+## Context
+
+On Padme on 2026-12-14, 25 unarchived Codex exec threads matched both
+the gaze launcher text and their exact review-tree path (18 harness,
+4 Replicator, 3 Padme). The Codex 0.177.4 Command Center merges Exec and
+AppServer history with interactive rows in agents_overview_discovery.rs.
+The 21 threads in the TUI list_threads response missed this second source.
+Database counts describe candidates, not a count of rows currently on screen.
+
+The Codex template in skills/route/routes.json persists sessions. Preserve
+the review trail used by scripts/gaze_seat.py and scripts/transcript_spool.py.
+Arena 1249 owns direct judge launches separately. Scope is Codex only.
+
+## Exit criteria
+
+- [ ] Bind each automatic launch to its exact Codex thread and owning task.
+  Use the supported archive operation after completion and durable collection
+  of the answer and required traces. Verify retrieval after archival.
+- [ ] Have roar reconcile this task's remaining automatic sessions and lair
+  report residuals across tasks. Include a read-only inventory for the existing
+  backlog with reasons for eligibility or exclusion. A name, age, directory
+  or inactive status alone cannot establish ownership.
+- [ ] Preserve author sessions, unrelated or ambiguous threads, live work,
+  failed runs awaiting diagnosis and missing evidence. Account for descendant
+  effects before archiving. Never delete transcripts or edit Codex's database.
+- [ ] Demonstrate on a bounded fixture that an eligible review disappears
+  from active history, the transcript remains recoverable, protected controls
+  remain unchanged and a second pass does nothing. Surface archive failures.
+  Report the verified counts before and after the pilot.
