@@ -192,4 +192,4 @@ ImperialDragonHarness/      # reference clone: ~/.agents
 - [STATE.md](STATE.md): current resume point.
 - [ROADMAP.md](ROADMAP.md): development priorities.
 - [INSTALL.md](INSTALL.md): setup, platform contract, runtime support; [§ Contributing](INSTALL.md#contributing): development setup, checks and ticket workflow.
-- [CITATION.cff](CITATION.cff): how to cite this repository; its `idh-infrastructure` keyword marks it as development infrastructure.
+- [CITATION.cff](CITATION.cff): how to cite this repository; its `idh-infrastructure` keyword marks it as development infrastructure. Its `references` list what it uses; the dashboard orders the infrastructure rows by them, most fundamental first.
