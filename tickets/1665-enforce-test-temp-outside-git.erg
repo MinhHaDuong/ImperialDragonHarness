@@ -7,6 +7,7 @@ Author: chatgpt
 2026-12-14T11:46Z chatgpt created
 2026-12-14T12:41Z reviewer note imagine — raid 5bf4d1: check Git discovery at the candidate parent and scratch. The checkout itself is a worktree.
 2026-12-14T12:41Z reviewer note plan — probe actual paths under contaminated gate environments, preserve virtual environment semantics, test pytest overrides and overlapping runs, document limits.
+2026-12-14T12:42Z reviewer note feasibility — WARN. Check version probes, red ticket scratch, and xdist worker paths. Validate overrides before pytest clears them. Keep the gate standalone.
 
 --- body ---
 ## Context
