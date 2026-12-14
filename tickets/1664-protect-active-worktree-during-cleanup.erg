@@ -1,0 +1,30 @@
+%erg 0.1
+Title: Protect active worktrees from partial cleanup
+Created: 2026-12-14
+Author: chatgpt
+
+--- log ---
+2026-12-14T11:46Z chatgpt created
+
+--- body ---
+## Context
+Raid e18451 (PR #2738) reports that raid_land.py --cleanup for PR #2736 ran from the session/PR worktree while a TMPDIR measurement was still running there. It reported cleanup skipped / worktree not removed, yet tracked files and .venv were gone, the worktree was unregistered, and .tmp/ and .ruff_cache/ remained. Reproduce before attributing the cause. Ticket 1500 already preserves lock, liveness and unpushed-commit rails; do not reinstate the retired ignored-file or citation guards.
+
+## Relevant files
+- scripts/raid_land.py
+- scripts/worktree-exit-preflight.sh
+- scripts/worktree-clean-lib.sh
+- skills/hunt/references/worktree-lifecycle.md
+- tests/test_raid_land.py, tests/test_raid_land_local.py, tests/test_worktree_tools.py
+
+## Test
+Use disposable fixture repositories, a live process using the target worktree, and a simulated removal failure. Demonstrate a targeted red test before the fix. Never reproduce on a real active worktree.
+
+## Exit criteria
+- [ ] Reproduce or explain the reported partial cleanup and identify which existing liveness/lock rail failed or was bypassed.
+- [ ] The affected cleanup path refuses a demonstrably active worktree before destructive changes; regression test checks tracked files and registration remain intact.
+- [ ] An unsuccessful removal is reported accurately and leaves registration intact where possible, or explicitly reports inconsistent state with a safe recovery path; test the failure.
+- [ ] Normal cleanup of an eligible idle worktree still works, preserving ticket 1500's contract.
+- [ ] make check passes.
+
+Scope: the raid_land incident and its shared removal path, not a rewrite of all garbage collection. Related: ticket 1665, PR #2737. Source: https://github.com/MinhHaDuong/ImperialDragonHarness/pull/2738/files
