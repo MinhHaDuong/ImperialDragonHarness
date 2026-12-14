@@ -10,7 +10,20 @@ authors:
 repository-code: "https://github.com/MinhHaDuong/ImperialDragonHarness"
 keywords:
   - idh-infrastructure
-  - idh-layer-3
   - ai-assisted-research
   - claude-code
   - agent-skills
+references:
+  - type: software
+    title: "git-erg"
+    authors:
+      - family-names: "Ha-Duong"
+        given-names: "Minh"
+    repository-code: "https://github.com/MinhHaDuong/git-erg"
+  - type: software
+    title: "padme"
+    abstract: "Host configuration and services of the Padme workstation."
+    authors:
+      - family-names: "Ha-Duong"
+        given-names: "Minh"
+    repository-code: "https://github.com/MinhHaDuong/padme"

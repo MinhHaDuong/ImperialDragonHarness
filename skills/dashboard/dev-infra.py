@@ -6,11 +6,7 @@
 Without arguments the repositories are discovered in bounded roots: ~/.agents,
 ~/CNRS/code/* and ~/CNRS/projets/actifs/* (override: IDH_DEV_INFRA_ROOTS, a
 colon-separated list of directories or globs). A repository qualifies when its
-root CITATION.cff lists the keyword `idh-infrastructure`. No inventory is stored:
-each repository states its layer in the stack with a keyword `idh-layer-N`
-(1 = hardware), and discovered repositories print top-down, highest layer
-first, those without a layer last. Repositories named on the command line keep
-the order given.
+root CITATION.cff lists the keyword `idh-infrastructure`. No inventory is stored.
 
 Read-only apart from `git fetch --prune origin`. Counts come from git plumbing
 (rev-parse, rev-list --count, merge-base --is-ancestor, status --porcelain -z).
@@ -66,14 +62,8 @@ def discover():
             except OSError:
                 continue
             if re.search(r"^\s*-\s*" + re.escape(KEYWORD) + r"\s*$", text, re.M):
-                found.append((-layer(text), d))
-    return [d for _, d in sorted(found, key=lambda pair: pair[0])]
-
-
-def layer(cff_text):
-    """The repository's stack layer from a keyword `idh-layer-N`; 0 when absent."""
-    m = re.search(r"^\s*-\s*idh-layer-(\d+)\s*$", cff_text, re.M)
-    return int(m.group(1)) if m else 0
+                found.append(d)
+    return found
 
 
 def tickets_line(repo, have_main):
