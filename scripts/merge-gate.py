@@ -604,9 +604,9 @@ def runner_env():
 
     An inherited VIRTUAL_ENV empties the Makefile's RUN, so the checks would run
     in that shell's venv instead of the locked environment of the tip (ticket 1288).
-    An inherited TMPDIR is a session's worktree scratch: the detached run outlives
-    it, and temporary files inside a repository break the tests that need a path
-    outside one (ticket 1498).
+    An inherited TMPDIR may point into a worktree (hunt no longer sets one there,
+    ticket 1659): the detached run outlives that tree, and temporary files inside a
+    repository break the tests that need a path outside one (ticket 1498).
     """
     return {k: v for k, v in os.environ.items() if k not in ("VIRTUAL_ENV", "TMPDIR")}
 

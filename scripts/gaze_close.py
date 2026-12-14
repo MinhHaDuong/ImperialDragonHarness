@@ -108,8 +108,8 @@ def primary_root(cwd=None):
     """The primary checkout: parent of the shared `.git`, read from git.
 
     Not by cutting the toplevel at `/.claude/worktrees/`: a repository whose
-    own path holds that segment (a test fixture under a worktree's TMPDIR)
-    would resolve to the outer checkout. A bare-hub layout, whose common dir
+    own path holds that segment (a test fixture under a TMPDIR set inside a
+    worktree) would resolve to the outer checkout. A bare-hub layout, whose common dir
     is not a `.git`, keeps the path cut.
     """
     rc, top = git("rev-parse", "--show-toplevel", cwd=cwd)
