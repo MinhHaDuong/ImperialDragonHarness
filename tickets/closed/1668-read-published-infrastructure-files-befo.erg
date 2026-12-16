@@ -2,11 +2,13 @@
 Title: Read published infrastructure files before refreshing the dashboard
 Created: 2026-12-16
 Author: reviewer
+Closed: autoclosed — PR #2755
 
 --- log ---
 2026-12-16T13:10Z reviewer created
 2026-12-16T13:11Z reviewer filed from padme 0137
 2026-12-16T13:11Z reviewer Accepted. The current skill calls collectors before reporting. No overlapping request found. Harness owns presentation, padme owns publication. The accepted file interface keeps the skill generic and leaves probes in the host project.
+2026-12-16T13:15Z reviewer closed — autoclosed — PR #2755
 
 --- body ---
 ## Context
