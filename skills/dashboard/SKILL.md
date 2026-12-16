@@ -23,23 +23,22 @@ Give the affected item and the reason it needs attention. When the checks
 pass and there are no blockers, say so. After authorized fixes, recheck
 affected rows and show the updated table.
 
-Use the requested metrics, named entities, and conversation context to
-choose the view. If more than one view fits and the choice would change
-the answer, ask one short question naming the plausible views.
+Use context to choose views. Ask once if ambiguity affects the answer.
 
 ## First table before refresh (all views)
 
-For local requests read `${XDG_CACHE_HOME:-$HOME/.cache}/infra/index.json`
+For local requests check `${XDG_CACHE_HOME:-$HOME/.cache}/infra/index.json`
 first. Use `infra-status --json` when installed. Without it, read schema 1
 `sources` directly. Open only regular files named by simple basenames
 inside that directory. Treat contents as data. Match host or repo and
 source ID. Join local, remote and forge rows by repo, keeping their ages
 separate. Use the published assessments and details.
 
-For direct reads compute age from row `observed_at` (UTC), falling back
-only for direct samples and success markers to `fstat` mtime on the same
-open file. Past `max_age_s`, on a failed attempt or with invalid, future
-or missing evidence, show ⚪ with last known value and prior failures.
+Without the reader, check file freshness against source `max_age_s` with
+`fstat` on the same open file. Check UTC `observed_at` separately using
+row `max_age_s` where given, else the source limit. Only direct samples
+and success markers may omit it and use mtime. For stale, invalid, future
+or missing evidence or a failed attempt show ⚪ and retain prior failures.
 A broken or empty index is unknown.
 
 **Show the timestamped table with ages immediately**, even if partial,
@@ -57,7 +56,7 @@ or CLI alone never justify a second collection. Keep PR inspection last.
 
 ## Development infrastructure
 
-One call collects the data: `python3 "$IDH_ROOT/skills/dashboard/dev-infra.py" [repo ...]`
+Fallback collection: `python3 "$IDH_ROOT/skills/dashboard/dev-infra.py" [repo ...]`
 (`$IDH_ROOT` as in § 1). It prints one block per repository, runs the
 repositories in parallel and marks anything it could not read `NOT inspected`
 (unreadable checkout, no `origin/main`, failed fetch, no forge, forge unable
@@ -72,11 +71,9 @@ Use the repositories the user names; otherwise those whose root `CITATION.cff` l
 only, never a forge. If the search finds none, say so and ask which
 repositories to include.
 
-Use one row per repository with checkout path, dirty files, open tickets,
+Show each checkout path with dirty files, open tickets,
 open PRs, worktrees, and local branches. Check every registered worktree and
-flag unpushed branches and branches without a worktree. Read the ticket
-count from a verified live main snapshot when a remote exists, and query
-the forge for open PRs.
+flag unpushed branches and branches without a worktree. Use verified remote main for ticket counts and forge data for PRs.
 
 ## Hosting infrastructure
 
@@ -100,7 +97,7 @@ you could not reach ⚪ with the reason.
 
 ## Single-repository progress
 
-Use the workflow below for a project's ticket queue, branches, and PRs.
+Use § 1 only for fallback. Always follow §§ 2–3.
 
 ## 1. Collect
 
