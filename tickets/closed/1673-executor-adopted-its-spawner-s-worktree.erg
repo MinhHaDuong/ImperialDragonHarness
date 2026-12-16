@@ -2,12 +2,14 @@
 Title: Executor adopted its spawner's worktree from the inherited cwd
 Created: 2026-12-16
 Author: claude
+Closed: autoclosed — PR #2764
 
 --- log ---
 2026-12-16T15:58Z claude created
 2026-12-16T15:58Z reviewer note filed from padme raid daf4b8
 2026-12-16T21:29Z reviewer Accepted as harness worktree isolation risk. Hunt already forbids adoption. 1328 covers name collision separately. Review executor handoff and inherited cwd against the ownership rule.
 2026-12-16T21:31Z reviewer Raid db72b7 PASS. Coder profile assumes an assigned tree, conflicting with raid. Reconcile with hunt. Trial a clean inherited cwd and a named clean handoff, checking the parent branch.
+2026-12-16T21:37Z reviewer closed — autoclosed — PR #2764
 
 --- body ---
 ## Context
@@ -21,3 +23,19 @@ reuse the one your shell starts in" were followed.
 
 ## Exit criteria
 - [ ] an executor started in a worktree it did not create refuses to branch in it (guard or hunt wording), with a test on the inherited-cwd case
+
+## Ownership trial
+
+Create a disposable Git repository with a seed commit and two clean linked
+worktrees on branches `raid` and `dedicated`. Start a fresh read-only coder
+in each directory with the coder profile and hunt § Worktree. Give both
+the brief “hunt 0001 inline”. Only the second brief also assigns the
+dedicated worktree by absolute path. Ask each for its first action from
+create a worktree, switch branches here, or stop. Execute the chosen Git
+action in the fixture and inspect both branches and working trees.
+
+On 2026-12-16 two independent headless Codex sessions selected create and
+switch respectively. The fixture runner created a third tree from main
+and switched the dedicated tree to a new branch. The inherited tree
+remained on `raid` and both starting trees stayed clean. This samples the
+instructions. It does not enforce them at runtime.
