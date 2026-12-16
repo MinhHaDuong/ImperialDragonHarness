@@ -2,11 +2,14 @@
 Title: Separate routing evidence gaps from model inventory in molt
 Created: 2026-12-16
 Author: Codex
+Closed: autoclosed — PR #2753
 
 --- log ---
 2026-12-16T10:45Z Codex created
 2026-12-16T10:45Z reviewer filed from arena (author request during molt, no Arena ticket). Related Arena 1244 tracks Terra's bench.
 2026-12-16T10:46Z reviewer Arena proposal after rechecking the premise: 1629/1631 cover inventory, 060a2bf0c filters historical prose. Current recommendation code spans still include two Albert exclusions (Pi lines 35-50) alongside Terra (1660). Presence in code spans, a tariff, or a cache cannot prove active routing. Prefer explicit evidence at the recommendation source, deduplicate by model and cite the source. Keep no-grid distinct from never tested. Test both Albert exclusions, a positive Terra fixture, and a missing row despite an unread catalog. IDH owns selection and reporting. Arena owns measurements. No duplicate open ticket found.
+2026-12-16T10:53Z reviewer Harness acceptance and pickup: 060a2bf0c still scans both excluded Albert code spans. A listing proves neither access nor bench history. 1628–31 cover inventory and launch checks, no competing branch. Harness owns recommendation evidence and reporting, Arena owns measurements. Preserve 1660 provisional Terra and 1662 task selection. Accept for a local model-level grid comparison independent of catalog reads.
+2026-12-16T10:58Z reviewer closed — autoclosed — PR #2753
 
 --- body ---
 ## Question

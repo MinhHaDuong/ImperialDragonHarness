@@ -18,6 +18,12 @@ and prices, plus how each runtime launches a worker), and the guidance an
 orchestrator uses to choose a worker before any expensive model touches the
 work.
 
+For molt, mark each concrete model choice once beside its recommendation in
+`routes-recommendations-*.md` with `<!-- route: current MODEL_ID -->` or
+`<!-- route: provisional MODEL_ID -->`. Update the marker when the choice
+changes. Exclude aliases, examples, and retired candidates. The comparison
+ignores provider and effort.
+
 ## Update discipline
 
 - The grid changes ONLY from cycle data from the independent arena repository or an explicit
