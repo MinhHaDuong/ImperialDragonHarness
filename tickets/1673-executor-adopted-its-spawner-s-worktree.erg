@@ -6,6 +6,7 @@ Author: claude
 --- log ---
 2026-12-16T15:58Z claude created
 2026-12-16T15:58Z reviewer note filed from padme raid daf4b8
+2026-12-16T21:29Z reviewer Accepted as harness worktree isolation risk. Hunt already forbids adoption. 1328 covers name collision separately. Review executor handoff and inherited cwd against the ownership rule.
 
 --- body ---
 ## Context
