@@ -1,0 +1,40 @@
+%erg 0.1
+Title: Separate routing evidence gaps from model inventory in molt
+Created: 2026-12-16
+Author: Codex
+
+--- log ---
+2026-12-16T10:45Z Codex created
+2026-12-16T10:45Z reviewer filed from arena (author request during molt, no Arena ticket). Related Arena 1244 tracks Terra's bench.
+2026-12-16T10:46Z reviewer Arena proposal after rechecking the premise: 1629/1631 cover inventory, 060a2bf0c filters historical prose. Current recommendation code spans still include two Albert exclusions (Pi lines 35-50) alongside Terra (1660). Presence in code spans, a tariff, or a cache cannot prove active routing. Prefer explicit evidence at the recommendation source, deduplicate by model and cite the source. Keep no-grid distinct from never tested. Test both Albert exclusions, a positive Terra fixture, and a missing row despite an unread catalog. IDH owns selection and reporting. Arena owns measurements. No duplicate open ticket found.
+
+--- body ---
+## Question
+
+Which current routing choices lack a matching performance grid row? A user
+reading molt needs to know where a measurement could change a decision.
+
+## Observation
+
+Arena's 2026-12-16 sweep flagged nine OpenAI IDs from the Codex cache.
+With Pi available, 75 provider/model entries lacked grid rows. The list
+includes Sol 6 and 6.1 (historical Arena results), the provisional Terra 6.1
+route, and hidden Codex entries. A missing grid row cannot establish that
+a model was never benchmarked. Cache membership cannot establish live access.
+
+## Requested outcome
+
+- Make the routine sweep identify evidence gaps for current choices with
+  their source and distinguish provisional choices from inventory.
+- Keep full catalog inspection available, including availability, pricing,
+  stale verification dates and unread sources. Preserve unknown costs.
+- Demonstrate with fixtures that a retired candidate and hidden catalog
+  entries do not generate routing recommendations. Keep a positive control
+  for a provisional route missing its grid row.
+- Keep this local and advisory. Change no routing decisions, tariffs or
+  benchmark data. No live model calls.
+
+## Relevant files
+
+scripts/model_freshness.py, tests/test_model_freshness.py, skills/molt/SKILL.md,
+skills/harness-doctor/SKILL.md, skills/route/
