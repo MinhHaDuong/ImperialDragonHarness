@@ -7,6 +7,7 @@ Author: claude
 2026-12-16T15:58Z claude created
 2026-12-16T15:58Z reviewer note filed from padme raid daf4b8
 2026-12-16T21:29Z reviewer Accepted as harness worktree isolation risk. Hunt already forbids adoption. 1328 covers name collision separately. Review executor handoff and inherited cwd against the ownership rule.
+2026-12-16T21:31Z reviewer Raid db72b7 PASS. Coder profile assumes an assigned tree, conflicting with raid. Reconcile with hunt. Trial a clean inherited cwd and a named clean handoff, checking the parent branch.
 
 --- body ---
 ## Context

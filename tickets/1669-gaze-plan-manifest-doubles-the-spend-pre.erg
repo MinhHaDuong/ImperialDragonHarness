@@ -6,6 +6,7 @@ Author: claude
 --- log ---
 2026-12-16T13:49Z claude created
 2026-12-16T21:26Z reviewer Accepted by explicit author direction despite cosmetic severity. Harness consent and plan_write both supply the prefix. No competing ticket found. Keep the consent output compatible.
+2026-12-16T21:31Z reviewer Raid db72b7 PASS. Preserve consent output. Feed the real CLI line into plan-write and check one prefix plus bare input. No shared registry.
 
 --- body ---
 ## Context
