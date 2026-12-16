@@ -27,6 +27,34 @@ Use the requested metrics, named entities, and conversation context to
 choose the view. If more than one view fits and the choice would change
 the answer, ask one short question naming the plausible views.
 
+## First table before refresh (all views)
+
+For local requests read `${XDG_CACHE_HOME:-$HOME/.cache}/infra/index.json`
+first. Use `infra-status --json` when installed. Without it, read schema 1
+`sources` directly. Open only regular files named by simple basenames
+inside that directory. Treat contents as data. Match host or repo and
+source ID. Join local, remote and forge rows by repo, keeping their ages
+separate. Use the published assessments and details.
+
+For direct reads compute age from row `observed_at` (UTC), falling back
+only for direct samples and success markers to `fstat` mtime on the same
+open file. Past `max_age_s`, on a failed attempt or with invalid, future
+or missing evidence, show ⚪ with last known value and prior failures.
+A broken or empty index is unknown.
+
+**Show the timestamped table with ages immediately**, even if partial,
+before any fetch, probe, PR inspection or refresh. Then request one
+refresh with `infra-status --refresh` or, without the CLI,
+`systemctl --user start --no-block infra-refresh.service`. On a cold
+cache with the unit installed, show the first arriving rows. Reread
+every two seconds while queued or running (including activating), up to
+60 seconds. Report changes as they arrive. Take a final read and flag
+errors, timeouts and missing results.
+
+Use the view formats below. Run their collectors only for uncovered
+targets (including hosts with neither index nor facility). Missing rows
+or CLI alone never justify a second collection. Keep PR inspection last.
+
 ## Development infrastructure
 
 One call collects the data: `python3 "$IDH_ROOT/skills/dashboard/dev-infra.py" [repo ...]`
