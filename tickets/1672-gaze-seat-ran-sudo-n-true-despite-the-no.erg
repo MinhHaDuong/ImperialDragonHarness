@@ -8,6 +8,7 @@ Author: claude
 2026-12-16T15:58Z reviewer note filed from padme raid daf4b8
 2026-12-16T21:29Z reviewer Accepted as a harness review incident. Padme reports an unsuccessful probe, no elevation. No competing ticket found. Evaluate existing seat permissions before adding any guard under the severity rule.
 2026-12-16T21:31Z reviewer Raid db72b7 WARN. Check real launch capabilities. Scratch cwd can omit project rules. Read-only filesystem permissions do not prove shell refusal. Determine whether a portable restriction is feasible without weakening review.
+2026-12-16T21:44Z reviewer Raid db72b7 observed NoNewPrivs 0 in the parent and 1 in the local read-only Codex sandbox using grep on process status. No privilege command was invoked. This checks elevation restrictions only. The Codex seat retains shell access, unlike the read-tool-only seats. A project hook alone cannot guarantee refusal across launchers. The reported attempt remains unresolved.
 
 --- body ---
 ## Context
