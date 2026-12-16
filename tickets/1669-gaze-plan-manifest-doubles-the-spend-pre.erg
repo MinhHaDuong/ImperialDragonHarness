@@ -1,0 +1,27 @@
+%erg 0.1
+Title: gaze: plan manifest doubles the '# spend:' prefix
+Created: 2026-12-16
+Author: claude
+
+--- log ---
+2026-12-16T13:49Z claude created
+2026-12-16T21:26Z reviewer Accepted by explicit author direction despite cosmetic severity. Harness consent and plan_write both supply the prefix. No competing ticket found. Keep the consent output compatible.
+
+--- body ---
+## Context
+Filed from padme (2026-12-16, PR #344 gaze run): a gaze plan file read
+`# spend: # spend: cross-family none consented (...)`.
+
+`skills/gaze/references/plan.md` (§ The plan file) tells gaze to pass, as
+`--spend`, the line `scripts/gaze_seat.py consent` prints; that line already
+starts with `# spend:` (`gaze_seat.py:264-265`). `scripts/seat_clock.py:433`
+then prefixes it again (`header.append(f'# spend: {spend}')`).
+
+Effect observed: cosmetic; the plan check passed. Not reproduced here beyond
+reading the code.
+
+## Exit criteria
+- [ ] One owner of the prefix: either `plan-write` accepts the consent line
+      verbatim (strip a leading `# spend:`), or `consent` prints the bare text.
+- [ ] A test feeds the `consent` output to `plan-write` and asserts a single
+      `# spend:` prefix.
