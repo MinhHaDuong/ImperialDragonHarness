@@ -430,7 +430,7 @@ def plan_write(panel: Path, intent: str, method: str, budget: str, spend: str | 
         return refused
     header = [f'# intent: {intent}', f'# method: {method}', f'# budget: {budget}']
     if spend:
-        header.append(f'# spend: {spend}')
+        header.append(spend if spend.startswith('# spend:') else f'# spend: {spend}')
     if no_door:
         header.append(f'# no-door: {no_door}')
     text = '\n'.join(header + ['\t'.join(item) for item in items]) + '\n'

@@ -131,6 +131,22 @@ def test_roster_names_every_manifest_seat(tmp_path):
     ]
 
 
+def test_plan_write_preserves_consent_line(tmp_path):
+    env = consent(tmp_path, None)
+    line = subprocess.run(
+        [sys.executable, str(SCRIPT.with_name('gaze_seat.py')), 'consent'],
+        env={**os.environ, **env}, capture_output=True, text=True, timeout=30, check=True,
+    ).stdout.rstrip('\n')
+    panel = tmp_path / 'panel'
+    result = run('plan-write', str(panel), '--intent', 'verify X', '--method', 'one seat',
+                 '--budget', '10m', '--spend', line,
+                 '--item', 'regression', 'script', 'none', 'fails on base', env=env)
+    assert result.returncode == 0, result.stderr
+    manifest = (panel / 'manifest.txt').read_text()
+    assert manifest.count('# spend:') == 1
+    assert line in manifest.splitlines()
+
+
 def test_plan_write_builds_a_manifest_the_plan_check_accepts(tmp_path):
     """Ticket 1267: the manifest comes from a helper, so it parses."""
     panel = tmp_path / 'panel'
@@ -138,6 +154,7 @@ def test_plan_write_builds_a_manifest_the_plan_check_accepts(tmp_path):
                  '--budget', '10m', '--spend', 'none',
                  '--item', 'regression', 'script', 'none', 'fails on base', env=consent(tmp_path, None))
     assert result.returncode == 0, result.stderr
+    assert '# spend: none' in (panel / 'manifest.txt').read_text().splitlines()
     (panel / 'regression.md').write_text('ran: ok\n')
     checked = run('plan-check', str(panel))
     assert checked.returncode == 0 and checked.stdout.splitlines()[0] == 'plan check: PASS'
