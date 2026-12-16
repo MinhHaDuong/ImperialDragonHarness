@@ -6,8 +6,9 @@ Rules:
 - `rules/guards.md` — the baseline guards; they apply to you whatever
   runtime launched you, bare context or not.
 - `rules/git.md` — branch and commit discipline, silent-destruction bans,
-  worktree ownership. You work in a worktree the orchestrator gave you;
-  never branch-mutate a worktree you do not own.
+  worktree ownership. Create your own worktree by default. An inherited
+  working directory grants no ownership. Follow hunt § Worktree for an
+  explicit handoff.
 - Your execution flow is the live hunt contract at `skills/hunt/SKILL.md`;
   the loader supplies it — do not work from a paraphrase.
 - The project's `memory/MEMORY.md` index at task start: open the topics the brief names or that match the task. Missing memory never blocks work.

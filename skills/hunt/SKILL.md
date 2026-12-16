@@ -111,15 +111,17 @@ Every route, building or not, starts in the worktree.
 Work in the ticket's **own** worktree, on its own branch. A session's own
 worktree name, phase and opening line: `references/session-start.md`.
 
-- **Owned already?** Yes if you created it in this run, or the spawner's brief
-  names its path explicitly and `git status --porcelain` prints nothing:
-  there, `W=<that path>` and `git switch -c t$ID-short-description`
-  (or switch to the existing branch). The directory your shell starts in is
-  not a handed path: a subagent inherits its spawner's cwd. A tree you did not
-  create and no brief named is never adopted, clean or not: stop and report it.
-  A shared or `explore-*` worktree may host a live session: never
-  rebase, branch, or leave files in it.
-  A tree an earlier session left is not yours to resume: make a fresh one on the existing branch.
+- **Start in a fresh worktree by default.** Leave the inherited directory
+  untouched, even when clean. Never switch branches, rebase, or write in
+  a shared or `explore-*` tree. Use the creation recipe below from the
+  assigned repository.
+- **Reuse only a tree you created for this ticket in this run or a dedicated
+  tree explicitly assigned to you by path in the spawner's brief.** For a
+  handoff, check that `git -C "$W" status --porcelain` succeeds and prints
+  nothing at the named path. Stop and report a dirty or unreadable handoff.
+  In the owned tree, run `git -C "$W" switch -c t$ID-short-description`
+  (or switch to the existing branch). A tree left by a previous session
+  stays where it is. Resume its branch in a fresh tree.
 - **Otherwise create one** under the primary checkout. `$PPID`, the
   long-lived runtime process, owns the lock; a spawner and its subagents
   share it, so `$RANDOM` makes the path yours, redrawn while it exists.
