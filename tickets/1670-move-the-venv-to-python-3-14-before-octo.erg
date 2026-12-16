@@ -7,6 +7,7 @@ Author: reviewer
 2026-12-16T14:12Z reviewer created
 2026-12-16T14:12Z reviewer filed from padme 0135
 2026-12-16T21:27Z reviewer Accepted as harness migration planning under padme 0135. Local venv reports 3.11, requires-python already allows 3.14. No competing ticket found. Keep uv and the locked test contract.
+2026-12-16T21:31Z reviewer Raid db72b7 WARN. Trial managed 3.14 with locked dependencies, then make check. Allow the pin in .gitignore and compare regenerated lock. Keep compatible minimum if possible.
 
 --- body ---
 ## Context
