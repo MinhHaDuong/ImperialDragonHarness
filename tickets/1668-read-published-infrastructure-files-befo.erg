@@ -1,0 +1,22 @@
+%erg 0.1
+Title: Read published infrastructure files before refreshing the dashboard
+Created: 2026-12-16
+Author: reviewer
+
+--- log ---
+2026-12-16T13:10Z reviewer created
+2026-12-16T13:11Z reviewer filed from padme 0137
+2026-12-16T13:11Z reviewer Accepted. The current skill calls collectors before reporting. No overlapping request found. Harness owns presentation, padme owns publication. The accepted file interface keeps the skill generic and leaves probes in the host project.
+
+--- body ---
+## Context
+
+The author commissioned stage 1 of the accepted Arena infrastructure
+dashboard design (5832bd5d), tracked by padme 0137. Waiting for remote
+checks before the first table hides already available local evidence.
+
+## Exit criteria
+
+- Present available published results with age before requesting refresh.
+- Reread incrementally under a deadline. An absent CLI cannot cause duplicate probes.
+- Keep existing views and the direct collection path on unequipped hosts.
