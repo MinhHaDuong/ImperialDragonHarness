@@ -5,6 +5,7 @@
 !.gitignore
 !.gitattributes
 !pyproject.toml
+!/.python-version
 !uv.lock
 !.ruff.toml
 !.merge-gate.json
