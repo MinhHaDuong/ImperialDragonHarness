@@ -1,0 +1,20 @@
+%erg 0.1
+Title: Gaze seat ran sudo -n true despite the no-sudo rule
+Created: 2026-12-16
+Author: claude
+
+--- log ---
+2026-12-16T15:58Z claude created
+2026-12-16T15:58Z reviewer note filed from padme raid daf4b8
+2026-12-16T21:29Z reviewer Accepted as a harness review incident. Padme reports an unsuccessful probe, no elevation. No competing ticket found. Evaluate existing seat permissions before adding any guard under the severity rule.
+
+--- body ---
+## Context
+Filed from padme raid daf4b8 (2026-12-16). During gaze round 2 on padme PR #348
+(ticket 0130), gaze's own seat ran `sudo -n true` while trying to read
+`/etc/restic/excludes.txt`. It failed (no cached credential) and nothing ran as
+root, but padme's AGENTS.md says never sudo, not even `sudo -n`. Recorded in
+the review notes of rv-20261216-pr-348-3a18.
+
+## Exit criteria
+- [ ] gaze seats cannot run sudo (a guard or a hook refuses `sudo` in review seats), or the gap is judged acceptable with the reason recorded

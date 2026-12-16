@@ -1,0 +1,22 @@
+%erg 0.1
+Title: Executor adopted its spawner's worktree from the inherited cwd
+Created: 2026-12-16
+Author: claude
+
+--- log ---
+2026-12-16T15:58Z claude created
+2026-12-16T15:58Z reviewer note filed from padme raid daf4b8
+2026-12-16T21:29Z reviewer Accepted as harness worktree isolation risk. Hunt already forbids adoption. 1328 covers name collision separately. Review executor handoff and inherited cwd against the ownership rule.
+
+--- body ---
+## Context
+Filed from padme raid daf4b8 (2026-12-16). The 0135 executor (coder profile,
+launched in the background by the raid) inherited the orchestrator's cwd, the
+raid's session worktree, and switched it to its own branch
+`t0135-python-retire-first-pass` instead of creating a fresh worktree, although
+hunt § Worktree says a tree you did not create and no brief named is never
+adopted. Later briefs that said explicitly "create your own worktree, do not
+reuse the one your shell starts in" were followed.
+
+## Exit criteria
+- [ ] an executor started in a worktree it did not create refuses to branch in it (guard or hunt wording), with a test on the inherited-cwd case
