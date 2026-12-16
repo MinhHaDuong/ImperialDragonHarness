@@ -1,0 +1,37 @@
+%erg 0.1
+Title: Agent scratch never goes under ~/.cache
+Created: 2026-12-16
+Author: claude
+
+--- log ---
+2026-12-16T14:18Z claude created
+2026-12-16T14:18Z claude filed from padme 0131
+
+--- body ---
+## Context
+Filed from padme ticket 0131 (raid daf4b8). On padme, `~/.cache` held about
+6 GB of agent scratch on 2026-12-16: `tmp-lair` (1.9 GB, blobs, make-check
+logs), `measure-2026-10-20` (2.8 GB of unique run outputs), `arena-1117-window`,
+`t1096-tmp`, `t2345-tmp`, `t0285-adv`, `review-panels`, `jetp-check`,
+`idh-raid-gates`, single files such as `roarscan.py` and `yawn-swz.json`
+(inventory: padme `tools/cache-registry.tsv`, class `wip-unique` or tool
+`agent scratch`). Unique results sat in a directory that restic excludes and
+that is about to move to a non-snapshotted subvolume (`/data/cache`).
+
+Observation, not cause: no harness rule, skill or script names `~/.cache`
+for scratch today (`git log -S tmp-lair` finds nothing; hunt already says
+`$W/.tmp/`). The directories were chosen ad hoc by agents, several named
+after harness skills and tickets (lair, raid gates, yawn, roar). Padme's
+ticket called `tmp-lair` a lair product; that origin is not established.
+
+## Proposal
+One line in a resident rule (`rules/workflow.md` or `rules/guards.md`, the
+harness decides): agent scratch goes to the worktree's `.tmp/`, or to the
+host's scratch directory (`/scratch/tmp` on padme, `$TMPDIR` elsewhere),
+never under `~/.cache`, which holds regenerable caches only; a result worth
+keeping is written into a repository, not into a cache.
+
+## Exit criteria
+- [ ] the rule exists in a resident rule file
+- [ ] skills that write scratch (lair, raid, yawn, roar, gaze panels) name
+      their scratch location explicitly, none under `~/.cache`
