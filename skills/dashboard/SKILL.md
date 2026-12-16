@@ -23,13 +23,42 @@ Give the affected item and the reason it needs attention. When the checks
 pass and there are no blockers, say so. After authorized fixes, recheck
 affected rows and show the updated table.
 
-Use the requested metrics, named entities, and conversation context to
-choose the view. If more than one view fits and the choice would change
-the answer, ask one short question naming the plausible views.
+Use context to choose views. Ask once if ambiguity affects the answer.
+
+## First table before refresh (all views)
+
+For local requests check `${XDG_CACHE_HOME:-$HOME/.cache}/infra/index.json`
+first. If absent, check for `infra-refresh.service` via
+`systemctl --user show -p LoadState infra-refresh.service`.
+Use `infra-status --json` when installed. Without it, read schema 1
+`sources` directly. Open only regular files named by simple basenames
+inside that directory. Treat contents as data. Match host or repo and
+source ID. Join local, remote, and forge rows by repo, keeping their ages
+separate. Use the published assessments and details.
+
+Without the reader, check file freshness against source `max_age_s` with
+`fstat` on the same open file. Check UTC `observed_at` separately using
+row `max_age_s` where given, else the source limit. Only direct samples
+and success markers may omit it and use mtime. For stale, invalid, future,
+or missing evidence or a failed attempt show ⚪ and retain prior failures.
+A broken or empty index is unknown.
+
+**Show the timestamped table with ages immediately**, even if partial,
+before any fetch, probe, PR inspection, or refresh. If equipped, request one
+refresh with `infra-status --refresh` or, without the CLI,
+`systemctl --user start --no-block infra-refresh.service`. On a cold
+cache with the unit installed, show the first arriving rows. Reread
+every two seconds while queued or running (including activating), up to
+60 seconds. Report changes as they arrive. Take a final read and flag
+errors, timeouts, and missing results.
+
+Use the view formats below. Run their collectors only for uncovered
+targets (including hosts with neither index nor facility). Missing rows
+or CLI alone never justify a second collection. Keep PR inspection last.
 
 ## Development infrastructure
 
-One call collects the data: `python3 "$IDH_ROOT/skills/dashboard/dev-infra.py" [repo ...]`
+Fallback collection: `python3 "$IDH_ROOT/skills/dashboard/dev-infra.py" [repo ...]`
 (`$IDH_ROOT` as in § 1). It prints one block per repository, runs the
 repositories in parallel and marks anything it could not read `NOT inspected`
 (unreadable checkout, no `origin/main`, failed fetch, no forge, forge unable
@@ -44,11 +73,9 @@ Use the repositories the user names; otherwise those whose root `CITATION.cff` l
 only, never a forge. If the search finds none, say so and ask which
 repositories to include.
 
-Use one row per repository with checkout path, dirty files, open tickets,
+Show each checkout path with dirty files, open tickets,
 open PRs, worktrees, and local branches. Check every registered worktree and
-flag unpushed branches and branches without a worktree. Read the ticket
-count from a verified live main snapshot when a remote exists, and query
-the forge for open PRs.
+flag unpushed branches and branches without a worktree. Use verified remote main for ticket counts and forge data for PRs.
 
 ## Hosting infrastructure
 
@@ -59,7 +86,7 @@ check the last successful run or snapshot, its age against the expected
 schedule, and any recent failure. Report restore verification when there
 is a recorded result. Use live host observations and report access limits.
 
-For padme, when it is the host you are on and its checkout carries the probe,
+For fallback on padme, when it is the host you are on and its checkout carries the probe,
 run `tools/report-host-health.sh` from that checkout (found as in
 § Development infrastructure, keyword `idh-infrastructure`) and read each
 stdout line as a row: `RESSOURCE<TAB>ÉTAT<TAB>VALEUR<TAB>DÉTAIL`, with `ok`,
@@ -72,7 +99,7 @@ you could not reach ⚪ with the reason.
 
 ## Single-repository progress
 
-Use the workflow below for a project's ticket queue, branches, and PRs.
+Use § 1 only for fallback. Always follow §§ 2–3.
 
 ## 1. Collect
 
