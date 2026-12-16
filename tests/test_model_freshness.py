@@ -4,6 +4,8 @@ import importlib.util
 import json
 from pathlib import Path
 
+import pytest
+
 spec = importlib.util.spec_from_file_location(
     "model_freshness", Path(__file__).parents[1] / "scripts" / "model_freshness.py")
 mf = importlib.util.module_from_spec(spec)
@@ -36,8 +38,8 @@ def test_stale_entry_is_flagged_on_every_axis(tmp_path):  # positive control
     res = run(tree(tmp_path, verified="2026-09-01"),
               {"anthropic": ["claude-opus-5-5", "claude-new-9"], "openai": ["gpt-6.2-sol"]})
     f = res["flags"]
-    assert any("claude-new-9 served, not benched" in x for x in f["a"])
-    assert any("claude-old-1" in x and "routes.json:" in x and "not served" in x for x in f["b"])
+    assert any("claude-new-9 listed, no grid row" in x for x in f["a"])
+    assert any("claude-old-1" in x and "routes.json:" in x and "not listed" in x for x in f["b"])
     assert any("claude-new-9" in x for x in f["c"])
     assert any("anthropic" in x and "routes.json:5" in x for x in f["d"])
 
@@ -86,3 +88,31 @@ def test_historical_mentions_do_not_create_route_alerts(tmp_path):
     alerts = "\n".join(result["flags"]["b"] + result["flags"]["c"])
     assert "claude-old-1" in alerts and "claude-current-4" in alerts
     assert "claude-retired-2" not in alerts and "claude-obsolete-3" not in alerts
+
+
+def test_routing_is_independent_of_inventory(tmp_path, capsys, monkeypatch):
+    root = tree(tmp_path)
+    route = root / "skills/route"
+    doc = route / "routes-recommendations-pi.md"
+    doc.write_text(
+        "Retired `gpt-6-sol`. Formerly gpt-6.1-terra.\n"
+        "Exclude `qwen3-coder-30b-a3b-instruct @off · albert` and `gpt-oss-120b @medium · albert`.\n"
+        "Use `gpt-6.1-terra`. <!-- route: provisional gpt-6.1-terra -->\n"
+        "<!-- route: current gpt-6.2-sol -->\n"
+        "<!-- route: current local-new -->\n")
+    (route / "routes-recommendations-vibe.md").write_text(
+        "<!-- route: provisional openai/gpt-6.1-terra -->\n")
+    args = ["--root", str(root), "--routing"]
+    monkeypatch.setattr(mf, "read_served", lambda _: pytest.fail("unexpected catalog read"))
+    for catalog in [None, ["gpt-hidden-1"]]:
+        fixture = root / "served.json"
+        fixture.write_text(json.dumps({"openai": catalog}))
+        assert mf.main(args + ["--served", str(fixture)]) == 1
+        output = capsys.readouterr().out
+        assert output.count("gpt-6.1-terra") == 1
+        assert "provisional" in output and f"{doc.name}:3" in output
+        assert "local-new" in output
+        assert all(m not in output for m in ("gpt-hidden", "gpt-6-sol", "gpt-6.2-sol", "qwen", "gpt-oss"))
+    doc.write_text("<!-- route: current gpt-6.2-sol -->\n")
+    (route / "routes-recommendations-vibe.md").write_text("")
+    assert mf.main(args) == 0

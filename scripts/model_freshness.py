@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
-"""Freshness probe: model ids named in the harness tables against what each door serves.
+"""Compare explicit recommendations with grid.json (--routing), or inspect inventory.
 
-Flags, each with its source line:
-  (a) served but not benched (no grid.json row)
-  (b) named but no longer served (guessed door read, and no read door lists it; ids with no guessable door never fire)
-  (c) served or named without a price row
+Routing checks model IDs only, independent of provider, effort and catalog access.
+Inventory flags:
+  (a) listed without a grid row
+  (b) named but absent from read lists (guessed door must be readable)
+  (c) listed or named without a price row
   (d) routes.json last_verified older than 30 days
-A door that cannot be read is listed as unread, never as clean: the exit code is
-0 only when there is no flag and no unread door (1 flags, 3 unread only).
-
+Exit 0 clean, 1 flags, 3 unread only or no routing declarations.
+Listings do not establish live access. A missing grid row says nothing about
+prior benchmarks.
 Served lists: `pi --list-models` (per provider) and the Codex model cache, or
 `--served FILE` (JSON {door: [ids] | null}, null = unread) for fixtures.
 """
@@ -148,22 +149,44 @@ def stale_doors(root: Path, today: dt.date) -> list[tuple[str, str, int]]:
     return out
 
 
+def grid_models(root: Path) -> set[str]:
+    grid = json.loads((root / "skills/route/grid.json").read_text())
+    return {norm(row["model"]) for row in grid["grid"]}
+
+
+def report_routing(root: Path) -> int:
+    """Only explicit declarations count. Commands can also illustrate exclusions."""
+    choices = {}
+    for path in sorted((root / "skills/route").glob("routes-recommendations-*.md")):
+        for n, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+            for status, model in re.findall(r"<!-- route: (current|provisional) (\S+) -->", line):
+                choices.setdefault(norm(model), f"{status} at {path.relative_to(root)}:{n}")
+    if not choices:
+        print("No routing declarations found", file=sys.stderr)
+        return 3
+    gaps = sorted(choices.keys() - grid_models(root))
+    print(f"Recommended models without a grid row: {len(gaps)}")
+    for model in gaps:
+        print(f"  {model} ({choices[model]})")
+    return int(bool(gaps))
+
+
 def probe(root: Path, served: dict[str, set[str] | None], today: dt.date) -> dict:
     named = named_models(root)
-    benched = {norm(r["model"]) for r in json.loads((root / "skills/route/grid.json").read_text())["grid"]}
+    grid = grid_models(root)
     priced = price_rows(root)
     read = {d: {norm(m) for m in s} for d, s in served.items() if s is not None}
     flags = {"a": [], "b": [], "c": [], "d": []}
     for door, models in sorted(read.items()):
-        for m in sorted(models - benched):
-            flags["a"].append(f"{door}/{m} served, not benched")
+        for m in sorted(models - grid):
+            flags["a"].append(f"{door}/{m} listed, no grid row")
         for m in sorted(models - priced):
-            flags["c"].append(f"{door}/{m} served, no price row")
+            flags["c"].append(f"{door}/{m} listed, no price row")
     for m, (src, n) in sorted(named.items()):
         door = door_of(m)
         # a model's door is guessed from its name; any read door serving it clears it
         if door in read and not any(m in ids for ids in read.values()):
-            flags["b"].append(f"{m} named at {src}:{n}, not served by {door} or any other read door")
+            flags["b"].append(f"{m} named at {src}:{n}, not listed by {door} or any other read door")
         if m not in priced and door is not None:
             flags["c"].append(f"{m} named at {src}:{n}, no price row")
     for door, why, n in stale_doors(root, today):
@@ -177,14 +200,17 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--root", type=Path, default=ROOT)
     ap.add_argument("--served", type=Path, help="JSON {door: [ids] | null} instead of reading the doors")
     ap.add_argument("--today", type=dt.date.fromisoformat, default=dt.date.today())
+    ap.add_argument("--routing", action="store_true", help="check recommendations only, skip catalogs")
     args = ap.parse_args(argv)
+    if args.routing:
+        return report_routing(args.root)
     if args.served:
         served = {d: (None if s is None else set(s)) for d, s in json.loads(args.served.read_text()).items()}
     else:
         doors = list(json.loads((args.root / "skills/route/routes.json").read_text())["routes"])
         served = read_served(doors)
     res = probe(args.root, served, args.today)
-    titles = {"a": "served but not benched", "b": "named but no longer served",
+    titles = {"a": "listed without a grid row", "b": "named but absent from read lists",
               "c": "without a price row", "d": f"last_verified older than {MAX_AGE_DAYS} days"}
     for k, items in res["flags"].items():
         print(f"({k}) {titles[k]}: {len(items)}")
