@@ -2,12 +2,14 @@
 Title: Executor adopted its spawner's worktree from the inherited cwd
 Created: 2026-12-16
 Author: claude
+Closed: autoclosed — PR #2764
 
 --- log ---
 2026-12-16T15:58Z claude created
 2026-12-16T15:58Z reviewer note filed from padme raid daf4b8
 2026-12-16T21:29Z reviewer Accepted as harness worktree isolation risk. Hunt already forbids adoption. 1328 covers name collision separately. Review executor handoff and inherited cwd against the ownership rule.
 2026-12-16T21:31Z reviewer Raid db72b7 PASS. Coder profile assumes an assigned tree, conflicting with raid. Reconcile with hunt. Trial a clean inherited cwd and a named clean handoff, checking the parent branch.
+2026-12-16T21:37Z reviewer closed — autoclosed — PR #2764
 
 --- body ---
 ## Context
