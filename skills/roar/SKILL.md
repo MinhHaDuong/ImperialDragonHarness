@@ -28,6 +28,9 @@ ROAR_SKILL_MD="<loaded-roar-SKILL.md>"
 IDH_ROOT="${IDH_ROOT:-$(p="$ROAR_SKILL_MD"; [ -d "$p" ] || p=$(dirname "$p"); cd -P "$p/../.." && pwd -P)}"
 ```
 
+Use the wrap-up worktree’s `.tmp/` for scratch. Without a wrap-up tree,
+use a private host temporary directory created with `mktemp -d`.
+
 ## Non-git projects
 
 When the working directory is not a git repository (manuscripts, data

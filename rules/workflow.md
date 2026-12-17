@@ -72,15 +72,17 @@ accepts one. Quote `selected:` and `skipped:`; never call a scoped pass full.
 
 # Worktree paths
 
-In a worktree session, an absolute path such as `~/<repo>/<file>` — for
-`Edit`/`Write`/`Read`, or behind a `cd <primary> &&` in Bash — lands in the
-**primary checkout**, on main. Use worktree-rooted paths, and `git -C <path>`
-for an intentional primary-repo mutation.
+Use worktree paths. `~/<repo>/<file>` and `cd <primary>` target main.
+Use `git -C <path>` for intentional primary changes.
 
-**Parked-cwd trap.** Before creating the worktree, check `git rev-parse
---show-toplevel` names the expected project: an off-project cwd resolves the
-nearest enclosing repo. Wrong repo → `git -C <project> worktree add
+Before creating a worktree, check `git rev-parse --show-toplevel`. From
+another repo, use `git -C <project> worktree add
 <project>/.claude/worktrees/<name> -b <branch>` and absolute paths throughout.
+
+Keep agent scratch in your worktree’s `.tmp/` or the host temp directory.
+Leave tool-managed temp directories at their defaults.
+Reserve `~/.cache` for regenerable caches. Commit results worth keeping
+to the project repository.
 
 # Escalation protocol
 
