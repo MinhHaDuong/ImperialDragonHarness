@@ -9,6 +9,7 @@ Author: claude
 2026-12-16T21:29Z reviewer Accepted as a harness review incident. Padme reports an unsuccessful probe, no elevation. No competing ticket found. Evaluate existing seat permissions before adding any guard under the severity rule.
 2026-12-16T21:31Z reviewer Raid db72b7 WARN. Check real launch capabilities. Scratch cwd can omit project rules. Read-only filesystem permissions do not prove shell refusal. Determine whether a portable restriction is feasible without weakening review.
 2026-12-16T21:44Z reviewer Raid db72b7 observed NoNewPrivs 0 in the parent and 1 in the local read-only Codex sandbox using grep on process status. No privilege command was invoked. This checks elevation restrictions only. The Codex seat retains shell access, unlike the read-tool-only seats. A project hook alone cannot guarantee refusal across launchers. The reported attempt remains unresolved.
+2026-12-17T07:02Z reviewer Author chose option B on 2026-12-17. Accept the remaining risk of an attempted command. No enforcement hook or change to project permissions.
 
 --- body ---
 ## Context
@@ -18,5 +19,17 @@ Filed from padme raid daf4b8 (2026-12-16). During gaze round 2 on padme PR #348
 root, but padme's AGENTS.md says never sudo, not even `sudo -n`. Recorded in
 the review notes of rv-20261216-pr-348-3a18.
 
+## Decision on 2026-12-17
+
+The author accepted the risk that a reviewer with shell access may attempt
+a prohibited command. Padme still forbids every sudo invocation, including
+a noninteractive probe. Reviewers must report inaccessible evidence.
+
+The reported probe failed. The local sandbox check above showed a limit
+on elevation, but it did not demonstrate command refusal or establish the
+conditions of the original incident. A project hook would cover only some
+launchers. The author chose to retain the available review workers without
+adding a new enforcement mechanism.
+
 ## Exit criteria
-- [ ] gaze seats cannot run sudo (a guard or a hook refuses `sudo` in review seats), or the gap is judged acceptable with the reason recorded
+- [x] gaze seats cannot run sudo (a guard or a hook refuses `sudo` in review seats), or the gap is judged acceptable with the reason recorded
