@@ -91,11 +91,14 @@ comments". A merge request never mapped, or with no local notes review, stops (e
 
 ### 2. Plan
 
-Before launching anything, write the review plan to `<panel>/manifest.txt`
-with `seat_clock.py plan-write` (`references/plan.md`; it refuses a manifest
-the plan check cannot parse, so never type the file),
-where `<panel>` is `$review_tree/.panel/<pr-number>/`: method, items (each
-worker or check, with its model and family), budget. Work gaze does itself is
+Use the `panel` path returned by setup under `$review_tree/.panel/` for
+panel files and `$review_tree/.tmp/` for other agent scratch. Both
+disappear with the review tree.
+
+Before launching anything, use `seat_clock.py plan-write` to record the
+method, items (each worker or check with its model and family), and budget
+in `<panel>/manifest.txt`. Never type the file by hand. The helper refuses
+a manifest the plan check cannot parse. Work gaze does itself is
 an item like any other, worker `self`, and writes its own report to
 `<panel>/<item>.md`, opening with the same `worker:` line every report
 carries (the plan check does not fault a self line that omits `family=`). Read `references/plan.md` before planning: it holds the guidance and

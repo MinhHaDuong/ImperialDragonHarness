@@ -21,6 +21,9 @@ Run a healthcheck on the current repository. Report results concisely — one li
 
 This skill is user-level and must **gracefully degrade**: each check runs only if its prerequisites are present. Missing prerequisites yield a `skip` status with a one-line reason, never a fail.
 
+Read the probe output directly. If you need a scratch copy, use
+`mktemp -d` in the host temporary directory to keep the repository clean.
+
 ## Data collection
 
 First, run the mechanical probe to collect structured state:

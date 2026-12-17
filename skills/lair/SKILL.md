@@ -16,6 +16,9 @@ For helper commands, set `IDH_ROOT="${IDH_ROOT:-$(p="<loaded-SKILL.md>"; [ -d "$
 
 Run when the user ends a work session ("done for today", "let's stop", "wrap up").
 
+Keep temporary logs in a private host directory created with `mktemp -d`
+and remove them after reporting.
+
 ## Steps
 
 0. **Review session scope**: use today's commits and the current ticket state to identify work for steps 1–2. Always perform steps 11 and 12: the reconcile proposal and pending experiences are independent of new commits.

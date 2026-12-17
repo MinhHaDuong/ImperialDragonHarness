@@ -19,6 +19,9 @@ A raid does not redefine skills. It loads the hunt,
 gaze and roar skills, among others. Its job is sequencing, wave management,
 and enforcing invariants.
 
+Keep working notes in the raid worktree’s `.tmp/`. Each executor uses
+its own worktree’s `.tmp/`. The shared raid log stays at its prescribed path.
+
 ## Model policy
 
 Name a role for every launch, state the choice and why. Choose the model of each launched worker per launch, from the `route` skill grid

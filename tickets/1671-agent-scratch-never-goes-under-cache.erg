@@ -8,6 +8,7 @@ Author: claude
 2026-12-16T14:18Z claude filed from padme 0131
 2026-12-16T21:28Z reviewer Accepted for harness review of unique result loss risk. Hunt already specifies worktree scratch. 1665 covers test temp separately. No evidence that a specific skill created these caches. Resident rule changes remain subject to author direction.
 2026-12-16T21:31Z reviewer Raid db72b7 BLOCK. Hunt already specifies .tmp/ and tool temp boundaries. The proposed resident policy requires explicit author direction naming its destination. No worktree evidence ties the reported cache files to a particular skill.
+2026-12-17T07:02Z reviewer Author approved option A on 2026-12-17 for rules/workflow.md and the five skills. Harness owns the rule. Hunt already separates scratch from test temp (1665). No competing filing found. No attribution of past cache contents or new enforcement hook.
 
 --- body ---
 ## Context
