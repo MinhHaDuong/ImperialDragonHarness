@@ -92,8 +92,9 @@ comments". A merge request never mapped, or with no local notes review, stops (e
 ### 2. Plan
 
 Use the `panel` path returned by setup under `$review_tree/.panel/` for
-panel files and `$review_tree/.tmp/` for other agent scratch. Both
-disappear with the review tree.
+panel files and `$review_tree/.tmp/` for the controller’s other scratch.
+Both disappear with the review tree. Leave isolated worker directories
+to the seat launcher.
 
 Before launching anything, use `seat_clock.py plan-write` to record the
 method, items (each worker or check with its model and family), and budget

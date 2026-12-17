@@ -80,6 +80,7 @@ another repo, use `git -C <project> worktree add
 <project>/.claude/worktrees/<name> -b <branch>` and absolute paths throughout.
 
 Keep agent scratch in your worktree’s `.tmp/` or the host temp directory.
+Leave tool-managed temp directories at their defaults.
 Reserve `~/.cache` for regenerable caches. Commit results worth keeping
 to the project repository.
 

@@ -20,7 +20,8 @@ gaze and roar skills, among others. Its job is sequencing, wave management,
 and enforcing invariants.
 
 Keep working notes in the raid worktree’s `.tmp/`. Each executor uses
-its own worktree’s `.tmp/`. The shared raid log stays at its prescribed path.
+its own worktree’s `.tmp/`. Use `python3 "$IDH_ROOT/scripts/raid_log.py" path`
+to locate the shared log, which survives worktree removal.
 
 ## Model policy
 
