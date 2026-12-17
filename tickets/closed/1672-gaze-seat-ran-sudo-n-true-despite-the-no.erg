@@ -2,6 +2,7 @@
 Title: Gaze seat ran sudo -n true despite the no-sudo rule
 Created: 2026-12-16
 Author: claude
+Closed: autoclosed — PR #2766
 
 --- log ---
 2026-12-16T15:58Z claude created
@@ -10,6 +11,7 @@ Author: claude
 2026-12-16T21:31Z reviewer Raid db72b7 WARN. Check real launch capabilities. Scratch cwd can omit project rules. Read-only filesystem permissions do not prove shell refusal. Determine whether a portable restriction is feasible without weakening review.
 2026-12-16T21:44Z reviewer Raid db72b7 observed NoNewPrivs 0 in the parent and 1 in the local read-only Codex sandbox using grep on process status. No privilege command was invoked. This checks elevation restrictions only. The Codex seat retains shell access, unlike the read-tool-only seats. A project hook alone cannot guarantee refusal across launchers. The reported attempt remains unresolved.
 2026-12-17T07:02Z reviewer Author chose option B on 2026-12-17. Accept the remaining risk of an attempted command. No enforcement hook or change to project permissions.
+2026-12-17T07:03Z reviewer closed — autoclosed — PR #2766
 
 --- body ---
 ## Context
