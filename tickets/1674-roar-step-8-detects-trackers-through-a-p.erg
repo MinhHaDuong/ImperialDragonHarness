@@ -5,8 +5,7 @@ Author: claude
 
 --- log ---
 2026-12-18T08:46Z claude created
-
---- body ---
+2026-12-18T10:00Z claude accepted on receipt (filed from arena 1117); premise checks and corrected framing in § Receiver review
 
 --- body ---
 ## Observation
@@ -52,3 +51,29 @@ into git-erg; option 3 is the floor if neither is wanted.
 - [ ] No reference to a `Parent:` header remains in `skills/roar/` unless
       erg's spec defines it
 - [ ] The cross-repo `CITED-BY` behaviour of 1211 is unchanged
+
+## Receiver review (harness, 2026-12-18)
+
+1. **Facts against framing.** Reproduced: `detect_tracker()` reads any line
+   starting `Parent:`. Correction: the harness used it as a *body* line,
+   which erg accepts; 34 closed tickets carry one, the last created
+   2026-11-12. Since then every tracker (1627, 1628, 1649, ...) lists its
+   children in `## Children` only and the children carry no `Parent:` line,
+   so the same-store path is dead here too, not only in arena. A header
+   placement (arena 1263) fails `erg validate`, as reported.
+2. **Duplicates.** None open; 1211 (closed) added the `## Children` path
+   for the harness store only; 1409 (closed) the hand-off. This ticket
+   extends 1211, it does not duplicate it.
+3. **Ownership.** Harness: `skills/roar/close-and-clean.sh`, roar SKILL.md
+   step 8 and `tests/test_roar_close_and_clean.sh`. No git-erg change.
+4. **Standing rulings.** `rules/workflow.md` § Ticket discipline: "the
+   parent becomes a tracker listing every child", closed only after the
+   integration review. The `## Children` list is that link; option 2 would
+   add a second one. Memory: no wording-pin tests.
+
+**Disposition: option 1, refined.** One detector keyed on `## Children`,
+searched in the closing repository's own store (bare id) and in the harness
+store (repo name and id, the 1211 rule, unchanged). For a same-store tracker
+it counts the children its section lists that are still open in that store
+and prints `INTEGRATION-REVIEW-DUE <tracker>` at zero. `detect_tracker()` and
+the `Parent:` reading go. Exit criteria stand as written.
