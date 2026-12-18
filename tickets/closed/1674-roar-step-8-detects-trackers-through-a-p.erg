@@ -2,10 +2,13 @@
 Title: Roar step 8 detects trackers through a Parent header that erg v0.1 rejects
 Created: 2026-12-18
 Author: claude
+Closed: autoclosed — PR #2770
 
 --- log ---
 2026-12-18T08:46Z claude created
 2026-12-18T10:00Z claude accepted on receipt (filed from arena 1117); premise checks and corrected framing in § Receiver review
+2026-12-18T08:58Z reviewer note positive control on real trackers: harness 1627 -> 1640 1641 1642, 1649 -> 1650-1653 (arena 1231 excluded); arena 1117 -> none, its children are prose under the heading, not list items: arena must restate them as '- NNNN ...' items (decomposition.md grammar) for step 8 to fire there
+2026-12-18T08:58Z reviewer closed — autoclosed — PR #2770
 
 --- body ---
 ## Observation
