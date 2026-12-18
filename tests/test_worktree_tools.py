@@ -365,6 +365,22 @@ def test_gc_silent_when_nothing_to_do(origin):
     assert res.stdout.strip() == ""
 
 
+def test_gc_silent_on_primary_holding_nested_worktree(origin):
+    # The primary checkout is never removable, so the worktrees nested in it
+    # under .claude/worktrees/ (the harness layout) are not WIP to report.
+    _, primary = origin
+    common = Path(git(primary, "rev-parse", "--path-format=absolute", "--git-common-dir").stdout.strip())
+    (common / "info").mkdir(exist_ok=True)
+    (common / "info" / "exclude").write_text("/.claude/worktrees/\n")
+    wt = primary / ".claude" / "worktrees" / "housekeeping"
+    git(primary, "worktree", "add", "-b", "housekeeping", str(wt))
+    git(wt, "push", "-u", "origin", "housekeeping")
+
+    res = _gc(primary)
+    assert res.returncode == 0
+    assert res.stdout.strip() == ""
+
+
 def _out_of_tree_worktree(remote, primary, tmp_path, *, dirty=False):
     """Register a worktree on branch raid-session-01 at an arbitrary path
     OUTSIDE .claude/worktrees/ (mirrors /tmp/erg-migrate-216/claude-harness),
