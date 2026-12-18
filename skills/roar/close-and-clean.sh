@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Roar steps 7-10 in a few commands (tickets 1084, 1098): ticket close,
-# close-claim check, tracker-sibling and citing-tracker detection, worktree-exit preflight, the
+# close-claim check, citing-tracker detection, worktree-exit preflight, the
 # step-9 exit check, owned worktree removal, scoped branch cleanup.
 #
 # The model used to retype these as bash blocks, one turn each, every turn
@@ -134,35 +134,54 @@ check_claims() {
     esac
 }
 
-# ── Step 8: tracker-sibling detection (advisory; performing it is the model's) ─
-detect_tracker() {
-    [ -n "$TICKET" ] || return 0
-    local f parent s open=0
-    f=$(ticket_file "$TICKET") || return 0
-    parent=$(sed -n 's/^Parent:[[:space:]]*\(tickets\/\)\{0,1\}\([0-9]\{4\}\).*/\2/p' "$f" | head -1)
-    [ -n "$parent" ] || return 0
-    for s in tickets/*.erg; do
-        [ -f "$s" ] || continue
-        grep -q "^Parent:[[:space:]]*\(tickets/\)\{0,1\}$parent" "$s" || continue
-        is_closed "$s" || open=$((open + 1))
-    done
-    if [ "$open" -eq 0 ]; then
-        note "TRACKER: INTEGRATION-REVIEW-DUE $parent"
-    else
-        note "TRACKER: parent $parent has $open open sibling(s); tracker stays open"
-    fi
-}
-
-# ── Step 8: open harness trackers whose Children section cites the ticket ─────
-# (ticket 1211). A tracker may list a child living in another repository as
-# free text, which no Parent: header reaches. The match needs the repo's name
-# (main checkout or origin) and the id as words on one line of `## Children`;
-# in the harness's own store the bare id suffices. Wording stays the model's.
+# ── Step 8: open trackers whose children list cites the ticket ────────────────
+# (tickets 1211, 1674). A tracker lists its children under a level-2 heading
+# containing "children" (any case): `## Children`, `## Children (raid ...)`,
+# `## Metrology core children (...)`. erg has no parent header, so this list
+# is the only link. Two readings of it:
+#  - the closing repo's own store: a child is a list item whose first token is
+#    a 4-digit id (`- 1234: ...`, `- [x] 1234 ...`); ids inside prose are not
+#    children. Each id is resolved in that store; an id with no file there
+#    counts as not closed, so a tracker never turns review-due on a guess.
+#  - the harness store, when it is another repository: the repo's name (main
+#    checkout or origin) and the id as words on one line of the section.
+# The review itself, and a tracker mixing repositories, stay the model's.
 # Same store: roar updates the tracker. From another repository roar hands
 # off (a log line, a message), never edits it (ticket 1409).
 real_dir() { cd -P "$1" 2>/dev/null && pwd -P; }
-cited_children() { # <tracker file>: its Children section
-    awk '/^## /{inside = ($0 ~ /^## Children[[:space:]]*$/); next} inside' "$1"
+cited_children() { # <tracker file>: its children section(s)
+    awk '/^## /{inside = (tolower($0) ~ /children/); next} inside' "$1"
+}
+child_ids() { # <tracker file>: ids of the list items that name a child
+    cited_children "$1" |
+        sed -n 's/^[[:space:]]*-[[:space:]]\{1,\}\(\[[ xX]\][[:space:]]\{1,\}\)\{0,1\}\([0-9]\{4\}\)\([^0-9].*\)\{0,1\}$/\2/p'
+}
+scan_own_store() { # <store dir>
+    local store="$1" t tid ids id cf open total
+    for t in "$store"/*.erg; do
+        [ -f "$t" ] || continue
+        is_closed "$t" && continue
+        tid=$(basename "$t"); tid="${tid%%-*}"
+        [ "$tid" = "$TICKET" ] && continue
+        ids=$(child_ids "$t")
+        printf '%s\n' "$ids" | grep -qxF -- "$TICKET" || continue
+        note "TRACKER: CITED-BY $tid ($t) — same store: update its child line and exit criteria (step 8)"
+        bump 1
+        open=0; total=0
+        for id in $(printf '%s\n' "$ids" | sort -u); do
+            total=$((total + 1))
+            cf=""
+            for f in "$store"/"$id"-*.erg "$store"/closed/"$id"-*.erg; do
+                [ -f "$f" ] && { cf="$f"; break; }
+            done
+            { [ -n "$cf" ] && is_closed "$cf"; } || open=$((open + 1))
+        done
+        if [ "$open" -eq 0 ]; then
+            note "TRACKER: INTEGRATION-REVIEW-DUE $tid"
+        else
+            note "TRACKER: $tid has $open open or unresolved of $total listed children; tracker stays open"
+        fi
+    done
 }
 detect_citing_trackers() {
     [ -n "$TICKET" ] || return 0
@@ -170,11 +189,15 @@ detect_citing_trackers() {
     local here_git store_git same=0 names=() n primary url t tid lines hit
     if [ ! -d "$store" ]; then
         note "TRACKER: COULD-NOT-LOOK no harness ticket store at $store — not an all-clear"
-        bump 2; return 0
+        bump 2
     fi
     here_git=$(real_dir "$(git rev-parse --path-format=absolute --git-common-dir 2>/dev/null)") || here_git=""
     store_git=$(real_dir "$(git -C "$store" rev-parse --path-format=absolute --git-common-dir 2>/dev/null)") || store_git=""
     [ -n "$here_git" ] && [ "$here_git" = "$store_git" ] && same=1
+    # The closing repo's own store (this worktree's copy, with the close in it).
+    [ -d tickets ] && scan_own_store tickets
+    [ "$same" -eq 1 ] && return 0
+    [ -d "$store" ] || return 0
     primary=$(git worktree list --porcelain 2>/dev/null | sed -n '1s/^worktree //p') || primary=""
     [ -z "$primary" ] || names+=("$(basename "$primary")")
     url=$(git remote get-url origin 2>/dev/null) || url=""
@@ -183,22 +206,13 @@ detect_citing_trackers() {
         [ -f "$t" ] || continue
         is_closed "$t" && continue
         tid=$(basename "$t"); tid="${tid%%-*}"
-        [ "$tid" = "$TICKET" ] && [ "$same" -eq 1 ] && continue
         lines=$(cited_children "$t" | grep -wF -- "$TICKET") || continue
         hit=0
-        if [ "$same" -eq 1 ]; then
-            hit=1
-        else
-            for n in "${names[@]}"; do
-                [ -n "$n" ] && printf '%s\n' "$lines" | grep -qwF -- "$n" && { hit=1; break; }
-            done
-        fi
+        for n in "${names[@]}"; do
+            [ -n "$n" ] && printf '%s\n' "$lines" | grep -qwF -- "$n" && { hit=1; break; }
+        done
         [ "$hit" -eq 1 ] || continue
-        if [ "$same" -eq 1 ]; then
-            note "TRACKER: CITED-BY $tid ($t) — same store: update its child line and exit criteria (step 8)"
-        else
-            note "TRACKER: CITED-BY $tid ($t) — another repository's tracker: hand off to the harness (step 8)"
-        fi
+        note "TRACKER: CITED-BY $tid ($t) — another repository's tracker: hand off to the harness (step 8)"
         bump 1
     done
 }
@@ -591,7 +605,6 @@ cleanup_side() { # <local|remote> <explicit targets...>
 case "$PHASE" in before-exit|all)
     close_ticket
     check_claims
-    detect_tracker
     detect_citing_trackers ;;
 esac
 case "$PHASE" in before-exit|preflight|all)
