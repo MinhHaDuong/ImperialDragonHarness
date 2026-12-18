@@ -6,6 +6,7 @@
     forge.py [--forge auto|gh|none] files <ref>
     forge.py [--forge auto|gh|none] read-back <ref>
     forge.py [--forge auto|gh|none] origin
+    forge.py [--forge auto|gh|none] normalize-claims <ref>
 
 The ref-less and shell-facing verbs (ticket 1318; tickets 1319 and 1320 consume them, never extend them):
 `list` prints a JSON array of rows {number, branch, title, body, auto, mergedAt, cross_repository,
@@ -30,6 +31,11 @@ abandonment wins, a new request reopens, and deleted branches do not abandon.
 Any review ever adopted by pr:<n> is excluded. mergedAt stays null: ancestry does
 not establish a landing date. A readable store without requests answers [].
 A caller may treat exit 3 as "skipped: no forge" and exit 2 as fail-closed. `resolve` keeps exit 1 on refusal.
+`normalize-claims` rewrites each short `Ticket: NNNN` claim of the body to the one
+`tickets/[closed/]NNNN-*.erg` path it names in this checkout, through the backend's body write
+and read-back (skills/merge/references/claims.md), and prints {claims, rewritten}. Same exit
+contract as the four above, plus 1: a short claim matching zero or several tickets, a stop the
+author fixes by hand; nothing is written then.
 
 A review unit is (branch, base ref, head OID). `resolve` takes a request number
 (gh backend) or `branch:<name> [base=<ref>]` (none backend) and returns one record:
@@ -197,6 +203,38 @@ def parse_claims(body: str) -> list[str]:
     if fence:
         raise ForgeRefusal("unclosed code fence in the request body")
     return list(dict.fromkeys(ids))
+
+
+SHORT_CLAIM = re.compile(r"(\s*(?:\*\*)?Ticket:(?:\*\*)?\s*)(\d{4})\s*$")
+
+
+def normalize_short_claims(body: str, tickets: str) -> tuple[str, list[str]]:
+    """The body with each short `Ticket: NNNN` claim (code fences ignored) rewritten to the one
+    `tickets/[closed/]NNNN-*.erg` path under `tickets`; the rewritten lines. Zero or several
+    matches raise ForgeRefusal: that line is fixed by hand."""
+    out, done, fence = [], [], None
+    for line in body.split("\n"):
+        m = re.match(r"\s*(`{3,}|~{3,})", line)
+        if m:
+            mark = m.group(1)
+            if fence is None:
+                fence = mark
+            elif mark[0] == fence[0] and len(mark) >= len(fence):
+                fence = None
+        m = None if fence or line.lstrip().startswith(("```", "~~~")) else SHORT_CLAIM.match(line)
+        if m:
+            found = []
+            for sub in ("", "closed/"):
+                d = os.path.join(tickets, sub)
+                if os.path.isdir(d):
+                    found += [f"tickets/{sub}{f}" for f in sorted(os.listdir(d))
+                              if f.startswith(m.group(2) + "-") and f.endswith(".erg")]
+            if len(found) != 1:
+                raise ForgeRefusal(f"short claim {line.strip()!r} matches {len(found)} ticket(s); fix it by hand")
+            line = m.group(1) + found[0]
+            done.append(line)
+        out.append(line)
+    return "\n".join(out), done
 
 
 def _claims(body: str) -> dict:
@@ -785,13 +823,32 @@ def main(argv=None) -> int:
     sub.add_parser("files").add_argument("ref")
     sub.add_parser("read-back").add_argument("ref")
     sub.add_parser("origin")
+    sub.add_parser("normalize-claims").add_argument("ref")
     a = p.parse_args(argv)
     try:
         if a.cmd == "resolve":
             print(json.dumps(get_forge(a.forge, a.ref).resolve(a.ref), indent=2))
             return 0
         backend = get_forge_listing(a.forge)
-        if a.cmd == "list":
+        if a.cmd == "normalize-claims":
+            if isinstance(backend, NoneForge):
+                out = NOOP
+            else:
+                top = subprocess.run(["git", "rev-parse", "--show-toplevel"], capture_output=True,
+                                     text=True).stdout.strip() or "."
+                tickets = os.path.join(top, "tickets")
+                try:
+                    _, rewritten = normalize_short_claims(backend.resolve(a.ref)["body"], tickets)
+                except ForgeUnreachable:
+                    raise
+                except ForgeRefusal as exc:
+                    print(f"forge: {exc}", file=sys.stderr)
+                    return 1
+                if rewritten:
+                    backend.append_body_line(a.ref, "\n".join(rewritten), edit=lambda body: normalize_short_claims(
+                        body, tickets)[0])
+                out = {"claims": backend.resolve(a.ref)["claims"], "rewritten": rewritten}
+        elif a.cmd == "list":
             out = backend.list_requests(a.state, a.head, a.limit)
         elif a.cmd == "files":
             out = backend.files(a.ref)
