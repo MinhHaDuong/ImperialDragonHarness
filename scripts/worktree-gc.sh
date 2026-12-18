@@ -43,6 +43,7 @@ skipped_wip=0
 skipped_locked=0
 skipped_live=0
 husks=0
+entries=0
 declare -a registered_paths=()
 ownerless_idle_hours="${WORKTREE_GC_OWNERLESS_IDLE_HOURS:-72}"
 [[ "$ownerless_idle_hours" =~ ^[0-9]{1,6}$ ]] || ownerless_idle_hours=72
@@ -117,6 +118,11 @@ flush() {
     [ -z "$path" ] && return
     local base
     base=$(basename "$path")
+    # The first entry is the main worktree, which git never removes: its
+    # status, and the worktrees nested in it under .claude/worktrees/ by
+    # design, are no residue to report. Counted before any other return.
+    entries=$((entries + 1))
+    if [ "$entries" -eq 1 ]; then reset; return; fi
     # Never remove the worktree we are running from (covers the race where a
     # live session sits on a just-merged, now-gone branch). git worktree list
     # reports absolute paths; $PWD is absolute, so this compares cleanly.
