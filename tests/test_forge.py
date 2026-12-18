@@ -454,3 +454,19 @@ def test_normalize_claims_stops_on_zero_or_several_matches(stub, names):
 def test_normalize_claims_without_forge_is_noop(repo, nogh, monkeypatch):
     monkeypatch.chdir(repo)
     assert forge.main(["normalize-claims", "7"]) == 3
+
+
+
+def test_normalize_claims_passes_claims_error_through(stub, capsys):
+    _tickets("1271-forge.erg")
+    stub.write_text(json.dumps({"head": HEAD, "rollup": [], "body": "Ticket: 1271\nTicket: invalid\n"}))
+    assert forge.main(["--forge", "gh", "normalize-claims", "7"]) == 0
+    assert "canonical" in json.loads(capsys.readouterr().out)["claims_error"]
+
+
+def test_normalize_claims_read_refusal_is_2_not_1(stub, monkeypatch):
+    def refuse(self, ref, fields):
+        raise forge.ForgeRefusal("cannot read request 7: not found")
+
+    monkeypatch.setattr(forge.GhForge, "_view", refuse)
+    assert forge.main(["--forge", "gh", "normalize-claims", "7"]) == 2

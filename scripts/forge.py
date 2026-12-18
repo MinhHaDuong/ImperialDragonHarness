@@ -837,17 +837,18 @@ def main(argv=None) -> int:
                 top = subprocess.run(["git", "rev-parse", "--show-toplevel"], capture_output=True,
                                      text=True).stdout.strip() or "."
                 tickets = os.path.join(top, "tickets")
+                body = backend.resolve(a.ref)["body"]  # a read refusal exits 2, never 1
                 try:
-                    _, rewritten = normalize_short_claims(backend.resolve(a.ref)["body"], tickets)
-                except ForgeUnreachable:
-                    raise
+                    _, rewritten = normalize_short_claims(body, tickets)
                 except ForgeRefusal as exc:
                     print(f"forge: {exc}", file=sys.stderr)
                     return 1
                 if rewritten:
                     backend.append_body_line(a.ref, "\n".join(rewritten), edit=lambda body: normalize_short_claims(
                         body, tickets)[0])
-                out = {"claims": backend.resolve(a.ref)["claims"], "rewritten": rewritten}
+                back = backend.resolve(a.ref)
+                out = {"claims": back["claims"], "rewritten": rewritten,
+                       **({"claims_error": back["claims_error"]} if "claims_error" in back else {})}
         elif a.cmd == "list":
             out = backend.list_requests(a.state, a.head, a.limit)
         elif a.cmd == "files":
