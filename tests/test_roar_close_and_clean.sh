@@ -385,13 +385,17 @@ _check_rc "tickets/ without a runnable erg exits 2" 2 "$rc"
 _check_lacks "…is no all-clear" "$out" "RESULT: clean"
 
 # --- 10. ticket close, claims, tracker detection -----------------------------
+ptracker() { # <dir> <id> <heading> <children body>: a tracker listing its children
+    printf '%%erg 0.1\nTitle: tracker %s\nCreated: 2026-10-01\nAuthor: t\n\n--- log ---\n\n--- body ---\n## Context\nprose\n\n%s\n%s\n\n## Exit criteria\n- [ ] children closed\n' "$2" "$3" "$4" > "$1/$2-tracker.erg"
+}
 ticket_world() { # <dir>
     make_world "$1"; cd "$W"
     mkdir -p tickets/closed
     cp "$REPO/tickets/erg" "$REPO/tickets/.ergrc" tickets/
-    printf '%%erg 0.1\nTitle: parent\nCreated: 2026-10-01\nAuthor: t\n\n--- log ---\n\n--- body ---\n' > tickets/0100-parent.erg
-    printf '%%erg 0.1\nTitle: child one\nCreated: 2026-10-01\nAuthor: t\nParent: 0100\n\n--- log ---\n\n--- body ---\n' > tickets/0101-one.erg
-    printf '%%erg 0.1\nTitle: child two\nCreated: 2026-10-01\nAuthor: t\nParent: 0100\nClosed: 2026-10-02 done\n\n--- log ---\n\n--- body ---\n' > tickets/0102-two.erg
+    ptracker tickets 0100 "## Children" "- 0101: child one
+- [x] 0102: child two"
+    printf '%%erg 0.1\nTitle: child one\nCreated: 2026-10-01\nAuthor: t\n\n--- log ---\n\n--- body ---\n' > tickets/0101-one.erg
+    printf '%%erg 0.1\nTitle: child two\nCreated: 2026-10-01\nAuthor: t\nClosed: 2026-10-02 done\n\n--- log ---\n\n--- body ---\n' > tickets/0102-two.erg
     G add -A; G commit -q -m tickets; G push -q origin main
 }
 # the forge case must reach the forge: a real ticket store, no gh on PATH
@@ -413,12 +417,45 @@ run "$SCRIPT" --phase before-exit --ticket 0101
 _check_says "second run: ALREADY-CLOSED" "$out" "ALREADY-CLOSED 0101"
 
 ticket_world "$T/c11"
-printf '%%erg 0.1\nTitle: child three\nCreated: 2026-10-01\nAuthor: t\nParent: 0100\n\n--- log ---\n\n--- body ---\n' > tickets/0103-three.erg
+printf '%%erg 0.1\nTitle: child three\nCreated: 2026-10-01\nAuthor: t\n\n--- log ---\n\n--- body ---\n' > tickets/0103-three.erg
+ptracker tickets 0100 "## Children" "- 0101: child one
+- [x] 0102: child two
+- 0103: child three"
 G add -A; G commit -q -m c3
 run "$SCRIPT" --phase before-exit --ticket 0101
 _check_lacks "open sibling: no integration review" "$out" "INTEGRATION-REVIEW-DUE"
+_check_says "…the count of open children is named" "$out" "1 open or unresolved"
 _check_true "tracker detection never exits 2" test "$rc" != 2
-_check_lacks "no tracker cites the ticket: no CITED-BY" "$out" "CITED-BY"
+_check_says "same-store tracker cites the ticket" "$out" "CITED-BY 0100"
+
+# a listed id with no ticket file is not closed: never a false review
+ticket_world "$T/c11b"
+ptracker tickets 0100 "## Children" "- 0101: child one
+- 0104: filed elsewhere, no file here"
+G add -A; G commit -q -m c4
+run "$SCRIPT" --phase before-exit --ticket 0101
+_check_lacks "unresolved child: no integration review" "$out" "INTEGRATION-REVIEW-DUE"
+_check_says "…counted as unresolved" "$out" "1 open or unresolved"
+
+# a variant heading is still a children section
+ticket_world "$T/c11c"
+ptracker tickets 0100 "## Metrology core children (filed 2026-12-11)" "- 0101: child one
+- 0102: child two"
+G add -A; G commit -q -m c5
+run "$SCRIPT" --phase before-exit --ticket 0101
+_check_says "variant heading: tracker found" "$out" "CITED-BY 0100"
+_check_says "…and its review is due" "$out" "INTEGRATION-REVIEW-DUE 0100"
+
+# prose ids inside an item are not children (text of harness 1649)
+ticket_world "$T/c11d"
+ptracker tickets 0105 "## Children" "- 0106: runs arena 0101 as its probe
+- 0107: PR 0101 reopened it; 0108 closed as its duplicate, after 0101/0102"
+G add -A; G commit -q -m c6
+TRACKERS="$W/tickets"
+run "$SCRIPT" --phase before-exit --ticket 0101
+_check_lacks "prose id is not a child" "$out" "CITED-BY 0105"
+_check_lacks "…no review for it either" "$out" "INTEGRATION-REVIEW-DUE 0105"
+unset TRACKERS
 
 # --- 10b. trackers in the harness store that cite the closed ticket (1211) ----
 tracker() { # <dir> <id> <children line> [Closed]
@@ -437,13 +474,13 @@ run "$SCRIPT" --phase before-exit --ticket 0101
 _check_rc "external tracker cites the closed ticket: finding, rc 1" 1 "$rc"
 _check_says "…names the tracker" "$out" "TRACKER: CITED-BY 0900"
 _check_says "…cross-repo: hands off to the harness (1409)" "$out" "hand off to the harness (step 8)"
-_check_lacks "…cross-repo: never asks to edit the tracker" "$out" "update its child line"
+_check_lacks "…cross-repo: never asks to edit the tracker" "$(printf '%s\n' "$out" | grep 'CITED-BY 0900')" "update its child line"
 _check_lacks "…not a tracker citing another repo's 0101" "$out" "CITED-BY 0901"
 _check_lacks "…not a closed tracker" "$out" "CITED-BY 0902"
 _check_lacks "…not a longer id" "$out" "CITED-BY 0903"
-_check_says "single-repo parent check unchanged" "$out" "INTEGRATION-REVIEW-DUE 0100"
+_check_says "own-store tracker review unchanged" "$out" "INTEGRATION-REVIEW-DUE 0100"
 run "$SCRIPT" --phase before-exit --ticket 0102
-_check_lacks "an uncited ticket: no CITED-BY" "$out" "CITED-BY"
+_check_lacks "an uncited ticket: no harness CITED-BY" "$out" "CITED-BY 09"
 # the repo is also matched by its origin's name
 cd "$T/c12/sen-causal-reading"
 mv "$T/c12/o.git" "$T/c12/causal.git"; G remote set-url origin "$T/c12/causal.git"
@@ -463,7 +500,7 @@ run "$SCRIPT" --phase before-exit --ticket 0101
 _check_says "same-store tracker: bare id on a child line" "$out" "CITED-BY 0910"
 _check_says "…same store: update the tracker in the bundle" "$out" "same store: update its child line and exit criteria (step 8)"
 _check_lacks "…same store: no hand-off" "$out" "hand off to the harness"
-_check_says "…beside the parent check" "$out" "INTEGRATION-REVIEW-DUE 0100"
+_check_says "…beside the children-list check" "$out" "INTEGRATION-REVIEW-DUE 0100"
 unset TRACKERS
 
 # --- 15. the worktree-exit preflight runs on its own, fresh ---------------------

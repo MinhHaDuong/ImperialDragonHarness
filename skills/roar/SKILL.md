@@ -172,18 +172,12 @@ on a gated base, once a passing gate record covers the bundle's candidate.
    Exit codes, `CLOSE`/`CLAIMS` lines, `DROPPED` repair: `references/close-and-clean.md` (step 7). Omit `--ticket` when there is
    none. Not in a worktree: use `--phase all` with step 10's explicit cleanup
    targets and skip step 9; with no targets, cleanup deletes no branches.
-8. **Check for tracking ticket**: if the closed ticket has a parent, check whether all sibling sub-tickets are now closed.
-    - All closed → integration review: re-read all child diffs, run full test suite, verify exit criteria, and run a **repo-wide union sweep for the change class** (stale refs, moved/renamed paths) — a green suite does not exercise the build graph, so a dangling build reference survives every per-PR check; step 6 greps per merge, this sweep covers the union of the children.
-    - Any open → do nothing, tracker stays open.
+8. **Check for tracking ticket**: a tracker lists its children under a level-2 heading containing "children"; erg has no parent header. The script reads that list: an open tracker in this repository's own store whose list items start with the closed ticket's id, and an open harness tracker whose children section names this repository and the id (often a child living elsewhere). Each prints `TRACKER: CITED-BY <id> (<path>)`; its note says which case holds.
+    - Every listed child of a same-store tracker is closed → `TRACKER: INTEGRATION-REVIEW-DUE <id>`: perform the integration review: re-read all child diffs, run full test suite, verify exit criteria, and run a **repo-wide union sweep for the change class** (stale refs, moved/renamed paths) — a green suite does not exercise the build graph, so a dangling build reference survives every per-PR check; step 6 greps per merge, this sweep covers the union of the children. The script detects, it does not review.
+    - Any open or unresolved (an id with no ticket file in the store) → the tracker stays open; the line names the count.
+    - A tracker mixing children from several repositories gets no `INTEGRATION-REVIEW-DUE` from a child closing elsewhere: the `CITED-BY` hand-off covers it, and the review stays your judgment.
 
-    The script's `TRACKER: INTEGRATION-REVIEW-DUE <parent>` line is this
-    check; on that hit, perform the integration review above — the script
-    detects, it does not review.
-
-    A tracker can also cite the ticket without a `Parent:` header: an open
-    harness tracker whose `## Children` section names this repository and
-    the ticket id, often a child in another repository. Each one prints
-    `TRACKER: CITED-BY <id> (<path>)`; its note says which case holds.
+    On `CITED-BY`:
     - **Same store** (roar runs in the harness): update the tracker's child
       line (state, PR, date) and tick the exit criteria the close settles,
       in the wrap-up bundle; the wording is yours.
