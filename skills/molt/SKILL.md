@@ -101,7 +101,8 @@ Run full repo housekeeping and act on every finding.
    is lifted at removal (`skills/hunt/references/worktree-lifecycle.md`), so
    the rails decide), any
    tree with uncommitted changes other than `.panel/` and `build/panel-head/`
-   review scratch, and the one it runs from. `.tmp/` is ignored scratch and
+   review scratch, the one it runs from, and, without a word, the main worktree,
+   which git never removes. `.tmp/` is ignored scratch and
    goes with the tree. It purges only the two review-scratch paths, then reports and
    retains every other WIP file by name. It never `rm -rf`s a whole worktree and
    stays silent when there is nothing to report — but it also **reports
