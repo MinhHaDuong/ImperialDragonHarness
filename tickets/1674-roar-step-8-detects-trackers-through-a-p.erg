@@ -1,0 +1,54 @@
+%erg 0.1
+Title: Roar step 8 detects trackers through a Parent header that erg v0.1 rejects
+Created: 2026-12-18
+Author: claude
+
+--- log ---
+2026-12-18T08:46Z claude created
+
+--- body ---
+
+--- body ---
+## Observation
+
+Filed from arena on 2026-12-18 (author request; arena tracker 1117).
+
+`skills/roar/close-and-clean.sh` `detect_tracker()` (lines 138-153 on
+origin/main at filing) finds a closed ticket's tracker by reading a
+`Parent:` header, then counts open siblings carrying the same header, and
+prints `TRACKER: INTEGRATION-REVIEW-DUE <parent>` when none is open.
+`skills/roar/SKILL.md` step 8 relies on that line.
+
+erg v0.1 has a closed header set (`erg spec`, "No other headers are valid in
+v1"): `erg validate` rejects `Parent:` with "unknown header 'Parent' (not in
+v1 closed set)". Reproduced in arena on ticket 1263. No ticket in this
+store carries the header either (`git grep -l '^Parent:' origin/main --
+'tickets/*.erg'` is empty).
+
+Consequence: the detection never fires in any repository using erg, so
+roar never prompts the integration review of a tracker whose last child
+closes. Trackers rely on the author or an agent remembering. Ticket 1211
+added the cross-repo `## Children` path for harness trackers but kept
+`Parent:` as the single-store path, so the same-store case is still dead.
+
+## Options
+
+1. Read the tracker link from the body: a `## Children` section listing
+   child ids (the 1211 grammar), searched in the closing ticket's own store
+   as well as the harness store. No erg change; trackers must keep the
+   section current.
+2. Ask git-erg for a parent field in the format (a spec change, owned
+   upstream), then read it here.
+3. Remove `detect_tracker()` and the step 8 text that depends on it, and
+   keep tracker review a judgment step.
+
+Option 1 reuses existing code and grammar; option 2 is cleaner but crosses
+into git-erg; option 3 is the floor if neither is wanted.
+
+## Exit criteria
+
+- [ ] Roar step 8 detects a same-store tracker whose children are all closed,
+      using a link `erg validate` accepts, with a test on a fixture store
+- [ ] No reference to a `Parent:` header remains in `skills/roar/` unless
+      erg's spec defines it
+- [ ] The cross-repo `CITED-BY` behaviour of 1211 is unchanged
