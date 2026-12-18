@@ -77,3 +77,31 @@ store (repo name and id, the 1211 rule, unchanged). For a same-store tracker
 it counts the children its section lists that are still open in that store
 and prints `INTEGRATION-REVIEW-DUE <tracker>` at zero. `detect_tracker()` and
 the `Parent:` reading go. Exit criteria stand as written.
+
+## Imagine annotation (raid 8c197a)
+
+Orchestrator findings, honoured by the executor:
+
+1. Real trackers head the section `## Children`, `## Children (raid ...)`,
+   `## Children, in order`, `## Metrology core children (...)`. The exact-form
+   match misses them (harness 1627 already). Any level-2 heading containing
+   "children" (case-insensitive) opens a children section; the writer-side
+   grammar is named in skills/hunt/references/decomposition.md.
+2. A same-store child is a list item (`- `, optionally `- [ ]`/`- [x]`) whose
+   first token is a 4-digit id, trailing `:` allowed. Prose ids inside an item
+   (`arena 1231`, `PR 2702`) are not children; this also holds for the
+   same-store CITED-BY match. The cross-repo path (repo name and id on one
+   line) is unchanged.
+3. Same-store count: each listed id is resolved in that store (open or
+   closed/). An id with no file counts as not closed, so it never causes a
+   false INTEGRATION-REVIEW-DUE.
+4. Stores searched: the closing repo's own `tickets/` (same-store semantics)
+   and the harness store (cross-repo semantics) when it is a different
+   repository; once when they are the same repository. A missing harness
+   store keeps its COULD-NOT-LOOK.
+5. `detect_tracker()` and every `Parent:` mention in skills/roar/ go; step 8
+   is rewritten around the children list. A tracker mixing children from
+   several repositories gets no INTEGRATION-REVIEW-DUE from a child closing
+   elsewhere: CITED-BY covers the hand-off, the review stays the model's.
+6. Tests use children-list fixtures; each new assertion fails first against
+   the current script.
