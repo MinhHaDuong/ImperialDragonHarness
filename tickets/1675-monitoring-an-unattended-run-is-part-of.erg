@@ -1,0 +1,69 @@
+%erg 0.1
+Title: Monitoring an unattended run is part of the job
+Created: 2026-12-19
+Author: MinhHaDuong
+
+--- log ---
+2026-12-19T10:10Z MinhHaDuong created
+2026-12-19T10:10Z reviewer note filed from arena smelt-20261219 (author decision 4 on the first Arena smelt, 2026-12-19). Sources: Arena native notes feedback-monitor-runs-is-the-job and feedback-autonomous-run-brief. Duplicate check: no open harness ticket or PR on run monitoring or per-wave cleanup.
+
+--- body ---
+## Request (filed from arena)
+
+Two working rules from Arena's native memory, proposed for the harness
+because nothing in Arena makes them Arena-specific. The harness owns the
+decision, the destination and the wording; Arena only reports.
+
+### (a) Monitoring an unattended run is part of the job
+
+Author, to an Arena session, 2026-10-23: "considère que monitorer les runs
+fait partie du job". Occasion: a Zotero process held one core for four hours
+and the unloaded-machine start guard refused the next leg every 13 minutes;
+nobody noticed until the author asked.
+
+Practice the note asks for: when a session launches or inherits a long
+unattended run (a night, repetitions, a hosted sweep, any long job that is
+not an agent), it arms a monitor itself and keeps it armed (re-arm on
+expiry): progress records, service state, guard refusals, the run's own
+watchdog alerts. It acts on events without being asked (find the blocker,
+relaunch), reports them briefly, and asks the author before stopping the
+author's processes.
+
+Gap: the harness monitors *agents* (raid circuit breakers and
+`raid-breaker.py`, sitrep wakes, team-lead stalled-executor wakes) and
+monitors *main after a merge* (`rules/workflow.md` § Trust, Verify,
+Monitor). It says nothing about a non-agent run the session started and left
+running; that is where Arena lost four hours.
+
+### (b) Autonomous-day brief: only the gap
+
+Source: Arena note of 2026-10-29, the author's launch of an autonomous day:
+"/roar and autonomous mode: smoke, all tickets in an orchestrated raid,
+watchdog(s) to break stalls. Budget limit 5USD for today. Goal is an arena
+that works: [...] Fable as advisor." Then: "Cleanup between raid waves. You
+stay as MOE, conserving your context and delegating."
+
+Compared with `skills/raid/references/autonomous-brief.md`,
+`skills/raid/SKILL.md`, `rules/workflow.md` § Posture and § Delegation, and
+`agents/team-lead.md` at origin/main c85ecf870, these are already written
+and practised: USD cap counting child spend with a ledger (brief item 1);
+by-right decisions queued (item 2); advisor model (workflow § Escalation,
+cited by the brief); watchdogs on stalled executors (circuit-breakers,
+raid-breaker); MOE governing through team leads and one well-prompted agent
+first (workflow § Posture, § Delegation); goal and definition of done
+(team-lead); reflection at the end (roar).
+
+The one gap: **cleanup between waves.** The raid loads roar after all
+merges (Phase 8), and a wave boundary runs the sitrep, but nothing cleans a
+wave's merged branches and worktrees before the next wave starts; the
+author asked for it because they pile up across a day's waves. Whether the
+fix is a roar per wave, a lighter per-wave cleanup, or a reason the current
+order is right is the harness's call.
+
+Not proposed (Arena-specific): "smoke as coverage, not a matrix".
+
+## Exit criteria
+
+- [ ] The harness accepts, amends or declines (a) and (b) with its reasons.
+- [ ] If accepted, each lands where the harness chooses, with its own test
+      or check where one applies.
