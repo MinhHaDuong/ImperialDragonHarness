@@ -580,7 +580,10 @@ or the failing read first.
    the steps run, and print `python3 "$IDH_ROOT/scripts/step_clock.py" table`
    with the rows on stdin: per-step durations, the total from first gaze to MERGED, and the
    slowest step. A step with no clock reading is listed as `not measured`.
-4. Disarm the sitrep cadence after the last sitrep: `python3 "$IDH_ROOT/scripts/runtime.py" wake disarm`; its `NOOP` names what to stop yourself (on Claude Code, the pending background command).
+4. Before disarming, verify each unattended job has finished or its new
+   operator has accepted the handoff and confirmed monitoring outside this
+   session. Disarming can cancel every wake in the session. Keep checking
+   unfinished jobs until then. Disarm the sitrep cadence after the last sitrep with `python3 "$IDH_ROOT/scripts/runtime.py" wake disarm`; its `NOOP` names what to stop yourself (on Claude Code, the pending background command).
 5. Do NOT run the lair skill.
 
 ## Checkpoint
