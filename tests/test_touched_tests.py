@@ -8,7 +8,7 @@ integration tier for a changed source file no test names. Real git, real
 pytest, a throwaway project.
 """
 
-import os
+import fcntl
 import subprocess
 import sys
 import time
@@ -315,12 +315,30 @@ import pytest
 
 pytestmark = pytest.mark.integration
 
-CHILD = "import signal, time; signal.signal(signal.SIGTERM, signal.SIG_IGN); time.sleep(120)"
+CHILD = """
+import fcntl
+import os
+import signal
+import sys
+import time
+
+signal.signal(signal.SIGTERM, signal.SIG_IGN)
+with open(sys.argv[1], "w") as lock:
+    fcntl.flock(lock, fcntl.LOCK_EX)
+    lock.write("ready")
+    lock.flush()
+    deadline = time.monotonic() + 120
+    while os.path.exists(sys.argv[1]) and time.monotonic() < deadline:
+        time.sleep(0.1)
+"""
 
 
 def test_spawns_a_child_that_ignores_sigterm():
-    child = subprocess.Popen([sys.executable, "-c", CHILD])
-    Path(__file__).with_name("child.pid").write_text(str(child.pid))
+    # A survivor must not hold touched()'s capture pipes open until it exits.
+    subprocess.Popen(
+        [sys.executable, "-c", CHILD, Path(__file__).with_name("child.lock")],
+        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+    )
     time.sleep(120)
 '''
 
@@ -337,12 +355,17 @@ def test_a_stopped_tier_leaves_no_child_behind(tmp_path):
 
     code, out, err = touched(root, "--integration-timeout", "5")
     assert code == 4, out + err
-    pid = int((root / "tests" / "child.pid").read_text())
-    try:
-        with pytest.raises(ProcessLookupError):
-            os.kill(pid, 0)
-    finally:
-        try:
-            os.kill(pid, 9)
-        except ProcessLookupError:
-            pass
+    # A killed child can retain its PID until reaped. Its lock dies on exit.
+    path = root / "tests" / "child.lock"
+    with path.open() as lock:
+        assert lock.read() == "ready"
+        deadline = time.monotonic() + 2
+        while True:
+            try:
+                fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                break
+            except BlockingIOError:
+                if time.monotonic() >= deadline:
+                    path.unlink()  # release the surviving fixture without signaling a PID
+                    pytest.fail("child still alive after tier timeout")
+                time.sleep(0.02)
