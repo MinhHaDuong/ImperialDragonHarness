@@ -90,7 +90,7 @@ _REPORT = re.compile(r"^: *(?:completion(?: report)?|final return|interim receiv
 
 
 def intake(text: str):
-    log, _, body = text.partition("\n--- log ---")[2].partition("\n--- body ---")
+    log, _, body = text.partition("--- log ---")[2].partition("\n--- body ---")
     requests = Counter()
     for line in log.splitlines():
         if (match := _FILING.match(line)) and not _REPORT.match(match[1]):
