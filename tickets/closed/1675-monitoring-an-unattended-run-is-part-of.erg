@@ -2,6 +2,7 @@
 Title: Monitoring an unattended run is part of the job
 Created: 2026-12-19
 Author: MinhHaDuong
+Closed: autoclosed — PR #2788
 
 --- log ---
 2026-12-19T10:10Z MinhHaDuong created
@@ -9,6 +10,7 @@ Author: MinhHaDuong
 2026-12-21T11:54Z reviewer Receiving Imagine and pickup recorded in Receiver review. Priority and execution authorized separately by the all-open raid.
 2026-12-21T11:55Z reviewer Plan: check resident headroom and an inherited run with repeated start refusals. Add bounded monitoring guidance and reconcile retained, queued and merged cleanup outcomes at wave boundaries. Walk through delayed merges and test existing cleanup protections.
 2026-12-21T11:56Z reviewer Feasibility WARN: 94 resident characters available. Keep operational detail in the existing guidance. Reuse landing cleanup.
+2026-12-21T12:20Z reviewer closed — autoclosed — PR #2788
 
 --- body ---
 ## Request (filed from arena)
