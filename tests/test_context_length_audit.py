@@ -756,3 +756,19 @@ def test_cli_exit_is_nonzero_only_when_nothing_is_readable(world, monkeypatch, c
     (world / "projects").rmdir()
     code, _ = _main(monkeypatch, capsys, ["--since", "2026-11-01"])
     assert code == 2
+
+
+@pytest.mark.parametrize("capacity", [262_144, 524_288])
+def test_service_capacity_is_reported_separately_from_session_policy(tmp_path, capacity):
+    model = "qwen3.8-flash-next-iq3_s"
+    observation = {"model": model, "endpoint": "padme:8080/v1/models", "date": "2026-11-09",
+                   "meta.n_ctx": capacity}
+    policy = {"default_tokens": 230_000, "service_observations": [observation]}
+    _session(tmp_path, "s", [_turn(f"m{i}", 9, cache_read=240_000, model=model) for i in range(30)])
+    report = _audit(tmp_path, ceilings=policy)
+    assert report.get("service_observations") == [observation]
+    assert list(report["sessions"]["levels"]) == ["230000"]
+    assert report["sessions"]["over_own_ceiling"]["by_model"] == {model: 1}
+    rendered = tca.render_table(report)
+    for value in observation.values():
+        assert str(value) in rendered

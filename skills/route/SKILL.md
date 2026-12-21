@@ -92,6 +92,11 @@ reads: one ceiling for Sol and Opus, a higher one for Astra and Fable, and
 230K for any other model. Context length means the whole prompt: input, cache
 read and cache creation tokens.
 
+The audit lists dated `service_observations` separately. Each records the
+context capacity served by one endpoint. Strata interfaces on padme keep
+the default allowance, leaving a margin below the observed capacity.
+The audit makes no inference about which endpoint served a session.
+
 At the ceiling the guard applies as written: stop and hand the author a
 proposed split. Launched workers, team leads and unattended runs keep 230K
 whatever their model: for them the number measures the size of the task.
