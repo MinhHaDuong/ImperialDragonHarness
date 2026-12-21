@@ -6,6 +6,8 @@ Author: reviewer
 --- log ---
 2026-12-21T09:47Z reviewer created
 2026-12-21T09:47Z reviewer filed from arena tickets/1245 (host padme, 2026-12-21)
+2026-12-21T11:54Z reviewer Receiving Imagine and pickup recorded in Receiver review. Priority and execution authorized separately by the all-open raid.
+2026-12-21T11:54Z reviewer Blind spot: audit events can omit provider. Keep the dated padme observation distinct from any session attribution.
 
 --- body ---
 ## Context
@@ -30,3 +32,11 @@ Raising 230000 for workers; the host `models.json` edit (done).
 - [ ] Provenance per value: served `n_ctx` source and date
 - [ ] The context audit reads the new numbers without ambiguity
 
+## Receiver review (harness, 2026-12-21)
+
+1. **Facts against framing.** At 11:53 UTC the padme /v1/models response on port 8080 reported meta.n_ctx 262144 for qwen3.8-flash-next-iq3_s. Ports 8081–8083 refused connections. No values inferred for them. The 230000 default governs work allowance.
+2. **Duplicates and overlap.** No competing open change. Tickets 1497 and 1518 cover policy and audit lookup. The live host correction is separate.
+3. **Ownership.** The harness owns route metadata and its audit. Padme owns deployment and host configuration.
+4. **Standing rulings.** Ticket 1497 limits larger allowances to four named models. Only the author may widen that exception.
+
+**Disposition.** Accept the dated measurement. Retain the default for Strata interfaces and workers. Record the service capacity separately so the audit cannot mistake it for permission to use more context.

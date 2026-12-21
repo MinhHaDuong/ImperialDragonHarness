@@ -6,6 +6,8 @@ Author: reviewer
 --- log ---
 2026-12-21T09:47Z reviewer created
 2026-12-21T09:47Z reviewer filed from arena tickets/1245 (host padme, 2026-12-21)
+2026-12-21T11:54Z reviewer Receiving Imagine and pickup recorded in Receiver review. Priority and execution authorized separately by the all-open raid.
+2026-12-21T11:54Z reviewer Blind spot: concurrent starts must not remove the extension entry point during discovery.
 
 --- body ---
 ## Context
@@ -24,3 +26,11 @@ Make the relink self-healing so an upgrade cannot silently drop the extension ag
 - [ ] The failure mode recorded (memory or route log): dangling release-pinned extension symlinks after a pi upgrade remove the tool silently
 - [ ] `routes.json` pi.subagent status line refreshed if it changes
 
+## Receiver review (harness, 2026-12-21)
+
+1. **Facts against framing.** The earlier outage is reported. Padme now has marker 1.10.0, a release-specific agents.ts link, and a patched index.ts copy. scripts/pi-haiku refreshes them. Plain Pi in scripts/shell-init.sh does not. Removing the named release can break the import.
+2. **Duplicates and overlap.** No competing open change. Ticket 1089 handles source discovery, 1383 transcript capture, and 1426 agent definitions. None covers the upgrade transition.
+3. **Ownership.** The harness installs the extension and integrates launchers. Pi manages its releases.
+4. **Standing rulings.** Preserve the transcript spool, npm fallback, and visible failure on incomplete sources.
+
+**Disposition.** Accept upgrade resilience. Cover direct Pi startup as well as wrapper launches and verify a release change without relying on the manual repair.
