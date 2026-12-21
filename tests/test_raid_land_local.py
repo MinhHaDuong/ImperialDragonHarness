@@ -467,12 +467,16 @@ def test_cleanup_reports_failed_removal(tmp_path, monkeypatch, partial):
     assert "permission denied" in out[-1]
 
 
-def test_local_foreign_filing_requires_review(tmp_path, monkeypatch):
+@pytest.mark.parametrize("entry", [
+    "2026-12-19T10:10Z reviewer note filed from arena smelt-20261219 (detail)",
+    "2026-11-13T11:41Z reviewer filed from climate-finance-het, landing of #2154 #2160 #2166",
+])
+def test_local_foreign_filing_requires_review(tmp_path, monkeypatch, entry):
     work, wt, _ = make_repo(tmp_path, monkeypatch, remote=False)
     base = git(work, "rev-parse", "main")
     (wt / "tickets").mkdir()
     (wt / "tickets/1675-x.erg").write_text(
-        "--- log ---\n2026-12-19T10:10Z reviewer note filed from arena smelt-20261219 (detail)\n"
+        f"--- log ---\n{entry}\n"
         "--- body ---\nProposal\n")
     git(wt, "add", "tickets")
     git(wt, "commit", "-qm", "file")

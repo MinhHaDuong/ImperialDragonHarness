@@ -82,11 +82,11 @@ def close_claims(body: str) -> list[str]:
         raise Refusal(str(exc)) from exc
 
 
-# The log permits multi-word authors. Require a project and source reference,
+# The log permits multi-word authors. Match the marker regardless of project punctuation,
 # and reserve an explicit report prefix for returns (including ticket 1589).
 _FILING = re.compile(
-    r"^\d{4}-\d\d-\d\dT\S+Z .+? filed from [\w.-]+ [^ :]+(.*)$")
-_REPORT = re.compile(r"^: *(?:completion(?: report)?|final return|interim receiver result)\b", re.I)
+    r"^\d{4}-\d\d-\d\dT\S+Z .+? filed from (\S.*)$")
+_REPORT = re.compile(r"^\S+ [^ :]+: *(?:completion(?: report)?|final return|interim receiver result)\b", re.I)
 
 
 def intake(text: str):
