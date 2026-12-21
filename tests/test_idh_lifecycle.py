@@ -759,7 +759,8 @@ def test_install_makes_no_uv_call(machine, tmp_path):
 
 
 @pytest.mark.parametrize("patched", [False, True])
-def test_managed_pi_upgrade_keeps_the_extension_importable(machine, patched):
+@pytest.mark.parametrize("already_upgraded", [False, True])
+def test_managed_pi_upgrade_keeps_the_extension_importable(machine, patched, already_upgraded):
     home = machine["home"] / ".pi/agent"
     machine["env"]["IDH_ARCHIVE_ROOT"] = str(machine["home"] / "archive")
     release = home / "install/releases/old"
@@ -779,6 +780,9 @@ def test_managed_pi_upgrade_keeps_the_extension_importable(machine, patched):
             '"--no-session"', f'"--session-dir", "{spool}"'))
     else:
         (dest / "index.ts").symlink_to(source / "index.ts")
+    if already_upgraded:
+        marker.write_text("current\n")
+        release = release.rename(release.with_name("current"))
     result = machine["idh"]("install")
     assert result.returncode == 0, result.stderr
     marker.write_text("new\n")

@@ -182,3 +182,18 @@ def test_concurrent_refresh_keeps_the_entry_point_readable(fixture):
     assert all(job.result().returncode == 0 for job in jobs)
     source.rename(source.with_name("removed"))
     assert (dest / "agents.ts").is_file()
+
+
+def test_migration_reports_unreadable_index(fixture):
+    _, utilities, env = fixture
+    npm_install(fixture)
+    dest = Path(env["PI_HOME"]) / "extensions/subagent"
+    dest.mkdir(parents=True)
+    (dest / "index.ts").write_text("local")
+    compare = utilities / "cmp"
+    compare.write_text("#!/bin/sh\nexit 2\n")
+    compare.chmod(0o755)
+    result = subprocess.run([ROOT / "scripts/pi-subagent-link", "--match-index"],
+                            env=env, capture_output=True, text=True)
+    assert result.returncode != 0 and "index.ts" in result.stderr
+    assert (dest / "index.ts").read_text() == "local"
