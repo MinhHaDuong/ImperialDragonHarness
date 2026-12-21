@@ -123,10 +123,16 @@ Install the store README on each host, once the root exists:
 install -m 600 scripts/agent-sessions-README.md <root>/README.md
 ```
 
-The Pi subagent extension is patched, not symlinked: `scripts/pi-subagent-link`
-(run by `pi-haiku` at every start) installs a copy of the example whose
-`--no-session` becomes `--session-dir <spool>`. It exits non-zero and warns when
-a Pi upgrade renames the flag.
+On managed Pi installations, `./bin/idh install` refreshes the subagent
+extension. `pi-haiku` also refreshes it at startup. The helper
+`scripts/pi-subagent-link` copies both modules so plain Pi can still load
+them after an upgrade deletes the old release. Plain Pi uses the installed
+copies until the next refresh.
+
+The helper replaces `--no-session` with `--session-dir <spool>`. If the flag
+changes, it installs an unpatched copy, warns, and exits nonzero. During
+migration, `idh install` skips an unmarked local entry point that differs
+from the generated copy. Inspect local edits before replacing it.
 
 ### doudou (author's step; nothing here installs on doudou)
 
