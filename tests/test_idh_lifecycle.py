@@ -758,7 +758,8 @@ def test_install_makes_no_uv_call(machine, tmp_path):
     assert "doifetch" not in r.stderr.lower()
 
 
-def test_managed_pi_upgrade_keeps_the_extension_importable(machine):
+@pytest.mark.parametrize("patched", [False, True])
+def test_managed_pi_upgrade_keeps_the_extension_importable(machine, patched):
     home = machine["home"] / ".pi/agent"
     machine["env"]["IDH_ARCHIVE_ROOT"] = str(machine["home"] / "archive")
     release = home / "install/releases/old"
@@ -770,8 +771,14 @@ def test_managed_pi_upgrade_keeps_the_extension_importable(machine):
     dest.mkdir(parents=True)
     (source / "agents.ts").write_text("export const tool = 'subagent';\n")
     (source / "index.ts").write_text('import { tool } from "./agents.ts"; const args = ["--no-session"];')
-    for name in ("agents.ts", "index.ts"):
-        (dest / name).symlink_to(source / name)
+    (dest / "agents.ts").symlink_to(source / "agents.ts")
+    if patched:
+        machine["env"]["HOSTNAME"] = "fixture"
+        spool = machine["home"] / "archive/spool/fixture/pi"
+        (dest / "index.ts").write_text((source / "index.ts").read_text().replace(
+            '"--no-session"', f'"--session-dir", "{spool}"'))
+    else:
+        (dest / "index.ts").symlink_to(source / "index.ts")
     result = machine["idh"]("install")
     assert result.returncode == 0, result.stderr
     marker.write_text("new\n")
@@ -788,6 +795,12 @@ def test_managed_pi_keeps_unrelated_extension(machine):
     entry = home / "extensions/subagent/index.ts"
     entry.parent.mkdir(parents=True)
     entry.write_text("// local extension\n")
+    legacy = home / "install/releases/v1/node_modules/@earendil-works/pi-coding-agent/examples/extensions/subagent"
+    legacy.mkdir(parents=True)
+    (legacy / "agents.ts").write_text("export const tool = 'subagent';")
+    (legacy / "index.ts").write_text('const args = ["--no-session"];')
+    (entry.parent / "agents.ts").symlink_to(legacy / "agents.ts")
+    machine["env"]["IDH_ARCHIVE_ROOT"] = str(machine["home"] / "archive")
     result = machine["idh"]("install")
     assert result.returncode == 0, result.stderr
     assert "SKIPPED" in result.stderr

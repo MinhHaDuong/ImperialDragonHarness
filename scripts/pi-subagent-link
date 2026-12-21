@@ -79,6 +79,12 @@ else
   mkdir -p "$spool"
   printf '%s' "${body//"$flag"/\"--session-dir\", \"$spool\"}" > "$stage/index.ts"
 fi
+# A legacy installation has no ownership marker. A regular index beside
+# the old agents link could be local work, so migrate only an exact match.
+if [[ "${1:-}" == --match-index ]] && ! cmp -s "$dest/index.ts" "$stage/index.ts"; then
+  echo "pi-subagent-link: SKIPPED cannot confirm ownership of $dest/index.ts" >&2
+  exit "$status"
+fi
 mv -Tf "$stage/agents.ts" "$dest/agents.ts"
 mv -Tf "$stage/index.ts" "$dest/index.ts"
 : > "$stage/managed"

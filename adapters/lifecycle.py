@@ -572,11 +572,19 @@ def install_pi_subagent() -> int:
         return 0
     dest = home / "extensions/subagent"
     agents = dest / "agents.ts"
-    legacy = agents.is_symlink() and agents.readlink().is_relative_to(home / "install/releases")
-    if dest.is_symlink() or (dest.exists() and not legacy and not (dest / ".idh-managed").is_file()):
+    index = dest / "index.ts"
+    example = "node_modules/@earendil-works/pi-coding-agent/examples/extensions/subagent"
+    legacy = (agents.is_symlink()
+              and agents.readlink().match(str(home / "install/releases/*" / example / "agents.ts")))
+    paired = legacy and index.is_symlink() and index.readlink() == agents.readlink().with_name("index.ts")
+    compare = legacy and not index.is_symlink() and index.is_file()
+    if dest.is_symlink() or (dest.exists() and not (paired or compare or (dest / ".idh-managed").is_file())):
         report("SKIPPED", f"{dest} is not harness-managed", "keep your extension or move it aside")
         return 0
-    result = subprocess.run([REPO / "scripts/pi-subagent-link"], env={**os.environ, "PI_HOME": str(home)})
+    command = [REPO / "scripts/pi-subagent-link"]
+    if compare:
+        command.append("--match-index")
+    result = subprocess.run(command, env={**os.environ, "PI_HOME": str(home)})
     return int(result.returncode != 0)
 
 
