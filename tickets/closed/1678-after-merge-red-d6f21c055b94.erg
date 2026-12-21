@@ -2,9 +2,11 @@
 Title: After-merge red on main d6f21c055b94: pytest-guard
 Created: 2026-12-21
 Author: merge-gate
+Closed: autoclosed — PR #2779
 
 --- log ---
 2026-12-21T10:38Z merge-gate created
+2026-12-21T10:55Z reviewer closed — autoclosed — PR #2779
 
 --- body ---
 ## Context

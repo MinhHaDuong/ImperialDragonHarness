@@ -11,7 +11,11 @@ import runtime  # noqa: E402
 import runtime_session  # noqa: E402
 
 MARKERS = ("CLAUDECODE", "CLAUDE_CODE_SESSION_ID", "CODEX_THREAD_ID", "PI_CODING_AGENT", "AI_AGENT",
-           "CLAUDE_CODE_ENTRYPOINT", "CLAUDE_NIGHT_SWEEP", "CLAUDE_CODE_CHILD_SESSION")
+           "CLAUDE_CODE_ENTRYPOINT", "CLAUDE_NIGHT_SWEEP", "CLAUDE_CODE_CHILD_SESSION",
+           # Not clearing this one made the suite red whenever it ran inside a live pi
+           # session, which exports it (ticket 1384): the after-merge runner inherits the
+           # launching session's env (ticket 1678).
+           "IDH_PI_SESSION_ID")
 
 
 @pytest.fixture
