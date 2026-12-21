@@ -45,6 +45,8 @@ A raid run unattended (a team lead's day, no author in the loop) carries a
 USD cap with a per-wave ledger, a queue of the author's by-right decisions,
 a context handoff rule and a broadcast before any shared resource: read
 `references/autonomous-brief.md` at raid start.
+Even in an interactive raid, follow its Monitoring unattended jobs section
+for any long non-agent job you launch or inherit.
 
 ## Balance rule
 
@@ -495,6 +497,15 @@ declines an APPROVED PR's merge.
 
 <!-- inline: references/merge-permission-denial.md -->
 
+**Between waves.** Before launching the next wave or wrapping up, check
+each landing's `--cleanup` result. Leave pending or uncertain merges alone.
+When the bounded wait confirms a queued merge, sync it and include it in
+this check. For a confirmed, synced merge with targets left over, use
+[roar steps 9–10](../roar/SKILL.md) for cleanup only. Use the recorded
+worktree, branch, and full merged head for that task. Check that the tree
+still matches and is idle. Leave it before removal. Respect every preflight and report anything still retained
+or unreadable. Keep Phase 8 for the full roar.
+
 After all waves, in one compound so the `cd` persists across the sync:
 `cd <session-worktree> && "$IDH_ROOT/scripts/sync-local-main.sh" . main`. The
 sync script always exits 0 and leaves a diverged main untouched: read its
@@ -535,8 +546,8 @@ once and arm the cadence:
 `python3 "$IDH_ROOT/scripts/runtime.py" wake arm --after 900 --cmd "python3 '$IDH_ROOT/scripts/raid-sitrep.py' --raid <id>"`
 (answers read as in `references/sitrep.md` § Wake sources; on `NOOP`, run the sitrep at each wave boundary and breaker event, and say so).
 On each sitrep wake (a `CHECKPOINT` wake is read per `references/checkpoint.md`, not re-armed), read the sitrep, re-arm, and act on its last line: `NEXT resume
-wave` means launch the next wave now rather than ending the turn; `NEXT
-wrap-up` means proceed to Wrap up; `UNREADABLE` (exit 2) means repair the log
+wave` means finish Phase 7 cleanup and launch the next wave now; `NEXT
+wrap-up` means finish Phase 7 and Phase 8 before Wrap up; `UNREADABLE` (exit 2) means repair the log
 or the failing read first.
 
 <!-- inline: references/sitrep.md -->

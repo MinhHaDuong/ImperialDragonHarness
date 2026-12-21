@@ -37,9 +37,9 @@ line, a failed git or forge read, prints `UNREADABLE <part>` and exits 2: treat
 that as "could not look", never as a clear. Its last line is the next action:
 
 - `NEXT wait`: tickets are in flight.
-- `NEXT resume wave`: nothing in flight, queue not empty. Launch the next wave
-  now; do not end the turn.
-- `NEXT wrap-up`: nothing in flight, queue empty. Go to Wrap up.
+- `NEXT resume wave`: nothing in flight, queue not empty. Finish Phase 7 cleanup
+  and launch the next wave in this turn.
+- `NEXT wrap-up`: nothing in flight, queue empty. Finish Phases 7 and 8 before Wrap up.
 
 **Wake sources.** Every timed wake goes through
 `python3 "$IDH_ROOT/scripts/runtime.py" wake arm --after <s> --cmd "<cmd>"` (ticket 1311): after
