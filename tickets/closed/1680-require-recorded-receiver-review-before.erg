@@ -2,12 +2,14 @@
 Title: Require recorded receiver review before landing foreign tickets
 Created: 2026-12-21
 Author: Codex
+Closed: autoclosed — PR #2782
 
 --- log ---
 2026-12-21T11:14Z Codex created
 2026-12-21T11:19Z reviewer Imagine: shared land() still reaches ticket closure without checking receipt. Blind-spot review found repeated requests (1614) and completion returns (1589). Compare per-ticket changes and distinguish reports by their record form, not incidental words. Keep the four checks and disposition on the ticket.
 2026-12-21T11:19Z reviewer Plan: replay #2777 first through land with pending closure and PR-only acceptance. Test both paths and incremental 1674 reviews. Compare committed logs by ID across archive moves after check_head, before closure. Require a new or updated receiver section with four checks and disposition. Document intake and completion forms. No new dependencies.
 2026-12-21T11:19Z reviewer Feasibility PASS: both landing paths share the pre-closure hook in land(). Both test suites exist. No wave conflicts.
+2026-12-21T11:30Z reviewer closed — autoclosed — PR #2782
 
 --- body ---
 ## Context
