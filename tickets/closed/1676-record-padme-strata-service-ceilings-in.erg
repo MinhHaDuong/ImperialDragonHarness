@@ -2,6 +2,7 @@
 Title: Record padme Strata service ceilings in ceilings.json with the policy ruling stated
 Created: 2026-12-21
 Author: reviewer
+Closed: autoclosed — PR #2787
 
 --- log ---
 2026-12-21T09:47Z reviewer created
@@ -10,6 +11,7 @@ Author: reviewer
 2026-12-21T11:54Z reviewer Blind spot: audit events can omit provider. Keep the dated padme observation distinct from any session attribution.
 2026-12-21T11:55Z reviewer Plan: exercise an over-policy Strata session below service capacity. Vary capacity and verify unchanged classification. Add dated service metadata, separate audit reporting and route guidance. No host edit.
 2026-12-21T11:56Z reviewer Feasibility PASS: audit_corpus can expose service metadata separately from levels_for and ceiling_for.
+2026-12-21T12:16Z reviewer closed — autoclosed — PR #2787
 
 --- body ---
 ## Context
