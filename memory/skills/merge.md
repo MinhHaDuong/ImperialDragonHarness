@@ -1,9 +1,9 @@
 # merge — cases
 Updated: 2026-12-21 · authority: current merge skill; cases remain dated observations
 
-## Gated landing refused as "Merge Without Review", PRs 2346-2492 — 2026-11-09/13
-Context: gaze REVIEWED and verify-gate APPROVED on notes. What happened: the permission classifier refused `raid_land.py` in interface sessions (2346, 2367, 2378, 2397, 2441) and with gaze and gate run in the same session (2464, 2492); other landings ran unrefused, gaze and gate in the same session among them (2402, 2428, 2436, 2489, 2633, 2675, 2714). A delegate's merge over a NEEDS-AUTHOR verdict was refused (climate-finance-het 2429). Each refused call ran once the author typed "land <PR>". Source: memory/journal/2026/2026-11-09-roar-raid-5c2a37-landing-and-doudou-control.md; memory/journal/2026/2026-11-12-guichet-1541-publish-notes-collection.md; memory/journal/2026/2026-11-13-roar-pr2492-doifetch-pin-v0-4-0.md; memory/journal/2026/2026-11-10-roar-raid-ce1c5a-raid-land-nested-worktree.md; memory/journal/2026/2026-11-10-raid-61f50c.md; memory/journal/2026/2026-12-03-raid-f6eb95-replicate-data-forensics.md; memory/journal/2026/2026-12-06-raid-5b2305-padme-host-probe.md.
-Use: try once; on a refusal, park merge-ready and hand the author `Land <PR>` with the ruled tip; never retry verbatim or delegate the retry.
+## Gated landing refused — 2026-11-09 to 2026-11-13
+The classifier refused #2492 after same-session review and allowed #2402 under the same condition. A delegate’s attempt over NEEDS-AUTHOR also failed. The author named each refused PR before landing. Sources: memory/topics/raid-review-and-merge.md and memory/journal/2026/2026-11-09-roar-raid-5c2a37-landing-and-doudou-control.md.
+Use: on refusal, park the reviewed tip for the author. Never delegate a retry.
 
 ## Post-review commit refused at the gate, PR 2492 — 2026-11-13
 Context: gaze REVIEWED with three considers; one commit took two of them, a test among them. What happened: verify-gate refused without spending a round, since no gaze answer covered the new test code. Reaction: a narrow gaze on the new head mutated the code and saw the test fail; the gate approved in round 1. Source: memory/journal/2026/2026-11-13-roar-pr2492-doifetch-pin-v0-4-0.md.

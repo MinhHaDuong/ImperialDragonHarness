@@ -1,19 +1,17 @@
 # Project memory
 
-v8 repository memory, rebuilt by department at each smelt; instructions live
-in the Smelt skill. Provenance: [inventory](../design/memory-v8/source-inventory.md),
-[revisions](../design/memory-v8/source-revisions.tsv).
+[Source inventory](../design/memory-v8/source-inventory.md) · [Revisions](../design/memory-v8/source-revisions.tsv)
 
 ## Departments
 
-- [User rulings](topics/user-rulings.md) — contextual decisions and author edits persist; Brood integrates and retires integrated rulings.
-- [Git, worktrees, sessions](topics/git-worktree-session-guards.md) — primary is the author's workspace; clean up your own tree; rebase before each gate.
-- [Raids, review, merging](topics/raid-review-and-merge.md) — records bind base/head; received tickets get premise checks; a refused landing waits for "Land <PR>".
-- [CI, tests, doctors](topics/ci-and-test-suite.md) — on an after-merge red, read after-merge.log and the runner's environment before blaming main.
-- [Hosts and services](topics/host-environment.md) — one transcript archive; Zotero identity by attachment md5, then identifiers, title last.
-- [Runtimes and models](topics/runtime-observations.md) — context ceilings live in route's ceilings.json; requested pins are not observed identities.
-- [Memory system](topics/memory-v8-governance.md) — blueprint in design/memory-v8/README.md; grep memory/ before archiving a ticket.
-- [Skills, docs, hooks](topics/skills-docs-and-hooks.md) — generated catalog; a contract is cited rather than paraphrased.
+- [Author rulings](topics/user-rulings.md) — scoped decisions and exceptions.
+- [Git and worktrees](topics/git-worktree-session-guards.md) — failed removal can leave files after deregistration.
+- [Raids and review](topics/raid-review-and-merge.md) — check the request head against the pushed commit.
+- [CI and tests](topics/ci-and-test-suite.md) — start with `after-merge.log` and the runner’s PATH.
+- [Hosts and services](topics/host-environment.md) — use attachment MD5 first for Zotero.
+- [Runtimes](topics/runtime-observations.md) — route’s `ceilings.json` sets session limits.
+- [Memory](topics/memory-v8-governance.md) — recover missing reviewer identity from transcripts.
+- [Skills and hooks](topics/skills-docs-and-hooks.md) — tracker discovery needs list items.
 
 ## Smelts
 

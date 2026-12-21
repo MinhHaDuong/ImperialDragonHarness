@@ -20,38 +20,38 @@ No encrypted files were found or skipped. No source was unavailable.
 
 ## Changes and byte counts
 
-The baseline is the ninth acceptance. The figures come from `memory_sizes.py`,
-excluding Sources. The index has 29 lines. Growth includes the scratch guidance
-already merged after the ninth smelt.
+The author requested a tighter revision of #2790. `memory_sizes.py` measures
+topic bodies excluding Sources against the ninth acceptance. The 27-line
+index points to one working fact per department. Compared with the first
+draft (`f4e26d3a1`), this revision cuts 17,260 bytes.
 
-| Department | Before | Now / 4096 | Change | Evidence and reason |
+| Department | Ninth | Current | Change | Editorial decision |
 |---|---:|---:|---:|---|
-| CI | 2957 | 3955 | +998 | Of this, 684 bytes preceded the pass. Combined #2737, #2745 and #2767 scratch evidence and separated the #2785 subreaper reproduction from the original unknown child state. |
-| Git | 3464 | 3993 | +529 | #2744 and #2785–88 distinguish registered trees from surviving files. #2764 supplies a control for inherited checkouts. |
-| Hosts | 3561 | 4018 | +457 | Dated pre-reinstall observations. The December 13 HTTPS fetch and December 14 Arena PR supersede the December 2–4 local-only description. Added the controlled Pi endpoint comparison from December 15. |
-| Memory | 3035 | 3399 | +364 | Corrected ninth acceptance and grouped archive recovery in #2764 and #2767 with missing evidence in #2755 and adoption in #2788. |
-| Raid | 3849 | 3970 | +121 | #2772 supplies claim normalization and #2767 explains stale review setup. |
-| Runtime | 3580 | 3885 | +305 | Distinguished service metadata from policy in #2787 and recorded the unsuccessful seat excluded from the #2749 archive. |
-| Skills | 3335 | 3927 | +592 | Added the dashboard dependency model, tracker parsing limits and adapter boundary from #2741, #2770 and #2772. |
-| Rulings | 8424 | 9299 | +875 | Preserved the register above its exempt budget. Added dashboard scope and publication permission, forge independence, and the scoped #2766–67 decisions. |
-| Total change | | | +4241 | All seven ordinary pages fit. |
+| CI | 2957 | 1913 | −1044 | Keep scratch isolation and the limits of the zombie reproduction. Drop pre-reinstall benchmarks. |
+| Git | 3464 | 2026 | −1438 | Separate registration from file survival. Use the current rebase instruction in place of historical recoveries. |
+| Hosts | 3561 | 2155 | −1406 | Retire the local-only Arena description after the December HTTPS fetch and PR. Keep the loopback test. |
+| Memory | 3035 | 1845 | −1190 | Consolidate attribution failures and distinguish self identification from masking evidence. |
+| Raid | 3849 | 2027 | −1822 | Keep one refused and one successful same-session landing. Point to claim normalization and stale setup. |
+| Runtime | 3580 | 2007 | −1573 | Separate endpoint capacity from policy. Leave timing and archive batch results in the journal. |
+| Skills | 3335 | 1695 | −1640 | Keep the tracker parser’s boundary and trim lists of past budget overruns. |
+| Rulings | 8424 | 5518 | −2906 | Preserve scoped decisions above the exempt 4096-byte budget. |
+| Total | 32205 | 19186 | −13019 | All seven ordinary pages fit. |
 
-The index, Git and raid pages, and merge case now follow `rules/git.md` on rebasing
-before each gate. The merge-in recovery in #2402 and #2716 remains historical.
-The #2492 test change needed renewed coverage. The #2716 bookkeeping delta
-explains the narrower scope under the merge tier contract. Ticket 1659 is closed.
-Hunt now preserves tool defaults. No ruling was retired.
+The [retirement record](../journal/2026/2026-12-21-tenth-smelt-retirements.md)
+preserves the six removed entries and two partial retirements. The dashboard’s
+publication permission and the government memo’s F3 and F5 limits remain active.
+The commit-ID exception, peer relay conditions, and Zotero qualifications remain.
+The previous report’s status is corrected from the #2716 landing record.
 
-Open questions include the attended raid ceiling, the earlier native regrowth
-check, and the cause of intermittent classic project field errors. The evidence
-settled the conflicting guidance above. No unresolved contradiction required a ticket.
+The attended raid ceiling and native regrowth check remain open. No conflict
+between current guidance and the checked rules required a ticket.
 
 ## Cases
 
-- Hunt gained the partial removal case to distinguish registration from surviving files and the stalled suite to distinguish agent scratch from tool defaults.
-- Gaze gained stale setup after push (#2767 and #2788). It replaces the lifecycle table case, which remains on the raid page. Checking the head can prevent a wasted review before it starts.
-- Merge retained four cases and qualified #2402 and #2492 against current authority and #2716.
-- Raid retained four cases. The Blind-Spot example now includes the real tracker variants that changed the #2770 brief.
+- Hunt’s proposed removal and scratch cases duplicated the Git and CI pages. Both were dropped before acceptance.
+- Gaze replaces the lifecycle table example with stale setup after push (#2767 and #2788). The raid page keeps the table lesson. The red-team case now limits `--session-model` to self, as specified by `scripts/gaze_close.py` and `scripts/attribution_record.py`.
+- Merge retains four cases. The sibling merge illustrates stale approval. #2716 qualifies the #2492 review example with the bookkeeping exception.
+- Raid retains four cases. The Blind-Spot example uses the real heading variants and stray IDs from #2770.
 
 ## Native triage
 
@@ -116,12 +116,12 @@ The ledger uses full IDs under `native/`. No new disposition, import, or native 
 
 ## Second pass
 
-Compared the source ledger again at the same base. Checked corrections against
-the cited December episodes, the Git rule, Hunt scratch instructions, the merge
-tier and the claims reference. Compared page changes with the previous eight
-pages, retaining the exceptions for partial failures, scoped permissions and
-incomplete evidence. The index, eight topics, four case notes and this report
-are the entire output. No second import or duplicate retirement.
+Rebuilt the starting ledger from Git and compared it byte for byte. The additional
+sources below cover the revision checks. Compared the eight pages with their
+earlier versions and checked the retained exceptions and retirement reasons
+against the cited decisions and current contracts. The revision writes the
+index, eight topics, three case notes, one retirement record and this report.
+The second pass imported nothing and appended no duplicate retirement.
 
 ## Source ledger
 
@@ -606,3 +606,11 @@ are the entire output. No second import or duplicate retirement.
 - skills/smelt/references/consolidation.md blob 62950886fba8576be905c7ca5ce2948a112b2a74
 - tests/test_resident_census.py blob dc501704b9504feb4bae141239a7627b257a1846
 - tests/test_rules_resident_budget.py blob e1c2e7ab4fc166ca31d8dd2e65f67de18804a06f
+- skills/route/SKILL.md blob 1ad301dbd61fd32f35ba6152fe386713e83f5784
+- skills/route/references/decorrelation.md blob 594114e1b203acd5f4f35371fa8cdcdb030d3b9d
+- skills/dashboard/SKILL.md blob 0c3ba07385e1c50ea1e3a729408bc187bb06a0bc
+- skills/replicate/SKILL.md blob 0505b7b3adc5291008283859d174218e5d8ad723
+- scripts/gaze_close.py blob 7e3d13c4712dbe48624df201d1241b51f8a93f55
+- scripts/attribution_record.py blob eb2dbfd9e91abbaca9be39601cd7fb2741ed91aa
+- memory/feedback_subagent_model_effort_levers.md blob 4795361b0dbd28d363de79c03b75302e54dd23ac
+- tickets/closed/1369-cooldown-review-of-the-harness-governmen.erg blob bbaa29f8874619f2769dcff27444faf4c595a7ff

@@ -6,8 +6,8 @@ Context: receipts for the Zotero staging check. What happened: the codex seat fa
 Use: a REVIEWED with a planned seat missing is not the planned review; rerun before gating.
 
 ## Red-team seat lost at close, PR 2702 — 2026-12-04
-Context: four gaze rounds with an OpenAI red-team seat (gpt-6.2-sol via codex) found the blocking record-loss defects. What happened: `gaze_close.py` exited 2 every round ("seat redteam: model not observed"); the captured attribution kept only the self seats. The same exit recurred on PRs 2628, 2633, 2635, 2675, 2678 and 2681. Source: memory/journal/2026/2026-12-04-raid-d24f16-long-run-checkpoint.md; memory/journal/2026/2026-12-03-roar-i4r-comparison-rulings.md.
-Use: pass `--session-model` or `--masked-evidence` for a seat whose served model is not observed, or its findings vanish from attribution.
+Four rounds found record-loss defects. The red-team seat lacked an observed model and disappeared from capture. Source: memory/journal/2026/2026-12-04-raid-d24f16-long-run-checkpoint.md.
+Use: recover the reviewer’s identity from its transcript. If the runtime masks it, cite the evidence with `--masked-evidence`. Reserve `--session-model` for self.
 
 ## "panel" on a self read, PRs 2484 and 2711 — 2026-11-13, 2026-12-06
 What happened: a coder's gaze answer read `seats: panel` while its plan line said "check plus self read", `agents=0`, `attribution: []`, written 38 s after the request; capture printed "not derivable: reviewers". Source: memory/journal/2026/2026-11-13-roar-raid-2f4a88-doifetch-named-shadow-source.md; memory/journal/2026/2026-12-06-raid-81bb57-dev-infra-helper.md.
