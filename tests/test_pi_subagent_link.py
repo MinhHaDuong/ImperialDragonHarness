@@ -3,6 +3,7 @@
 import json
 import shutil
 import subprocess
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import pytest
@@ -17,7 +18,7 @@ pytestmark = pytest.mark.integration
 def fixture(tmp_path):
     utilities = tmp_path / "utilities"
     utilities.mkdir()
-    for name in ("bash", "tr", "readlink", "dirname", "mkdir", "ln", "rm"):
+    for name in ("bash", "tr", "readlink", "dirname", "mkdir", "ln", "rm", "mktemp", "mv", "cp"):
         target = shutil.which(name)
         assert target
         (utilities / name).symlink_to(target)
@@ -54,10 +55,9 @@ def run_helper(fixture):
     )
 
 
-def assert_links(fixture, source):
+def assert_modules(fixture, source):
     dest = Path(fixture[2]["PI_HOME"]) / "extensions/subagent"
-    assert (dest / "agents.ts").is_symlink()
-    assert (dest / "agents.ts").resolve() == source / "agents.ts"
+    assert (dest / "agents.ts").read_bytes() == (source / "agents.ts").read_bytes()
     patched = dest / "index.ts"  # a copy, never a link: the release file must stay untouched
     assert not patched.is_symlink()
     spool = Path(fixture[2]["IDH_ARCHIVE_ROOT"]) / "spool/fixturehost/pi"
@@ -72,7 +72,7 @@ def test_npm_global_links_and_is_idempotent(fixture):
     for _ in range(2):
         result = run_helper(fixture)
         assert result.returncode == 0, result.stderr
-        assert_links(fixture, source)
+        assert_modules(fixture, source)
 
 
 @pytest.mark.parametrize("broken", [False, True])
@@ -84,11 +84,12 @@ def test_managed_preferred_or_falls_back(fixture, broken):
     marker.write_text("v1\n")
     package = home / "install/releases/v1/node_modules/@earendil-works/pi-coding-agent"
     managed = modules(package)
+    (managed / "agents.ts").write_text("// managed source\n")
     if broken:
         (managed / "agents.ts").unlink()
     result = run_helper(fixture)
     assert result.returncode == 0, result.stderr
-    assert_links(fixture, npm_source if broken else managed)
+    assert_modules(fixture, npm_source if broken else managed)
 
 
 def test_managed_without_executable(fixture):
@@ -99,7 +100,7 @@ def test_managed_without_executable(fixture):
     source = modules(home / "install/releases/v1/node_modules/@earendil-works/pi-coding-agent")
     result = run_helper(fixture)
     assert result.returncode == 0, result.stderr
-    assert_links(fixture, source)
+    assert_modules(fixture, source)
 
 
 @pytest.mark.parametrize("incomplete", [False, True])
@@ -147,12 +148,15 @@ def test_wrapper_preserves_diagnostic_arguments_and_pi_status(fixture):
     ]
 
 
-def test_unpatchable_release_warns_keeps_a_link_and_fails(fixture):
+def test_unpatchable_release_warns_keeps_a_copy_and_fails(fixture):
     source = npm_install(fixture)
     (source / "index.ts").write_text("// upstream renamed the flag\n")
     result = run_helper(fixture)
     assert result.returncode != 0 and "keep no session file" in result.stderr
-    assert (Path(fixture[2]["PI_HOME"]) / "extensions/subagent/index.ts").is_symlink()
+    source.rename(source.with_name("removed"))
+    dest = Path(fixture[2]["PI_HOME"]) / "extensions/subagent"
+    assert (dest / "index.ts").read_text() == "// upstream renamed the flag\n"
+    assert (dest / "agents.ts").is_file()
 
 
 def test_relinking_over_an_old_symlink_leaves_the_release_file_alone(fixture):
@@ -163,3 +167,33 @@ def test_relinking_over_an_old_symlink_leaves_the_release_file_alone(fixture):
     original = (source / "index.ts").read_text()
     assert run_helper(fixture).returncode == 0
     assert (source / "index.ts").read_text() == original
+
+
+def test_concurrent_refresh_keeps_the_entry_point_readable(fixture):
+    source = npm_install(fixture)
+    assert run_helper(fixture).returncode == 0
+    dest = Path(fixture[2]["PI_HOME"]) / "extensions/subagent"
+    index = dest / "index.ts"
+    original = index.read_bytes()
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        jobs = [pool.submit(run_helper, fixture) for _ in range(12)]
+        while not all(job.done() for job in jobs):
+            assert index.read_bytes() == original
+    assert all(job.result().returncode == 0 for job in jobs)
+    source.rename(source.with_name("removed"))
+    assert (dest / "agents.ts").is_file()
+
+
+def test_migration_reports_unreadable_index(fixture):
+    _, utilities, env = fixture
+    npm_install(fixture)
+    dest = Path(env["PI_HOME"]) / "extensions/subagent"
+    dest.mkdir(parents=True)
+    (dest / "index.ts").write_text("local")
+    compare = utilities / "cmp"
+    compare.write_text("#!/bin/sh\nexit 2\n")
+    compare.chmod(0o755)
+    result = subprocess.run([ROOT / "scripts/pi-subagent-link", "--match-index"],
+                            env=env, capture_output=True, text=True)
+    assert result.returncode != 0 and "index.ts" in result.stderr
+    assert (dest / "index.ts").read_text() == "local"

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Link the managed release's subagent example, falling back to the package
+# Copy the managed release's subagent example, falling back to the package
 # containing the actual Pi executable on PATH (including npm-global installs).
 # Idempotent; run after an upgrade. Missing/incomplete sources fail visibly.
 set -euo pipefail
@@ -55,7 +55,12 @@ fi
 
 dest="$pi_home/extensions/subagent"
 mkdir -p "$dest"
-ln -sfn "$src/agents.ts" "$dest/agents.ts"
+# A managed upgrade deletes old releases. Keep both modules here, including
+# the unpatched fallback. Stage on the same filesystem and rename over old
+# links so a concurrent Pi startup never sees an absent or partial index.
+stage="$(mktemp -d "$dest/.refresh.XXXXXXXX")"
+trap 'rm -rf -- "$stage"' EXIT
+cp "$src/agents.ts" "$stage/agents.ts"
 
 # The example spawns every child with --no-session, so subagent runs leave no transcript. Install a
 # copy whose flag names the archive spool instead (ticket 1383; path convention
@@ -65,11 +70,29 @@ spool="$root/spool/${HOSTNAME%%.*}/pi"
 flag='"--no-session"'
 IFS= read -r -d '' body < "$src/index.ts" || true
 case "$spool" in *[\\\"\&$'\n']*) spool="" ;; esac
+status=0
 if [ -z "$spool" ] || [[ "$body" != *"$flag"* ]]; then
-  ln -sfn "$src/index.ts" "$dest/index.ts"
+  cp "$src/index.ts" "$stage/index.ts"
   echo "pi-subagent-link: $src/index.ts has no $flag to patch (or the spool path is unsafe); subagent children keep no session file" >&2
-  exit 1
+  status=1
+else
+  mkdir -p "$spool"
+  printf '%s' "${body//"$flag"/\"--session-dir\", \"$spool\"}" > "$stage/index.ts"
 fi
-mkdir -p "$spool"
-rm -f "$dest/index.ts"
-printf '%s' "${body//"$flag"/\"--session-dir\", \"$spool\"}" > "$dest/index.ts"
+# A legacy installation has no ownership marker. A regular index beside
+# the old agents link could be local work, so migrate only an exact match.
+if [[ "${1:-}" == --match-index ]]; then
+  cmp -s "$dest/index.ts" "$stage/index.ts" || {
+    if [ "$?" -ne 1 ]; then
+      echo "pi-subagent-link: cannot compare $dest/index.ts" >&2
+      exit 1
+    fi
+    echo "pi-subagent-link: SKIPPED $dest/index.ts differs from the generated extension" >&2
+    exit "$status"
+  }
+fi
+mv -Tf "$stage/agents.ts" "$dest/agents.ts"
+mv -Tf "$stage/index.ts" "$dest/index.ts"
+: > "$stage/managed"
+mv -Tf "$stage/managed" "$dest/.idh-managed"
+exit "$status"

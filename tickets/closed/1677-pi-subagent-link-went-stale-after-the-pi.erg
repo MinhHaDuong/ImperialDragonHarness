@@ -2,6 +2,7 @@
 Title: pi-subagent-link went stale after the pi upgrade; wire the relink where sessions pick it up
 Created: 2026-12-21
 Author: reviewer
+Closed: autoclosed — PR #2786
 
 --- log ---
 2026-12-21T09:47Z reviewer created
@@ -10,6 +11,7 @@ Author: reviewer
 2026-12-21T11:54Z reviewer Blind spot: concurrent starts must not remove the extension entry point during discovery.
 2026-12-21T11:55Z reviewer Plan: reproduce release A removal after switching to B and check actual direct discovery. Install release-independent modules with atomic publication, preserve spool and npm support, migrate via lifecycle, test concurrent refresh, and document refresh timing.
 2026-12-21T11:56Z reviewer Feasibility WARN: both agents.ts and the index.ts fallback use release links. Protect both paths. Pi available on padme.
+2026-12-21T12:06Z reviewer closed — autoclosed — PR #2786
 
 --- body ---
 ## Context

@@ -756,3 +756,56 @@ def test_install_makes_no_uv_call(machine, tmp_path):
     assert r.returncode == 0, r.stderr
     assert not uvlog.exists(), uvlog.read_text()
     assert "doifetch" not in r.stderr.lower()
+
+
+@pytest.mark.parametrize("patched", [False, True])
+@pytest.mark.parametrize("already_upgraded", [False, True])
+def test_managed_pi_upgrade_keeps_the_extension_importable(machine, patched, already_upgraded):
+    home = machine["home"] / ".pi/agent"
+    machine["env"]["IDH_ARCHIVE_ROOT"] = str(machine["home"] / "archive")
+    release = home / "install/releases/old"
+    source = release / "node_modules/@earendil-works/pi-coding-agent/examples/extensions/subagent"
+    source.mkdir(parents=True)
+    marker = home / "install/current-version"
+    marker.write_text("old\n")
+    dest = home / "extensions/subagent"
+    dest.mkdir(parents=True)
+    (source / "agents.ts").write_text("export const tool = 'subagent';\n")
+    (source / "index.ts").write_text('import { tool } from "./agents.ts"; const args = ["--no-session"];')
+    (dest / "agents.ts").symlink_to(source / "agents.ts")
+    if patched:
+        machine["env"]["HOSTNAME"] = "fixture"
+        spool = machine["home"] / "archive/spool/fixture/pi"
+        (dest / "index.ts").write_text((source / "index.ts").read_text().replace(
+            '"--no-session"', f'"--session-dir", "{spool}"'))
+    else:
+        (dest / "index.ts").symlink_to(source / "index.ts")
+    if already_upgraded:
+        marker.write_text("current\n")
+        release = release.rename(release.with_name("current"))
+    result = machine["idh"]("install")
+    assert result.returncode == 0, result.stderr
+    marker.write_text("new\n")
+    release.rename(release.with_name("new"))
+    # No wrapper or helper runs between the upgrade and direct discovery.
+    assert "subagent" in (dest / "agents.ts").read_text()
+    assert "--session-dir" in (dest / "index.ts").read_text()
+
+
+def test_managed_pi_keeps_unrelated_extension(machine):
+    home = machine["home"] / ".pi/agent"
+    (home / "install").mkdir(parents=True)
+    (home / "install/current-version").write_text("v1\n")
+    entry = home / "extensions/subagent/index.ts"
+    entry.parent.mkdir(parents=True)
+    entry.write_text("// local extension\n")
+    legacy = home / "install/releases/v1/node_modules/@earendil-works/pi-coding-agent/examples/extensions/subagent"
+    legacy.mkdir(parents=True)
+    (legacy / "agents.ts").write_text("export const tool = 'subagent';")
+    (legacy / "index.ts").write_text('const args = ["--no-session"];')
+    (entry.parent / "agents.ts").symlink_to(legacy / "agents.ts")
+    machine["env"]["IDH_ARCHIVE_ROOT"] = str(machine["home"] / "archive")
+    result = machine["idh"]("install")
+    assert result.returncode == 0, result.stderr
+    assert "SKIPPED" in result.stderr
+    assert entry.read_text() == "// local extension\n"
