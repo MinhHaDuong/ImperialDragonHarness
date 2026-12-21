@@ -8,6 +8,7 @@ Author: reviewer
 2026-12-21T09:47Z reviewer filed from arena tickets/1245 (host padme, 2026-12-21)
 2026-12-21T11:54Z reviewer Receiving Imagine and pickup recorded in Receiver review. Priority and execution authorized separately by the all-open raid.
 2026-12-21T11:54Z reviewer Blind spot: concurrent starts must not remove the extension entry point during discovery.
+2026-12-21T11:55Z reviewer Plan: reproduce release A removal after switching to B and check actual direct discovery. Install release-independent modules with atomic publication, preserve spool and npm support, migrate via lifecycle, test concurrent refresh, and document refresh timing.
 
 --- body ---
 ## Context

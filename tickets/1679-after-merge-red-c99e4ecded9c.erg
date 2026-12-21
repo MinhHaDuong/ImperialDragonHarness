@@ -6,6 +6,7 @@ Author: merge-gate
 --- log ---
 2026-12-21T10:57Z merge-gate created
 2026-12-21T11:54Z reviewer Imagine: reproduced the exact line 342 failure under a controlled Linux subreaper. The child was Z and waitpid returned status 9. This demonstrates a false positive without proving the original process state. Detect live children and avoid signaling reused PIDs.
+2026-12-21T11:55Z reviewer Plan: check a live stubborn child and a killed but unreaped child under a controlled subreaper. Use readiness after SIGTERM ignore and a lifetime lock or equivalent liveness evidence. Bound cleanup. Run the candidate pytest guard.
 
 --- body ---
 ## Context
