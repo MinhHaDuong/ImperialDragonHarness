@@ -1042,6 +1042,7 @@ def audit_corpus(
         "window_start": start.isoformat(),
         "window_end": now.isoformat(),
         "min_run": min_run,
+        "service_observations": ceilings.get("service_observations", []),
         "threshold_tokens": threshold if threshold is not None else "per model (skills/route/ceilings.json)",
         "metric": metric,
         "host": transcript_spool.host(),
@@ -1284,6 +1285,11 @@ def render_table(summary: dict) -> str:
         f"Context length audit, main sessions, {summary['window_start'][:10]} to {summary['window_end'][:10]}",
         f"Context length counted as: {sr['metric_label']}",
     ]
+    for obs in summary.get("service_observations", []):
+        lines.append(
+            f"Service capacity (reference only) on {obs['date']} at {obs['endpoint']}: "
+            f"{obs['model']} meta.n_ctx={obs['meta.n_ctx']} tokens"
+        )
     fleet = summary.get("fleet") or {}
     if fleet.get("available"):
         lines += _fleet_lines(summary)
