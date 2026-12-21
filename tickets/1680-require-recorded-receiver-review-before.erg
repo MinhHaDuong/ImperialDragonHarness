@@ -1,0 +1,44 @@
+%erg 0.1
+Title: Require recorded receiver review before landing foreign tickets
+Created: 2026-12-21
+Author: Codex
+
+--- log ---
+2026-12-21T11:14Z Codex created
+
+--- body ---
+## Context
+
+PR #2777 received Arena requests 1676 and 1677 unchanged. The receiver
+checked some local evidence and claimed acceptance in the PR body. Neither
+ticket recorded the four premise checks or a disposition. The bookkeeping
+path allowed both through. The subsequent red main incident was a separate
+test isolation defect (1678).
+
+## Scope
+
+Add one mechanical check before landing, shared by local and forge paths
+in scripts/raid_land.py. Compare the candidate with its base. For each new
+foreign request identified by a new `filed from` ticket log entry, require
+a receiver review on that ticket. Follow skills/hunt/references/cross-project-work.md
+for facts against framing, duplicates and overlap, ownership, standing
+rulings, and the receiver's disposition. Keep the sender's proposal intact.
+Point the receiver to the expected record in the merge instructions.
+
+Keep the bookkeeping tier. Check presence only. The receiver remains
+responsible for evidence and judgment. No prose scoring, additional reviewer,
+model comparison, or change to Pi eligibility. Receipt grants no priority
+or implementation authority.
+
+## Exit criteria
+
+- [ ] Before landing or changing tickets, identify every affected ticket
+      missing a review or disposition and explain how to remedy it.
+- [ ] Replay #2777 as submitted, including its dated provenance without
+      the word `note`. Refuse both omissions. With one reviewed, flag only
+      the other. Accept the documented review pattern in ticket 1674.
+- [ ] Cover `note filed from` and trailing context. A PR assertion alone
+      cannot satisfy the check. Ignore incidental mentions in body prose.
+- [ ] Ordinary local filings, later edits or closures with unchanged
+      provenance, and completion reports under their existing verification
+      rule do not trigger a fresh intake review.
