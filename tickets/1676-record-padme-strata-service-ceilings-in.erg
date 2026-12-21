@@ -1,0 +1,32 @@
+%erg 0.1
+Title: Record padme Strata service ceilings in ceilings.json with the policy ruling stated
+Created: 2026-12-21
+Author: reviewer
+
+--- log ---
+2026-12-21T09:47Z reviewer created
+2026-12-21T09:47Z reviewer filed from arena tickets/1245 (host padme, 2026-12-21)
+
+--- body ---
+## Context
+
+Observed on host padme, 2026-12-21, from the arena 1245 session. The live padme production model `qwen3.8-flash-next-iq3_s` ("Strata, 2 GPUs, production") at `:8080/v1/models` reports `meta.n_ctx` = 262144, while the live Pi config `~/.pi/agent/models.json` declared `contextWindow` 131072; corrected on 2026-12-21 (backup `models.json.bak-20261221-pre-256k`). That host edit is done and host-local; what stays open is the harness side.
+
+`skills/route/ceilings.json` (the one source the context audit reads) has `default_tokens` 230000 and `interface_session` entries only for sol/opus (450000) and astra/fable (550000). No entry matches the padme Strata ids, so an interface session on padme runs at 230000 while the service ceiling is 262144, and the audit cannot tell a service ceiling from a margin.
+
+## Scope
+
+- Verify each padme endpoint's served `n_ctx` from `/v1/models` `meta.n_ctx` while loaded (:8080 verified 262144 on 2026-12-21; :8081, :8082, :8083 were down that day, unverified).
+- Record per-model ceilings in `ceilings.json`, provenance as served `n_ctx` plus date.
+- State the policy choice: whether the interface_session allowance for padme models equals the served ceiling or keeps a margin below it. The 230000 floor for launched workers, team leads and unattended runs is unchanged (route SKILL.md: oversize context is a split-the-work ticket).
+
+## Out of scope
+
+Raising 230000 for workers; the host `models.json` edit (done).
+
+## Exit criteria
+
+- [ ] `ceilings.json` carries a verified entry for each live padme production model, or a logged author ruling to keep the default
+- [ ] Provenance per value: served `n_ctx` source and date
+- [ ] The context audit reads the new numbers without ambiguity
+

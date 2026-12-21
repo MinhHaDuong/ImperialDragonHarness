@@ -1,0 +1,26 @@
+%erg 0.1
+Title: pi-subagent-link went stale after the pi upgrade; wire the relink where sessions pick it up
+Created: 2026-12-21
+Author: reviewer
+
+--- log ---
+2026-12-21T09:47Z reviewer created
+2026-12-21T09:47Z reviewer filed from arena tickets/1245 (host padme, 2026-12-21)
+
+--- body ---
+## Context
+
+An arena session on padme on 2026-12-21 found the Pi subagent tool missing: `~/.pi/agent/extensions/subagent/{index,agents}.ts` were dangling symlinks into `install/releases/1.4.0/...`, a release deleted by the managed upgrade to 1.10.0. The links were written 2026-10-29; between then and the upgrade nothing re-pointed them, so the extension silently disappeared. `routes.json` (launch_doors.pi.subagent, verified 2026-10-09) says `scripts/pi-subagent-link` re-points from `install/current-version` and "pi-haiku runs it at every start" — that covers only launches through the wrapper, not plain pi sessions.
+
+Fixed by hand 2026-12-21: ran `scripts/pi-subagent-link` (relinked agents.ts, reinstalled the spool-patched index.ts). Positive control: a fresh headless pi session lists tools `read, bash, edit, write, subagent`, and the JSON stream confirms served provider padme.
+
+## Scope
+
+Make the relink self-healing so an upgrade cannot silently drop the extension again. Options to weigh: run `pi-subagent-link` from `idh install`/molt on hosts with the managed install; a pi session-start check; or a host systemd user unit. Keep it idempotent and visible on failure (the script already fails loudly when sources are incomplete).
+
+## Exit criteria
+
+- [ ] Chosen mechanism implemented and exercised: after the releases directory changes, a fresh pi session exposes `subagent` with no manual step
+- [ ] The failure mode recorded (memory or route log): dangling release-pinned extension symlinks after a pi upgrade remove the tool silently
+- [ ] `routes.json` pi.subagent status line refreshed if it changes
+
