@@ -1,0 +1,16 @@
+merge-gate-record: v1
+result: fail
+time: 2026-12-21T10:36:33Z
+actor: runtime=not-stated · model=not-stated · effort=not-stated · user=haduong · git-name=reviewer
+host: padme
+revision: tip=d6f21c055b946b22516c2df8857d6529cbc8103d
+command: merge-gate run-after --remote origin --ref main
+scope: 1045-decision-3/after-merge: validate-tickets agnostic-guard pipefail-guard pytest-guard skills-drift lint
+versions: git git version 2.53.0 · python Python 3.14.7 · bash GNU bash, version 5.3.9(1)-release (x86_64-pc-linux-gnu) · grep grep (GNU grep) 3.12 · awk mawk 1.3.4 20260129 · make GNU Make 4.4.1 · uv uv 0.12.7 (x86_64-unknown-linux-gnu) · age v1.3.2 · erg-blob c03ff06de7dbb289813a312514129b89b3e1d7d4
+check: validate-tickets pass 0.1s :: tickets/erg check tickets/
+check: agnostic-guard pass 0.2s :: bash scripts/check-agnostic.sh
+check: pipefail-guard pass 0.0s :: bash scripts/check-pipefail.sh
+check: pytest-guard fail(exit 2) 84.9s :: make check-tests
+check: failed-test pytest-guard tests/test_runtime_session.py::test_pi_without_the_export_exits_3_not_an_empty_line
+check: skills-drift pass 0.1s :: make check-skills-drift
+check: lint pass 11.2s :: make lint
