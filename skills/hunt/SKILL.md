@@ -150,6 +150,9 @@ worktree name, phase and opening line: `references/session-start.md`.
 
 ### Carry out the plan
 
+For a long non-agent job you launch or inherit, follow
+[Monitoring unattended jobs](../raid/references/autonomous-brief.md#monitoring-unattended-jobs).
+
 For code, test first: write the tests the ticket's **Test** section asks for,
 tagged like the project's existing tests (speed tier, Python:
 `rules/coding-python.md` § Testing; module, in a modular project); run them by

@@ -37,3 +37,20 @@ verbatim-retry ban (`merge-permission-denial.md`), the advisor model
    the raid log instead,
    `raid_log.py append CLAIM raid=<id> resource=<name> until=<epoch>`, and
    read the log for other raids' claims first.
+
+## Monitoring unattended jobs
+
+When you launch or inherit a long non-agent job, check its last progress
+record and arm a bounded check before leaving it unattended. Use the job's
+watchdog or [a timed wake](sitrep.md). Choose the interval from the next
+expected progress or retry. If neither works, stay with the job through
+bounded foreground waits and report the gap. Recheck and re-arm on expiry
+until you verify completion or another operator accepts the handoff with
+the job ID, last progress, and next check.
+
+Inspect service state, start refusals, and alerts even when the process
+is alive. If a guard repeatedly refuses a start, find what holds the
+resource. Ask before stopping the author's processes. Resolve blockers
+within your authority, verify the run's state before any safe, authorized
+retry, and briefly report the event and outcome. Keep watching while a
+decision is pending.
