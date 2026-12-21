@@ -1,0 +1,29 @@
+%erg 0.1
+Title: After-merge red on main d6f21c055b94: pytest-guard
+Created: 2026-12-21
+Author: merge-gate
+
+--- log ---
+2026-12-21T10:38Z merge-gate created
+
+--- body ---
+## Context
+
+Opened by `merge-gate.py run-after --open-ticket` (ticket 1251): the full
+declared set failed on main after a merge.
+
+Tip: d6f21c055b946b22516c2df8857d6529cbc8103d
+Failing checks: pytest-guard
+Last green after-merge tip: 9fba9a7d0c03c15f797ee672d14753a2ca6dcaa5
+Merges since (first parent, newest first):
+- d6f21c055b94 Merge pull request #2777 from MinhHaDuong/xfrom-arena-ceilings
+
+Failed tests (check, test id):
+- pytest-guard tests/test_runtime_session.py::test_pi_without_the_export_exits_3_not_an_empty_line
+
+## Exit criteria
+
+- [ ] The checks named above pass on the repairing request's candidate, or the
+      red is shown to be environmental, its cause quoted from the after-merge log.
+
+Monitor, not a criterion: the after-merge record on the tip that lands the repair.
