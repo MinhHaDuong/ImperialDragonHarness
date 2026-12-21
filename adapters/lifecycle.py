@@ -565,9 +565,24 @@ def check_runtime_rules() -> int:
     return rc
 
 
+def install_pi_subagent() -> int:
+    """Refresh managed Pi installations, including the old release-pinned links."""
+    home = Path.home() / ".pi/agent"
+    if not (home / "install/current-version").is_file():
+        return 0
+    dest = home / "extensions/subagent"
+    agents = dest / "agents.ts"
+    legacy = agents.is_symlink() and agents.readlink().is_relative_to(home / "install/releases")
+    if dest.is_symlink() or (dest.exists() and not legacy and not (dest / ".idh-managed").is_file()):
+        report("SKIPPED", f"{dest} is not harness-managed", "keep your extension or move it aside")
+        return 0
+    result = subprocess.run([REPO / "scripts/pi-subagent-link"], env={**os.environ, "PI_HOME": str(home)})
+    return int(result.returncode != 0)
+
+
 def install() -> int:
     # All steps run; the exit code is non-zero when any refuses.
-    return install_links() | install_loader() | install_runtime_rules()
+    return install_links() | install_loader() | install_runtime_rules() | install_pi_subagent()
 
 
 def _git(*args):

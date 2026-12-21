@@ -756,3 +756,39 @@ def test_install_makes_no_uv_call(machine, tmp_path):
     assert r.returncode == 0, r.stderr
     assert not uvlog.exists(), uvlog.read_text()
     assert "doifetch" not in r.stderr.lower()
+
+
+def test_managed_pi_upgrade_keeps_the_extension_importable(machine):
+    home = machine["home"] / ".pi/agent"
+    machine["env"]["IDH_ARCHIVE_ROOT"] = str(machine["home"] / "archive")
+    release = home / "install/releases/old"
+    source = release / "node_modules/@earendil-works/pi-coding-agent/examples/extensions/subagent"
+    source.mkdir(parents=True)
+    marker = home / "install/current-version"
+    marker.write_text("old\n")
+    dest = home / "extensions/subagent"
+    dest.mkdir(parents=True)
+    (source / "agents.ts").write_text("export const tool = 'subagent';\n")
+    (source / "index.ts").write_text('import { tool } from "./agents.ts"; const args = ["--no-session"];')
+    for name in ("agents.ts", "index.ts"):
+        (dest / name).symlink_to(source / name)
+    result = machine["idh"]("install")
+    assert result.returncode == 0, result.stderr
+    marker.write_text("new\n")
+    release.rename(release.with_name("new"))
+    # No wrapper or helper runs between the upgrade and direct discovery.
+    assert "subagent" in (dest / "agents.ts").read_text()
+    assert "--session-dir" in (dest / "index.ts").read_text()
+
+
+def test_managed_pi_keeps_unrelated_extension(machine):
+    home = machine["home"] / ".pi/agent"
+    (home / "install").mkdir(parents=True)
+    (home / "install/current-version").write_text("v1\n")
+    entry = home / "extensions/subagent/index.ts"
+    entry.parent.mkdir(parents=True)
+    entry.write_text("// local extension\n")
+    result = machine["idh"]("install")
+    assert result.returncode == 0, result.stderr
+    assert "SKIPPED" in result.stderr
+    assert entry.read_text() == "// local extension\n"
