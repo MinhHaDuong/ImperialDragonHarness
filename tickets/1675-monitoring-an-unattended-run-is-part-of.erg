@@ -8,6 +8,7 @@ Author: MinhHaDuong
 2026-12-19T10:10Z reviewer note filed from arena smelt-20261219 (author decision 4 on the first Arena smelt, 2026-12-19). Sources: Arena native notes feedback-monitor-runs-is-the-job and feedback-autonomous-run-brief. Duplicate check: no open harness ticket or PR on run monitoring or per-wave cleanup.
 2026-12-21T11:54Z reviewer Receiving Imagine and pickup recorded in Receiver review. Priority and execution authorized separately by the all-open raid.
 2026-12-21T11:55Z reviewer Plan: check resident headroom and an inherited run with repeated start refusals. Add bounded monitoring guidance and reconcile retained, queued and merged cleanup outcomes at wave boundaries. Walk through delayed merges and test existing cleanup protections.
+2026-12-21T11:56Z reviewer Feasibility WARN: 94 resident characters available. Keep operational detail in the existing guidance. Reuse landing cleanup.
 
 --- body ---
 ## Request (filed from arena)

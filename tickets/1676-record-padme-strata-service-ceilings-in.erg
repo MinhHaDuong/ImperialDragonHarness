@@ -9,6 +9,7 @@ Author: reviewer
 2026-12-21T11:54Z reviewer Receiving Imagine and pickup recorded in Receiver review. Priority and execution authorized separately by the all-open raid.
 2026-12-21T11:54Z reviewer Blind spot: audit events can omit provider. Keep the dated padme observation distinct from any session attribution.
 2026-12-21T11:55Z reviewer Plan: exercise an over-policy Strata session below service capacity. Vary capacity and verify unchanged classification. Add dated service metadata, separate audit reporting and route guidance. No host edit.
+2026-12-21T11:56Z reviewer Feasibility PASS: audit_corpus can expose service metadata separately from levels_for and ceiling_for.
 
 --- body ---
 ## Context
