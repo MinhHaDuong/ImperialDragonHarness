@@ -616,3 +616,71 @@ def test_space_in_a_tickets_filename_keeps_the_request_ticket_only(repo):
     sh(repo, "commit", "-qm", "file ticket and notes")
     with pytest.raises(rl.Refusal, match="not on"):
         rl.refuse_self_closing(repo, "origin/main", ["0042"])
+
+
+# PR 2777 and the receiver's record format on 1674.
+FILING = "2026-12-21T09:47Z reviewer filed from arena tickets/1245 (host padme, 2026-12-21)"
+REVIEW = """
+## Receiver review (harness, 2026-12-18)
+
+1. **Facts against framing.** Reproduced.
+2. **Duplicates.** None open.
+3. **Ownership.** Harness.
+4. **Standing rulings.** Consistent with workflow.
+
+**Disposition: option 1, refined.** Accept for triage.
+"""
+
+
+def filing(log):
+    return f"%erg 0.1\nTitle: request\n\n--- log ---\n{log}\n\n--- body ---\nProposal.\n"
+
+
+def publish(repo):
+    sh(repo, "add", "tickets")
+    sh(repo, "commit", "-qm", "receipt")
+    sh(repo, "push", "-q", "origin", "feat")
+
+
+@pytest.mark.integration
+def test_receiver_review_before_any_close(repo, monkeypatch):
+    (repo / "tickets").mkdir()
+    first, second = [repo / f"tickets/{i}-x.erg" for i in (1676, 1677)]
+    for path in first, second:
+        path.write_text(filing(FILING))
+    closures = []
+    monkeypatch.setattr(rl, "close_tickets", lambda *args: closures.append(args))
+    for reviewed in (0, 1, 2):
+        publish(repo)
+        forge = StubForge(head(repo), "Receiver review complete. Both accepted.")
+        if reviewed == 2:
+            assert land(repo, forge, head(repo))[0] == 0
+            assert merged_calls(forge)
+            break
+        with pytest.raises(rl.Refusal, match="Receiver review") as error:
+            land(repo, forge, head(repo))
+        assert ("1676" in str(error.value)) == (reviewed == 0)
+        assert "1677" in str(error.value) and "Disposition" in str(error.value)
+        assert not closures and not merged_calls(forge)
+        (first, second)[reviewed].write_text(filing(FILING) + REVIEW)
+
+
+@pytest.mark.integration
+def test_receiver_review_only_for_fresh_requests(repo):
+    (repo / "tickets/closed").mkdir(parents=True)
+    path = repo / "tickets/1614-x.erg"
+    path.write_text(filing(FILING) + REVIEW)
+    publish(repo)
+    sh(repo, "push", "origin", "HEAD:main")
+    archived = path.rename(path.parent / "closed" / path.name)
+    report = "2026-11-29T23:51Z reviewer replicator filed from replicator 0010: final return, 0010 closed"
+    archived.write_text(filing(FILING + "\n" + report) + REVIEW)
+    (repo / "tickets/1615-y.erg").write_text(filing("2026-11-30T12:23Z local created") + FILING)
+    publish(repo)
+    assert land(repo, StubForge(head(repo)), head(repo))[0] == 0
+    more = FILING.replace("reviewer filed", "Minh Ha-Duong note filed") + " further evidence"
+    for record in (REVIEW, REVIEW.split("**Disposition")[0], REVIEW.replace("Ownership", "Other")):
+        archived.write_text(filing(FILING + "\n" + report + "\n" + more) + record)
+        publish(repo)
+        with pytest.raises(rl.Refusal, match="1614"):
+            land(repo, StubForge(head(repo)), head(repo))

@@ -35,6 +35,7 @@ import shlex
 import subprocess
 import sys
 import time
+from collections import Counter
 from datetime import datetime
 from pathlib import Path
 
@@ -79,6 +80,64 @@ def close_claims(body: str) -> list[str]:
         return forge.parse_claims(body)
     except forge.ForgeRefusal as exc:
         raise Refusal(str(exc)) from exc
+
+
+# The log permits multi-word authors. Require a project and source reference,
+# and reserve an explicit report prefix for returns (including ticket 1589).
+_FILING = re.compile(
+    r"^\d{4}-\d\d-\d\dT\S+Z .+? filed from [\w.-]+ [^ :]+(.*)$")
+_REPORT = re.compile(r"^: *(?:completion(?: report)?|final return|interim receiver result)\b", re.I)
+
+
+def intake(text: str):
+    log, _, body = text.partition("\n--- log ---")[2].partition("\n--- body ---")
+    requests = Counter()
+    for line in log.splitlines():
+        if (match := _FILING.match(line)) and not _REPORT.match(match[1]):
+            requests[line] += 1
+    sections = re.split(r"^## ", body, flags=re.M)
+    review = next((s.strip() for s in reversed(sections[1:]) if s.startswith("Receiver review")), "")
+    return requests, review
+
+
+def reviewed(section: str) -> bool:
+    # Ticket 1674 uses numbered bold labels and the short form "Duplicates".
+    labels = ("Facts against framing", "Duplicates(?: and overlap)?", "Ownership",
+              "Standing rulings", "Disposition")
+    plain = section.replace("**", "")
+    return all(re.search(rf"^(?:\d+\. |[-*] )?{label}[.:][ \t]+\S", plain, re.M | re.I)
+               for label in labels)
+
+
+def require_receiver_reviews(cwd: Path, base_ref: str, head: str) -> None:
+    """Pair changed blobs by ticket ID so a close or rename keeps its intake history."""
+    diff = git(cwd, "diff", "--raw", "--no-abbrev", "--no-renames", "-z",
+               f"{base_ref}...{head}", "--", "tickets/")
+    if diff.returncode:
+        raise Refusal(f"cannot read ticket changes against {base_ref}: {diff.stderr.strip()}")
+    before, after = {}, {}
+    fields = diff.stdout.split("\0")
+    for metadata, path in zip(fields[::2], fields[1::2]):
+        ticket = re.fullmatch(r"tickets/(?:closed/)?(\d{4})-[^/]+\.erg", path)
+        if not ticket:
+            continue
+        _, _, old, new, _ = metadata.split()
+        for side, oid in ((before, old), (after, new)):
+            if oid.strip("0"):
+                blob = git(cwd, "cat-file", "blob", oid)
+                if blob.returncode:
+                    raise Refusal(f"cannot read {path} at {oid}: {blob.stderr.strip()}")
+                side[ticket[1]] = intake(blob.stdout)
+
+    missing = []
+    for tid, (requests, review) in after.items():
+        previous, prior_review = before.get(tid, (Counter(), ""))
+        if requests - previous and (review == prior_review or not reviewed(review)):
+            missing.append(tid)
+    if missing:
+        raise Refusal(f"tickets {', '.join(sorted(missing))}: add or update ## Receiver review "
+                      "with Facts against framing, Duplicates, Ownership, Standing rulings, "
+                      "and Disposition on each ticket (skills/merge/SKILL.md, Gating tiers)")
 
 
 def refuse_self_closing(cwd: Path, base_ref: str, ids: list[str]) -> None:
@@ -385,6 +444,7 @@ def land(fg, pr: str, ruled: str, base: str = "main", cwd: Path | None = None,
         same_claims(info.get("body") or "", ruled_claims)
         recheck_reviews(fg, pr, cwd, ruled)
     head = check_head(cwd, branch, base_ref, ruled, remote=not local)  # fetches the base first
+    require_receiver_reviews(cwd, base_ref, head)
     refuse_self_closing(cwd, base_ref, claims)
     if local:
         check_closed(cwd, claims)

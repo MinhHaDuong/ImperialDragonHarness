@@ -465,3 +465,17 @@ def test_cleanup_reports_failed_removal(tmp_path, monkeypatch, partial):
         assert (wt / "b.txt").exists() and "locked hunt fixture" in listing
         assert "registered" in out[-1], out[-1]
     assert "permission denied" in out[-1]
+
+
+def test_local_foreign_filing_requires_review(tmp_path, monkeypatch):
+    work, wt, _ = make_repo(tmp_path, monkeypatch, remote=False)
+    base = git(work, "rev-parse", "main")
+    (wt / "tickets").mkdir()
+    (wt / "tickets/1675-x.erg").write_text(
+        "--- log ---\n2026-12-19T10:10Z reviewer note filed from arena smelt-20261219 (detail)\n"
+        "--- body ---\nProposal\n")
+    git(wt, "add", "tickets")
+    git(wt, "commit", "-qm", "file")
+    with pytest.raises(rl.Refusal, match="1675"):
+        land(wt)
+    assert git(work, "rev-parse", "main") == base
