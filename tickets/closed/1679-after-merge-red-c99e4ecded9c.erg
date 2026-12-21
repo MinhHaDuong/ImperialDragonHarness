@@ -2,12 +2,14 @@
 Title: After-merge red on main c99e4ecded9c: pytest-guard
 Created: 2026-12-21
 Author: merge-gate
+Closed: autoclosed — PR #2785
 
 --- log ---
 2026-12-21T10:57Z merge-gate created
 2026-12-21T11:54Z reviewer Imagine: reproduced the exact line 342 failure under a controlled Linux subreaper. The child was Z and waitpid returned status 9. This demonstrates a false positive without proving the original process state. Detect live children and avoid signaling reused PIDs.
 2026-12-21T11:55Z reviewer Plan: check a live stubborn child and a killed but unreaped child under a controlled subreaper. Use readiness after SIGTERM ignore and a lifetime lock or equivalent liveness evidence. Bound cleanup. Run the candidate pytest guard.
 2026-12-21T11:56Z reviewer Feasibility PASS: test and pytest-guard target verified. No cross-ticket conflicts.
+2026-12-21T12:03Z reviewer closed — autoclosed — PR #2785
 
 --- body ---
 ## Context
