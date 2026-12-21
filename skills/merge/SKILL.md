@@ -38,6 +38,25 @@ Imagine acceptance review in `rules/workflow.md` § Cross-project work, includin
 its completion-log case. This is receiving-owner judgment before mechanical
 landing; the tier governs merge checks and grants no implementation priority.
 
+For each new dated `filed from <project> <ticket>` log entry (with or
+without `note` and trailing context), preserve the proposal and add or
+update a `## Receiver review` section in that ticket’s body. Follow
+[the four premise checks](../hunt/references/cross-project-work.md).
+As in harness ticket 1674, put each label and its finding on a separate
+line. Numbering and bold labels are optional.
+
+    Facts against framing: ...
+    Duplicates and overlap: ...
+    Ownership: ...
+    Standing rulings: ...
+    Disposition: ...
+
+The landing check recognizes these labels (also `Duplicates`) and checks
+presence only. The receiver judges evidence. A PR summary cannot substitute
+for the record. For a completion log use `filed from <project> <ticket>:
+completion report` on one line, verify the result, and identify the request
+it settles. A return needs no new intake review.
+
 **Two moments, whatever the tier** (ticket 1245, tracker 1226). On a gated
 base, `.merge-gate.json` declares the full check set (`"checks"`) and its
 cheap subset (`"before"`): ticket validator, guards, catalog drift and
