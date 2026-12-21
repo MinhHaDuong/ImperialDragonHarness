@@ -46,6 +46,14 @@ A skill does not hardcode its output path: the harness defines skills and generi
 
 The guichet design was restated by the author as "drop a ticket, then wake someone"; after the blind triage trial, the recommendation became the status quo plus an owner wake-up, a premise check at pickup and a return path for blocked askers; `rules/guards.md` unchanged. The author authorized the three children (1545-1547) on 2026-11-13 while the note stays provisional ([design](../journal/2026/2026-11-12-guichet-design-red-team-to-c1.md), [trial](../journal/2026/2026-11-12-guichet-triage-trial.md), [observation](../journal/2026/2026-11-13-cross-repository-observation.md))
 
+## On infrastructure
+
+For the infrastructure dashboard, each repository declares what it uses. The reader orders the rows from the most fundamental layer up. The author rejected a hardcoded personal stack, a dependency on Claude settings, numeric layers, and sorting code. The public harness citation may reference the private padme repository ([context](../journal/2026/2026-12-14-roar-infra-dashboard-stack-order.md)).
+
+For short ticket claims, the author rejected a direct forge-specific API call in the merge skill. The adapter owns the operation ([context](../journal/2026/2026-12-18-pr2772-normalize-claims-forge-verb.md)).
+
+In #2766 the author accepted the risk of a prohibited command attempt with project permissions unchanged. In #2767 the author approved the resident scratch rule and five skill updates ([context](../journal/2026/2026-12-17-scratch-review.md)).
+
 ## On tools and evidence:
 
 Zotero identity, 2026-11-10 (tickets 1510, 1511): "Multiple DOI and multiple ISBN is the norm." (the unattended sweep keeps no contradiction refusal); "Unreliable does not means never use, but use cautiously. LLM judgement can be made." (embedded PDF titles stay a hint; `find-work --metadata` unchanged); "A good" (the hand command `suggest-attachments --edit` refuses on a differing given identifier, with a way out: record the second identifier and rerun) ([context](../journal/2026/2026-11-10-roar-raid-13f6d8-zotero-attach-licence-and-embedded-title.md))

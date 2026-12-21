@@ -5,13 +5,16 @@ Scope: checkouts, cleanup and shared refs. Authority: `rules/git.md`,
 
 ## Current guidance
 
-- The primary is the author's workspace; agents commit on branches. Backdoor: `ALLOW_MAIN_COMMIT=1 git -c idh.mainGuard=warn commit`; pre-commit refuses main in the primary (1372) [workspace]. Author-open files: only in an author-started turn.
+- The primary is the author's workspace; agents commit on branches. With the author's leave for a trivial author edit only, `ALLOW_MAIN_COMMIT=1 git -c idh.mainGuard=warn commit`; pre-commit refuses main in the primary (1372) [workspace]. Author-open files: only in an author-started turn.
 - Isolation uses plain worktrees: add && lock, then `cd`; `$PPID-$RANDOM` distinguishes children [adoption]. `EnterWorktree` is retired [isolation]. A restart resets cwd; a subagent's `cd` may not persist, so a bare push once ran from the primary [f7aa]. Use `git -C` or a subshell. Children inherit the spawner's cwd: two wave coders worked in the session worktree and one's `git add -A` swept the other's staged edit [adb6]; another coder's first write there was refused [2f4a].
 - rtk excludes git (1078); SHA reads follow `rules/git.md`. The commit-id push exception covers `<oid>:<ref>` only; a ref-name push can send nothing and exit 0 [push]. Sync local main after each merge.
-- Cleanup follows git's contract (1500): ignored files and `.tmp/` go with the tree (porcelain can miss them); a tree holding a nested registered worktree is kept (1512) [1500][ce1c]. Author: clean up after oneself, never recycle a tree [1500]. A dead-pid tree, clean at upstream, is reclaimed with its branch kept (1495). Owner-less locks expire after 72 h idle; dissent: a live sandboxed session idle 72 h can lose its tree; a pid in a name proves no liveness (1096, 1638/1640).
-- Classifier: `git push --force-with-lease` was refused (2026-11-12; twice 2026-12-04; call shape not recorded); alone in its call it passed on 2026-11-10. Recovery: merge `origin/main` into the branch and push plain, or land unrebased when files are disjoint (gate record on the current base) [guic][d24f][ce1c]. `update-ref -d`/`branch -d` replace `-D` (1644). A denial is never retried verbatim.
+- Successful cleanup follows git's contract (1500): ignored files and `.tmp/` go with the tree (porcelain can miss them); a tree holding a nested registered worktree is kept (1512) [1500][ce1c]. Author: clean up after oneself, never recycle a tree [1500]. A dead-pid tree, clean at upstream, is reclaimed with its branch kept (1495). Owner-less locks expire after 72 h idle; dissent: a live sandboxed session idle 72 h can lose its tree; a pid in a name proves no liveness (1096, 1638/1640).
+- Classifier: `git push --force-with-lease` was refused (2026-11-12; twice 2026-12-04; call shape not recorded); alone in its call it passed on 2026-11-10. Earlier runs merged main or landed disjoint changes on a current gate record [guic][d24f][ce1c]. `update-ref -d`/`branch -d` replace `-D` (1644). A denial is never retried verbatim. Today `rules/git.md` requires rebasing onto `origin/main` before each gate.
 
 ## Hazards
+
+- A failed removal can drop registration and tracked files while leaving unreadable scratch behind. File survival differed across two trials. Check both the registry and disk. The lander now checks visible process working directories before unlocking. Four trees were retained until their users left [pool], [dec21].
+- A disposable trial left an inherited checkout on its branch. The positive control switched in an explicitly assigned clean tree [dec16].
 
 - `worktree-exit-preflight.sh --removal` removes (purged `.panel/` twice); read a script before a "read-only" reproduction [tmpg][632b]. Outer `git worktree remove` deleted an inner tree's file [1500]; a setup link is expendable only if its counterpart resolves outside (1406) [copy].
 - Yawn's "merged, remove" list reads ancestry, not dirtiness: two such trees held stale staged edits rolling back closed tickets [hk]. Molt's live-peer check: prove it by a session process's cwd, not a ListAgents row [hk].
@@ -24,6 +27,10 @@ Scope: checkouts, cleanup and shared refs. Authority: `rules/git.md`,
 None exposed in this pass.
 
 ## Sources
+
+[pool]: ../journal/2026/2026-12-14-raid-5bf4d1-cleanup-and-test-scratch.md
+[dec21]: ../journal/2026/2026-12-21-raid-181493.md
+[dec16]: ../journal/2026/2026-12-16-raid-db72b7.md
 
 - Carried claims and adapted native provenance: [accepted sixth report](../smelts/2026-11-01-sixth-smelt.md), [fifth native annex](../smelts/2026-10-30-fifth-smelt-native-notes.md), and [sixth native annex](../smelts/2026-11-01-sixth-smelt-native-notes.md).
 

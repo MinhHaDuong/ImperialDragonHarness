@@ -12,17 +12,23 @@ All timings are padme (32 cores, shared with parallel sessions and arena coders)
 
 ## Hazards
 
-- `TMPDIR` inside a worktree: five "outside a git repository" tests fail [1483][source21]; a `make check` hung at ~99% for 20 min, one worker spinning (`test_review_trajectory.py::test_unreadable_repo_is_not_checked`, 0 s default vs 90 s timeout) [2b68]; recurred in raid 96ff36 [96ff]. Default `TMPDIR` passes; reproduced 2026-12-13 (stuck at 99 % > 4 min vs 50 s). Hunt § Worktree now keeps the default `TMPDIR` for tests ([ticket 1659](../../tickets/closed/1659-hunt-tmpdir-recipe-against-observed-test.erg)).
-- **Test scratch (1665, 2026-12-14).** Keep tool-managed temporaries outside Git. Both merge stages check the worktree parent and pass a clean temporary environment to checks and version probes. Pytest checks overrides before clearing `--basetemp`. Its private pool keeps three recent numbered runs by default. In a disposable pool, a live run kept its marker through five overlapping short runs. A mode-000 fixture denied access and later left a `garbage-*` directory with cleanup warnings. Isolation keeps such residue outside checkouts. Interruption can leave files and a lock, and pytest treats locks older than three days as stale.
+- `TMPDIR` inside a worktree: five "outside a git repository" tests fail [1483][source21]; a `make check` hung at ~99% for 20 min, one worker spinning (`test_review_trajectory.py::test_unreadable_repo_is_not_checked`, 0 s default vs 90 s timeout) [2b68]; recurred in raid 96ff36 [96ff]. On December 13 the same setup stalled for over four minutes at 99%. The default passed in 50 s [health]. Hunt § Worktree now keeps the default `TMPDIR` for tests ([ticket 1659](../../tickets/closed/1659-hunt-tmpdir-recipe-against-observed-test.erg)).
+- **Test scratch (1665, 2026-12-14).** The author approved default tool locations in #2767 [scratch]. The gate keeps test scratch outside Git [pool]. Both merge stages check the worktree parent and pass a clean temporary environment to checks and version probes. Pytest checks overrides before clearing `--basetemp`. Its private pool keeps three recent numbered runs by default. In a disposable pool, a live run kept its marker through five overlapping short runs. A mode-000 fixture denied access and later left a `garbage-*` directory with cleanup warnings. Isolation keeps such residue outside checkouts. Interruption can leave files and a lock, and pytest treats locks older than three days as stale.
 - Sandboxed runs fail socket fixtures; the same target passes elevated [96ff][1580].
 - Live Zotero tests skip in every gate; run them with `DISPLAY=:0` before landing `scripts/zotero.py` [source22].
 - Flakes, cause not established: pool/kill-group tests, two `idh` lifecycle tests [source11]; a guard pgrep [source23]; a 9-min stall at 98% [source24]. Killed runs leave `idh-tracked-*`, below the floor [source15]. run_pool's 127-return race remains [source10].
+- Under a Linux subreaper, #2785 reproduced a kill-group failure with a zombie child. The revised test failed when the final group kill was disabled. The original log lacks child state, so its cause remains open [dec21].
 
 ## Open questions
 
 - Forge ruleset still seven required checks? Unverified. Verify-gate ran pytest twice on a project with no declared check set (cadens PR 63) [source17].
 
 ## Sources
+
+[health]: ../journal/2026/2026-12-13-roar-raid-e18451-health-actor-and-tmpdir.md
+[scratch]: ../journal/2026/2026-12-17-scratch-review.md
+[pool]: ../journal/2026/2026-12-14-raid-5bf4d1-cleanup-and-test-scratch.md
+[dec21]: ../journal/2026/2026-12-21-raid-181493.md
 
 - Carried claims and adapted native provenance: [accepted sixth report](../smelts/2026-11-01-sixth-smelt.md), [fifth native annex](../smelts/2026-10-30-fifth-smelt-native-notes.md), and [sixth native annex](../smelts/2026-11-01-sixth-smelt-native-notes.md).
 

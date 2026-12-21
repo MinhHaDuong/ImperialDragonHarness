@@ -5,9 +5,9 @@ credentials, data locations, and the Zotero and DOIfetch tools the harness
 drives. Rules: `rules/guards.md`, `rules/coding-python.md`, `rules/zotero.md`.
 
 ## Current guidance
-Hosts (dated measurements and author statements).
+Host observations before the December 13 reinstall may have changed. On the fresh padme system, missing `gh` left forge reads uninspected. Installing Xvfb and LaTeX reduced suite skips from 149 to three [health].
 - padme: Threadripper PRO 3975WX, 32 cores / 64 threads (2026-10-30), shared with arena coders; state load with any timing. No sshd. `/` and `/home` one btrfs; `/scratch` ext4 (TMPDIR); no home snapshots, timeline timer stopped until the backup disk (2026-10-30). `tmp-sweep.timer` (6 h) deletes `/tmp` entries idle > 24 h. Its non-interactive `~/.bashrc` returns before `~/.local/bin/env` [adb6].
-- padme's project checkout is `~/CNRS/projets/actifs/padme`, outside `~/CNRS/code/`; a `find ~ -maxdepth 4` missed it [5b23]. Arena lives only on padme, no remote: tickets filed over ssh, landed by local `merge --no-ff` [sol][1231].
+- padme's project checkout is `~/CNRS/projets/actifs/padme`, outside `~/CNRS/code/`; a `find ~ -maxdepth 4` missed it [5b23]. On December 2–4 Arena had no remote. Tickets went over SSH and landed by local `merge --no-ff` [sol], [1231]. December 13 records a private HTTPS remote [health] and December 14 records Arena PR #3 [infra].
 - doudou alone runs Nextcloud; the CNRS carnet, missions and papers folders live there, outside git [source13]. Non-login `ssh` PATH omits `~/.local/bin` [source1]. The automatic harness refresh is purged: doudou's `claude-refresh` units deleted, nothing replaces them (author) [purge].
 
 Data (author, tracker 1401): `DATASETS_DIR` both hosts, `MIRRORS_DIR` padme only (`~/.config/environment.d/50-datasets.conf`). Transcript archive `$DATASETS_DIR/ours/agent-sessions`; doudou rsyncs to padme; roots defined once in `scripts/transcript_spool.py` [source2][source14].
@@ -17,12 +17,17 @@ Credentials. Agents use `GH_CONFIG_DIR=~/.config/gh-agent`, a narrow token (no s
 Zotero (`scripts/zotero.py`): writes and guards on the live local API; report-only `check-staging` reads `zotero.sqlite` with `immutable=1` (`mode=ro` refused "locked"): doudou, 305 files, 25 s vs 374 s and 849 requests, 0 verdict changes (1624). It probes tables and columns, not version numbers (author); attachment full text is never credited to the parent; `docs/` is canonical for PDFs and always searched [1624]. Zotero launched over ssh with `DISPLAY=:0` did not answer in 90 s on either host; open it at the desk [1624]. Identity: attachment md5, then identifiers, title last; embedded titles are hints [source16]. Receipts: `<staging>/.receipts.jsonl` [source17]. Writes reach existing items only as reports; reconcile on demand, not in Molt. Zotero 10 takes local writes (9.x not) [source9]. DOIfetch (not in `idh install`): `scripts/doifetch.sh` pins v0.4.0, one plain spec; a named `scihub`/`libgen` source exits 2 (shadow sources only after open channels fail, 1448); pass `--output-dir`; failed download exits 69; batch `.txt` only [source19][2f4a][source10].
 
 ## Hazards
+- On padme, Pi reached Basalt via loopback. The mesh address returned ECONNREFUSED with the same model and prompt. Changing only the provider URL restored the installed configuration [local].
 - `ssh host bash -s < script`: a stdin reader swallows the script, exit 0; use `< /dev/null` [source12]. `grep` is a ripgrep function honouring `.gitignore`; use `/usr/bin/grep` for credential sweeps. Use `python3 -m pytest`.
 - A sweep is blind when `-g` globs drop `-t py`; fire a positive control first. The local API ignores an `md5=` filter; a doudou run's request latency varied 0.45-0.61 s [source17][1624].
 ## Open questions
 - Silent fallback to `~/data` if `/data/datasets/ours` vanished (PR 2086), below the floor. DOIfetch v0.4.1 bump left to the author [source19].
 
 ## Sources
+
+[health]: ../journal/2026/2026-12-13-roar-raid-e18451-health-actor-and-tmpdir.md
+[infra]: ../journal/2026/2026-12-14-roar-infra-dashboard-stack-order.md
+[local]: ../journal/2026/2026-12-15-roar-codex-history-and-local-pi.md
 
 - Carried claims and adapted native provenance: [accepted sixth report](../smelts/2026-11-01-sixth-smelt.md), [fifth native annex](../smelts/2026-10-30-fifth-smelt-native-notes.md), and [sixth native annex](../smelts/2026-11-01-sixth-smelt-native-notes.md).
 

@@ -6,8 +6,8 @@ Rulings: [User rulings][source1]. Tags refer to source episodes.
 ## Current guidance
 
 - Bookkeeping has mechanical checks and no test suite; full tier has gaze then verify-gate APPROVED; the full suite follows on main, red is ticketed [opt][flows]. Before a close, grep `memory/` and `design/` for the ticket's open path (1506) [morn].
-- Claims parse literally: close claims use a `**Ticket:**` line; a filing names its ticket on a Refs line; prose "Closes ticket 1618" is no claim; `raid_land.py` refused a short `**Ticket:** 1626` until given the path [filing][2351][1618][5930]. `--ruled-claims` must equal the body's claims [829e]. Ticket-only PRs go to merge at once. Verify-gate needs `repo=` [1618].
-- Gate records bind base and head. A sibling merge between gaze and gate voids the verdict; merge main in (no rebase) and narrow-gaze the merge commit [2402][45e1]. A commit after REVIEWED, even a test, makes the gate refuse without a round until a narrow gaze covers it (2492) [2492]. A deleted base ref now refuses with a pointer to `--base-ref` (1548) [2b68].
+- Claims parse literally: close claims use a `**Ticket:**` line; a filing names its ticket on a Refs line; prose "Closes ticket 1618" is no claim; `raid_land.py` refused a short `**Ticket:** 1626` until given the path [filing][2351][1618][5930]. `--ruled-claims` must equal the body's claims [829e]. For a single short claim, `forge.py normalize-claims` writes and reads back the path [claims]. Ticket-only PRs go to merge at once. Verify-gate needs `repo=` [1618].
+- Gate records bind base and head. A sibling merge can stale the verdict [2402], [45e1]. Rebase before each gate (`rules/git.md`). After a push, stale setup persisted until local and forge heads agreed [scratch]. A full-tier change after REVIEWED, even a test, makes the gate refuse without a round until a narrow gaze covers it (2492) [2492]. A deleted base ref refuses with a pointer to `--base-ref` (1548) [2b68].
 - Raid Phase 2: per-ticket reimagine at the lead's judgment; the Blind-Spot pass always runs (author, 1417). It changed most plans: a closed ruling deciding the outcome (1448 for 1549), deleted-base paths, a replay, checkpoint record conflicts [2f4a][2b68][6a5c][d24f]. A plan figure from one series was wrong for the store (1648 then 1653); a fix tested on invented fixtures matched no real command: real cases became fixtures [6a5c][1653].
 - **Receiving another project's ticket**: receiving Imagine with four premise checks, a ticket-only receipt PR before execution, sender branches preserved; a harness ticket whose work lives elsewhere was re-ticketed there after the author asked why (1552) [1552][1575]. The author kept the status quo plus owner wake (`filed from` log), premise check at pickup and parked askers (1544, PRs 2494-2497); doctor revisit at 20 foreign tickets or 2026-12-25 [tri][xobs]. Pickup corrected filed premises in 1548, 1549, 1624, 1648 and 1658 [2b68][2f4a][1624][1231][5b23].
 - Gaze of gate, merge or review machinery plans an other-family seat (`decorrelation.md`); family is a preference [xfam]. A seat that fails to start leaves a self-only answer: rerun [f7aa]. Review's bar is fixed before rounds; a third fix round is the author's; the fix-and-regate breaker parked a doc-only fix, and the author then ruled "KISS and drop" [cost][fc18]. Gaze rounds kept finding neighbouring gaps until the lifecycle was a state table [guic].
@@ -21,9 +21,12 @@ Rulings: [User rulings][source1]. Tags refer to source episodes.
 
 ## Open questions
 
-Seat-level attribution is lost in several forms: see the memory page. Gaze setup/closing consumed ~42%; faster orchestration awaits arena data.
+See the memory page for attribution gaps. Gaze setup/closing consumed ~42%; faster orchestration awaits arena data.
 
 ## Sources
+
+[claims]: ../journal/2026/2026-12-18-pr2772-normalize-claims-forge-verb.md
+[scratch]: ../journal/2026/2026-12-17-scratch-review.md
 
 - Provenance: [source inventory](../../design/memory-v8/source-inventory.md); revisions in [source-revisions.tsv](../../design/memory-v8/source-revisions.tsv).
 - Carried from the previous page, still in their episodes: seat parsing and reach lines [bdf7], local family from the grid row [f3ac], forged headless header [2102], headless Codex stdin [d225], reroll ancestry and delta gaze [3d5ae7], branch gaze carry-over [carry], long tails and contract greps [vel][29bf], moved head and forge lag [eve][1302], verify-gate repo/session [1634], forced notes rewind [1366], foreign-cwd PR resolution [hunt], unexplained full-suite failures [eve], auto-merge delay [cat], historical reruns [1303][roster].

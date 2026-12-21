@@ -11,6 +11,10 @@
 - **Agnostic check** (`scripts/check-agnostic.sh`) refuses absolute home paths in ticket logs and committed evidence (REROLLs on PRs 2464, 2552, 2567, 2593) and `github.com` even as plain text: cite repository and commit [gui][1575][96ff][d471][i4r].
 - **Docs.** `docs/` is git-ignored staging; design history in `design/` (1477); gaze's prose panel still names `conception/` for unrenamed projects [source18]. STATE capped at 40 lines; propagation enforced [source11].
 - **Taxonomy (author, 2026-10-30).** Rules are law, skills/scripts apply them, configuration regulates, memory is jurisprudence; a skill cites another's contract rather than paraphrasing [rulings]. Wording pins in tests are removed on sight [source19]. Instruction-sweep rulings: no model names in instructions, no private memory store [source12]. Hooks output is declarative [source13].
+- The infrastructure dashboard reads repository dependencies from CFF references. The reader orders dependencies first, without a central stack list or numeric ranks [infra].
+- Roar recognizes tracker children under level-two headings containing “children” when list items start with four-digit IDs. A missing file counts as open. Arena 1117 used prose, so the scan found no children there [tracker].
+- Short claim normalization goes through the forge adapter. The earlier direct edit failed on the classic projects field on padme. The intermittent failures remain unexplained [claims].
+
 ## Hazards
 - Route says "hard floor" for 230K and states the interface exception lines later; `rules/guards.md` does not define "interface session" [source16].
 - `claude doctor` (2.1.333) reports install health only, no per-skill section; `claude plugin validate` checks a skill copy; `skill_text_lint.py` crashes on a directory argument [hd].
@@ -18,6 +22,10 @@
 - Stop-hook ship state unverified (1164 closed).
 
 ## Sources
+
+[infra]: ../journal/2026/2026-12-14-roar-infra-dashboard-stack-order.md
+[tracker]: ../journal/2026/2026-12-18-raid-8c197a-tracker-children-list.md
+[claims]: ../journal/2026/2026-12-18-pr2772-normalize-claims-forge-verb.md
 
 - Carried claims and adapted native provenance: [accepted sixth report](../smelts/2026-11-01-sixth-smelt.md), [fifth native annex](../smelts/2026-10-30-fifth-smelt-native-notes.md), and [sixth native annex](../smelts/2026-11-01-sixth-smelt-native-notes.md).
 

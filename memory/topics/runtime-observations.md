@@ -5,15 +5,16 @@ no grid here. Rules loading per runtime: `rules/README.md` § Loading per runtim
 
 ## Current guidance
 - Claude Code levers (v2.1.267): a skill's `model:` never reaches children; `Agent`/`Workflow` inherit the session model unless each launch passes a short token; `effort:` pins the child; `Workflow opts.effort` is per call [source1]. Codex `spawn_agent` honours `model`/`reasoning_effort`; read the session header, not the self-report.
-- **Context ceilings** (author, 1497, 1499): `skills/route/ceilings.json`: 230K default, 450K for an interface session on Sol or Opus, 550K on Astra or Fable; workers, leads and unattended runs keep 230K [2358][1499]. Open: whether an attended raid is an interface session [2365].
+- **Context ceilings** (author, 1497, 1499): `skills/route/ceilings.json`: 230K default, 450K for an interface session on Sol or Opus, 550K on Astra or Fable; workers, leads and unattended runs keep 230K [2358][1499]. The audit kept the same result at 240K after adding service context metadata [dec21]. Whether an attended raid counts as an interface session remains open [2365].
 - **Routing** (author, 2026-12-02, option B): Sol 6.2 is the workhorse, Opus stays listed; the grid carries `gpt-6.2-sol` on Sol 6.1 measurements by the author's choice, with `measured_as` provenance, until arena benches 6.2 [sol][5930]. `codex exec -m gpt-6.2-sol` served gpt-6.2-sol [adb6]. The Opus 5.5/Fable 5.x safeguard fallback is in route § Safeguard fallback; the first-hand page read corrected an aggregator's "frontier-LLM-development classifier" [adb6][sol]. Trace cost tables were refreshed (1632): Haiku had been priced at ten times list [sol].
 - **Context audit** reads Claude Code, Codex and Pi and names the runtimes it read [2402][2407][2397]; trace tools share `transcript_spool.py` roots [075f]. **Rules reach every runtime** (re-probe 2026-11-01, 1424) [source2].
 - Pi: `pi --print` hangs on an open stdin (`</dev/null`). Pi 1.4.0 reads `~/.agents/skills`; unpinned children take the dispatcher's model [source4][source5]. Pi bash calls default to 600 s (1648); an inline `timeout N`, also after leading `cd x &&`, extends it to N+5 s (1653); an override above 2147483 s broke every call [6a5c][1653].
 - Headless `vibe -p` works as a read-only seat with `</dev/null` [source6]. padme's local LLM service changes within days [source7][source8].
+- In the #2749 archive run, all 17 eligible Codex threads matched both archive and decompressed backup by digest. A seat lacking a successful report stayed active [local].
 - Codex supplies other-family seats; a usage limit leaves none [source9]; its headless door pins `medium` [source10]. Seats launched as Luna reported Sol (2026-11-10, 1600); that seat's one finding cited the lead's old-main worktree, not the PR head: check a finding against the reviewed head before adopting it (2423) [45e1][1600].
 - Author rulings: design for all three runtimes (2026-10-21); the gaze orchestrator changes only from arena data (2026-10-29).
 ## Hazards
-- Native contexts expose no served model ID or effort; requested pins are not observed identities [masked]. Native slots cap at four: a gaze seat could not start until a coder freed one (2594, 2541) [d471][menus].
+- A native answer can omit model and effort even when the archive records both [dec16]. requested pins are not observed identities [masked]. Native slots cap at four: a gaze seat could not start until a coder freed one (2594, 2541) [d471][menus].
 - Automatic approval refused sending code to Anthropic or an external CLI when the child's context lacked the user's authorization (2527, 2582, 2594) [8484][rul][d471].
 - Pi loads only the first of `AGENTS.override.md`/`AGENTS.md`/`CLAUDE.md`; an unknown model gets another's settings; padme's `~/.pi/agent/agents/code-reviewer.md` is a FOREIGN file. Wrappers do not unset a caller's OpenRouter key. Vibe cannot report a provider-qualified id.
 - Reload a helper's `--help` in a long session (1307). A hook injected gaze notes into a Codex seat (2351) [2351].
@@ -21,6 +22,10 @@ no grid here. Rules loading per runtime: `rules/README.md` § Loading per runtim
 - Pi's 195-minute gaze on a local 27B recurs? Untested. Faster gaze orchestrator: hypothesis. One `timeout 300` call ran 820 s, cause not established [1653].
 
 ## Sources
+
+[dec16]: ../journal/2026/2026-12-16-raid-db72b7.md
+[dec21]: ../journal/2026/2026-12-21-raid-181493.md
+[local]: ../journal/2026/2026-12-15-roar-codex-history-and-local-pi.md
 
 - Carried claims and adapted native provenance: [accepted sixth report](../smelts/2026-11-01-sixth-smelt.md), [fifth native annex](../smelts/2026-10-30-fifth-smelt-native-notes.md), and [sixth native annex](../smelts/2026-11-01-sixth-smelt-native-notes.md).
 
