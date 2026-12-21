@@ -6,6 +6,9 @@ Author: MinhHaDuong
 --- log ---
 2026-12-19T10:10Z MinhHaDuong created
 2026-12-19T10:10Z reviewer note filed from arena smelt-20261219 (author decision 4 on the first Arena smelt, 2026-12-19). Sources: Arena native notes feedback-monitor-runs-is-the-job and feedback-autonomous-run-brief. Duplicate check: no open harness ticket or PR on run monitoring or per-wave cleanup.
+2026-12-21T11:54Z reviewer Receiving Imagine and pickup recorded in Receiver review. Priority and execution authorized separately by the all-open raid.
+2026-12-21T11:55Z reviewer Plan: check resident headroom and an inherited run with repeated start refusals. Add bounded monitoring guidance and reconcile retained, queued and merged cleanup outcomes at wave boundaries. Walk through delayed merges and test existing cleanup protections.
+2026-12-21T11:56Z reviewer Feasibility WARN: 94 resident characters available. Keep operational detail in the existing guidance. Reuse landing cleanup.
 
 --- body ---
 ## Request (filed from arena)
@@ -67,3 +70,12 @@ Not proposed (Arena-specific): "smoke as coverage, not a matrix".
 - [ ] The harness accepts, amends or declines (a) and (b) with its reasons.
 - [ ] If accepted, each lands where the harness chooses, with its own test
       or check where one applies.
+
+## Receiver review (harness, 2026-12-21)
+
+1. **Facts against framing.** The reported four-hour delay is Arena evidence. The harness covers bounded waits in rules/coding-bash.md and raid executors in the checkpoint procedure. Neither covers progress of inherited non-agent jobs. Raid already requests cleanup per successful merge. Queued and retained trees need reconciliation.
+2. **Duplicates and overlap.** No competing open ticket or PR. Ticket 1312 deferred a separate supervisor. Ticket 1664 protects live worktrees during cleanup.
+3. **Ownership.** The harness owns run supervision guidance and wave boundaries. The author controls their processes.
+4. **Standing rulings.** Respect authorization, existing cleanup preflights, and the resident budget. Keep the final roar.
+
+**Disposition.** Accept (a) with monitoring until completion or handoff, safe retries only, and permission before stopping author processes. Amend (b) to reconcile each wave’s actual cleanup outcomes without a second cleanup mechanism.
