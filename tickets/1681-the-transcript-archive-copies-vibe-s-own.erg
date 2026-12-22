@@ -1,0 +1,45 @@
+%erg 0.1
+Title: The transcript archive copies Vibe's own session logs
+Created: 2026-12-22
+Author: Claude
+
+--- log ---
+2026-12-22T21:08Z Claude created
+2026-12-22T21:08Z Minh-Ha-Duong filed from cadens 0060
+
+--- body ---
+## Context
+
+Filed from cadens 0060. The author ruled on 2026-12-22 that Vibe, Pi and Codex
+sessions be collected on both hosts, continuously.
+
+`NAMED_ROOTS` in `scripts/transcript_spool.py` gives Vibe one root, the spool.
+Vibe also keeps its own logs under `~/.vibe/logs/session`, which no run copies.
+
+Observed on 2026-12-22 (counts only):
+
+- doudou: 4205 live files, 2026-09 to 2026-12, 845 MB; no `raw/doudou/vibe`.
+- padme: 5465 live files, 507 MB; `raw/padme/vibe` has 141 files, all from the
+  spool layout, the newest dated 2026-11-23, while live logs run to 2026-12-18.
+
+Whether Vibe prunes these logs is not established. A one-off verified copy of
+both trees is in `exports/vibe/<host>-2026-12-22/` under each archive root.
+
+## Request
+
+- The nightly archive copies Vibe's own session logs on each host, beside the
+  spool, and an archived file can still be attributed to its root.
+- `source_of` raises for a runtime with two roots and no depth rule, so Vibe
+  needs one. Spool paths start with a seat id (`<UTC stamp>-<pid>/`); live
+  paths start with `unified/`, `session_*/`, `plugins/`, `active/` or
+  `continue-pointers/`.
+
+The method, and whether caches such as `plugins/` are worth copying, belong to
+this project.
+
+## Exit criteria
+
+- [ ] After a nightly run on each host, `raw/<host>/vibe` holds the live
+  sessions older than a day
+- [ ] `source_of('vibe', path)` tells live from spool, with a test
+- [ ] The README beside the archive names the new root
