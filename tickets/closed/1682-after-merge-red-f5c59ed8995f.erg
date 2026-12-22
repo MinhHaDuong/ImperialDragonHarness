@@ -2,10 +2,12 @@
 Title: After-merge red on main f5c59ed8995f: pytest-guard
 Created: 2026-12-22
 Author: merge-gate
+Closed: autoclosed — PR #2794
 
 --- log ---
 2026-12-22T21:19Z merge-gate created
 2026-12-22T21:42Z Minh-Ha-Duong note environmental: doudou's Ubuntu nodejs 22.22.1+dfsg is built without amaro (process.features.typescript=false), so every --experimental-strip-types call in tests/test_pi_bash_default_timeout.py dies with ERR_NO_TYPESCRIPT; PR 2792 (merge f5c59ed8995f) touched only tickets/, so the red cannot be its doing. Gate-note history: the failure occurs only on doudou (f5c59ed8995f 21:12Z, 1c2ea4b51 21:20Z), never on padme, whose tarball node v22.23.1 strips types. Repair: the file skips when node lacks TS stripping; on doudou make check-tests now passes (4076 passed, 30 skipped); positive control on padme with the old code: 25 passed.
+2026-12-22T22:00Z Minh Ha-Duong closed — autoclosed — PR #2794
 
 --- body ---
 ## Context
