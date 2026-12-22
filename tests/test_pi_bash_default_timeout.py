@@ -20,7 +20,27 @@ ROOT = Path(__file__).resolve().parents[1]
 EXTENSION = ROOT / "adapters" / "pi" / "extensions" / "idh-guard.ts"
 DRIVER = ROOT / "tests" / "fixtures" / "pi_bash_timeout_driver.mjs"
 
-pytestmark = [pytestmark, pytest.mark.skipif(shutil.which("node") is None, reason="node not installed")]
+def _node_strips_typescript() -> bool:
+    """True when node is present and built with TypeScript stripping (amaro).
+
+    Distro node builds (e.g. Ubuntu's nodejs package) can lack amaro: the
+    driver's --experimental-strip-types then fails with ERR_NO_TYPESCRIPT on
+    every call (ticket 1682). Skip rather than fail: the behaviour is covered
+    on hosts whose node strips types.
+    """
+    if shutil.which("node") is None:
+        return False
+    proc = subprocess.run(
+        ["node", "-p", "process.features.typescript"],
+        capture_output=True, text=True, timeout=30,
+    )
+    return proc.returncode == 0 and proc.stdout.strip() not in ("", "false", "undefined")
+
+
+pytestmark = [pytestmark, pytest.mark.skipif(
+    not _node_strips_typescript(),
+    reason="node not installed or built without TypeScript stripping support",
+)]
 
 
 def drive(env_value=None):
