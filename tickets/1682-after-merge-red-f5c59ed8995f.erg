@@ -1,0 +1,53 @@
+%erg 0.1
+Title: After-merge red on main f5c59ed8995f: pytest-guard
+Created: 2026-12-22
+Author: merge-gate
+
+--- log ---
+2026-12-22T21:19Z merge-gate created
+
+--- body ---
+## Context
+
+Opened by `merge-gate.py run-after --open-ticket` (ticket 1251): the full
+declared set failed on main after a merge.
+
+Tip: f5c59ed8995fe16311c2c96bfc3b40d3558557d4
+Failing checks: pytest-guard
+Last green after-merge tip: 3dc9a26656d23a0a977454530762b47b7bbf0a96
+Merges since (first parent, newest first):
+- f5c59ed8995f Merge pull request #2792 from MinhHaDuong/ticket-vibe-live-root
+
+Failed tests (check, test id):
+- pytest-guard tests/test_pi_bash_default_timeout.py::test_untimed_bash_gets_default_and_note_on_timeout
+- pytest-guard tests/test_pi_bash_default_timeout.py::test_explicit_timeout_is_kept_and_not_attributed_to_default
+- pytest-guard tests/test_pi_bash_default_timeout.py::test_no_note_without_timeout_error_and_other_tools_untouched
+- pytest-guard tests/test_pi_bash_default_timeout.py::test_command_failing_with_its_own_timeout_text_is_not_blamed_on_the_default
+- pytest-guard tests/test_pi_bash_default_timeout.py::test_env_override_applies_when_valid
+- pytest-guard tests/test_pi_bash_default_timeout.py::test_override_at_pi_maximum_is_accepted
+- pytest-guard tests/test_pi_bash_default_timeout.py::test_invalid_override_falls_back_to_600[0]
+- pytest-guard tests/test_pi_bash_default_timeout.py::test_invalid_override_falls_back_to_600[-5]
+- pytest-guard tests/test_pi_bash_default_timeout.py::test_invalid_override_falls_back_to_600[abc]
+- pytest-guard tests/test_pi_bash_default_timeout.py::test_invalid_override_falls_back_to_600[Infinity]
+- pytest-guard tests/test_pi_bash_default_timeout.py::test_invalid_override_falls_back_to_600[]
+- pytest-guard tests/test_pi_bash_default_timeout.py::test_invalid_override_falls_back_to_600[1e9]
+- pytest-guard tests/test_pi_bash_default_timeout.py::test_invalid_override_falls_back_to_600[2147484]
+- pytest-guard tests/test_pi_bash_default_timeout.py::test_leading_inline_timeout_above_default_is_not_cut_at_default
+- pytest-guard tests/test_pi_bash_default_timeout.py::test_inline_timeout_with_options_and_minutes_unit
+- pytest-guard tests/test_pi_bash_default_timeout.py::test_inline_timeout_shorter_than_default_keeps_default
+- pytest-guard tests/test_pi_bash_default_timeout.py::test_inline_timeout_beyond_pi_maximum_is_clamped
+- pytest-guard tests/test_pi_bash_default_timeout.py::test_explicit_tool_timeout_beats_inline_timeout
+- pytest-guard tests/test_pi_bash_default_timeout.py::test_unrecognised_forms_keep_default[inlineUnknownForm]
+- pytest-guard tests/test_pi_bash_default_timeout.py::test_unrecognised_forms_keep_default[inlineNoBound]
+- pytest-guard tests/test_pi_bash_default_timeout.py::test_inline_timeout_scales_with_env_default_floor
+- pytest-guard tests/test_pi_bash_default_timeout.py::test_cd_prefix_and_opening_paren_are_stripped_before_matching[cdPrefix2400-2400]
+- pytest-guard tests/test_pi_bash_default_timeout.py::test_cd_prefix_and_opening_paren_are_stripped_before_matching[cdParen1800-1800]
+- pytest-guard tests/test_pi_bash_default_timeout.py::test_cd_prefix_and_opening_paren_are_stripped_before_matching[cdTwice-900]
+- pytest-guard tests/test_pi_bash_default_timeout.py::test_timeout_after_other_commands_stays_unrecognised
+
+## Exit criteria
+
+- [ ] The checks named above pass on the repairing request's candidate, or the
+      red is shown to be environmental, its cause quoted from the after-merge log.
+
+Monitor, not a criterion: the after-merge record on the tip that lands the repair.
