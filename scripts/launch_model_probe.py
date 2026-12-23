@@ -22,10 +22,12 @@ import subprocess
 import sys
 import time
 from dataclasses import dataclass
+from datetime import datetime
 from pathlib import Path
 from typing import Callable, Iterable
 
 import transcript_spool
+from launch_line import UUID
 from trace_events import open_lines
 from transcript_archive import destination
 
@@ -135,6 +137,137 @@ def launch_served(row: dict) -> list[str]:
                 except RuntimeError:
                     return []
     return []
+
+
+def claude_transcripts(session: str):
+    """Live parent and child transcripts, deduplicated by resolved file."""
+    root = transcript_spool.named_root("claude", "projects")
+    paths = [(session, p) for p in root.glob(f"*/{session}.jsonl")]
+    for path in root.glob(f"*/{session}/subagents/agent-*.jsonl"):
+        if re.fullmatch(r"agent-[0-9a-f]+", path.stem):
+            paths.append((f"{session}.{path.stem.removeprefix('agent-')}", path))
+    found = {}
+    for ref, path in sorted(paths):
+        try:
+            target = path.resolve(strict=True)
+            if target.is_file():
+                found.setdefault(target, ref)
+        except (OSError, RuntimeError):
+            continue
+    return [(ref, path) for path, ref in found.items()]
+
+
+RUN_ID = re.compile(r"(?m)^run_id=(gz-[A-Za-z0-9-]+)(?=\s|$)")
+
+
+def claude_gaze_evidence(path, since=None):
+    """(setup run ids, initial user prompt, close call) from one transcript."""
+    ids, prompt, closed = set(), "", False
+    try:
+        with path.open(encoding="utf-8", errors="replace") as stream:
+            for row in _rows(line for line in stream if
+                             (not prompt and '"user"' in line) or "run_id=" in line or "gaze_close.py" in line):
+                message = row.get("message")
+                if not isinstance(message, dict):
+                    continue
+                blocks = message.get("content")
+                if row.get("type") == "user" and isinstance(blocks, str) and not prompt:
+                    prompt = blocks
+                    if since is not None and isinstance(stamp := row.get("timestamp"), str):
+                        try:
+                            if datetime.fromisoformat(stamp.replace("Z", "+00:00")).timestamp() < since:
+                                prompt = " "  # the first prompt belongs to an earlier run
+                        except (ValueError, OverflowError, OSError):
+                            prompt = " "
+                for block in blocks if isinstance(blocks, list) else ():
+                    if not isinstance(block, dict):
+                        continue
+                    if row.get("type") == "user" and block.get("type") == "tool_result" and not block.get("is_error"):
+                        body = block.get("content")
+                        text = [body] if isinstance(body, str) else [
+                            part["text"] for part in body if isinstance(part, dict)
+                            and part.get("type") == "text" and isinstance(part.get("text"), str)
+                        ] if isinstance(body, list) else []
+                        for item in text:
+                            ids.update(RUN_ID.findall(item))
+                    if row.get("type") == "assistant" and block.get("type") == "tool_use" and block.get("name") == "Bash":
+                        inputs = block.get("input")
+                        if isinstance(inputs, dict) and "gaze_close.py" in str(inputs.get("command", "")):
+                            closed = True
+    except OSError:
+        return set(), "", False
+    return ids, prompt, closed
+
+
+def panel_prompt_seats(prompt: str, panel: Path, seats: set[str]) -> set[str]:
+    path = re.escape(str(panel.absolute()))
+    mentions = re.findall(rf"(?<![\w/.-]){path}/([\w-]+)\.md(?:\.part)?(?![\w./-])", prompt)
+    return set(mentions) & seats
+
+
+def claude_panel_links(session: str, panel: Path, names: set[str]):
+    """Link the coordinator by its frozen run ID, native seats by their single report target."""
+    try:
+        state = panel / "entry-state.json"
+        since = state.stat().st_mtime
+        entry = json.loads(state.read_text())
+        run_id = entry.get("run_id") if isinstance(entry, dict) else None
+    except (OSError, ValueError):
+        run_id, since = None, None
+    coordinators, seats = [], {}
+    for ref, path in claude_transcripts(session):
+        ids, prompt, closed = claude_gaze_evidence(path, since)
+        if isinstance(run_id, str) and run_id in ids:
+            coordinators.append((ref, path))
+        if ids or closed or ref == session:
+            continue
+        targets = panel_prompt_seats(prompt, panel, names)
+        if len(targets) == 1:
+            seats.setdefault(targets.pop(), []).append((ref, path))
+    return (coordinators[0] if len(coordinators) == 1 else None,
+            {seat: hits[0] for seat, hits in seats.items() if len(hits) == 1})
+
+
+def writer_transcripts(runtime: str, ref: str):
+    """Find transcripts for an explicit writer ID, live first, then available host archives."""
+    parent, dot, child = ref.partition(".")
+    if not re.fullmatch(UUID, parent):
+        return
+    if runtime == "codex" and not dot:
+        pattern = f"**/rollout-*-{parent}.jsonl"
+    elif runtime == "claude" and (not dot or re.fullmatch(r"[0-9a-f]+", child)):
+        pattern = f"*/{parent}/subagents/agent-{child}.jsonl" if dot else f"*/{parent}.jsonl"
+    else:
+        return
+    for root in transcript_spool.source_roots(runtime):
+        yield from (path for path in root.glob(pattern) if path.is_file())
+    try:
+        raw = transcript_spool.archive_root() / "raw"
+        yield from (path for path in raw.glob(f"*/{runtime}/{pattern}.zst") if path.is_file())
+    except RuntimeError:
+        pass
+
+
+def writer_cwd(runtime: str, ref: str, path: Path) -> str | None:
+    """The recorded launch cwd, from the transcript's own identity metadata."""
+    parent, _, child = ref.partition(".")
+
+    def recorded(lines):
+        for row in _rows(lines):
+            if runtime == "codex" and row.get("type") == "session_meta":
+                meta = row.get("payload")
+                return meta.get("cwd") if isinstance(meta, dict) and meta.get("id") == parent else None
+            if runtime == "claude" and row.get("type") in ("user", "assistant") and row.get("cwd"):
+                return row["cwd"] if row.get("sessionId") == parent and (row.get("agentId") or "") == child else None
+        return None
+
+    try:
+        if path.suffix == ".zst":
+            return recorded(open_lines(path))
+        with path.open(encoding="utf-8", errors="replace") as stream:
+            return recorded(stream)
+    except (OSError, subprocess.SubprocessError):
+        return None
 
 
 def probe_claude(lines: Iterable[str], file: str, child_lines: Callable[[str], Iterable[str] | None]) -> list:

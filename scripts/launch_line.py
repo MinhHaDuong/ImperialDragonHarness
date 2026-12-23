@@ -27,6 +27,24 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 NOT_CAPTURED, NOT_EXPORTED = 'not captured', 'not exported'
 CODEX_ID = re.compile(r'^session id: ([0-9A-Za-z-]+)', re.M)
+UUID = r'[0-9a-fA-F]{8}(?:-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}'
+SEAT_ID = r'\d{8}T\d{6}Z-\d+'
+SESSION_REF = re.compile(rf'(?:{UUID}(?:\.[0-9a-f]+)?|{SEAT_ID})')
+
+
+def public_session(row: dict) -> str:
+    """Translate a private launch reference into an opaque note field."""
+    runtime = row.get('child_runtime')
+    if runtime in ('pi', 'aider', 'vibe'):
+        sid = row.get('seat_id')
+        pattern = SEAT_ID
+        if not isinstance(row.get('child_session'), str) or not row['child_session'].startswith('/'):
+            return 'not-stated'
+    elif runtime in ('claude', 'codex'):
+        sid, pattern = row.get('child_session'), UUID
+    else:
+        return 'not-stated'
+    return sid if isinstance(sid, str) and re.fullmatch(pattern, sid) else 'not-stated'
 
 
 def _load(name: str):

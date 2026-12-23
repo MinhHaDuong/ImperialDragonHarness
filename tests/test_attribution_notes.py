@@ -4,6 +4,7 @@ gaze answers carry the reviewer lines, and the block is assembled from notes for
 
 import argparse
 import importlib.util
+import json
 import subprocess
 import sys
 from pathlib import Path
@@ -73,6 +74,10 @@ def offline(monkeypatch):
     return calls
 
 
+def unstated(*lines):
+    return [line + " · session=not-stated" for line in lines]
+
+
 def writers_of(repo, rid):
     return [e["line"] for e in rn.entries(str(repo), rid) if e["kind"] == "writer"]
 
@@ -80,7 +85,7 @@ def writers_of(repo, rid):
 @pytest.mark.parametrize("unit", ["pr:7", "branch:feat"])
 def test_record_writer_is_local_both_modes(repo, offline, unit):
     rid = ar.record_writer(str(repo), WRITER, unit, branch="feat")
-    assert writers_of(repo, rid) == [WRITER]
+    assert writers_of(repo, rid) == unstated(WRITER)
     if unit.startswith("pr:"):
         assert rn.find_unit(str(repo), unit) == rid
     else:
@@ -92,7 +97,7 @@ def test_record_writer_reuses_the_review_gaze_opened(repo, offline):
     rid = rn.open_review(str(repo), "feat", "origin/main", unit="pr:7", remote="")
     assert ar.record_writer(str(repo), PLANNER, "pr:7") == rid
     assert ar.record_writer(str(repo), WRITER, "pr:7") == rid
-    assert writers_of(repo, rid) == [PLANNER, WRITER]
+    assert writers_of(repo, rid) == unstated(PLANNER, WRITER)
 
 
 @pytest.mark.parametrize("line", ["writer: runtime=x · effort=y · model=bare", REVIEWER, "nonsense"])
@@ -129,7 +134,7 @@ def test_block_from_notes_parses_strict(repo, unit, pr_line):
     gazed(repo, unit)
     text, status = ar.notes_block(str(repo), unit, "work")
     assert status == "ok"
-    assert text.splitlines() == ["kind: review-attribution", pr_line, PLANNER, WRITER, REVIEWER, FINDING]
+    assert text.splitlines() == ["kind: review-attribution", pr_line, *unstated(PLANNER, WRITER), REVIEWER, FINDING]
     record = ar.parse_record(text, strict=True)
     assert record["writer"]["step"] == "execute" and record["reviewers"][0]["seat"] == "a"
 
@@ -143,7 +148,7 @@ def test_block_from_notes_keeps_the_latest_writer_per_step_and_every_attempt(rep
     text, status = ar.notes_block(str(repo), "pr:7", "work")
     assert status == "ok", status
     lines = text.splitlines()
-    assert later in lines and WRITER not in lines
+    assert unstated(later)[0] in lines and unstated(WRITER)[0] not in lines
     assert lines.count(REVIEWER) == 2  # one line per review attempt, as the body carried them
 
 
@@ -263,7 +268,7 @@ def test_no_writer_entry_lands_and_captures_without_invalid(repo, monkeypatch, c
 def test_ensure_writer_never_overwrites_a_raid_writer(repo):
     rid = gazed(repo, "pr:7")
     assert ar.ensure_writer(str(repo), "pr:7", "claude-code", "claude-opus-5-5") is None
-    assert writers_of(repo, rid) == [PLANNER, WRITER]
+    assert writers_of(repo, rid) == unstated(PLANNER, WRITER)
 
 
 def test_ensure_writer_reads_the_session_env_and_names_what_is_missing(repo, monkeypatch):
@@ -357,3 +362,58 @@ def test_unobserved_pi_reviewer_and_finding_are_captured(repo, monkeypatch):
     assert reviewer["model-state"] == "not-observed" and reviewer["requested"] == "padme/qwen-pin"
     assert "model" not in reviewer
     assert reviewer["findings"][0]["anchor"] == "scripts/x.py:3"
+
+
+def test_absent_writer_launch_does_not_use_recorder_session(repo, monkeypatch, tmp_path):
+    monkeypatch.setenv("CLAUDE_CODE_SESSION_ID", "781cabc0-0b41-460d-8947-e4f158fed655")
+    rid = ar.record_writer(str(repo), WRITER, "pr:7", branch="feat")
+    assert ar.identity(writers_of(repo, rid)[0][8:], writer=True).get("session") == "not-stated"
+    ledger = tmp_path / "launches.jsonl"
+    monkeypatch.setattr(ar.launch_line, "launches_path", lambda: ledger)
+    launch_id = "20261223T130101Z-1234"
+    row = dict(seat_id=launch_id, child_runtime="pi", unit="pr:7", cwd=str(repo),
+               child_session=str(tmp_path / "PRIVATE-WRITER-DIR-CANARY" / "session.jsonl"))
+    ledger.write_text(json.dumps(row) + "\n")
+    writer = WRITER.replace("runtime=claude-code", "runtime=pi")
+    ar.record_writer(str(repo), writer, "pr:7", launch_id=launch_id)
+    block = ar.notes_record(str(repo), rid, "fixture")
+    assert "PRIVATE-WRITER-DIR-CANARY" not in ar.put_block("Fixture PR", block)
+    assert ar.identity(writers_of(repo, rid)[-1][8:], writer=True)["session"] == launch_id
+    ledger.write_text(json.dumps(row | {"unit": "pr:8"}) + "\n")
+    ar.record_writer(str(repo), writer, "pr:7", launch_id=launch_id)
+    assert ar.identity(writers_of(repo, rid)[-1][8:], writer=True)["session"] == "not-stated"
+
+
+@pytest.mark.parametrize('door', ['codex', 'claude'])
+def test_writer_session_joins_transcript_cwd_without_a_launch(repo, monkeypatch, tmp_path, door):
+    sid = '781cabc0-0b41-460d-8947-e4f158fed655'
+    ref = sid if door == 'codex' else f'{sid}.abc123'
+    monkeypatch.setenv('CODEX_HOME', str(tmp_path / 'codex'))
+    monkeypatch.setenv('CLAUDE_CONFIG_DIR', str(tmp_path / 'claude'))
+    monkeypatch.setenv('IDH_ARCHIVE_ROOT', str(tmp_path / 'archive'))
+    if door == 'codex':
+        transcript = tmp_path / 'codex' / 'sessions' / f'rollout-fixture-{sid}.jsonl'
+        event = {'type': 'session_meta', 'payload': {'id': sid, 'cwd': str(repo)}}
+    else:
+        transcript = tmp_path / 'claude' / 'projects' / '-fixture' / sid / 'subagents' / 'agent-abc123.jsonl'
+        event = {'type': 'user', 'sessionId': sid, 'agentId': 'abc123', 'cwd': str(repo)}
+    transcript.parent.mkdir(parents=True)
+    transcript.write_text(json.dumps(event) + '\n')
+    writer = WRITER.replace('runtime=claude-code', f'runtime={door}')
+    source = {'session_id': ref}
+    rid = ar.record_writer(str(repo), writer, 'pr:7', branch='feat', **source)
+    assert ar.identity(writers_of(repo, rid)[-1][8:], writer=True)['session'] == ref
+    root = tmp_path / ('codex/sessions' if door == 'codex' else 'claude/projects')
+    packed = tmp_path / 'archive/raw/fixture-host' / door / transcript.relative_to(root)
+    packed = packed.with_suffix('.jsonl.zst')
+    packed.parent.mkdir(parents=True)
+    with packed.open('wb') as out:
+        subprocess.run(['zstd', '-c', transcript], stdout=out, check=True)
+    transcript.unlink()
+    ar.record_writer(str(repo), writer, 'pr:7', **source)
+    assert ar.identity(writers_of(repo, rid)[-1][8:], writer=True)['session'] == ref
+    packed.unlink()
+    event.get('payload', event)['cwd'] = str(tmp_path / 'removed-worktree')
+    transcript.write_text(json.dumps(event) + '\n')
+    ar.record_writer(str(repo), writer, 'pr:7', **source)
+    assert ar.identity(writers_of(repo, rid)[-1][8:], writer=True)['session'] == 'not-stated'

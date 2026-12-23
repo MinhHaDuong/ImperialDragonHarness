@@ -365,7 +365,18 @@ def answer_of(door: dict, text: str) -> str:
 RAW_KEEP_BYTES = 256 * 1024  # one seat's kept output; a bound, not a quota
 
 
-def keep_raw(name: str, source: Path, sid: str | None = None) -> str | None:
+def raw_digest(path: Path) -> str | None:
+    try:
+        digest = hashlib.sha256()
+        with path.open('rb') as stream:
+            for block in iter(lambda: stream.read(1024 * 1024), b''):
+                digest.update(block)
+        return digest.hexdigest()
+    except OSError:
+        return None
+
+
+def keep_raw(name: str, source: Path, sid: str | None = None, *, complete: bool = False) -> str | None:
     """Copy a seat's output as received to `<archive>/raw/<host>/seat-raw/<seat id>-<name>.raw`.
 
     The panel dies with the review tree, so a refused seat's bytes would be gone before anyone
@@ -378,7 +389,7 @@ def keep_raw(name: str, source: Path, sid: str | None = None) -> str | None:
         return  # the seat wrote nothing
     try:
         with source.open('rb') as stream:
-            data = stream.read(RAW_KEEP_BYTES)
+            data = stream.read() if complete else stream.read(RAW_KEEP_BYTES)
         if not data:
             return
         directory = transcript_spool.raw_dir() / 'seat-raw'

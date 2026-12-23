@@ -314,7 +314,8 @@ record the `writer: step=plan` and `writer: step=execute` lines (identity as
 the seats reported it, effort `not-stated` unless set at launch) on the unit's
 review on notes, locally, with no network call (ticket 1307):
 `python3 "$IDH_ROOT/scripts/attribution_record.py" --record-writer '<line>' --unit pr:<n>`
-(no forge: `--unit branch:<name>`). A non-zero exit is a visible capture
+(no forge: `--unit branch:<name>`). Pass `--writer-session <id>` when the
+coder has a Codex or Claude transcript ID. A non-zero exit is a visible capture
 failure, not a silent skip. Nothing edits the PR body before landing, which
 renders the block from notes (`raid_land.py`).
 Line fields and order: `skills/merge/references/claims.md` § Line formats; a

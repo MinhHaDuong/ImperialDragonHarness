@@ -224,6 +224,7 @@ When the work shows the plan was wrong, replan and announce why.
   records the reviewer lines; when no orchestrator records the writer lines (a raid does),
   record your own once the review exists, locally:
   `python3 "$IDH_ROOT/scripts/attribution_record.py" --record-writer '<line>' --unit pr:<n>|branch:<branch>`.
+  Pass `--writer-session <id>` when recording a coder with a Codex or Claude transcript ID.
 
 ## Celebrate
 

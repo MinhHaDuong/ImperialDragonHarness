@@ -29,7 +29,8 @@ class Keep(Exception):
     """The evidence does not authorize retirement."""
 
 
-RAW = re.compile(r"raw-output: seat=([\w-]+) · door=codex · model=[\w./:+-]+ · raw_id=(\d{8}T\d{6}Z-\d+)")
+RAW = re.compile(r"raw-output: seat=([\w-]+) · door=codex · model=[\w./:+-]+ · raw_id=(\d{8}T\d{6}Z-\d+)"
+                 r"(?: · sha256=(?:[a-f0-9]{64}|missing))?")
 
 
 def evidence(repo):

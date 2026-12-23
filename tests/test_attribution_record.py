@@ -447,3 +447,19 @@ def test_skills_wire_the_helper_modes():
     assert "--capture-unit" in roar
     raid = (ROOT / "skills" / "raid" / "SKILL.md").read_text()
     assert "--record-writer" in raid
+
+
+def test_session_fields_extend_legacy_records(reader):
+    old = reader.parse_record(RECORD)
+    assert "session" not in old["writer"] and "session" not in old["reviewers"][0]
+    sid = "781cabc0-0b41-460d-8947-e4f158fed655"
+    new = RECORD.replace("effort=standard", f"effort=standard · session={sid}", 1)
+    new = new.replace("status: ran", f"session={sid}.a123b · status: ran", 1)
+    try:
+        record = reader.parse_record(new)
+    except ValueError:
+        record = {}
+    assert record.get("writer", {}).get("session") == sid
+    assert record["reviewers"][0]["session"] == f"{sid}.a123b"
+    with pytest.raises(ValueError):
+        reader.parse_record(new.replace(f"session={sid}", "session=PRIVATE-DIR-CANARY/report.jsonl", 1))

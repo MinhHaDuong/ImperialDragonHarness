@@ -691,3 +691,63 @@ def test_headless_failed_review_keeps_attested_model(transcript_seat):
     os.utime(status, (stamp + 2, stamp + 2))
     result = run('identities', str(panel), env=env)
     assert 'model=anthropic/claude-served · status: failed' in result.stdout, result
+
+
+@pytest.mark.parametrize('door', ['claude', 'codex', 'pi', 'aider', 'vibe'])
+def test_launch_session_is_opaque_on_notes_and_in_body(transcript_seat, door):
+    panel, env, archive, row, _, _ = transcript_seat
+    sid = '781cabc0-0b41-460d-8947-e4f158fed655'
+    by_path = door in ('pi', 'aider', 'vibe')
+    row.update(child_runtime=door,
+               child_session=str(panel / 'PRIVATE-DIR-CANARY' / 'PRIVATE-FILE-CANARY') if by_path else sid)
+    archive.write_text(json.dumps(row) + '\n')
+    result = run('identities', str(panel), env=env)
+    rendered = subprocess.run(
+        [sys.executable, '-c', '''import attribution_record as ar, gaze_close, sys
+line = gaze_close.attribution_lines("", sys.stdin.read().splitlines())[0][0]
+print(line)
+print(ar.append_line("", line, pr=7, project="fixture"))
+'''], input=result.stdout, capture_output=True, text=True, cwd=SCRIPT.parent, check=True)
+    assert 'PRIVATE-DIR-CANARY' not in rendered.stdout and 'PRIVATE-FILE-CANARY' not in rendered.stdout
+    assert rendered.stdout.count(f"session={row['seat_id'] if by_path else sid}") == 2
+
+
+@pytest.mark.parametrize('seat', ['self', 'reader'])
+def test_claude_fork_is_bound_to_the_report_and_ambiguity_is_missing(tmp_path, seat):
+    proof = 'worker: model=anthropic/fixture · family=anthropic\nclear: src/item.py:3\n'
+    panel = _plan(tmp_path, [f'{seat}\t{seat}\tanthropic\tgaze'], {seat: proof})
+    sid = '781cabc0-0b41-460d-8947-e4f158fed655'
+    env = {**launched(tmp_path), 'CLAUDE_CONFIG_DIR': str(tmp_path / 'claude'),
+           'CLAUDE_CODE_SESSION_ID': sid}
+    children = Path(env['CLAUDE_CONFIG_DIR']) / 'projects' / '-fixture' / sid / 'subagents'
+    children.mkdir(parents=True)
+    (children.parent.with_suffix('.jsonl')).write_text('{}\n')
+    rid = 'gz-20261223T130101Z-1234'
+    (panel / 'entry-state.json').write_text(json.dumps({'run_id': rid}))
+    targets = [('abc123', panel / f'{seat}.md'), ('def456', panel.parent / 'other' / f'{seat}.md')]
+    for aid, report in targets:
+        prompt = {'type': 'user', 'sessionId': sid, 'agentId': aid, 'isSidechain': True,
+                  'message': {'content': f'Write the seat report to {report}.part, then rename it.'}}
+        result = {'type': 'user', 'message': {'content': [{'type': 'tool_result', 'content':
+                  f'status: fixture\nrun_id={rid if aid == "abc123" else rid + "-other"}\n'}]}}
+        assistant = {'type': 'assistant', 'message': {'model': 'claude-served-fixture',
+                     'content': [{'type': 'tool_use', 'name': 'Bash',
+                                  'input': {'command': 'cat > "$P/report.md.part" <<EOF'}}]}}
+        rows = [prompt, result, assistant] if seat == 'self' or aid == 'def456' else [prompt, assistant]
+        (children / f'agent-{aid}.jsonl').write_text(''.join(json.dumps(row) + '\n' for row in rows))
+    alias = children.parent.parent.parent / '-alias' / sid / 'subagents'
+    alias.mkdir(parents=True)
+    (alias / 'agent-abc123.jsonl').symlink_to(children / 'agent-abc123.jsonl')
+    (alias / 'agent-bad.jsonl').symlink_to(children / 'missing.jsonl')
+    args = ('identities', str(panel), '--session-runtime', 'claude-code')
+    found = run(*args, env=env)
+    assert f'session={sid}.abc123' in found.stdout, found
+    if seat == 'reader':
+        assert 'model=anthropic/claude-served-fixture' in found.stdout
+    (children / 'agent-def456.jsonl').write_text(
+        (children / 'agent-abc123.jsonl').read_text().replace('abc123', 'def456'))
+    ambiguous = run(*args, env=env)
+    assert sid not in ambiguous.stdout
+    if seat == 'self':
+        (panel / 'entry-state.json').unlink()
+        assert sid not in run(*args, env=env).stdout

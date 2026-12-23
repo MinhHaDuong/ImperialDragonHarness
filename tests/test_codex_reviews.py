@@ -168,3 +168,15 @@ def test_apply_requires_scope_and_verifiable_backup(pilot):
     invoke("--review", rid, "--apply", expected=1)
     assert (home / "calls").read_text().splitlines() == [ids["safe"]]
     assert all(p.exists() for p in paths.values())
+
+
+def test_raw_link_reader_accepts_unhashed_and_hashed_notes(monkeypatch):
+    import codex_reviews as cr
+
+    prefix = 'raw-output: seat=reader · door=codex · model=mock · raw_id='
+    old, new = '20261214T001100Z-1', '20261214T001100Z-2'
+    answer = {"kind": "answer", "text": f"{prefix}{old}\n{prefix}{new} · sha256={'b' * 64}"}
+    monkeypatch.setattr(cr.review_notes, "listing_entries", lambda repo: [answer])
+    _, links = cr.evidence(".")
+    assert links.get(("reader", old)) == [answer]
+    assert links.get(("reader", new)) == [answer]

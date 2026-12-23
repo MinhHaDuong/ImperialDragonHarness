@@ -85,6 +85,10 @@ with no review yet gets one, opened on the current branch or `--branch`); the
 latest line per `step=` wins. A no-forge unit's `pr:` line reads
 `pr: branch:<name> · merged …`.
 
+Pass `--writer-session <id>` for a Codex or Claude transcript with a verifiable repository,
+`--writer-launch <seat-id>` for a recorded launch, or `--interactive-writer` when
+the current interactive session wrote the change.
+
 ```text
 writer: step=execute · runtime=claude · model=<provider>/<model-id> · effort=not-stated · route=<route> · independence=not-stated
 reviewer: step=review · seat=correctness · runtime=codex · model=<provider>/<model-id> · effort=not-stated · route=<route> · independence=cross-family · status: ran
@@ -95,10 +99,13 @@ reviewer: step=review · seat=correctness · runtime=codex · model=<provider>/<
   and `independence` take `not-stated` when unknown.
 - Reviewer: `seat`, `runtime`, `model`, `status: ran|failed|skipped`, plus `step`,
   `effort`, `route`, `independence`; `finding:` lines follow a `ran` reviewer.
+- Writer and reviewer lines accept an optional script-generated `session=`.
+  It holds an opaque session or launch ID, a Claude session ID followed by
+  `.<agent-id>` for a child transcript, or `not-stated` when evidence is missing.
 - A reviewer without an observed model uses `model-state=not-observed` in place
   of `model=` and includes `requested=<pin>` when available. The attempt and its
-  findings are captured. Model scores omit the attempt and any labels supported
-  solely by its adopted findings.
+  findings are captured. Model scores omit the attempt and any labels reported
+  only by reviewers with no observed model, whether adopted or confirmed later.
 - Explicit masking replaces `model=` with `model-state=runtime-masked` and
   `model-evidence=<path:line>`.
 - Gaze generates reviewer lines from the plan and launcher evidence

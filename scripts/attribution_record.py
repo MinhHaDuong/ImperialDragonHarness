@@ -17,6 +17,7 @@ import sys
 from pathlib import Path
 
 import forge  # same directory: the script dir is on sys.path
+import launch_line
 import review_notes
 
 LOG = logging.getLogger(__name__)
@@ -56,7 +57,7 @@ def identity(value, writer=False, strict=False):
     required = {"runtime", "effort"} if writer else {"seat", "runtime", "status"}
     unobserved = not writer and fields.get("model-state") == "not-observed"
     masked = not unobserved and ("model-state" in fields or "model-evidence" in fields)
-    optional = {"step", "effort", "route", "independence"}
+    optional = {"step", "effort", "route", "independence", "session"}
     if unobserved:
         required.add("model-state")
         optional.add("requested")
@@ -74,6 +75,8 @@ def identity(value, writer=False, strict=False):
             raise ValueError(f"{key} must be one token (use not-stated for an unstated value)")
     if fields.get("independence", "not-stated") not in INDEPENDENCE:
         raise ValueError("independence must be same-family, cross-family or not-stated")
+    if fields.get("session", "not-stated") != "not-stated" and not launch_line.SESSION_REF.fullmatch(fields["session"]):
+        raise ValueError("session must be an opaque id or not-stated")
     if "step" in fields and fields["step"] not in (WRITER_STEPS if writer else REVIEWER_STEPS):
         raise ValueError("step not valid for a " + ("writer" if writer else "reviewer") + " line")
     if masked:
@@ -287,7 +290,9 @@ def append_to_pr(pr, line, project):
                edit=lambda body: append_line(body + "\n", line, pr=pr, project=project))
 
 
-SEAT = re.compile(r"seat: ([^·=:]*[^\s·=:]) · runtime=(\S+) · family=(\S+) · route=(\S+) · model=([^·]+?)(?: · requested=([^·]+?))? · status: (ran|failed|skipped)")
+SEAT = re.compile(r"seat: (?P<seat>[^·=:]*[^\s·=:]) · runtime=(?P<runtime>\S+) · "
+                  r"family=(\S+) · route=(?P<route>\S+) · (?:session=(?P<session>\S+) · )?"
+                  r"model=(?P<model>[^·]+?)(?: · requested=([^·]+?))? · status: (?P<status>ran|failed|skipped)")
 NOT_OBSERVED = "not observed"
 
 
@@ -319,7 +324,7 @@ def seat_lines(results, body, masked_evidence=None):
                 continue
             present[name] = present.get(name, 0) + 1
     lines = []
-    for seat, runtime, family, route, model, requested, status in seats:
+    for seat, runtime, family, route, session, model, requested, status in seats:
         if present.get(seat):
             present[seat] -= 1
             continue
@@ -333,8 +338,9 @@ def seat_lines(results, body, masked_evidence=None):
             model_field = "model-state=not-observed"
             if requested:
                 model_field += f" · requested={requested}"
+        session = session if session and launch_line.SESSION_REF.fullmatch(session) else "not-stated"
         line = (f"reviewer: step=review · seat={seat} · runtime={runtime} · {model_field}"
-                f" · effort=not-stated · route={route} · independence=not-stated · status: {status}")
+                f" · effort=not-stated · route={route} · independence=not-stated · session={session} · status: {status}")
         try:
             identity(line[10:], strict=True)
         except ValueError as error:
@@ -400,15 +406,59 @@ def _git_out(cwd, *args):
     return done.stdout.strip() if done.returncode == 0 else ""
 
 
-def record_writer(cwd, line, unit, branch=None, base_ref=None, skill="raid"):
+def writer_session(cwd, kind, key, backend, launch_id, interactive, session_id=None):
+    git_dir = ("rev-parse", "--path-format=absolute", "--git-common-dir")
+    if session_id is not None:
+        from launch_model_probe import writer_cwd, writer_transcripts
+
+        common = _git_out(cwd, *git_dir)
+        if common:
+            for path in writer_transcripts(backend, session_id):
+                recorded = writer_cwd(backend, session_id, path)
+                if isinstance(recorded, str) and Path(recorded).is_absolute() and "\0" not in recorded:
+                    if _git_out(recorded, *git_dir) == common:
+                        return session_id
+        return "not-stated"
+    if interactive:
+        import runtime
+        sid = runtime.session_id(backend) or ""
+        return sid if re.fullmatch(launch_line.UUID, sid) else "not-stated"
+    if not launch_id or not re.fullmatch(launch_line.SEAT_ID, launch_id):
+        return "not-stated"
+    from trace_timeline import read_launches
+
+    try:
+        rows = read_launches(launch_line.launches_path())
+    except (RuntimeError, UnicodeError):
+        return "not-stated"
+    units = {f"{kind}:{key}", key} if kind == "branch" else {f"{kind}:{key}"}
+    matches = [r for r in rows if r.get("seat_id") == launch_id]
+    if len(matches) == 1:
+        row = matches[0]
+        child_cwd = row.get("cwd")
+        if (row.get("unit") in units and row.get("child_runtime") == backend
+                and isinstance(child_cwd, str) and Path(child_cwd).is_absolute()
+                and (common := _git_out(cwd, *git_dir)) and _git_out(child_cwd, *git_dir) == common):
+            return launch_line.public_session(row)
+    return "not-stated"
+
+
+def record_writer(cwd, line, unit, branch=None, base_ref=None, skill="raid", *,
+                  launch_id=None, interactive=False, session_id=None):
     """Append one `writer:` line to the unit's review on notes, locally: no fetch, no push, no
     forge call. A unit with no review yet gets one opened on the branch head (a PR unit keeps
     `unit: pr:<n>`, so gaze_setup finds it), with the request's What read from the local
     repository path. Returns the review id; a malformed line raises ValueError."""
     if not line.startswith("writer: "):
         raise ValueError("a writer line starts with `writer: `")
-    identity(line[len("writer: "):], writer=True, strict=True)
+    fields = identity(line[len("writer: "):], writer=True, strict=True)
     kind, key, base = split_unit(unit)
+    backend = "claude" if fields["runtime"] == "claude-code" else fields["runtime"]
+    session = writer_session(cwd, kind, key, backend, launch_id, interactive, session_id)
+    line = " · ".join(field for field in line.split(" · ") if not field.startswith("session="))
+    line += f" · session={session}"
+    if session == "not-stated":
+        LOG.warning("attribution: writer session=not-stated")
     try:
         rid = review_for(cwd, unit)
         if not rid:
@@ -486,9 +536,11 @@ def salvage(text):
 
 
 def ensure_writer(cwd, unit, runtime=None, model=None, skill="merge"):
-    """Record the landing session as the writer when the review holds no `step=execute` writer
-    (an interactive session never records one, ticket 1380). A raid or hunt writer is never
-    overwritten. Returns None, or one `not derivable:` fact. Local writes only."""
+    """Supply the landing-time writer line when no execute writer was recorded (ticket 1380).
+
+    The landing session ID supplies no evidence about the writer's session.
+    Returns None, or one `not derivable:` fact. Local writes only.
+    """
     rid = review_for(cwd, unit)
     if not rid:
         return "not derivable: review (none on notes)"
@@ -704,7 +756,9 @@ def notes_main(parser, args):
         if args.record_writer is not None:
             if not args.unit:
                 parser.error("--record-writer needs --unit pr:<n> or branch:<name>")
-            print(record_writer(".", args.record_writer, args.unit, args.branch, args.base_ref, args.skill))
+            print(record_writer(".", args.record_writer, args.unit, args.branch, args.base_ref, args.skill,
+                                launch_id=args.writer_launch, interactive=args.interactive_writer,
+                                session_id=args.writer_session))
             return 0
         if args.from_notes or args.render_pr:
             project = args.project or Path(_git_out(".", "rev-parse", "--path-format=absolute",
@@ -769,6 +823,11 @@ def main():
     parser.add_argument("--branch", help="with --record-writer: the branch a review is opened on when the unit has none")
     parser.add_argument("--base-ref", help="with --record-writer: the base of a review it opens (default origin/main)")
     parser.add_argument("--skill", default="raid", help="with --record-writer: the recording skill")
+    writer_source = parser.add_mutually_exclusive_group()
+    writer_source.add_argument("--writer-launch", metavar="SEAT_ID", help="with --record-writer: the writer's launch id")
+    writer_source.add_argument("--writer-session", metavar="ID", help="with --record-writer: the writer's transcript id")
+    writer_source.add_argument("--interactive-writer", action="store_true",
+                               help="with --record-writer: the current interactive session wrote the change")
     parser.add_argument("--from-notes", metavar="UNIT",
                         help="print the block of a pr:<n>, branch:<name> or rv- review from notes; "
                              "print the block, or `not derivable:` lines; exit 0 either way (ticket 1380)")
@@ -785,6 +844,8 @@ def main():
                         help="capture a merged pr:<n> or branch:<name> unit's block from notes "
                              "(needs --capture PROJECT and --audience)")
     args = parser.parse_args()
+    if (args.writer_launch or args.interactive_writer or args.writer_session is not None) and args.record_writer is None:
+        parser.error("writer source options go with --record-writer")
     if args.record_writer is not None or args.from_notes or args.capture_unit or args.render_pr:
         return notes_main(parser, args)
     if args.unit or args.branch or args.base_ref:

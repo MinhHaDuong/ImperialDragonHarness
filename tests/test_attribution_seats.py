@@ -30,11 +30,11 @@ seat: prose · runtime=pi · family=qwen · route=qwen · model=qwen/example-qwe
 """
 EXPECTED = [
     "reviewer: step=review · seat=correctness · runtime=claude-code · model=anthropic/example-opus"
-    " · effort=not-stated · route=opus · independence=not-stated · status: ran",
+    " · effort=not-stated · route=opus · independence=not-stated · session=not-stated · status: ran",
     "reviewer: step=review · seat=security · runtime=codex · model=openai/example-gpt"
-    " · effort=not-stated · route=gpt · independence=not-stated · status: failed",
+    " · effort=not-stated · route=gpt · independence=not-stated · session=not-stated · status: failed",
     "reviewer: step=review · seat=prose · runtime=pi · model=qwen/example-qwen"
-    " · effort=not-stated · route=qwen · independence=not-stated · status: skipped",
+    " · effort=not-stated · route=qwen · independence=not-stated · session=not-stated · status: skipped",
 ]
 
 
@@ -214,4 +214,4 @@ def test_seat_line_as_gaze_emits_it_is_captured(seats_pr, reader):
            " · status: ran\n")
     assert reader.append_seats(args) == 0  # the malformed body line is a warning (ticket 1380)
     assert ("reviewer: step=review · seat=red team reviewer · runtime=codex · model=openai/gpt-6.1-sol"
-            " · effort=not-stated · route=headless · independence=not-stated · status: ran") in pr["body"]
+            " · effort=not-stated · route=headless · independence=not-stated · session=not-stated · status: ran") in pr["body"]

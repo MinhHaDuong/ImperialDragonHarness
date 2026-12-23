@@ -60,7 +60,7 @@ class Tree:
     """Where transcripts live: live roots per runtime, and the archive directory of this host."""
 
     live: dict[str, list[Path]]
-    archive: Path
+    archive: Path | None
 
     @classmethod
     def default(cls) -> "Tree":
@@ -68,16 +68,18 @@ class Tree:
         live = {rt: spool.source_roots(rt) for rt in spool.ARCHIVED_RUNTIMES}
         return cls(live, spool.raw_dir())
 
-    def find(self, runtime: str, pattern: str) -> tuple[str, Path] | None:
+    def find(self, runtime: str, pattern: str, *, live_first: bool = False) -> tuple[str, Path] | None:
         """(relative path, readable path) of the first match: live roots first, then the archive.
 
         A Codex rollout can sit under both `sessions/` and `archived_sessions/`, live and archived:
         the copy with the greatest mtime, then size, wins (`transcript_spool.one_per_rollout`)."""
         hits: list[tuple[str, Path]] = []
         for root in self.live.get(runtime, []):
-            hits += [(hit.relative_to(root).as_posix(), hit) for hit in sorted(root.glob(pattern))]
-        base = self.archive / runtime
-        hits += [(hit.relative_to(base).as_posix().removesuffix(".zst"), hit) for hit in sorted(base.glob(pattern + ".zst"))]
+            hits += [(hit.relative_to(root).as_posix(), hit) for hit in sorted(root.glob(pattern)) if hit.is_file()]
+        if self.archive is not None and not (live_first and hits):
+            base = self.archive / runtime
+            hits += [(hit.relative_to(base).as_posix().removesuffix(".zst"), hit)
+                     for hit in sorted(base.glob(pattern + ".zst")) if hit.is_file()]
         if runtime == "codex" and hits:
             best = _load("transcript_spool").one_per_rollout(path for _, path in hits)
             hits = [hit for hit in hits if hit[1] in best]
@@ -149,7 +151,7 @@ class Agent:
 
 def read_launches(path: Path) -> list[dict]:
     try:
-        text = path.read_text(encoding="utf-8")
+        text = path.read_text(encoding="utf-8", errors="replace")
     except OSError:
         return []
     out = []
