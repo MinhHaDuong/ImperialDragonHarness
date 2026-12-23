@@ -35,7 +35,7 @@ oversize context, uncleared content, or a cross-family need).
 - Every `Agent` child is Anthropic. A cross-family worker is a headless CLI
   started from bash: `codex exec -m` for OpenAI, `vibe` for Mistral; `pi -p`
   reaches only the providers the host's Pi declares (on padme, its local
-  seats and huggingface).
+  seats, Anthropic, OpenAI, Mistral, OpenRouter and Albert; listed 2026-12-23).
 - Before choosing a door, ask whether it is configured here:
   `python3 "$IDH_ROOT/scripts/runtime.py" can launch.subagent` or
   `can launch.headless.<door>` (a `launch_doors` key in `routes.json`). Exit 0
