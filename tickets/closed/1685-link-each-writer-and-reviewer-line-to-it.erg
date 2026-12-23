@@ -2,6 +2,7 @@
 Title: Link each writer and reviewer line to its session, so regular work can be monitored offline
 Created: 2026-12-23
 Author: claude
+Closed: writer and seat lines carry a session id, reports a hash, review_sessions.py follows both
 
 --- log ---
 2026-12-23T09:49Z claude created
@@ -9,6 +10,9 @@ Author: claude
 2026-12-23T10:05Z reviewer note Author, 2026-12-23: individual reviews added to the request, kept in the archive with link and hash in the notes
 2026-12-23T10:35Z reviewer received by harness: accepted with a narrower scope, see Receiver review (PR #2801)
 2026-12-23T14:05Z reviewer note 1686 (from padme 0147) needs the same join from a seat to its transcript, to read the served model. Share that code; 1686 does not wait for this ticket
+2026-12-23T15:26Z reviewer note evidence: over the last 12 days of padme transcripts, read-only, the gaze run id links 162 of 164 coordinators and the launch prompt 11 of 12 native subagent seats; parsing shell commands for the report path, the first design, linked 4 of 194. --writer-session resolves the ticket's own Codex coder. One request, not two: both parts edit the same lines of gaze_close and seat_clock
+2026-12-23T15:26Z reviewer note limits: a writer whose worktree is already removed gets not-stated, because its repository can no longer be checked; Pi, Aider and Vibe publish the launch id, since their session is a file path; a headless seat keeps its first 256 KB, self and subagent reports are kept whole
+2026-12-23T15:26Z reviewer closed — writer and seat lines carry a session id, reports a hash, review_sessions.py follows both
 
 --- body ---
 ## Request
@@ -76,11 +80,11 @@ text, and whether two readers choose the same kind should be tested first.
 
 ## Exit criteria
 
-- [ ] For new hunt and raid jobs, a script finds the log of the writer and of each reviewer from the notes, or reports it missing
-- [ ] Old lines still parse
-- [ ] For new reviews, every seat that ran, `self` included, has its report in the archive, with link and SHA-256 in the note, or is reported missing
-- [ ] No raw report text enters the notes
-- [ ] Share of lines with a working link counted after one week, and logged on Arena 1318
+- [x] For new hunt and raid jobs, a script finds the log of the writer and of each reviewer from the notes, or reports it missing
+- [x] Old lines still parse
+- [x] For new reviews, every seat that ran, `self` included, has its report in the archive, with link and SHA-256 in the note, or is reported missing
+- [x] No raw report text enters the notes
+- [ ] Share of lines with a working link counted after one week, and logged on Arena 1318 (moved to Arena 1318 by the receiver review: it does not hold this ticket)
 
 ## Receiver review (harness, 2026-12-23)
 
