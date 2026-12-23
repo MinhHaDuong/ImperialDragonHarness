@@ -131,3 +131,5 @@ def test_routing_recognizes_an_explicitly_unmeasured_identity(tmp_path, capsys):
 
     assert mf.main(["--root", str(root), "--routing"]) == 0, capsys.readouterr().out
     assert "claude-opus-5-6" not in mf.price_rows(root)
+    flagged = run(root, {"anthropic": ["claude-opus-5-5"], "openai": ["gpt-6.2-sol"]})["flags"]["b"]
+    assert any("claude-opus-5-6" in x and "grid.json" in x and "not listed" in x for x in flagged)

@@ -91,7 +91,8 @@ def named_models(root: Path) -> dict[str, tuple[str, int]]:
             named[m] = (str(path.relative_to(root)), line_of(path, model.split()[0]))
 
     grid = route / "grid.json"
-    for row in json.loads(grid.read_text())["grid"]:
+    tables = json.loads(grid.read_text())
+    for row in [*tables["grid"], *tables.get("unmeasured", [])]:
         add(row["model"], grid)
     # Route notes and verification transcripts contain retired model IDs.
     # Read structured selections and the commands in recommendation docs.
