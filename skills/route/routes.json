@@ -5,7 +5,7 @@
     "anthropic": {
       "endpoint": "api.anthropic.com (pi built-in)",
       "key_env": "ANTHROPIC_API_KEY",
-      "status": "live where the host's Pi declares this provider; not on padme, whose Pi serves its local seats and huggingface only (pi --list-models, 2026-10-28): launch this family through its own CLI door",
+      "status": "live where the host's Pi declares this provider, padme included since at least 2026-12-22 (OAuth login; Pi 1.11.0 answered for claude-opus-5-6 and claude-sonnet-5-6 at medium on 2026-12-23, ticket 1684)",
       "note": "Current routing selects opus-5-6 and sonnet-5-6 by author choice (ticket 1684). Pricing page read 2026-12-23, per M in/out: Opus 5.6 4/20 and Sonnet 5.6 2/10, both without a long-context tier. Haiku-5-5 (arm N, added 2026-10-08, effort medium; 0.10/0.50 per M in/out up to 100K prompt tokens, 0.50/2.50 above, so the price multiplies by 5 past 100K). @low vs @medium: paired median quality difference -0.5; measured cost and latency lower. See corrected cumulative grid. Door re-probe 2026-12-02: /v1/models answered 200 with 14 ids (claude-fable-5, -5-1, -5-2; claude-opus-5, -5-5, 4-5..4-8; claude-sonnet-5, -5-5, -4-6; claude-haiku-5-5, -4-5), account credit not tested. Arena 1224–1227 completed ten hosted claude-fable-5-2 legs at medium on 2026-12-11 without a recorded fallback turn (grid-coverage.json). Pricing page read 2026-12-02, per M in/out: Fable 5.2 8/40, Opus 5.5 4/20, Sonnet 5.5 2/10, Haiku 5.5 as above.",
       "last_verified": "2026-12-02"
     },

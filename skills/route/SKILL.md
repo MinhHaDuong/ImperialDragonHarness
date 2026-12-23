@@ -214,8 +214,9 @@ executing, new tickets in the same project. Irreversible calls always wait.
 [Anthropic's 5.6 announcement](https://www.anthropic.com/news/claude-opus-5-6)
 (2026-12-21) says users are notified when flagged requests fall back. Opus
 5.6 biology requests can go to Opus 5, and some mathematics and cryptography
-requests to Opus 5.5. Opus-only LLM pretraining research can go to Opus 5.5
-(summary only).
+requests to Opus 5.5. For Sonnet 5.6, both go to Sonnet 5.5. Opus-only LLM
+pretraining research can go to Opus 5.5 (summary only). Cybersecurity
+classifiers cover both models, and the page names no fallback for them.
 
 ### Historical guidance for Opus 5.5 and Fable 5.x
 
