@@ -36,16 +36,19 @@ model `self`) filed a report the plan check accepts, else `seats: self-only`.
 per worker item of the manifest (ticket 1303), using the session's observed
 identity for self and launch evidence for headless runtime attribution:
 `seat: <item> · runtime=<id> · family=<family> · route=<token> ·
-model=<provider/id | not observed> · status: ran|failed|skipped`.
+model=<provider/id | not observed> [· requested=<pin>] · status: ran|failed|skipped`.
 A header with `door=headless` supplies the runtime only when `launches.jsonl`
 holds a launch line for that seat's report file in this panel and known unit
 (`IDH_UNIT`, else the branch; a `-` vouches nothing), started after the plan
 was written (ticket 1399). An unreadable archive trusts no header, with one
 warning. Launcher headers stamp requested model/family values, so they cannot
 supply observed identities. Other seats take the session's runtime
-(`route=subagent`) or the headless runtime named in the reason. Every non-self
-model is `not observed`; requested pins remain in the manifest and headless
-route token. Family follows the known runtime door, else `unconfirmed`.
+(`route=subagent`) or the headless runtime named in the reason. A fresh launcher
+status carrying a raw id binds the attempt to the matching launch for its report
+and seat, including launches with unit `-`. A single served id in that launch's
+transcript provides the model. Multiple ids are listed on stderr. Other non-self
+models are `not observed` and carry the plan pin in `requested=` when available.
+Family follows the runtime door and observed model, else `unconfirmed`.
 Self takes the session's runtime and observed model (`route=self`). A seat
 with no report has status `failed`.
 Items of family `none` (scripts) are not workers and print nothing. The model id
@@ -74,6 +77,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import launch_model_probe  # noqa: E402
 import launch_line  # noqa: E402  (ticket 1384)
 
 MAX_BUDGET_M = 13  # 15-minute deadline less the closing (skills/gaze/references/plan.md)
@@ -335,13 +339,11 @@ def launched_seats() -> list[dict] | None:
         return None
 
 
-def vouches(row: dict, panel: Path, name: str, unit: str) -> bool:
-    """A launch line vouches for a seat of this review only when it names this panel's report file (or its staging file), the same
-    known unit, and started after the plan was written; a `-` unit or a missing path vouches nothing (ticket 1399)."""
+def _launch_matches(row: dict, panel: Path, name: str) -> bool:
     try:
         started = datetime.strptime(row['ts_start'], '%Y-%m-%dT%H:%M:%SZ').replace(tzinfo=timezone.utc).timestamp()
         planned = (panel / 'manifest.txt').stat().st_mtime
-        return (row['seat'] == name and row['unit'] == unit != '-' and bool(row.get('out'))
+        return (row['seat'] == name and bool(row.get('out'))
                 and Path(row['out']).parent == panel.resolve()
                 and Path(row['out']).name in (f'{name}.md', f'{name}.seat')  # gaze_seat stages as .seat
                 and started >= int(planned) - 1)
@@ -349,8 +351,30 @@ def vouches(row: dict, panel: Path, name: str, unit: str) -> bool:
         return False
 
 
+def vouches(row: dict, panel: Path, name: str, unit: str) -> bool:
+    """A launch vouches for a worker header with a matching report, seat, time, and known unit (1399)."""
+    return row['unit'] == unit != '-' and _launch_matches(row, panel, name)
+
+
+def _status_launch(launches: list[dict], panel: Path, name: str, unit: str) -> dict | None:
+    status = panel / f'{name}.md.status'
+    try:
+        if status.stat().st_mtime <= (panel / 'manifest.txt').stat().st_mtime:
+            return None
+        line = status.read_text(encoding='utf-8').strip()
+    except (OSError, UnicodeError):
+        return None
+    match = re.fullmatch(
+        rf'{re.escape(name)}: (?:reported in |no report \()[^\n]+; raw_id=(\d{{8}}T\d{{6}}Z-\d+)\)?', line)
+    if not match:
+        return None
+    matches = [row for row in launches if row.get('seat_id') == match[1]
+               and row['unit'] in (unit, '-') and _launch_matches(row, panel, name)]
+    return matches[0] if len(matches) == 1 else None
+
+
 def identities(panel: Path, session_runtime: str = '', session_model: str = '') -> list[dict[str, str]]:
-    """One identity per worker item of the plan, from the plan and the launcher's header (ticket 1303).
+    """One identity per worker item, with served-model evidence from a bound headless launch.
 
     A non-self report counts as `ran` only when substantive: a `path:line` citation or 200+ characters (ticket 1361)."""
     _, _, _, accepted = _assess(panel)
@@ -386,15 +410,28 @@ def identities(panel: Path, session_runtime: str = '', session_model: str = '') 
         status = ('skipped' if reason.strip().lower().startswith('skipped')
                   else 'ran' if name in accepted and (is_self(cells) or substantive(panel / f'{name}.md'))
                   else 'failed')  # a hollow worker report reviewed nothing (1361)
+        if status != 'skipped' and not is_self(cells) and launches:
+            launch = _status_launch(launches, panel, name, unit)
+            if launch and isinstance(child := launch.get('child_runtime'), str) and child:
+                runtime = 'claude-code' if child == 'claude' else child
+                route = _token(pin)
+                models = launch_model_probe.launch_served(launch)
+                if len(models) == 1:
+                    model = models[0]
+                elif models:
+                    print(f"seat_clock: {name}: multiple served models: {', '.join(models)}", file=sys.stderr)
+                family = door_family(runtime, model)
+        requested = pin.replace('·', '-') if model == 'not observed' and not is_self(cells) else ''
         out.append({'planned': planned, 'seat': name, 'runtime': _token(runtime), 'family': _token(family or header.get('family', '')),
                     'route': route, 'model': qualify(model, runtime) if model else 'not observed',
-                    'status': status})
+                    'requested': requested, 'status': status})
     return out
 
 
 def format_seat(ident: dict[str, str]) -> str:
+    requested = f" · requested={ident['requested']}" if ident.get('requested') else ''
     return (f"seat: {ident['seat']} · runtime={ident['runtime']} · family={ident['family']} · "
-            f"route={ident['route']} · model={ident['model']} · status: {ident['status']}")
+            f"route={ident['route']} · model={ident['model']}{requested} · status: {ident['status']}")
 
 
 def self_only_problems(items: list[list[str]], no_door: str | None) -> list[str]:

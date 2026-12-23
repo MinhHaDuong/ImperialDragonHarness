@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""Validate fixed-line review attribution and capture it in project memory."""
+"""Validate fixed-line review attribution and capture it in project memory.
+
+A reviewer with no served model carries model-state=not-observed and an optional
+requested=<pin>. An explicit masking claim carries model-state=runtime-masked
+and model-evidence=<anchor>.
+"""
 
 import argparse
 import datetime
@@ -49,9 +54,17 @@ def identity(value, writer=False, strict=False):
             raise ValueError("invalid or repeated identity field")
         fields[key] = item
     required = {"runtime", "effort"} if writer else {"seat", "runtime", "status"}
-    masked = "model-state" in fields or "model-evidence" in fields
-    required |= {"model-state", "model-evidence"} if masked else {"model"}
-    optional = {"step", "effort", "route", "independence"} | (set() if masked else {"model-version"})
+    unobserved = not writer and fields.get("model-state") == "not-observed"
+    masked = not unobserved and ("model-state" in fields or "model-evidence" in fields)
+    optional = {"step", "effort", "route", "independence"}
+    if unobserved:
+        required.add("model-state")
+        optional.add("requested")
+    elif masked:
+        required |= {"model-state", "model-evidence"}
+    else:
+        required.add("model")
+        optional.add("model-version")
     if not required <= fields.keys() or fields.keys() - required - optional:
         raise ValueError("missing or unexpected identity field")
     if strict and not STRICT_FIELDS <= fields.keys():
@@ -67,7 +80,7 @@ def identity(value, writer=False, strict=False):
         if fields["model-state"] != "runtime-masked":
             raise ValueError("model-state must be runtime-masked")
         anchor(fields["model-evidence"])
-    else:
+    elif not unobserved:
         model = fields["model"]
         if not re.fullmatch(r"[^\s/<>]+/[^\s<>]+", model) or model.lower().endswith("/unknown"):
             raise ValueError("model must be the verbatim provider-qualified id, never a placeholder")
@@ -274,7 +287,7 @@ def append_to_pr(pr, line, project):
                edit=lambda body: append_line(body + "\n", line, pr=pr, project=project))
 
 
-SEAT = re.compile(r"seat: ([^·=:]*[^\s·=:]) · runtime=(\S+) · family=(\S+) · route=(\S+) · model=([^·]+?) · status: (ran|failed|skipped)")
+SEAT = re.compile(r"seat: ([^·=:]*[^\s·=:]) · runtime=(\S+) · family=(\S+) · route=(\S+) · model=([^·]+?)(?: · requested=([^·]+?))? · status: (ran|failed|skipped)")
 NOT_OBSERVED = "not observed"
 
 
@@ -282,8 +295,9 @@ def seat_lines(results, body, masked_evidence=None):
     """Return (reviewer lines to append, capture failures) from gaze results (ticket 1155).
 
     Every `seat:` line of the results is one review attempt. A seat the body's block already
-    carries (gaze appends live, ticket 1151) is not repeated; a body seat the list misses, a
-    list with no seat, or an unobserved model without --masked-evidence is a capture failure.
+    carries (gaze appends live, ticket 1151) is not repeated. A body seat the list misses
+    or a list with no seat is a capture failure. An unobserved model retains its attempt
+    and requested pin when present. Explicit masking evidence takes precedence.
     """
     seats, failures = [], []
     for line in results.splitlines():
@@ -305,7 +319,7 @@ def seat_lines(results, body, masked_evidence=None):
                 continue
             present[name] = present.get(name, 0) + 1
     lines = []
-    for seat, runtime, family, route, model, status in seats:
+    for seat, runtime, family, route, model, requested, status in seats:
         if present.get(seat):
             present[seat] -= 1
             continue
@@ -316,8 +330,9 @@ def seat_lines(results, body, masked_evidence=None):
         elif masked_evidence:
             model_field = f"model-state=runtime-masked · model-evidence={masked_evidence}"
         else:
-            failures.append(f"seat {seat}: model not observed (pass --masked-evidence path:line)")
-            continue
+            model_field = "model-state=not-observed"
+            if requested:
+                model_field += f" · requested={requested}"
         line = (f"reviewer: step=review · seat={seat} · runtime={runtime} · {model_field}"
                 f" · effort=not-stated · route={route} · independence=not-stated · status: {status}")
         try:
@@ -652,8 +667,8 @@ def capture_pr(args):
     """--capture-pr PR: seats, extract and capture of one merged PR in a single call.
 
     A seat that fails is a warning: the body keeps what was appended, the record is salvaged
-    and captured with what is derivable, and a rerun (often with --masked-evidence) skips the
-    seats the body already carries. Only an unmerged PR is refused.
+    and captured with what is derivable, and a rerun skips the seats the body already
+    carries. Pass --masked-evidence on the first run: a seat already recorded as not observed is not rewritten. Only an unmerged PR is refused.
     """
     pr = args.capture_pr
     fg = forge_for(pr)

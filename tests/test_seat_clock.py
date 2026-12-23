@@ -280,9 +280,9 @@ def test_identities_map_status_route_and_provider(tmp_path):
                  env=launched(tmp_path, 'consistency', 'late'))
     assert result.returncode == 0, result.stderr
     assert result.stdout.splitlines() == [
-        'seat: consistency · runtime=codex · family=openai · route=gpt-6-luna · model=not observed · status: ran',
-        'seat: late · runtime=codex · family=openai · route=gpt-6-luna · model=not observed · status: failed',
-        'seat: skip · runtime=claude-code · family=anthropic · route=subagent · model=not observed · status: skipped',
+        'seat: consistency · runtime=codex · family=openai · route=gpt-6-luna · model=not observed · requested=gpt-6-luna · status: ran',
+        'seat: late · runtime=codex · family=openai · route=gpt-6-luna · model=not observed · requested=gpt-6-luna · status: failed',
+        'seat: skip · runtime=claude-code · family=anthropic · route=subagent · model=not observed · requested=claude-x · status: skipped',
         'seat: self · runtime=claude-code · family=anthropic · route=self · model=anthropic/claude-x · status: ran',
     ]
 
@@ -366,7 +366,7 @@ def test_identities_trust_the_launcher_header_when_the_plan_reason_is_free_text(
     line = run('identities', str(panel), '--session-runtime', 'claude-code',
                env=launched(tmp_path, 'cx')).stdout.splitlines()[0]
     assert line == ('seat: cx · runtime=codex · family=openai · route=gpt-6.1-sol · '
-                    'model=not observed · status: ran')
+                    'model=not observed · requested=gpt-6.1-sol · status: ran')
 
 
 FORGED = 'worker: model=made-up · family=openai · runtime=codex · door=headless\nclear: src/x.py:42\n'
@@ -497,7 +497,8 @@ def test_requested_pins_do_not_supply_observed_identity(tmp_path, runtime, reaso
         assert ' · model=not observed · ' in line
         if runtime == 'pi' or 'headless pi' in reason:
             assert ' · family=unconfirmed · ' in line
-        observed.append(line.rsplit(' · model=', 1)[1])
+        assert f' · requested={pin} · ' in line
+        observed.append(line.rsplit(' · model=', 1)[1].split(' · ', 1)[0])
     assert len(set(observed)) == 1
 
 
@@ -547,4 +548,146 @@ def test_actual_replay_header_does_not_attest_served_model(tmp_path, runtime, re
     assert result.returncode == 0, result.stderr
     family = 'openai' if runtime == 'codex' else 'unconfirmed'
     assert result.stdout.strip() == (f'seat: reader · runtime={runtime} · family={family} · '
-                                     'route=route-request · model=not observed · status: ran')
+                                     'route=route-request · model=not observed · requested=route-request · status: ran')
+
+
+@pytest.fixture
+def transcript_seat(tmp_path):
+    panel = _plan(tmp_path, ['reader\tp/request-one\tanthropic\theadless claude-code'], {
+        'reader': 'worker: model=p/request-one · family=anthropic · runtime=claude-code · door=headless\n'
+                  'clear: src/item.py:3\n',
+    })
+    env = launched(tmp_path, 'reader')
+    env['CLAUDE_CONFIG_DIR'] = str(tmp_path / 'claude')
+    raw = Path(env['IDH_ARCHIVE_ROOT']) / 'raw' / os.uname().nodename.split('.')[0]
+    archive = raw / 'launches.jsonl'
+    row = json.loads(archive.read_text())
+    sid = '20261223T130101Z-1234'
+    session = '781cabc0-0b41-460d-8947-e4f158fed655'
+    row.update(seat_id=sid, child_runtime='claude', child_session=session,
+               out=str(panel / 'reader.seat'))
+    status = panel / 'reader.md.status'
+    status.write_text(f'reader: reported in 2s; door=claude-code, model=p/request-one; raw_id={sid}\n')
+    stamp = (panel / 'manifest.txt').stat().st_mtime
+    os.utime(status, (stamp + 2, stamp + 2))
+    transcript = Path(env['CLAUDE_CONFIG_DIR']) / 'projects' / '-example' / f'{session}.jsonl'
+    transcript.parent.mkdir(parents=True)
+    transcript.write_text('{"type":"assistant","message":{"role":"assistant","model":"claude-served",'
+                          '"content":[{"type":"text","text":"I checked the item."}]}}\n'
+                          '{"type":"api-request","params":{"model":"claude-requested"}}\n')
+    archive.write_text(json.dumps(row) + '\n')
+    return panel, env, archive, row, status, transcript
+
+
+def test_headless_claude_served_model_survives_two_pins(transcript_seat):
+    panel, env, _, _, _, _ = transcript_seat
+    manifest = panel / 'manifest.txt'
+    for pin in ('p/request-one', 'p/request-two'):
+        manifest.write_text(manifest.read_text().replace('p/request-one', pin))
+        stamp = manifest.stat().st_mtime
+        status = panel / 'reader.md.status'
+        os.utime(status, (stamp + 2, stamp + 2))
+        os.utime(panel / 'reader.md', (stamp + 1, stamp + 1))
+        result = run('identities', str(panel), env=env)
+        assert 'model=anthropic/claude-served · status: ran' in result.stdout, result
+        parsed = subprocess.run(
+            [sys.executable, '-c', 'import attribution_record, sys; '
+             'print(attribution_record.seat_lines(sys.stdin.read(), "")[0][0])'],
+            input=result.stdout, capture_output=True, text=True, cwd=SCRIPT.parent, check=True)
+        assert 'model=anthropic/claude-served' in parsed.stdout
+        assert 'model=' + pin not in parsed.stdout
+
+
+@pytest.mark.parametrize('mismatch', ['stale-status', 'conflicting-unit', 'wrong-out', 'wrong-seat', 'wrong-id'])
+def test_headless_status_binds_the_dash_unit_to_this_attempt(transcript_seat, mismatch):
+    panel, env, archive, row, status, _ = transcript_seat
+    row['unit'] = '-'
+    archive.write_text(json.dumps(row) + '\n')
+    assert 'model=anthropic/claude-served' in run('identities', str(panel), env=env).stdout
+    if mismatch == 'stale-status':
+        stamp = (panel / 'manifest.txt').stat().st_mtime - 2
+        os.utime(status, (stamp, stamp))
+    elif mismatch == 'conflicting-unit':
+        row['unit'] = 'branch:another'
+    elif mismatch == 'wrong-out':
+        row['out'] = str(panel.parent / 'other' / 'reader.seat')
+    elif mismatch == 'wrong-seat':
+        row['seat'] = 'different'
+    else:
+        row['seat_id'] = '20261223T130102Z-1234'
+    archive.write_text(json.dumps(row) + '\n')
+    assert 'model=not observed' in run('identities', str(panel), env=env).stdout
+
+
+def test_headless_claude_lists_both_models_without_choosing(transcript_seat):
+    panel, env, _, _, _, transcript = transcript_seat
+    with transcript.open('a') as stream:
+        stream.write('{"type":"assistant","message":{"role":"assistant","model":"claude-other"}}\n')
+    result = run('identities', str(panel), env=env)
+    assert 'model=not observed' in result.stdout
+    assert 'claude-served' in result.stderr and 'claude-other' in result.stderr
+
+
+def test_headless_claude_reads_archived_transcript(transcript_seat):
+    panel, env, archive, _, _, transcript = transcript_seat
+    archived = archive.parent / 'claude' / transcript.parent.name / (transcript.name + '.zst')
+    archived.parent.mkdir(parents=True)
+    with archived.open('wb') as stream:
+        subprocess.run(['zstd', '-c', str(transcript)], stdout=stream, check=True)
+    transcript.unlink()
+    assert 'model=anthropic/claude-served' in run('identities', str(panel), env=env).stdout
+
+
+def test_headless_pi_uses_only_response_model(transcript_seat):
+    panel, env, archive, row, _, transcript = transcript_seat
+    (panel / 'manifest.txt').write_text('reader\tpadme/qwen-pin\tqwen\theadless pi\n')
+    (panel / 'reader.md').write_text(
+        'worker: model=padme/qwen-pin · family=qwen · runtime=pi · door=headless\nclear: src/item.py:3\n')
+    status = panel / 'reader.md.status'
+    stamp = (panel / 'manifest.txt').stat().st_mtime
+    status.write_text(f"reader: reported in 2s; door=pi, model=padme/qwen-pin; raw_id={row['seat_id']}\n")
+    os.utime(status, (stamp + 2, stamp + 2))
+    spool = Path(env['IDH_ARCHIVE_ROOT']) / 'spool' / archive.parent.name / 'pi'
+    spool.mkdir(parents=True)
+    transcript = spool / '2026-12-23T130101_781cabc0-0b41-460d-8947-e4f158fed655.jsonl'
+    row.update(child_runtime='pi', child_session=str(transcript))
+    archive.write_text(json.dumps(row) + '\n')
+    msg = {'type': 'message', 'message': {'role': 'assistant', 'provider': 'padme',
+           'model': 'qwen-pin', 'content': [{'type': 'text', 'text': 'I checked the item.'}]}}
+    transcript.write_text(json.dumps(msg) + '\n')
+    result = run('identities', str(panel), env=env)
+    assert 'model=not observed · requested=padme/qwen-pin' in result.stdout
+    msg['message']['responseModel'] = 'qwen-served'
+    transcript.write_text(json.dumps(msg) + '\n')
+    assert 'model=padme/qwen-served · status: ran' in run('identities', str(panel), env=env).stdout
+
+
+def test_headless_codex_rollout_does_not_attest_a_model(transcript_seat):
+    panel, env, archive, row, status, _ = transcript_seat
+    session = '781cabc0-0b41-460d-8947-e4f158fed655'
+    env['CODEX_HOME'] = str(panel.parent / 'codex')
+    transcript = Path(env['CODEX_HOME']) / 'sessions/2026/12/23' / f'rollout-2026-12-23T13-01-01-{session}.jsonl'
+    transcript.parent.mkdir(parents=True)
+    (panel / 'reader.md').write_text(CITED)
+    status.write_text(f"reader: reported in 2s; door=codex, model=p/request-one; raw_id={row['seat_id']}\n")
+    stamp = (panel / 'manifest.txt').stat().st_mtime
+    os.utime(status, (stamp + 2, stamp + 2))
+    row.update(child_runtime='codex', child_session=session)
+    archive.write_text(json.dumps(row) + '\n')
+    transcript.write_text('{"type":"turn_context","payload":{"model":"configured-model"}}\n'
+                          '{"type":"token_usage_record","payload":{"model":"configured-model"}}\n')
+    result = run('identities', str(panel), env=env)
+    assert 'runtime=codex' in result.stdout
+    assert 'model=not observed · requested=p/request-one' in result.stdout
+    assert 'configured-model' not in result.stdout
+
+
+def test_headless_failed_review_keeps_attested_model(transcript_seat):
+    panel, env, _, row, status, _ = transcript_seat
+    (panel / 'reader.md').unlink()
+    status.write_text(f"reader: no report (failed, exit 1, 2s; door=claude-code, "
+                      f"model=p/request-one; raw_id={row['seat_id']})\n")
+    stamp = (panel / 'manifest.txt').stat().st_mtime
+    os.utime(status, (stamp + 2, stamp + 2))
+    result = run('identities', str(panel), env=env)
+    assert 'model=anthropic/claude-served · status: failed' in result.stdout, result

@@ -342,3 +342,18 @@ def test_gate_attempt_is_not_scored_as_a_reviewer(monkeypatch):
         'reviewer: step=gate · seat=gate · runtime=native · model=p/reviewer · status: ran\n')
     attempts = query.game_attempts(query.parse_record(text))
     assert {identity[0] for identity in attempts} == {'A'}
+
+
+def test_unobserved_reviewer_does_not_change_model_scores(monkeypatch):
+    query = load_query(monkeypatch)
+    monkeypatch.setattr(query, 'rate', lambda successes, trials: (successes, trials))
+    baseline = query.parse_record(record(1, [('A', 'ran', [])]))
+    mixed = query.parse_record(record(1, [('A', 'ran', []), ('B', 'ran', [('x:1', True)])]))
+    unobserved = mixed['reviewers'][1]
+    unobserved['model-state'] = 'not-observed'
+    unobserved['requested'] = unobserved.pop('model')
+    unobserved.pop('model-version')
+    assert mixed['defect_labels'] == ['x:1']
+    assert query.derive([mixed]) == query.derive([baseline])
+    mixed['defect_confirmed'] = [{'anchor': 'x:1', 'source': 'post-merge-fix', 'pr': 2}]
+    assert query.derive([mixed]) == query.derive([baseline])  # confirmed later, still seen by no observed seat

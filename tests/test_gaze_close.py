@@ -535,22 +535,22 @@ def test_subagent_seat_forging_a_headless_header_stays_masked(tmp_path):
 
 
 @pytest.mark.parametrize("masked", [False, True])
-def test_failed_seat_requires_explicit_masked_evidence(tmp_path, masked):
-    """A failed attempt keeps its requested route, but needs evidence to record an unknown model."""
+def test_failed_seat_is_captured_with_or_without_masked_evidence(tmp_path, masked):
+    """A failed attempt keeps its requested pin and model state."""
     primary, env, f = opened(tmp_path)
     body = seats_shim(tmp_path, env)
     one_seat(primary, name="late", pin="gpt-6-luna", family="openai", runtime="codex", header=False)
     r = seat_close(tmp_path, primary, env, extra=MASKED if masked else ())
-    if not masked:
-        assert r.returncode == 2 and "model not observed" in r.stdout
-        assert answer_attr(primary, f) == []
-        return
     assert r.returncode == 0, r.stdout + r.stderr
     (line,) = seat_lines_of(answer_text(primary, f))
     assert "runtime=codex" in line and "model=not observed" in line and line.endswith("status: failed")
     assert "route=gpt-6-luna" in line
     (reviewer,) = answer_attr(primary, f)
     assert "seat=late" in reviewer and reviewer.endswith("status: failed")
+    if masked:
+        assert "model-state=runtime-masked" in reviewer
+    else:
+        assert "model-state=not-observed · requested=gpt-6-luna" in reviewer
     assert "seat=late" not in body.read_text()
 
 
@@ -576,12 +576,14 @@ def test_self_seat_takes_the_session_identity(tmp_path):
     assert "runtime=claude-code" in line and "route=self" in line and "model=anthropic/claude-x" in line
 
 
-def test_self_seat_without_a_session_model_is_loud_not_invented(tmp_path):
+def test_self_seat_without_a_session_model_stays_unobserved(tmp_path):
     primary, env, f = opened(tmp_path)
     seats_shim(tmp_path, env)
     panel(primary, "# budget: 10m\nself\tself\tanthropic\tgaze\n", {"self": "worker: self · family=anthropic\nok\n"})
     r = seat_close(tmp_path, primary, env)
-    assert r.returncode == 2 and "model not observed" in r.stdout
+    assert r.returncode == 0, r.stdout + r.stderr
+    reviewer, = answer_attr(primary, f)
+    assert "seat=self" in reviewer and "model-state=not-observed" in reviewer
 
 
 SIGNED = "worker: model=m · family={}\nverdict: clear\n"
@@ -1064,15 +1066,14 @@ def test_script_only_plan_is_a_warning_not_a_loss(tmp_path):
     assert "attribution: no seat block (script-only plan, no reviewer seat)" in r.stdout
 
 
-def test_self_seat_without_a_model_names_both_repairs(tmp_path):
-    """Exit status is main's (2, the seat-line failure); the warning names what to rerun with."""
+def test_self_seat_without_a_model_is_captured_from_the_panel(tmp_path):
     primary, env, f = opened(tmp_path)
-    panel(primary, "# budget: 10m\nself\tself\tanthropic\tgaze\n", SELF_REPORT)
+    panel(primary, SELF_PLAN, SELF_REPORT)
     r = _close(tmp_path, primary, dict(env, IDH_SESSION_MODEL="", IDH_SESSION_RUNTIME="claude-code"))
-    assert r.returncode == 2, r.stdout + r.stderr
-    assert "attribution: seat line FAILED" in r.stdout and "model not observed" in r.stdout
-    assert "--session-model" in r.stdout and "--masked-evidence" in r.stdout
-    assert answer_attr(primary, f) == []
+    assert r.returncode == 0, r.stdout + r.stderr
+    reviewer, = answer_attr(primary, f)
+    assert "seat=self" in reviewer and "model-state=not-observed" in reviewer
+    assert "--session-model" in r.stdout and "--masked-evidence" in r.stdout  # a lost fact warns (1523)
 
 
 def test_self_seat_with_masked_evidence_is_recorded_as_runtime_masked(tmp_path):

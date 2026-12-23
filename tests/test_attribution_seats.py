@@ -88,12 +88,12 @@ def test_result_without_a_seat_list_is_a_capture_failure(tmp_path):
     assert "capture failure" in result.stderr and "no seat" in result.stderr
 
 
-def test_unobserved_model_needs_masked_evidence(tmp_path, reader):
+def test_unobserved_model_is_recorded_with_or_without_masked_evidence(tmp_path, reader):
     unobserved = RESULT.replace("model=anthropic/example-opus", "model=not observed")
     result = run_seats(tmp_path, unobserved, BODY)
-    assert result.returncode == 1
-    assert "capture failure" in result.stderr and "correctness" in result.stderr
-    assert reviewer_lines(result.stdout) == EXPECTED[1:]
+    assert result.returncode == 0, result.stderr
+    assert reviewer_lines(result.stdout) == [
+        EXPECTED[0].replace("model=anthropic/example-opus", "model-state=not-observed"), *EXPECTED[1:]]
     masked = run_seats(tmp_path, unobserved, BODY, "--masked-evidence", "docs/evidence.md:3")
     assert masked.returncode == 0, masked.stderr
     assert reviewer_lines(masked.stdout)[0] == EXPECTED[0].replace(
@@ -120,7 +120,7 @@ def test_failures_are_logged_when_the_body_has_no_block(tmp_path):
     result = run_seats(tmp_path, "## /gaze result\n\ntelemetry: agents=6\n", "Summary.\n")
     assert result.returncode == 1
     assert "no seat" in result.stderr
-    blockless = run_seats(tmp_path, RESULT.replace("model=anthropic/example-opus", "model=not observed"),
+    blockless = run_seats(tmp_path, RESULT.replace("model=anthropic/example-opus", "model=anthropic/unknown"),
                           "Summary.\n")
     assert blockless.returncode == 1
     assert "capture failure: seat correctness" in blockless.stderr

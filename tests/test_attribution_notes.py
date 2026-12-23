@@ -338,3 +338,22 @@ def test_missing_attribution_lists_merged_units_with_an_empty_answer(repo):
     assert out.returncode == 0, out.stderr
     assert "1 merged unit(s)" in out.stdout and empty in out.stdout and "pr:7" in out.stdout
     assert covered not in out.stdout and "pr:8" not in out.stdout and "pr:9" not in out.stdout
+
+
+def test_unobserved_pi_reviewer_and_finding_are_captured(repo, monkeypatch):
+    seats = ('seat: a · runtime=pi · family=unconfirmed · route=unconfirmed · model=not observed'
+             ' · requested=padme/qwen-pin · status: ran')
+    reviewers, failures = ar.seat_lines(seats, "")
+    assert not failures, failures
+    gazed(repo, "pr:7", (*reviewers, FINDING))
+    captured = {}
+    monkeypatch.setattr(ar, "merged_date", lambda cwd, unit: "2026-10-28")
+    monkeypatch.setattr(ar, "capture_record",
+                        lambda text, record, repository, audience: captured.update(record) or "captured")
+    args = argparse.Namespace(capture_unit="pr:7", capture=repo, audience="public", project="work")
+    assert ar.capture_unit(args) == 0
+    assert captured, "capture discarded the record"
+    reviewer, = captured["reviewers"]
+    assert reviewer["model-state"] == "not-observed" and reviewer["requested"] == "padme/qwen-pin"
+    assert "model" not in reviewer
+    assert reviewer["findings"][0]["anchor"] == "scripts/x.py:3"
