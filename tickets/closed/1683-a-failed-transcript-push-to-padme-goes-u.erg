@@ -2,10 +2,14 @@
 Title: A failed transcript push to padme goes unnoticed
 Created: 2026-12-23
 Author: Minh Ha-Duong
+Closed: covered by cadens 0064 (cadens PR #85): daily per-host coverage alert on doudou, 7-day threshold; no harness change
 
 --- log ---
 2026-12-23T07:14Z Minh Ha-Duong created
 2026-12-23T07:20Z Minh Ha-Duong filed from the 1681 raid: author asked mid-run
+2026-12-23T08:29Z Minh-Ha-Duong note receiver review corrected at the author's request (2026-12-23): the first review inferred ownership from where the files live and missed two alert paths outside the harness. (1) doudou has doudou-alert@ (mail, system units only). (2) cadens 0064 (cadens PR #85, timer installed on doudou 2026-12-23 08:52, first run 'collection ok') asks padme daily for coverage per host, and notifies on doudou when raw/doudou has nothing newer than 7 days or padme could not be asked for 7 days. It checks arrival, not exit status, so it also catches a timer that never ran. Read in the code; no stale case was triggered live
+2026-12-23T08:29Z Minh-Ha-Duong note accepted limits: notice comes after 7 days, not the next day; a partial push can pass unseen; a week without any session is a false alarm. doudou keeps its own archive and the next successful push catches up. ExecStartPost=- and its test pin stay as they are
+2026-12-23T08:29Z Minh Ha-Duong closed — covered by cadens 0064 (cadens PR #85): daily per-host coverage alert on doudou, 7-day threshold; no harness change
 
 --- body ---
 
@@ -43,7 +47,7 @@ success anyway."
 ## Receiver review
 
 - Facts against framing: verified in `scripts/systemd/push-padme.conf` (`ExecStartPost=-%h/.agents/scripts/transcript-push-padme`) and `tests/test_transcript_archive.py::test_push_script_derives_both_ends_from_the_declared_root`; the leading `-` suppresses failure exit status so systemd reports success.
-- Duplicates: none found in `tickets/` or `tickets/closed/` (`1387` and `1402` are closed and neither covers push-failure visibility).
-- Ownership: the harness owns `scripts/systemd/push-padme.conf` and `scripts/transcript-push-padme` (internal follow-up from the 1681 raid, not a foreign project ask).
+- Duplicates: corrected 2026-12-23, covered by cadens 0064 (see log). First review: none found in `tickets/` or `tickets/closed/` (`1387` and `1402` are closed and neither covers push-failure visibility).
+- Ownership: corrected 2026-12-23, noticing a stale replica belongs to the archive's monitoring (cadens 0064), not the harness. First review: the harness owns `scripts/systemd/push-padme.conf` and `scripts/transcript-push-padme` (internal follow-up from the 1681 raid, not a foreign project ask).
 - Standing rulings: compatible with the archive rulings in `1383`, `1402`, and `1520`; keeps a legitimately absent padme from failing the archive run.
-- Disposition: accepted into the store; separate MR, no implementation priority conferred.
+- Disposition: corrected 2026-12-23, closed as covered by cadens 0064, no harness change. First review: accepted into the store.
