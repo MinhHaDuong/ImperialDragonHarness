@@ -149,9 +149,12 @@ def stale_doors(root: Path, today: dt.date) -> list[tuple[str, str, int]]:
     return out
 
 
-def grid_models(root: Path) -> set[str]:
+def grid_models(root: Path, *, include_unmeasured: bool = False) -> set[str]:
     grid = json.loads((root / "skills/route/grid.json").read_text())
-    return {norm(row["model"]) for row in grid["grid"]}
+    rows = grid["grid"]
+    if include_unmeasured:
+        rows = [*rows, *grid.get("unmeasured", [])]
+    return {norm(row["model"]) for row in rows}
 
 
 def report_routing(root: Path) -> int:
@@ -164,7 +167,7 @@ def report_routing(root: Path) -> int:
     if not choices:
         print("No routing declarations found", file=sys.stderr)
         return 3
-    gaps = sorted(choices.keys() - grid_models(root))
+    gaps = sorted(choices.keys() - grid_models(root, include_unmeasured=True))
     print(f"Recommended models without a grid row: {len(gaps)}")
     for model in gaps:
         print(f"  {model} ({choices[model]})")

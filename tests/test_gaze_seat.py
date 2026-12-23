@@ -719,6 +719,14 @@ def test_grid_family_matches_served_ids_across_case_and_separators(tmp_path):
     assert gaze_seat.grid_family('qwen3.8-flash-next-iq3_s', tmp_path / 'missing.json') == 'unknown'
 
 
+def test_grid_family_recognizes_unmeasured_opus_56(tmp_path):
+    grid = tmp_path / 'grid.json'
+    grid.write_text(json.dumps({'grid': [], 'unmeasured': [
+        {'model': 'claude-opus-5-6', 'effort': 'medium', 'family': 'Anthropic', 'basis': 'Author choice'},
+    ]}))
+    assert load_module().grid_family('claude-opus-5-6', grid) == 'Anthropic'
+
+
 @pytest.mark.integration
 def test_aider_report_is_the_answer_only(rig, padme):
     result = aider_seat(rig, mode='aiderish')

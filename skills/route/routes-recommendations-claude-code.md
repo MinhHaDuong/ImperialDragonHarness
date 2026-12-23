@@ -13,10 +13,10 @@ oversize context, uncleared content, or a cross-family need).
 |---|---|---|---|
 | Search, extraction, bulk reading | `haiku` | Anthropic | only when the input is measurably under 100K tokens (bytes / 4 plus output headroom); larger or unmeasurable goes to Luna below |
 | Triage, mechanical checks, smoke runs | `haiku` | Anthropic | cheap to verify; judgment work, not Luna |
-| Ordinary implementation, interactive | `sonnet` @high | Anthropic | `Agent`-child option at high effort |
+| Ordinary implementation, interactive | `sonnet` @high | Anthropic | Sonnet 5.6 with effort pinned high <!-- route: current claude-sonnet-5-6 --> |
 | Implementation run unattended | `haiku` @high | Anthropic | `Agent`-child option; provisional (arena 1098): Opus-level, ~1/8 cost, slow |
-| Ordinary review | `sonnet` | Anthropic | `Agent`-child option; same-family replication |
-| Hard implementation, cross-cutting judgment | `opus` | Anthropic | |
+| Ordinary review | `sonnet` @medium | Anthropic | `Agent`-child option; same-family replication |
+| Hard implementation, cross-cutting judgment | `opus` @medium | Anthropic | Opus 5.6 <!-- route: current claude-opus-5-6 --> |
 | Advisor call on a deep, well-defined problem | ASSURANCE advisor entry in the grid | OpenAI, with Anthropic fallback | for Astra, use the configured Pi OpenAI door described in the Pi recommendations |
 | Adversarial judgment | `fable` | Anthropic | never orchestration or bulk |
 | Independent review of a risky change | `codex exec -m` (OpenAI), `vibe` (Mistral) | other | headless seat from bash; check `pi --list-models` for the host's configured providers |
@@ -102,19 +102,21 @@ effort: low`, and the worker wrote the requested file.
 - Unattended implementation (batches, overnight), as an `Agent` child:
   `haiku` at effort high.
   On the arena 1098 sweep (ten coding tickets, one run per cell) it matched
-  `opus` @medium (mean 22.6 vs 24.5/30, paired median difference 0) at
+  Opus 5.5 @medium (mean 22.6 vs 24.5/30, paired median difference 0) at
   about one eighth of the cost, but took about 6 minutes per ticket, half of
   it running tests.
-- Effort for code: high, not medium. Haiku and Sonnet both lost about 4-5
-  points out of 30 at medium (they stop verifying); xhigh added nothing over
-  high for Haiku at about 4x the cost. Opus defaults to medium: keep it there.
+- Pin high for Sonnet and Haiku code work and medium for Opus hard work.
+  In Arena 1098, Haiku and Sonnet 5.5 lost about 4–5 points out of 30 at
+  medium. For Haiku, xhigh added no gain over high at about 4x the cost.
 - Setting effort from Claude Code: the `Agent` call has no effort parameter.
   Use an agent definition whose frontmatter pins `effort:`, or `Workflow`
   `agent()` with `opts.effort`. An unpinned child runs at the model's API
-  default (medium for Haiku and Opus, high for Sonnet).
-- Hard implementation, cross-cutting judgment: `opus`.
+  default (medium for Haiku, Opus 5.6, and Sonnet 5.6). On 2026-12-23,
+  padme headless probes observed medium for both 5.6 aliases with and without
+  `--effort medium`, and one unpinned `Agent` child of each ran at medium.
+- Hard implementation, cross-cutting judgment: `opus` at medium.
 - One-shot deep problems and adversarial judgment: `fable`. Not for
-  orchestration or bulk work: as a coding worker at @low it matched `opus`
+  orchestration or bulk work: as a coding worker at @low it matched Opus 5.5
   @medium at 1.7x the cost (arena 1098).
 - Out of Claude Code, when a different family is wanted: Terra
   (`codex exec -m gpt-6.1-terra`, Haiku's peer, provisional until the arena

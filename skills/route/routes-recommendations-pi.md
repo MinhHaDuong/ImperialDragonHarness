@@ -18,7 +18,7 @@ For an eligible ASSURANCE advisor call, use `pi --session-dir <spool> -p
 API access and the model declared. Arena 1247 ran this pin on Pi 1.8.0
 on 2026-12-13 and records its catalogue entry in
 `docs/1247-bench-astra63/pi-models-entry.json` in the Arena repository.
-For a contested call by an OpenAI asker, use Opus 5.5 at medium through a
+For a contested call by an OpenAI asker, use Opus 5.6 at medium <!-- route: current claude-opus-5-6 --> through a
 reachable Anthropic door.
 
 Follow the general recommendations in `SKILL.md` and the grid. Choose

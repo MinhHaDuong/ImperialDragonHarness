@@ -41,7 +41,7 @@ def _row(i, o, cache_read, write_5m, write_1h, long=None):
 
 # $/MTok, Anthropic API list prices, keyed by (family, version). Source:
 # https://platform.claude.com/docs/en/about-claude/pricing (redirected from docs.claude.com), "Model pricing"
-# table, read 2026-12-02. Columns: base input, output, cache hit/read, 5m cache write, 1h cache write. Mythos
+# table, read 2026-12-02 (Opus and Sonnet 5.6 rows read 2026-12-23). Columns: base input, output, cache hit/read, 5m cache write, 1h cache write. Mythos
 # rows equal their Fable version. Only Haiku 5.5 has a long-context tier: a prompt over 100,000 tokens
 # (input + cache read + cache write, as the page counts it) pays the `long` row. Never price from memory:
 # a version not listed here is `cost unknown`.
@@ -50,9 +50,11 @@ CLAUDE_PRICING = {
     ("fable", "5.2"): _row(8.0, 40.0, 0.2, 10.0, 16.0),
     ("fable", "5.1"): _row(10.0, 50.0, 0.25, 12.5, 20.0),
     ("fable", "5"): _row(10.0, 50.0, 1.0, 12.5, 20.0),
+    ("opus", "5.6"): _row(4.0, 20.0, 0.20, 5.0, 8.0),
     ("opus", "5.5"): _row(4.0, 20.0, 0.2, 5.0, 8.0),
     **{("opus", v): _row(5.0, 25.0, 0.5, 6.25, 10.0) for v in ("5", "4.8", "4.7", "4.6", "4.5")},
     **{("opus", v): _row(15.0, 75.0, 1.5, 18.75, 30.0) for v in ("4.1", "4")},
+    ("sonnet", "5.6"): _row(2.0, 10.0, 0.10, 2.50, 4.0),
     ("sonnet", "5.5"): _row(2.0, 10.0, 0.1, 2.5, 4.0),
     ("sonnet", "5"): _row(2.0, 10.0, 0.2, 2.5, 4.0),
     **{("sonnet", v): _row(3.0, 15.0, 0.3, 3.75, 6.0) for v in ("4.6", "4.5", "4")},
@@ -66,8 +68,8 @@ CLAUDE_PRICING.update({("mythos", v): CLAUDE_PRICING[("fable", v)] for v in ("5.
 # `cache_write_5m`, are read by trace-hypotheses.py, so OpenAI rows live in their own table below.
 PRICING = {
     "fable": CLAUDE_PRICING[("fable", "5.2")],
-    "opus": CLAUDE_PRICING[("opus", "5.5")],
-    "sonnet": CLAUDE_PRICING[("sonnet", "5.5")],
+    "opus": CLAUDE_PRICING[("opus", "5.6")],
+    "sonnet": CLAUDE_PRICING[("sonnet", "5.6")],
     "haiku": CLAUDE_PRICING[("haiku", "5.5")],
 }
 

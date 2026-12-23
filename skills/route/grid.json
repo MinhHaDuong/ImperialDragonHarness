@@ -1,6 +1,6 @@
 {
   "_comment": "Cumulative Arena identities; preliminary 0188 excluded. Model failures score 0/30 with consumed time/cost retained. Infrastructure failures and incomplete panels stay pending. Evidence and panel notes live in grid-coverage.json, keyed by arm. See design/arena-integration.md for historical refreshes. `family` is the model lineage, independent of provider or door. Local electricity converted at 1.08 USD/EUR; hosted API USD.",
-  "updated": "2026-12-13",
+  "updated": "2026-12-23",
   "grid": [
     {
       "model": "claude-opus-5-5",
@@ -232,22 +232,48 @@
       "family": "Qwen"
     }
   ],
+  "unmeasured": [
+    {
+      "model": "claude-opus-5-6",
+      "effort": "medium",
+      "family": "Anthropic",
+      "basis": "Author choice 2026-12-23 (ticket 1684). Arena 1313 registered undecided on code quality; its scores use a separate scale."
+    },
+    {
+      "model": "claude-opus-5-6",
+      "effort": "low",
+      "family": "Anthropic",
+      "basis": "Author choice 2026-12-23 (ticket 1684)."
+    },
+    {
+      "model": "claude-sonnet-5-6",
+      "effort": "medium",
+      "family": "Anthropic",
+      "basis": "Author choice 2026-12-23 (ticket 1684)."
+    },
+    {
+      "model": "claude-sonnet-5-6",
+      "effort": "high",
+      "family": "Anthropic",
+      "basis": "Author choice 2026-12-23 (ticket 1684)."
+    }
+  ],
   "clusters": {
     "ASSURANCE": {
       "members": [
-        "claude-opus-5-5 @medium"
+        "claude-opus-5-6 @medium"
       ],
       "advisor": {
         "preferred": "gpt-6.3-astra @medium",
-        "fallback": "claude-opus-5-5 @medium",
-        "basis": "Author ruling 2026-12-13 (ticket 1663), with descriptive Arena 1247 measurements in grid-coverage.json."
+        "fallback": "claude-opus-5-6 @medium",
+        "basis": "Astra: author ruling 2026-12-13 (ticket 1663), with descriptive Arena 1247 measurements in grid-coverage.json. Opus fallback: author choice 2026-12-23 (ticket 1684)."
       },
       "when": "Judgment/consistency work; measured quality guides selection but no guarantee of no failure."
     },
     "MILIEU SOLIDE": {
       "members": [
         "gpt-6.2-sol @low/@medium",
-        "claude-sonnet-5-5 @medium",
+        "claude-sonnet-5-6 @medium",
         "zai-glm-5-3 @high"
       ],
       "when": "real implementation work; hosted is fine",

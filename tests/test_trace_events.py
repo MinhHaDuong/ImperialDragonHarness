@@ -185,7 +185,7 @@ def test_trace_stats_reexports_the_moved_table():
     spec.loader.exec_module(stats)
     assert set(stats.PRICING) == {"fable", "opus", "sonnet", "haiku"}
     assert all("cache_write_5m" in row for row in stats.PRICING.values())  # trace-hypotheses reads it
-    assert stats.resolve_pricing("claude-opus-5-5") is stats.PRICING["opus"]
+    assert stats.resolve_pricing("claude-opus-5-6") is stats.PRICING["opus"]
     assert stats.resolve_pricing("gpt-6-luna") is None
     assert stats._message_cost("gpt-6-luna", {"input_tokens": 9}) == 0.0
 
@@ -307,6 +307,17 @@ def test_claude_price_follows_the_version_not_the_family():
         assert te.resolve_pricing(unparsed) is None, unparsed  # dotted, two-digit minor, versionless Mythos
     assert te.resolve_pricing("claude-sonnet-4-5-20250929[1m]")["input"] == 3.0
     assert te.resolve_pricing("opus") is te.PRICING["opus"]
+
+
+@pytest.mark.parametrize(("family", "rates"), [
+    ("opus", (4.0, 20.0, 0.20, 5.0, 8.0)),
+    ("sonnet", (2.0, 10.0, 0.10, 2.50, 4.0)),
+])
+def test_claude_56_price_rows_and_aliases(family, rates):
+    price = te.resolve_pricing(f"claude-{family}-5-6")
+    assert price == dict(zip(("input", "output", "cache_read", "cache_write_5m", "cache_write_1h"), rates))
+    assert te.resolve_pricing(family) is price
+    assert te.resolve_pricing(f"claude-{family}-5-5") is not price
 
 
 def test_haiku_55_prompt_over_100k_pays_the_long_tier():
