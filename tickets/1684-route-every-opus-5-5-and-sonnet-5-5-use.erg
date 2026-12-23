@@ -1,0 +1,85 @@
+%erg 0.1
+Title: Route every Opus 5.5 and Sonnet 5.5 use to 5.6
+Created: 2026-12-23
+Author: claude
+
+--- log ---
+2026-12-23T08:39Z claude created
+2026-12-23T08:39Z reviewer filed from arena 1313
+2026-12-23T10:35Z reviewer received by harness: accepted with corrections, see Receiver review (PR #2799)
+
+--- body ---
+## Request
+
+Author, 2026-12-23, in an Arena session: "Switch all 5.5 to 5.6, both Opus and
+Sonnet". All kinds of work, at the effort levels now in use.
+
+This is the author's choice, not a proven gain in quality. Record it as such in the grid.
+
+## Evidence
+
+- **Opus 5.6 medium against Opus 5.5 medium**: Arena 1313, 41 code tasks, read out
+  2026-12-23 (`docs/1313-opus-challenge/README.md` in Arena). Mean score 8.45 against
+  7.77 out of 10. Registered verdict: undecided, gap +0.68, deciding interval -1.45 to
+  +2.81. Total time 3.1 h against 4.3 h, total cost USD 31.34 against 34.18. Code only.
+- **Opus 5.6 at another effort, and Sonnet 5.6 at any effort**: no Arena measurement.
+- The session that filed this runs on Opus 5.6 (effort not observed), so it has an
+  interest in the result.
+
+## Observed on 2026-12-23, padme, Claude Code 2.1.357
+
+- One `claude -p` call each: `--model opus` was served by `claude-opus-5-6`, and
+  `--model sonnet` by `claude-sonnet-5-6`. Launches by short name have already moved.
+- `skills/route/grid.json` still names 5.5: four rows (opus medium and low, sonnet
+  medium and high), the `clusters` entries, and the ASSURANCE advisor fallback.
+- `~/.claude/settings.json` sets an effort for `claude-opus-5-5` and none for
+  `claude-opus-5-6` or `claude-sonnet-5-6`. What effort they then get was not checked.
+- `skills/route/SKILL.md`, "Safeguard fallback", describes Opus 5.5. Whether it holds for
+  5.6 was not checked. `skills/route/routes.json` line 9 and the example in
+  `scripts/merge-gate.py` line 352 name 5.5 too.
+
+## Care
+
+- Arena scores of 1313 are out of 10 from two inspectors. The grid's are out of 30 from a
+  retired panel. They must not share a column or be converted.
+- The measured 5.5 rows are history: keep them, and do not copy their figures to 5.6.
+- Runtimes other than Claude Code may pin full names: Pi and the API doors were not checked.
+
+## Exit criteria
+
+- [ ] Clusters and the advisor fallback name 5.6, with the author's choice as the basis and unmeasured cells marked so
+- [ ] Effort for both 5.6 models set explicitly, at the level 5.5 has in each use, and read back from a session
+- [ ] Every runtime that launches Opus or Sonnet checked by its served model
+- [ ] The safeguard section checked against the vendor's 5.6 pages, or marked as describing 5.5 only
+- [ ] Past records and 5.5 measurements unchanged
+
+## Receiver review (harness, 2026-12-23)
+
+The reviewer also runs on Opus 5.6, so it shares the reporter's interest in the result.
+
+Facts against framing: the author's sentence is verbatim in the Arena session (08:38Z). "At the
+effort levels now in use" is the reporter's reading, not the author's words. Two minutes earlier
+the author wrote that 5.6 "beats 5.5 on quality speed and cost". Arena 1313 registered "undecided"
+on quality, so the basis to record is the author's choice, as the request says. Reproduced: the
+four grid rows, the cluster and advisor entries, and the missing 5.6 effort settings. Observed
+effort: interactive Opus 5.6 sessions on padme ran at medium on 22 and 23 December. No 5.6
+subagent was seen, and the global default in `~/.claude/settings.json` is `low`, so a launch that
+names no effort is the case to test. The headless template in `routes.json` already pins medium.
+Sites the request missed:
+- `scripts/trace_events.py` has no price row for either 5.6 id: `resolve_pricing` returns None, so
+  cost reports lose these sessions now, whatever the grid says.
+- `routes-recommendations-codex.md` line 38 and `routes-recommendations-pi.md` line 21 name Opus
+  5.5 as the fallback for contested calls.
+Duplicates and overlap: none open. 1663 (closed) is the precedent for an advisor version move and
+1660 (closed) for routing an unmeasured model on an author ruling.
+Ownership: harness for the route data, recommendations and price rows. `~/.claude/settings.json`
+is host configuration outside this repository: propose the change to the author, per host. Arena
+keeps its own pins and any measurement of 5.6.
+Standing rulings: `skills/route/SKILL.md` says the grid changes only from Arena data and forbids
+routing to an unmeasured pair. Opus 5.6 low and Sonnet 5.6 at any effort are unmeasured. The
+author's sentence settles the conflict, but the skill must say so: add a dated standing exception
+like Terra's, or the next reader will revert the change. Context ceilings match on the word
+`opus` and need no edit.
+Disposition: accepted. Two exit criteria are added to the reporter's:
+- [ ] Price rows for both 5.6 ids, from the vendor's price page with its date
+- [ ] Dated standing exception in `skills/route/SKILL.md`, and the Codex and Pi recommendations updated
