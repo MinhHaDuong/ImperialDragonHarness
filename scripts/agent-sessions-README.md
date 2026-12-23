@@ -26,16 +26,22 @@ on the copy.
 ## Runtimes
 
 claude (Claude Code, with `subagents/` and `tool-results/`), codex, pi, aider,
-vibe. The last three write through the spool.
+vibe. aider writes through the spool; since 2026-12-23 (ticket 1681) vibe keeps
+its own session logs too.
 
 Each runtime's source roots are defined once, in `transcript_spool.py`
-(`NAMED_ROOTS`). Two runtimes have two roots, told apart by depth below
+(`NAMED_ROOTS`). Three runtimes have two roots, told apart by the path below
 `raw/<host>/<runtime>/` (`source_of`): codex copies `sessions/` (dated
 `YYYY/MM/DD/` tree) and, since 2026-11-10, `archived_sessions/` (flat, depth 1);
 pi copies its live sessions (one directory per working directory) and its spool
-(flat, depth 1). A Codex rollout copied from both roots is held twice; a reader
-counts it once, keeping the copy with the greatest mtime, then size
-(`one_per_rollout`).
+(flat, depth 1); vibe copies its spool (seats named `<UTC stamp>-<pid>/`) and,
+since 2026-12-23, its own logs (`$VIBE_HOME/logs/session`, default
+`~/.vibe/logs/session`), whose top folders are never a seat id — `unified/`,
+`session_*/`, `plugins/`, `active/`, `continue-pointers/` and dot entries. Vibe
+prunes its per-session `journal/` directories, the only record of token usage,
+so the archive is what keeps them. A Codex rollout copied from both roots is held
+twice; a reader counts it once, keeping the copy with the greatest mtime, then
+size (`one_per_rollout`).
 
 ## Retention
 

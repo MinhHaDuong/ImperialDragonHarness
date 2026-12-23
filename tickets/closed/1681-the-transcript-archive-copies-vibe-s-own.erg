@@ -2,11 +2,14 @@
 Title: The transcript archive copies Vibe's own session logs
 Created: 2026-12-22
 Author: Claude
+Closed: PR #2796: vibe_home(), NAMED_ROOTS vibe live root (logs/session), source_of seat-id rule, README; archive run verified on doudou (4205 files, 216 journals) and padme (5465 files, 326 journals), push read back on padme; follow-up 1683 bundled
 
 --- log ---
 2026-12-22T21:08Z Claude created
 2026-12-22T21:08Z Minh-Ha-Duong filed from cadens 0060
 2026-12-22T21:11Z Minh-Ha-Duong receiver review at the merge of PR 2792: (1) facts verified in transcript_spool.py on origin/main and by file counts on both hosts; (2) no duplicate, 1383 and 1520 are closed and neither lists the live Vibe root; (3) the harness owns the archive, cadens only reads it; (4) agrees with the author ruling in 1520 that the archive covers all surfaces, no conflicting ruling found. Accepted into the store; no implementation priority conferred
+2026-12-23T07:12Z Minh-Ha-Duong plan: vibe_home() + NAMED_ROOTS vibe live (logs/session), source_of seat-id rule (top folder <UTC stamp>-<pid> -> spool, else live), README names the root; tests first; archive run on each host after (journal pruning); push-failure visibility filed as follow-up
+2026-12-23T07:59Z Minh Ha-Duong closed — PR #2796: vibe_home(), NAMED_ROOTS vibe live root (logs/session), source_of seat-id rule, README; archive run verified on doudou (4205 files, 216 journals) and padme (5465 files, 326 journals), push read back on padme; follow-up 1683 bundled
 
 --- body ---
 ## Context

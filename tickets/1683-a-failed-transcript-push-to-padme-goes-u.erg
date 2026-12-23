@@ -1,0 +1,49 @@
+%erg 0.1
+Title: A failed transcript push to padme goes unnoticed
+Created: 2026-12-23
+Author: Minh Ha-Duong
+
+--- log ---
+2026-12-23T07:14Z Minh Ha-Duong created
+2026-12-23T07:20Z Minh Ha-Duong filed from the 1681 raid: author asked mid-run
+
+--- body ---
+
+## Context
+
+The nightly archive's doudou drop-in runs
+`ExecStartPost=-%h/.agents/scripts/transcript-push-padme`
+(`scripts/systemd/push-padme.conf`). The leading `-` keeps an absent padme from
+failing the archive run — but systemd then reports the whole unit as successful
+and nothing records that the push failed. raw/doudou silently stops reaching
+padme (padme down, ssh key broken) and the padme replica goes stale unnoticed.
+
+## Request
+
+Make a failed push visible without failing the archive run on a legitimately
+absent padme. The author raised this during the 1681 raid (2026-12-23):
+"you could also make a failed push to padme visible. Today the job reports
+success anyway."
+
+## Relevant files
+
+- `scripts/systemd/push-padme.conf` (repo copy; installed on doudou)
+- `scripts/transcript-push-padme`
+- `tests/test_transcript_archive.py::test_push_script_derives_both_ends_from_the_declared_root`
+  pins the current `ExecStartPost=-...` line; a fix updates the pin
+
+## Exit criteria
+
+- [ ] A push failure is visible where an operator looks (journal plus a
+      notification or a marker file); the fix states the mechanism it chose
+      and why
+- [ ] A legitimately absent padme still does not fail the archive run
+- [ ] The test pin above updated; `make lint` and `make check-fast` green
+
+## Receiver review
+
+- Facts against framing: verified in `scripts/systemd/push-padme.conf` (`ExecStartPost=-%h/.agents/scripts/transcript-push-padme`) and `tests/test_transcript_archive.py::test_push_script_derives_both_ends_from_the_declared_root`; the leading `-` suppresses failure exit status so systemd reports success.
+- Duplicates: none found in `tickets/` or `tickets/closed/` (`1387` and `1402` are closed and neither covers push-failure visibility).
+- Ownership: the harness owns `scripts/systemd/push-padme.conf` and `scripts/transcript-push-padme` (internal follow-up from the 1681 raid, not a foreign project ask).
+- Standing rulings: compatible with the archive rulings in `1383`, `1402`, and `1520`; keeps a legitimately absent padme from failing the archive run.
+- Disposition: accepted into the store; separate MR, no implementation priority conferred.
