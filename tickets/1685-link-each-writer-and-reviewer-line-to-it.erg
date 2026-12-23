@@ -6,6 +6,7 @@ Author: claude
 --- log ---
 2026-12-23T09:49Z claude created
 2026-12-23T09:49Z reviewer filed from arena 1318
+2026-12-23T10:05Z reviewer note Author, 2026-12-23: individual reviews added to the request, kept in the archive with link and hash in the notes
 
 --- body ---
 ## Request
@@ -40,6 +41,29 @@ about themselves.
 5. Later, only for a fair comparison of writers: the version of `grid.json` consulted and the
    agents that were eligible.
 
+## Added on 2026-12-23, approved by the author: keep every individual review
+
+**Need:** compare reviewers on what each one wrote, before the synthesis merges findings.
+
+Observed the same day:
+
+- `gaze_seat.py` keeps each output as received under `raw/<host>/seat-raw/`: 884 files since
+  31 October, 2.7 MB, median 2.6 KB. Their contents were not read.
+- Answers of November and December hold 884 seat lines (the equal number is a coincidence): 301
+  for `self`, 583 for other seats. They carry 272 `raw_id` links, of which 251 lead to a file here.
+- No step was found that archives a seat run through the subagent door, or the run's own `self`
+  report. The likely cause of the missing links is the door; this was not confirmed.
+
+Proposed, for the receiver to judge:
+
+6. Archive every seat's report as received, subagent and `self` included, before cleanup.
+7. In the note, for each seat, the link and the SHA-256 of that file. **Not the text:** notes are
+   permanent and pushed, to public repositories among others, and raw reports are not scrubbed.
+8. Check that the archive is backed up, since the text would live only there.
+
+Considered and not asked: a "kind of defect" on each finding. It can be added afterwards from the
+text, and whether two readers choose the same kind should be tested first.
+
 ## Care
 
 - A review never fails or waits because an identifier is missing: write `not-stated`.
@@ -52,4 +76,6 @@ about themselves.
 
 - [ ] For new hunt and raid jobs, a script finds the log of the writer and of each reviewer from the notes, or reports it missing
 - [ ] Old lines still parse
+- [ ] For new reviews, every seat that ran, `self` included, has its report in the archive, with link and SHA-256 in the note, or is reported missing
+- [ ] No raw report text enters the notes
 - [ ] Share of lines with a working link counted after one week, and logged on Arena 1318
