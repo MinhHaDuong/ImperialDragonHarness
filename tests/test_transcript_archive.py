@@ -18,7 +18,7 @@ pytestmark = pytest.mark.integration
 def world(tmp_path):
     env = child_env()
     env.update(HOME=str(tmp_path / "home"), IDH_ARCHIVE_ROOT=str(tmp_path / "archive"))
-    for key in ("CLAUDE_CONFIG_DIR", "CODEX_HOME", "PI_CODING_AGENT_DIR"):
+    for key in ("CLAUDE_CONFIG_DIR", "CODEX_HOME", "PI_CODING_AGENT_DIR", "VIBE_HOME"):
         env.pop(key, None)
     home = tmp_path / "home"
     files = {
@@ -27,6 +27,7 @@ def world(tmp_path):
         "claude-tool": home / ".claude/projects/-p/aaa/tool-results/t.txt",
         "codex": home / ".codex/sessions/2026/10/31/rollout-1.jsonl",
         "pi": home / ".pi/agent/sessions/--p--/s.jsonl",
+        "vibe-live": home / ".vibe/logs/session/unified/0c2dd1f5-3e6d/meta.json",
     }
     for name, path in files.items():
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -64,6 +65,7 @@ def test_every_layout_is_archived_at_its_relative_path_byte_identical(world):
         "claude-tool": ("claude", ".claude/projects", "claude-tool"),
         "codex": ("codex", ".codex/sessions", "codex"),
         "pi": ("pi", ".pi/agent/sessions", "pi"),
+        "vibe-live": ("vibe", ".vibe/logs/session", "vibe-live"),
     }
     for name, (runtime, live, key) in expected.items():
         source = world["files"][key]
@@ -104,8 +106,8 @@ def test_verify_prints_matching_counts_and_bytes_and_detects_a_missing_copy(worl
     result = archive(world, "--verify")
     assert result.returncode == 0, result.stdout
     size = sum(p.stat().st_size for p in world["files"].values())
-    assert f"eligible: 6 files {size} bytes" in result.stdout
-    assert f"archived: 6 files {size} bytes" in result.stdout
+    assert f"eligible: 7 files {size} bytes" in result.stdout
+    assert f"archived: 7 files {size} bytes" in result.stdout
     # A half-written copy never stands in for the file: no stray .tmp after a run.
     assert not list(world["out"].rglob("*.tmp"))
 

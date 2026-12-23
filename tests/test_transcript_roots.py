@@ -22,7 +22,8 @@ def _load(path, name):
 
 @pytest.fixture
 def world(tmp_path, monkeypatch):
-    for key, sub in (("CODEX_HOME", "codex"), ("PI_CODING_AGENT_DIR", "pi"), ("CLAUDE_CONFIG_DIR", "claude")):
+    for key, sub in (("CODEX_HOME", "codex"), ("PI_CODING_AGENT_DIR", "pi"), ("CLAUDE_CONFIG_DIR", "claude"),
+                     ("VIBE_HOME", "vibe")):
         monkeypatch.setenv(key, str(tmp_path / sub))
     monkeypatch.setenv("IDH_ARCHIVE_ROOT", str(tmp_path / "archive"))
     return tmp_path
@@ -68,10 +69,23 @@ def test_source_roots_include_archived_sessions(world):
     ("pi", "--p--/s.jsonl.zst", "live"),
     ("claude", "-p/aaa.jsonl.zst", "projects"),
     ("vibe", "20260101T000000Z-1/session/m.json.zst", "spool"),
+    # Vibe's own logs: the top folder is never a seat id, so every shape below is live.
+    ("vibe", "unified/0c2dd1f5-3e6d/journal/2026-12-22.jsonl.zst", "live"),
+    ("vibe", "session_20260927_125435_e793e649/meta.json.zst", "live"),
+    ("vibe", "active/.registry", "live"),
+    ("vibe", "continue-pointers/x.json.zst", "live"),
+    ("vibe", "plugins/blobs/ab/cd.zst", "live"),
+    ("vibe", ".session_index.json.zst", "live"),
 ])
 def test_source_of_is_a_pure_function_of_the_relative_path(runtime, rel, expected):
     assert spool.source_of(runtime, rel) == expected
     assert spool.source_of(runtime, Path(rel.removesuffix(".zst"))) == expected
+
+
+def test_vibe_copies_its_own_logs_beside_the_spool(world):
+    names = dict(spool.named_roots("vibe"))
+    assert names["live"] == world / "vibe/logs/session"
+    assert "spool" in names and len(spool.source_roots("vibe")) == 2
 
 
 def test_the_pi_spool_is_flat_per_the_routes_file():

@@ -23,7 +23,7 @@ a root the archive copies:
     codex    sessions, archived_sessions   (both under the Codex home; the second is flat)
     pi       live, spool                   (the spool is flat: Pi's spool is `per_seat: false` in routes.json)
     aider    spool
-    vibe     spool
+    vibe     live, spool                   (the spool's seats start with a <UTC stamp>-<pid> id)
 
 `named_roots(runtime, codex_home=None)` returns `[(name, Path | RuntimeError)]`, each root resolved on its
 own: an unknown archive root fails the spool entries only, never a live root. `named_root(runtime, name)`
@@ -39,6 +39,7 @@ CLI (for shell callers): `transcript_spool.py root` prints the root; `transcript
 from __future__ import annotations
 
 import os
+import re
 import socket
 import sys
 from datetime import datetime, timezone
@@ -93,6 +94,12 @@ def pi_home() -> Path:
     return Path(os.environ.get('PI_CODING_AGENT_DIR') or Path.home() / '.pi' / 'agent')
 
 
+def vibe_home() -> Path:
+    """Vibe resolves its home the same way (VIBE_HOME, else ~/.vibe); its session logs sit
+    under logs/session there (ticket 1681)."""
+    return Path(os.environ.get('VIBE_HOME') or Path.home() / '.vibe').expanduser()
+
+
 def live_roots() -> dict[str, Path]:
     return {'claude': claude_home() / 'projects', 'codex': codex_home() / 'sessions',
             'pi': pi_home() / 'sessions'}
@@ -142,7 +149,7 @@ NAMED_ROOTS: dict[str, dict[str, Callable[[], Path]]] = {
               'archived_sessions': lambda: codex_home() / 'archived_sessions'},
     'pi': {'live': lambda: pi_home() / 'sessions', 'spool': lambda: spool_dir('pi')},
     'aider': {'spool': lambda: spool_dir('aider')},
-    'vibe': {'spool': lambda: spool_dir('vibe')},
+    'vibe': {'live': lambda: vibe_home() / 'logs' / 'session', 'spool': lambda: spool_dir('vibe')},
 }
 
 
@@ -170,13 +177,21 @@ def source_roots(runtime: str) -> list[Path]:
     return [root for _, root in named_roots(runtime) if isinstance(root, Path)]
 
 
+SEAT_ID = re.compile(r'\d{8}T\d{6}Z-\d+')  # the id seat_id() gives; the spool's seats carry it
+
+
 def source_of(runtime: str, relpath: str | Path) -> str:
     """The name of the root an archived file came from, from its path below raw/<host>/<runtime>/."""
-    depth = len(Path(str(relpath).removesuffix('.zst')).parts)
+    parts = Path(str(relpath).removesuffix('.zst')).parts
+    depth = len(parts)
     if runtime == 'codex':
         return 'archived_sessions' if depth == 1 else 'sessions'
     if runtime == 'pi':
         return 'spool' if depth == 1 else 'live'
+    if runtime == 'vibe':
+        # The spool's seats start with a seat id and Vibe's own logs never do (cadens #83 keys
+        # automated runs on that shape), so the top folder tells the two roots apart.
+        return 'spool' if parts and SEAT_ID.fullmatch(parts[0]) else 'live'
     names = list(NAMED_ROOTS[runtime])
     if len(names) != 1:
         raise ValueError(f'{runtime}: roots cannot be told apart by path')
