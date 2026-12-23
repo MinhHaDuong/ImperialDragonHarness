@@ -1,0 +1,52 @@
+%erg 0.1
+Title: Headless Pi seats read model=not observed; Pi stores the served model only on mismatch
+Created: 2026-12-23
+Author: claude
+
+--- log ---
+2026-12-23T10:22Z claude created
+2026-12-23T10:22Z reviewer note filed from padme 0147, at the author's request, as facts without a proposed change
+
+--- body ---
+## Context
+
+Observed on padme on 2026-12-23 while landing padme PRs 395 and 397. Each had
+one local review seat, launched by `gaze_seat.py` through the headless Pi door
+with the pin `padme/qwen4-35b-a3b-nvfp4`.
+
+## Facts: what was recorded
+
+- `gaze_close.py` printed `model=not observed` for the seat on both PRs, then
+  `seat line FAILED ... model not observed`, and exited 2. Both review answers
+  were recorded, except one on 397 refused for an unrelated stale head.
+- Landing both PRs printed `attribution: not derivable: reviewers`.
+- For 395, `attribution_record.py --capture-unit pr:395` printed the same
+  line, exited 0 and wrote no file. The capture was not run for 397.
+- `seat_clock.py:identities()` sets `not observed` for every non-self seat.
+  Ticket 1611 made that choice: the launcher stamps the requested model, which
+  does not attest the served one.
+- `launch_model_probe.py` (ticket 1630) states that it does not read headless seats.
+
+## Facts: what evidence exists
+
+- `launches.jsonl` holds a line for each of the two seats. Its `child_session`
+  field gives the path of the seat's Pi transcript, and `seat_id` matches the
+  raw report. Seat ids: 20261223T093104Z-3501832 and 20261223T095844Z-3900023.
+- In those transcripts every assistant message has
+  `model: qwen4-35b-a3b-nvfp4` and no `responseModel`.
+- In Pi 1.11.0, `pi-ai/dist/api/openai-completions.js` fills `model` from the
+  request (line 87). It sets `responseModel` only when the server's chunk
+  names a different model (lines 290-291). A missing `responseModel` therefore
+  covers two cases: the server named the same model, or named none.
+- The local server (Basalt 0.10.0) names the model in its streamed chunks and
+  answers `model_not_found` to an unknown name. Both were checked by direct
+  requests after the reviews, not during them.
+- The server log shows one model load between 09:34:41 and 11:03 local time,
+  `qwen4-35b-a3b-nvfp4`. Both reviews ran in that interval.
+- The seat's own report also names the model. That is a self-report.
+
+## Not established
+
+- How many past seats are affected.
+- Whether the other headless doors store the served model.
+- The effect on the route grid's estimates.
