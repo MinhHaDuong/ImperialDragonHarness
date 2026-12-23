@@ -88,3 +88,33 @@ reporter gave no exit criteria. These are the receiver's:
 - [ ] A seat with no observed model keeps a reviewer line that says so, and the record is captured
 - [ ] Test: two different pins over the same transcript give the same model (1611's regression)
 - [ ] Decide whether the seats since 2026-11-30 are re-derived from their transcripts or left as they are
+
+## Plan (raid fe01ed, 2026-12-23)
+
+Scope here: headless seats, and the lost reviewer line for every seat. Subagent seats need the
+link that 1685 builds, so their served model is read there.
+1. A reader from a launch line to the served model, in `launch_model_probe.py`, which already
+   knows each runtime's transcript. Claude: `message.model` of assistant entries. Codex: only if
+   the rollout holds a value reported by the server, otherwise unobserved. Pi: `responseModel`
+   when present, otherwise unobserved.
+2. `identities()` finds the launch through the seat id in the harness-owned `.status` file, not
+   through the unit. The trust rule of 1399 (`vouches`) is not loosened.
+3. `attribution_record.py`: a reviewer line can state `model-state=not-observed`, with the
+   requested pin in its own field, never in `model=`. Such a line no longer fails the seat or
+   drops the record. Existing lines still parse.
+First tests: a claude headless seat with a transcript yields its served model (red today); two
+pins over one transcript yield the same model; a Pi seat without `responseModel` keeps a line
+that says not observed and the record is captured.
+Past seats: notes are append-only and stay as they are. A reader can derive them from `raw_id`.
+
+Blind-Spot (Sol 6.2 medium, 2026-12-23), adopted:
+- A seat id finds a launch, it does not prove the launch belongs to this attempt. Bind on all of:
+  the `.status` file is newer than the manifest, the launch's `out` is this panel's report, the
+  seat name matches. A launch with a conflicting known unit is refused; `unit: -` is accepted only
+  on that full match. Test the three cases (stale status, `-`, conflicting unit).
+- A transcript can name several models. One distinct model is observed; several stay not observed,
+  with the ids listed. Never collapse them to one.
+- Restored lines must not move scores: in `attribution_query.py`, a not-observed reviewer enters no
+  model-level denominator and is not pooled under a pin. Test with one observed reviewer and one
+  not-observed reviewer holding the only adopted finding.
+- The reader takes a transcript path and also reads the archive's `.zst` copy, so 1685 can use it.

@@ -83,3 +83,34 @@ like Terra's, or the next reader will revert the change. Context ceilings match 
 Disposition: accepted. Two exit criteria are added to the reporter's:
 - [ ] Price rows for both 5.6 ids, from the vendor's price page with its date
 - [ ] Dated standing exception in `skills/route/SKILL.md`, and the Codex and Pi recommendations updated
+
+## Plan (raid fe01ed, 2026-12-23)
+
+Observed today, one probe each on padme with Claude Code 2.1.357: `claude -p --model opus` and
+`--model sonnet` with no effort flag, and the sealed headless form with `--effort medium`, were
+all served 5.6 at effort medium (transcript `effort` field). The global `effortLevel: low` did
+not apply. Anthropic's model overview gives medium as the default of both, and its pricing page
+lists the same prices as 5.5 (4/20 and 2/10, cache read 0.20 and 0.10, writes 5/8 and 2.50/4),
+no long-context tier (both read 2026-12-23).
+The 5.6 announcement (2026-12-21) says flagged requests go to an earlier model and the user is
+told: Opus 5.6 biology to Opus 5, some mathematics and cryptography to Opus 5.5, and LLM
+pretraining research (Opus only) to Opus 5.5. The last item was read in summary, not verbatim.
+
+Actions:
+1. `trace_events.py`: price rows for opus and sonnet 5.6, and the bare aliases moved to them.
+   First test: `resolve_pricing("claude-opus-5-6")` returns a row; red today.
+2. `grid.json`: clusters and the advisor fallback name 5.6. The 5.5 rows stay as they are. The
+   5.6 identities carry no figure and are marked unmeasured, with the author's choice as basis.
+   Check that `gaze_seat.py` still finds the family of a 5.6 model id, since it reads grid rows.
+3. `skills/route/SKILL.md`: a dated standing exception beside Terra's, and the safeguard section
+   updated for 5.6 with its source.
+4. Codex and Pi recommendations, `routes.json` note, and the default effort of an unpinned
+   Sonnet child in the Claude Code recommendations.
+Left alone: test fixtures and dated records that name 5.5.
+Host settings (`~/.claude/settings.json`) are the author's: proposed in the raid report.
+
+Blind-Spot (Sol 6.2 medium, 2026-12-23), adopted: the grid tests tie every grid row to a coverage
+arm and look up the fallback's family in those rows, and `model_freshness.py` reads every row as a
+measured identity. So an unmeasured 5.6 goes in neither as if measured: choose one explicit
+representation (for example a separate `unmeasured` list with model, effort, family, basis), and
+make the grid tests, `gaze_seat.py`'s family lookup and `model_freshness.py --routing` read it.

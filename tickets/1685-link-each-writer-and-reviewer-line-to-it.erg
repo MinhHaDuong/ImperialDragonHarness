@@ -111,3 +111,26 @@ Disposition: accepted, narrowed to items 1, 2, 6 and 7, with item 4 as a fallbac
 are met, and item 5 is deferred until a writer comparison is designed. The last exit criterion
 moves out: Arena 1318 counts the links, and closing this ticket does not wait for it. At pickup,
 consider two merge requests, the writer link first, then subagent and `self` seats.
+
+## Plan (raid fe01ed, 2026-12-23), after 1686
+
+1. `session=` (optional) on writer and reviewer lines, filled by the scripts: from the launch line
+   for a headless seat, from the runtime's own session id for `self` and an interactive writer.
+2. Subagent seats: the agent id beside the parent session, found by the scripts. Their served
+   model is then read with 1686's reader.
+3. `self` and subagent reports: keep the panel report through `keep_raw`, and put id and SHA-256
+   of each kept file on the `raw-output` line. No path and no text in the notes.
+4. One script that goes from a unit's notes to the log and report of each writer and seat, and
+   prints `missing` for what it cannot find.
+First tests: a line with `session=` parses and an old one still does; a subagent seat yields a
+kept report whose hash matches the note; a missing log prints `missing` and exits 0.
+
+Blind-Spot (Sol 6.2 medium, 2026-12-23), adopted:
+- `codex_reviews.py` line 32 matches the whole `raw-output` line: a hash added there breaks the
+  archival of Codex reviews. Update that reader in the same change and test old and new lines.
+- `child_session` is a file path for Pi, Aider and Vibe. Only an opaque id is published. Test all
+  five doors with canary paths, on the notes and on the PR body block.
+- The session recording a writer is often not the writer (a raid records for its coders, a landing
+  for an absent writer). `session=` for a writer comes from the launch, or is `not-stated`. The
+  recorder's own session is never used as a stand-in, except for an interactive writer who says so.
+- The reader looks in the archive as well as the live roots, for the host that published the answer.
