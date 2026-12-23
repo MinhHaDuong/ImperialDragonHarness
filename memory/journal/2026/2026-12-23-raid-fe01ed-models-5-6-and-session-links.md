@@ -23,6 +23,8 @@ writer and seat to its session). Coders were `gpt-6.2-sol` at medium through
   their report through a shell variable or a `.part` file. Matching the frozen
   gaze run id linked 162 of 164. Coders started with a bare `codex exec` have
   no line in `launches.jsonl`, so `--writer-session` was added.
+- The gate of #2807 found a test that stayed green without the digest check it
+  names; it was repaired in the wrap-up.
 - The reviews of #2805 and #2806 were closed by the code that 1686 replaced,
   so their answers held no reviewer line and the capture wrote nothing, with
   exit 0 and a warning. Both records were rebuilt from the `seat:` lines.
