@@ -85,10 +85,20 @@ def claude_served(lines: Iterable[str]) -> list:
                  and model and model != "<synthetic>")
 
 
+# Pi logs `responseModel` only when the server names another model than the one requested (pi-ai 1.11.0,
+# anthropic-messages.js and openai-completions.js). Its absence is evidence only where the server is known
+# to name its own model, checked 2026-12-23: Anthropic does on every reply; the padme server names the loaded
+# model and refuses an unknown id, so it does not echo the request. Check again before adding a pair, or when
+# padme changes server.
+PI_NAMES_ITS_MODEL = {("anthropic", "anthropic-messages"), ("padme", "openai-completions")}
+
+
 def transcript_served(runtime: str, path: Path) -> list[str]:
     """Distinct served ids from a transcript path or its .zst copy. Empty without evidence."""
     if runtime not in ("claude", "pi"):
-        return []  # Codex rollout model fields have no established server provenance.
+        # Codex rollouts name the model selected for the request (`TokenUsageRecord.model`, codex-rs 0.180.0);
+        # a server reroute is shown to the user and never written there.
+        return []
     try:
         lines = open_lines(path if path.is_file() or path.suffix == ".zst" else Path(str(path) + ".zst"))
     except (OSError, subprocess.SubprocessError):
@@ -108,6 +118,11 @@ def transcript_served(runtime: str, path: Path) -> list[str]:
                 models.append(f"{provider}/{model}")
             else:
                 models.append(model)
+        elif message.get("responseId") and message.get("stopReason") not in ("error", "aborted"):
+            asked = message.get("model")
+            if (provider, message.get("api")) not in PI_NAMES_ITS_MODEL or not isinstance(asked, str) or not asked:
+                return []  # one completed reply of unknown origin leaves the session unproven
+            models.append(f"{provider}/{asked}")
     return _uniq(models)
 
 

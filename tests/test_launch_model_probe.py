@@ -4,9 +4,13 @@ Fixtures are synthetic rows shaped like what the runtimes record; none is copied
 """
 import importlib.util
 import json
+import sys
 from pathlib import Path
 
+import pytest
+
 SCRIPTS = Path(__file__).resolve().parent.parent / "scripts"
+sys.path.insert(0, str(SCRIPTS))
 spec = importlib.util.spec_from_file_location("launch_model_probe_under_test", SCRIPTS / "launch_model_probe.py")
 lmp = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(lmp)
@@ -128,3 +132,30 @@ def test_report_names_unread_runtimes_and_flags(tmp_path):
     assert [r.status for r in rows] == ["mismatch"]
     assert "read: claude" in text and "unread: codex (no directory), pi (no directory)" in text
     assert "mismatch" in text and "s.jsonl" in text
+
+
+def pi_reply(provider="padme", api="openai-completions", **over):
+    message = {"role": "assistant", "provider": provider, "api": api, "model": "asked", "responseId": "r-1",
+               "stopReason": "stop", **over}
+    return {"type": "message", "message": message}
+
+
+@pytest.mark.parametrize("rows, served", [
+    ([pi_reply()], ["padme/asked"]),
+    ([pi_reply("anthropic", "anthropic-messages")], ["anthropic/asked"]),
+    # a swap is reported beside the requested model, never hidden by the replies before it
+    ([pi_reply("anthropic", "anthropic-messages"),
+      pi_reply("anthropic", "anthropic-messages", responseModel="fallback")], ["anthropic/asked", "anthropic/fallback"]),
+    # an unfinished reply proves nothing and spoils nothing
+    ([pi_reply(responseId=None, stopReason="error"), pi_reply()], ["padme/asked"]),
+    ([pi_reply(stopReason="aborted")], []),
+    ([pi_reply(responseId=None)], []),
+    # Pi's silence is evidence only where the server is known to name its model
+    ([pi_reply("dashscope")], []),
+    ([pi_reply("anthropic", "openai-completions")], []),
+    ([pi_reply(), pi_reply("dashscope")], []),
+])
+def test_pi_silence_is_a_served_model_only_for_a_completed_reply_of_a_known_server(tmp_path, rows, served):
+    path = tmp_path / "pi.jsonl"
+    path.write_text("".join(json.dumps(row) + "\n" for row in rows))
+    assert lmp.transcript_served("pi", path) == served

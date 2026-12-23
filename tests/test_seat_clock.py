@@ -660,6 +660,11 @@ def test_headless_pi_uses_only_response_model(transcript_seat):
     msg['message']['responseModel'] = 'qwen-served'
     transcript.write_text(json.dumps(msg) + '\n')
     assert 'model=padme/qwen-served · status: ran' in run('identities', str(panel), env=env).stdout
+    del msg['message']['responseModel']
+    msg['message'].update(api='openai-completions', responseId='r-1', stopReason='stop', model='qwen3.8-27b')
+    transcript.write_text(json.dumps(msg) + '\n')
+    assert 'family=qwen · ' in (out := run('identities', str(panel), env=env).stdout)
+    assert 'model=padme/qwen3.8-27b · status: ran' in out
 
 
 def test_headless_codex_rollout_does_not_attest_a_model(transcript_seat):
