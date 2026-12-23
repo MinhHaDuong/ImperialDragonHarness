@@ -1,0 +1,55 @@
+%erg 0.1
+Title: Link each writer and reviewer line to its session, so regular work can be monitored offline
+Created: 2026-12-23
+Author: claude
+
+--- log ---
+2026-12-23T09:49Z claude created
+2026-12-23T09:49Z reviewer filed from arena 1318
+
+--- body ---
+## Request
+
+Author, 2026-12-23, in an Arena session: regular work (hunt, raid) and its first reviews
+should be usable for continuous monitoring, offline, in Arena (its ticket 1318). The author
+approved this request. It concerns recording only.
+
+**Need:** from a writer or reviewer line in `refs/notes/review`, find the session log of that job.
+Effort, time, tokens, and prompt can then be derived from the log. Agents report nothing more
+about themselves.
+
+## Observed on 2026-12-23, padme
+
+- Review notes in five repositories: 640 reviews. Writer model named in 401, effort in 55.
+- By runtime, writer entries that state an effort: `codex` 108 of 284, `claude` and `claude-code` 2 of 503.
+- The template in `skills/merge/references/claims.md` shows `effort=not-stated`, and raid says
+  "effort `not-stated` unless set at launch".
+- `identity()` in `scripts/attribution_record.py` refuses any field outside its list.
+- The archive of `transcript_spool.py` holds about 74,000 files, February to December 2026.
+- `launches.jsonl`: 1,940 lines, all with a unit, 961 with the child's session id.
+- Two test calls with `claude -p` logged the effort requested, in the session log.
+
+## Proposed, for the receiver to judge
+
+1. An optional `session=` field on writer and reviewer lines, filled by the scripts and not typed
+   by a model. Existing lines stay valid.
+2. A way to tell jobs apart inside one session: a raid holds several, and a subagent has its own
+   log. The agent id, or start and end times, may do.
+3. The child's session id in `launches.jsonl` wherever the runtime gives one.
+4. The effort set at launch written in the line, instead of `not-stated`.
+5. Later, only for a fair comparison of writers: the version of `grid.json` consulted and the
+   agents that were eligible.
+
+## Care
+
+- A review never fails or waits because an identifier is missing: write `not-stated`.
+- Notes are pushed to the forge. Check that a session id there reveals nothing usable.
+- Not asked: standard prompts, more review rounds, drawing agents at random, any routing change.
+- No harness code was changed by the reporter. Whether another record already gives the link was
+  not checked exhaustively.
+
+## Exit criteria
+
+- [ ] For new hunt and raid jobs, a script finds the log of the writer and of each reviewer from the notes, or reports it missing
+- [ ] Old lines still parse
+- [ ] Share of lines with a working link counted after one week, and logged on Arena 1318
