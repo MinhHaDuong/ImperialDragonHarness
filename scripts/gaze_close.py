@@ -75,8 +75,10 @@ from pathlib import Path
 
 import attribution_record
 import forge  # same directory: the script dir is on sys.path
-from gaze_seat import scrub  # the one scrub: seat text quoted into the answer is permanent on notes (ticket 1378)
+from gaze_seat import keep_raw, raw_digest, scrub
+from launch_line import SEAT_ID
 import review_notes as rn
+import transcript_spool
 
 HERE = Path(__file__).resolve().parent
 # A typed verdict line in any dress: indented, quoted, emphasised, any case.
@@ -211,23 +213,51 @@ def no_seat_warning(tried):
     return f"attribution: no seat block ({cause})"
 
 
-def raw_output_links(primary, pr):
-    """Copy only the launcher's retention pointer, never CLI output, into the request answer.
+RAW_OUTPUT = re.compile(
+    rf'raw-output: seat=(?P<seat>[\w-]+) · door=(?P<door>[\w-]+) · model=[\w./:+-]+'
+    rf' · raw_id=(?P<raw_id>{SEAT_ID}|missing)(?: · sha256=(?P<sha256>[a-f0-9]{{64}}|missing))?')
 
-    The id joins raw/<host>/seat-raw/<id>-<seat>.raw and launches.jsonl locally;
-    private archive paths and raw bytes stay off the durable/public review text.
-    """
+
+def raw_output_links(primary, pr, seats):
+    """Write raw-output pointers with raw_id and sha256, using missing for unavailable evidence."""
     panel = primary / '.claude/worktrees' / f'review-{unit_key(pr)}' / '.panel' / unit_key(pr)
+    ran = {}
+    for line in seats:
+        match = attribution_record.SEAT.fullmatch(line)
+        if match and match['status'] == 'ran':
+            ran[match['seat']] = match['route']
+    try:
+        planned = (panel / 'manifest.txt').stat().st_mtime
+    except OSError:
+        planned = 0  # keep launcher pointers even when the plan could not be read
+    try:
+        raw = transcript_spool.raw_dir() / 'seat-raw'
+    except RuntimeError:
+        raw = None
     links = []
-    for status in sorted(panel.glob('*.md.status')):
-        seat = status.name.removesuffix('.md.status')
+    names = set(ran) | {p.name.removesuffix('.md.status') for p in panel.glob('*.md.status')}
+    for seat in sorted(names):
         if not re.fullmatch(r'[A-Za-z0-9_-]+', seat):
             continue
-        text = status.read_text(encoding='utf-8', errors='replace')
-        match = re.search(r'; door=([\w-]+), model=([\w./:+-]+); raw_id=(\d{8}T\d{6}Z-\d+)\)?\n?$', text)
+        status = panel / f'{seat}.md.status'
+        try:
+            stamp = status.read_text(encoding='utf-8', errors='replace') if status.stat().st_mtime >= planned else ''
+        except OSError:
+            stamp = ''
+        match = re.search(rf'; door=([\w-]+), model=([\w][\w./:+-]*); raw_id=({SEAT_ID})\)?\n?$', stamp)
         if match:
             door, model, sid = match.groups()
-            links.append(scrub(f'raw-output: seat={seat} · door={door} · model={model} · raw_id={sid}'))
+        elif seat in ran:
+            door = ran[seat] if ran[seat] in ('self', 'subagent') else 'headless'
+            model = 'not-observed'
+            sid = keep_raw(seat, panel / f'{seat}.md', complete=True) if raw else None
+        else:
+            continue
+        digest = raw_digest(raw / f'{sid}-{seat}.raw') if raw and sid else None
+        if digest is None:
+            print(f'raw output: {seat} missing')
+        links.append(scrub(f'raw-output: seat={seat} · door={door} · model={model} · '
+                           f'raw_id={sid or "missing"} · sha256={digest or "missing"}'))
     return links
 
 
@@ -429,13 +459,19 @@ def main():
     except ValueError as exc:
         print(f"gaze_close: {exc}", file=sys.stderr)
         return 2
-    raw_links = raw_output_links(primary, a.pr)
+    raw_links = raw_output_links(primary, a.pr, seats)
+    for line in lines:
+        if line.startswith("reviewer: ") and " · session=not-stated · " in line:
+            print(f"attribution: {attribution_record.identity(line[10:])['seat']} session=not-stated")
     entry = read_entry(primary, a.pr)
     entry_branch = a.entry_branch or entry["branch"]
     status = 2 if failures else 0
     for failure in failures:
         print(f"attribution: seat line FAILED {failure}")
-    if not a.masked_evidence and any(" · route=self · model=not observed" in ln for ln in seats):
+    if not a.masked_evidence and any(
+        match['route'] == 'self' and match['model'] == 'not observed'
+        for line in seats if (match := attribution_record.SEAT.fullmatch(line))
+    ):
         print("attribution: self model not observed, recorded as such (pass --session-model <verbatim id>, "
               "or --masked-evidence <path:line>)")  # a warning, never a failure (ticket 1523)
     lines = "\n".join(lines)

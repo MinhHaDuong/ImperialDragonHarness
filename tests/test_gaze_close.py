@@ -974,7 +974,7 @@ def test_raw_output_link_survives_cleanup_in_request_answer(tmp_path):
     assert r.returncode == 0, r.stdout + r.stderr
     assert not panel.exists()
     text = answer_text(primary, f)
-    assert f'raw-output: seat=failed · door=codex · model=gpt-6-luna · raw_id={sid}' in text
+    assert f'raw-output: seat=failed · door=codex · model=gpt-6-luna · raw_id={sid} · sha256=missing' in text
     assert 'result: ESCALATE' in text
     assert 'FAKECANARY' not in text and '/home/jane' not in text
     assert 'raw_id=20261107T000000Z-43' not in text
@@ -1095,4 +1095,29 @@ def test_self_only_answer_carries_the_self_reviewer_line(tmp_path):
     assert r.returncode == 0, r.stdout + r.stderr
     assert answer_attr(primary, f) == [
         "reviewer: step=review · seat=self · runtime=claude-code · model=anthropic/claude-x · effort=not-stated"
-        " · route=self · independence=not-stated · status: ran"]
+        " · route=self · independence=not-stated · session=not-stated · status: ran"]
+
+
+def test_close_archives_in_panel_reports_without_publishing_bytes(tmp_path):
+    import hashlib
+
+    primary, env, f = opened(tmp_path)
+    archive = tmp_path / 'archive'
+    env['IDH_ARCHIVE_ROOT'] = str(archive)
+    panel = primary / '.claude/worktrees/review-7/.panel/7'
+    (panel / 'manifest.txt').write_text('self\tself\tanthropic\tgaze\nreader\tworker\tanthropic\tsubagent\n')
+    reports = {seat: f'worker: model=anthropic/fixture · family=anthropic\nclear: src/x.py:42\nPRIVATE-REPORT-CANARY {seat}\n'.encode() for seat in ('self', 'reader')}
+    for seat, content in reports.items():
+        (panel / f'{seat}.md').write_bytes(content)
+    comment = tmp_path / 'comment.md'
+    comment.write_text('result: REVIEWED\n{{plan_check}}\n{{seats}}\n')
+    result = run(CLOSE, ['7', '--branch', 'feature', *ATTR(tmp_path), '--comment-file', str(comment)], primary, env)
+    assert result.returncode == 0, result.stdout + result.stderr
+    answer = answer_text(primary, f)
+    for seat, content in reports.items():
+        match = re.search(rf'raw-output: seat={seat} · .*raw_id=(\S+) · sha256=([a-f0-9]{{64}})', answer)
+        assert match, f'no archived report for {seat}'
+        [kept] = archive.glob(f'raw/*/seat-raw/{match[1]}-{seat}.raw')
+        assert kept.read_bytes() == content
+        assert match[2] == hashlib.sha256(content).hexdigest()
+    assert 'PRIVATE-REPORT-CANARY' not in answer and str(archive) not in answer

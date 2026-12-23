@@ -35,7 +35,7 @@ model `self`) filed a report the plan check accepts, else `seats: self-only`.
 `identities <panel> [--session-runtime R] [--session-model M]` prints one `seat:` line
 per worker item of the manifest (ticket 1303), using the session's observed
 identity for self and launch evidence for headless runtime attribution:
-`seat: <item> · runtime=<id> · family=<family> · route=<token> ·
+`seat: <item> · runtime=<id> · family=<family> · route=<token> · [session=<opaque id> ·]
 model=<provider/id | not observed> [· requested=<pin>] · status: ran|failed|skipped`.
 A header with `door=headless` supplies the runtime only when `launches.jsonl`
 holds a launch line for that seat's report file in this panel and known unit
@@ -79,6 +79,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import launch_model_probe  # noqa: E402
 import launch_line  # noqa: E402  (ticket 1384)
+import runtime as runtimes  # noqa: E402
 
 MAX_BUDGET_M = 13  # 15-minute deadline less the closing (skills/gaze/references/plan.md)
 DEFAULT_CAP_S = 600  # the panel's ten-minute collection deadline
@@ -379,10 +380,23 @@ def identities(panel: Path, session_runtime: str = '', session_model: str = '') 
     A non-self report counts as `ran` only when substantive: a `path:line` citation or 200+ characters (ticket 1361)."""
     _, _, _, accepted = _assess(panel)
     session_runtime = session_runtime.strip() or 'not-stated'
+    backend = 'claude' if session_runtime == 'claude-code' else session_runtime
+    try:
+        if backend == 'not-stated':
+            backend = runtimes.detect()
+            session_runtime = 'claude-code' if backend == 'claude' else backend
+    except runtimes.Unreadable:
+        pass
+    sid = runtimes.session_id(backend) or ''
+    if not re.fullmatch(launch_line.UUID, sid):
+        sid = ''
+    items = manifest_items(panel)
+    coordinator, claude_seats = (launch_model_probe.claude_panel_links(sid, panel, {item[0] for item in items})
+                                if sid and backend == 'claude' else (None, {}))
     launches = launched_seats()
     unit = launch_line.unit()
     out = []
-    for cells in manifest_items(panel):
+    for cells in items:
         name, pin = cells[0], (cells[1].strip() if len(cells) > 1 else '')
         family = planned = cells[2].strip() if len(cells) > 2 else ''
         reason = cells[3] if len(cells) > 3 else ''
@@ -390,9 +404,11 @@ def identities(panel: Path, session_runtime: str = '', session_model: str = '') 
             continue  # free text is no plan item (the plan check fails it); a script is not a worker
         header = worker_header(panel / f'{name}.md')
         door = re.search(r'headless[ ]+(\S+)', reason)
+        self_seat = is_self(cells)
+        native_child = False
         # a headless header is trusted only when the launcher recorded this seat for this review (1399)
         stamped = any(vouches(r, panel, name, unit) for r in launches or ())
-        if is_self(cells):
+        if self_seat:
             runtime, model, route = session_runtime, session_model.strip() or 'not observed', 'self'
             family = door_family(runtime, model)  # the session's family, not the label (1360)
         elif header.get('door') == 'headless' and header.get('runtime') and stamped:
@@ -405,33 +421,49 @@ def identities(panel: Path, session_runtime: str = '', session_model: str = '') 
             if name in accepted:  # a report the launcher did not stamp has no confirmed route (1326)
                 route = 'unconfirmed'
         else:
+            native_child = True
             runtime, model, route = session_runtime, 'not observed', 'subagent'
             family = door_family(runtime, model)  # the door that ran it, not the label (1360)
         status = ('skipped' if reason.strip().lower().startswith('skipped')
-                  else 'ran' if name in accepted and (is_self(cells) or substantive(panel / f'{name}.md'))
+                  else 'ran' if name in accepted and (self_seat or substantive(panel / f'{name}.md'))
                   else 'failed')  # a hollow worker report reviewed nothing (1361)
-        if status != 'skipped' and not is_self(cells) and launches:
+        session = 'not-stated'
+        models = []
+        if status != 'skipped' and not self_seat and launches:
             launch = _status_launch(launches, panel, name, unit)
             if launch and isinstance(child := launch.get('child_runtime'), str) and child:
+                native_child = False
                 runtime = 'claude-code' if child == 'claude' else child
                 route = _token(pin)
+                session = launch_line.public_session(launch)
                 models = launch_model_probe.launch_served(launch)
-                if len(models) == 1:
-                    model = models[0]
-                elif models:
-                    print(f"seat_clock: {name}: multiple served models: {', '.join(models)}", file=sys.stderr)
                 family = door_family(runtime, model)
-        requested = pin.replace('·', '-') if model == 'not observed' and not is_self(cells) else ''
+        if status == 'ran' and (self_seat or native_child):
+            if backend == 'claude':
+                linked = coordinator if self_seat else claude_seats.get(name)
+                if linked:
+                    session, path = linked
+                    if native_child:
+                        models = launch_model_probe.transcript_served('claude', path)
+            elif self_seat and sid:
+                session = sid
+        if len(models) == 1:
+            model = models[0]
+            family = door_family(runtime, model)
+        elif models:
+            print(f"seat_clock: {name}: multiple served models: {', '.join(models)}", file=sys.stderr)
+        requested = pin.replace('·', '-') if model == 'not observed' and not self_seat else ''
         out.append({'planned': planned, 'seat': name, 'runtime': _token(runtime), 'family': _token(family or header.get('family', '')),
                     'route': route, 'model': qualify(model, runtime) if model else 'not observed',
-                    'requested': requested, 'status': status})
+                    'requested': requested, 'session': session, 'status': status})
     return out
 
 
 def format_seat(ident: dict[str, str]) -> str:
     requested = f" · requested={ident['requested']}" if ident.get('requested') else ''
+    session = f"session={ident['session']} · " if ident.get('session', 'not-stated') != 'not-stated' else ''
     return (f"seat: {ident['seat']} · runtime={ident['runtime']} · family={ident['family']} · "
-            f"route={ident['route']} · model={ident['model']}{requested} · status: {ident['status']}")
+            f"route={ident['route']} · {session}model={ident['model']}{requested} · status: {ident['status']}")
 
 
 def self_only_problems(items: list[list[str]], no_door: str | None) -> list[str]:
