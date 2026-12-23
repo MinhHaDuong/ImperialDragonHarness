@@ -2,10 +2,13 @@
 
 import hashlib
 import json
+import sys
+from pathlib import Path
 
 import pytest
 
-import review_sessions as rs
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
+import review_sessions as rs  # noqa: E402
 
 SID = '781cabc0-0b41-460d-8947-e4f158fed655'
 RAW = '20261223T130101Z-1234'
@@ -46,7 +49,8 @@ def test_reader_uses_publishers_archive_and_checks_digest(tmp_path, monkeypatch,
     entries(monkeypatch, f'raw-output: seat=reader · door=codex · model=openai/fixture · raw_id={RAW} · sha256={digest}')
     assert rs.main(['branch:fixture']) == 0
     out = capsys.readouterr()
-    assert f'report={report if digest_matches else "missing"}' in out.out
+    [seat] = [line for line in out.out.splitlines() if line.startswith('seat reader: ')]
+    assert seat.endswith(f' · report={report if digest_matches else "missing"}')
     assert f'log={log}' in out.out
     live = tmp_path / 'codex-live/sessions' / log.name.removesuffix('.zst')
     live.parent.mkdir(parents=True)
