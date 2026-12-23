@@ -7,6 +7,7 @@ Author: claude
 2026-12-23T09:49Z claude created
 2026-12-23T09:49Z reviewer filed from arena 1318
 2026-12-23T10:05Z reviewer note Author, 2026-12-23: individual reviews added to the request, kept in the archive with link and hash in the notes
+2026-12-23T10:35Z reviewer received by harness: accepted with a narrower scope, see Receiver review (PR #2801)
 
 --- body ---
 ## Request
@@ -79,3 +80,33 @@ text, and whether two readers choose the same kind should be tested first.
 - [ ] For new reviews, every seat that ran, `self` included, has its report in the archive, with link and SHA-256 in the note, or is reported missing
 - [ ] No raw report text enters the notes
 - [ ] Share of lines with a working link counted after one week, and logged on Arena 1318
+
+## Receiver review (harness, 2026-12-23)
+
+Facts against framing: the author's approvals are in the Arena session (09:49Z for the request,
+10:04Z for the reviews). The need holds: seat lines carry no link of their own, and the
+generator writes `effort=not-stated` for every seat. Much of the link already exists, though:
+- `launches.jsonl` has the child's session id for all 963 launches of an agent runtime (codex 534,
+  claude 386, pi 35, vibe 7, aider 1). The other 982 lines are scripts (bash, python3, make...),
+  which have no session. **Item 3 is already met.**
+- `raw_id` in a note equals `seat_id` in `launches.jsonl`. In this repository 159 of 170 distinct
+  ids join to a launch, all 159 with a child session. For headless seats a reader can follow this today.
+- The nightly archive already copies Claude Code's `subagents/` transcripts, so a subagent seat's
+  words should be there. What is missing is the pointer. Check this before adding a second copy (item 6).
+- Claude Code logs the effort of each turn. Once the link works, effort is derived, and item 4
+  matters only for runtimes whose log lacks it.
+- Item 8 is answered: restic backs up `/data` off-site every night, the last run succeeded, and
+  the versioned exclude list does not name the archive. A restore was not tested.
+So the gap is the writer line, subagent seats and `self`.
+Duplicates and overlap: no open ticket. It extends 1384 (launch lines), 1383 (archive) and 1666
+(which already joins a Codex seat to its thread through `raw_id`). Reuse that join, add no registry.
+Ownership: harness for the notes, `attribution_record.py`, `gaze_close.py` and `gaze_seat.py`. The
+offline reader, its statistics and its privacy limits belong to Arena 1318.
+Standing rulings: this repository and its review notes are public. `gaze_close.py` keeps archive
+paths and raw text out of the notes on purpose, so write identifiers and hashes only, never a
+path. Session UUIDs are already public there (`gate_session_id`). Memory `feedback_no_wait_tickets`:
+a measurement due a week later does not hold a ticket open.
+Disposition: accepted, narrowed to items 1, 2, 6 and 7, with item 4 as a fallback. Items 3 and 8
+are met, and item 5 is deferred until a writer comparison is designed. The last exit criterion
+moves out: Arena 1318 counts the links, and closing this ticket does not wait for it. At pickup,
+consider two merge requests, the writer link first, then subagent and `self` seats.
