@@ -2,11 +2,14 @@
 Title: Headless Pi seats read model=not observed; Pi stores the served model only on mismatch
 Created: 2026-12-23
 Author: claude
+Closed: served model read from the transcript for headless Claude seats; unobserved seats keep their reviewer line
 
 --- log ---
 2026-12-23T10:22Z claude created
 2026-12-23T10:22Z reviewer note filed from padme 0147, at the author's request, as facts without a proposed change
 2026-12-23T14:05Z reviewer received by harness: accepted, scope widened from Pi to every door, see Receiver review (PR #2803)
+2026-12-23T14:39Z reviewer note evidence: on real launches since 2026-11-30 the reader recovers the model of 60 of the last 60 headless Claude seats; Pi and Codex stay not observed (no server-reported field shown). Past notes left as they are, derivable through raw_id. Subagent seats move to 1685. Coder gpt-6.2-sol medium; the session restored the self warning (1523) the change had dropped
+2026-12-23T14:39Z reviewer closed — served model read from the transcript for headless Claude seats; unobserved seats keep their reviewer line
 
 --- body ---
 ## Context
@@ -82,12 +85,12 @@ ruling also stands: a lost attribution fact warns, it does not block a review.
 Disposition: accepted. It passes the severity floor because Arena compares reviewers by recorded
 model (its ticket 1318), and that record has been empty for these seats since 30 November. The
 reporter gave no exit criteria. These are the receiver's:
-- [ ] A seat whose transcript attests the served model gets it on its seat and reviewer lines, for
+- [x] A seat whose transcript attests the served model gets it on its seat and reviewer lines, for
       each door where the evidence is established. Claude first; Codex once its field is understood
-- [ ] A Pi seat without `responseModel` stays distinguishable from an observed one
-- [ ] A seat with no observed model keeps a reviewer line that says so, and the record is captured
-- [ ] Test: two different pins over the same transcript give the same model (1611's regression)
-- [ ] Decide whether the seats since 2026-11-30 are re-derived from their transcripts or left as they are
+- [x] A Pi seat without `responseModel` stays distinguishable from an observed one
+- [x] A seat with no observed model keeps a reviewer line that says so, and the record is captured
+- [x] Test: two different pins over the same transcript give the same model (1611's regression)
+- [x] Decide whether the seats since 2026-11-30 are re-derived from their transcripts or left as they are
 
 ## Plan (raid fe01ed, 2026-12-23)
 

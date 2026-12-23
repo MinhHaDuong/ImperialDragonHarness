@@ -31,13 +31,14 @@ other than self filed a report the plan check accepts (ticket 1287).
 The `seat:` lines of the result and the `reviewer:` lines of the attribution are never typed
 (ticket 1303). The comment file holds `{{seats}}`, which the script replaces with the lines
 `seat_clock.py identities` builds from the plan (one name per seat: the plan item's) and the
-launcher-set `worker:` headers, read before cleanup removes the panel and carried into a
+launcher evidence, read before cleanup removes the panel and carried into a
 blocked-cleanup ESCALATE answer; a typed `seat:` line, or a comment without the placeholder, exits 2
 before anything is removed or posted. `--session-runtime` and `--session-model` (env
 `IDH_SESSION_RUNTIME`, `IDH_SESSION_MODEL`) give the identity of a `self` item. The attribution file holds
 only `finding: <seat> · verifiable|consider · <path:line> · adopted: yes|no` lines; the script
 writes each seat's `reviewer:` line (through `attribution_record.seat_lines`) and puts the seat's
-findings beneath it. A finding naming a seat absent from the plan, or a seat that did not run, or any other
+findings beneath it. An attempt with no observed model carries `model-state=not-observed` and
+the requested pin when available. Explicit masking evidence gives `model-state=runtime-masked`. A finding naming a seat absent from the plan, or a seat that did not run, or any other
 typed line, exits 2 before anything is removed, recorded or posted.
 
 The comment file must hold `{{plan_check}}` (ticket 1267) and no typed
@@ -234,7 +235,7 @@ def attribution_lines(file_text, seats, masked_evidence=None):
     """(lines, failures): the answer's attribution lines from the generated seats and the finding lines of the
     attribution file. Each seat's `reviewer:` line is derived (attribution_record.seat_lines);
     its findings follow it. A file the contract refuses raises ValueError, before anything is
-    removed or posted; failures are the capture failures of a derived line (an unobserved model)."""
+    removed or posted. Failures report derived lines the attribution parser refused."""
     names = {ln.split(" · ")[0][len("seat: "):]: ln for ln in seats}
     findings = {}
     for ln in file_text.splitlines():
@@ -433,9 +434,10 @@ def main():
     entry_branch = a.entry_branch or entry["branch"]
     status = 2 if failures else 0
     for failure in failures:
-        if failure.startswith("seat self: model not observed"):  # ticket 1523: name both repairs
-            failure = "seat self: model not observed (pass --session-model <verbatim id>, or --masked-evidence <path:line>)"
         print(f"attribution: seat line FAILED {failure}")
+    if not a.masked_evidence and any(" · route=self · model=not observed" in ln for ln in seats):
+        print("attribution: self model not observed, recorded as such (pass --session-model <verbatim id>, "
+              "or --masked-evidence <path:line>)")  # a warning, never a failure (ticket 1523)
     lines = "\n".join(lines)
     local = unit_key(a.pr) != str(a.pr).strip()  # branch:<name>: the none backend
     if lines:  # every unit (ticket 1307): landing renders the block, nothing edits a PR body here

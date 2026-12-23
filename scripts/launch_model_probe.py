@@ -5,7 +5,7 @@ What each runtime records (sampled 2026-12-02, structure only):
     claude  the `Agent` tool_use input carries `model` (alias such as `sonnet`, or absent); the child's
             transcript `<session>/subagents/agent-<agentId>.jsonl` carries the served `message.model`;
             the call's `toolUseResult.resolvedModel` is a second witness for background launches.
-            A headless `claude -p` seat is not a launch in any parent transcript: out of reach here.
+            Headless seat evidence is read separately through `launch_served`.
     codex   `spawn_agent` arguments carry an optional `model`; the child rollout (`session_meta.parent_thread_id`
             plus `agent_path`, matched to the call output's `task_name`) carries `turn_context.model`.
     pi      the `subagent` tool call has no model argument in the sampled sessions (optional `model` is
@@ -17,11 +17,17 @@ Stdlib only; a malformed line is skipped.
 """
 import argparse
 import json
+import re
+import subprocess
 import sys
 import time
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable, Iterable
+
+import transcript_spool
+from trace_events import open_lines
+from transcript_archive import destination
 
 
 @dataclass(frozen=True)
@@ -71,8 +77,64 @@ def _uniq(items):
 
 
 def claude_served(lines: Iterable[str]) -> list:
-    return _uniq(m for r in _rows(lines)
-                 if (m := (r.get("message") or {}).get("model")) and m != "<synthetic>")
+    return _uniq(model for row in _rows(lines)
+                 if row.get("type") == "assistant" and isinstance(message := row.get("message"), dict)
+                 and isinstance(model := message.get("model"), str)
+                 and model and model != "<synthetic>")
+
+
+def transcript_served(runtime: str, path: Path) -> list[str]:
+    """Distinct served ids from a transcript path or its .zst copy. Empty without evidence."""
+    if runtime not in ("claude", "pi"):
+        return []  # Codex rollout model fields have no established server provenance.
+    try:
+        lines = open_lines(path if path.is_file() or path.suffix == ".zst" else Path(str(path) + ".zst"))
+    except (OSError, subprocess.SubprocessError):
+        return []
+    if runtime == "claude":
+        return claude_served(lines)
+    models = []
+    for row in _rows(lines):
+        message = row.get("message")
+        if row.get("type") != "message" or not isinstance(message, dict) or message.get("role") != "assistant":
+            continue
+        model, provider = message.get("responseModel"), message.get("provider")
+        if isinstance(model, str) and model:
+            if "/" in model:
+                models.append(model)
+            elif isinstance(provider, str) and provider:
+                models.append(f"{provider}/{model}")
+            else:
+                models.append(model)
+    return _uniq(models)
+
+
+def launch_served(row: dict) -> list[str]:
+    """Resolve the launcher-recorded child session to its live or archived transcript."""
+    runtime, session = row.get("child_runtime"), row.get("child_session")
+    if not isinstance(session, str):
+        return []
+    if runtime == "claude" and re.fullmatch(r"[a-fA-F0-9-]{36}", session):
+        root = transcript_spool.named_root("claude", "projects")
+        live = list(root.glob(f"*/{session}.jsonl"))
+        if live:
+            return _uniq(model for path in live for model in transcript_served(runtime, path))
+        try:
+            archive = transcript_spool.archive_dir("claude")
+        except RuntimeError:
+            return []
+        return _uniq(model for path in archive.glob(f"*/{session}.jsonl.zst")
+                     for model in transcript_served(runtime, path))
+    if runtime == "pi" and (path := Path(session)).is_absolute():
+        if path.is_file():
+            return transcript_served(runtime, path)
+        for root in transcript_spool.source_roots(runtime):
+            if path.is_relative_to(root):
+                try:
+                    return transcript_served(runtime, destination(runtime, root, path))
+                except RuntimeError:
+                    return []
+    return []
 
 
 def probe_claude(lines: Iterable[str], file: str, child_lines: Callable[[str], Iterable[str] | None]) -> list:

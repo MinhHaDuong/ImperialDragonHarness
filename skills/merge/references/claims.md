@@ -95,10 +95,15 @@ reviewer: step=review · seat=correctness · runtime=codex · model=<provider>/<
   and `independence` take `not-stated` when unknown.
 - Reviewer: `seat`, `runtime`, `model`, `status: ran|failed|skipped`, plus `step`,
   `effort`, `route`, `independence`; `finding:` lines follow a `ran` reviewer.
-- A masked identity replaces `model=` with `model-state=` and `model-evidence=`.
-- Gaze generates the reviewer lines from the plan and the worker headers (`gaze_close.py`;
-  no seat types them, ticket 1303) into its answer on notes; a bare model id takes the
-  seat's `family` as provider prefix. Every answer's lines join the block, one per attempt.
+- A reviewer without an observed model uses `model-state=not-observed` in place
+  of `model=` and includes `requested=<pin>` when available. The attempt and its
+  findings are captured. Model scores omit the attempt and any labels supported
+  solely by its adopted findings.
+- Explicit masking replaces `model=` with `model-state=runtime-masked` and
+  `model-evidence=<path:line>`.
+- Gaze generates reviewer lines from the plan and launcher evidence
+  (`gaze_close.py`, ticket 1303). A bare observed model id takes the seat's
+  `family` as provider prefix. Every answer's lines join the block, one per attempt.
 - Check with `--from-notes` (strict), or `--pr-body` for a body: the block, `missing` or `invalid: <reason>`.
 
 ## Repair

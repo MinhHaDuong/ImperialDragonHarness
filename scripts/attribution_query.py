@@ -156,13 +156,16 @@ def read_records(project):
     return records, counts, unavailable_prs
 
 
-def game_attempts(record):
-    """Union an exact identity's anchors, retaining emitted attempt multiplicity."""
+def game_attempts(record, labels=None):
+    """Union observed identities' anchors, retaining emitted attempt multiplicity."""
     identities = {}
-    labels = set(record['defect_labels'])
+    if labels is None:
+        labels = scoring_labels(record)
     for attempt in record['reviewers']:
         if attempt.get('step') == 'gate':
             continue  # the gate verifies; it is not scored as a reviewer that found nothing
+        if attempt.get('model-state') == 'not-observed':
+            continue
         key = identity_key(attempt, REVIEWER_FIELDS)
         entry = identities.setdefault(key, {'attempts': Counter(), 'anchors': set(), 'findings': []})
         entry['attempts'][attempt['status']] += 1
@@ -174,6 +177,15 @@ def game_attempts(record):
     return identities
 
 
+def scoring_labels(record):
+    """Exclude findings adopted only from reviewers whose model was unobserved."""
+    labels = {event['anchor'] for event in record['defect_confirmed']}
+    labels.update(finding['anchor'] for reviewer in record['reviewers']
+                  if reviewer.get('model-state') != 'not-observed'
+                  for finding in reviewer['findings'] if finding['adopted'])
+    return labels
+
+
 def derive(records):
     scores = {}
     pairs = {}
@@ -181,14 +193,15 @@ def derive(records):
         if runtime_masked(record):
             continue
         writer = identity_key(record['writer'], WRITER_FIELDS)
-        labeled = bool(record['defect_labels'])
-        identities = game_attempts(record)
+        labels = scoring_labels(record)
+        labeled = bool(labels)
+        identities = game_attempts(record, labels)
         for key, entry in identities.items():
             score = scores.setdefault((writer, key), {'attempts': Counter(), 'catch': 0,
                                                      'labeled_games': 0, 'noise': 0, 'findings': 0})
             score['attempts'].update(entry['attempts'])
             score['findings'] += len(entry['findings'])
-            score['noise'] += sum(f['anchor'] not in record['defect_labels'] for f in entry['findings'])
+            score['noise'] += sum(f['anchor'] not in labels for f in entry['findings'])
             if labeled and entry['attempts']['ran']:
                 score['labeled_games'] += 1
                 score['catch'] += bool(entry['confirmed'])
