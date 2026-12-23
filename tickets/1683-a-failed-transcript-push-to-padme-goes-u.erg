@@ -39,3 +39,11 @@ success anyway."
       and why
 - [ ] A legitimately absent padme still does not fail the archive run
 - [ ] The test pin above updated; `make lint` and `make check-fast` green
+
+## Receiver review
+
+- Facts against framing: verified in `scripts/systemd/push-padme.conf` (`ExecStartPost=-%h/.agents/scripts/transcript-push-padme`) and `tests/test_transcript_archive.py::test_push_script_derives_both_ends_from_the_declared_root`; the leading `-` suppresses failure exit status so systemd reports success.
+- Duplicates: none found in `tickets/` or `tickets/closed/` (`1387` and `1402` are closed and neither covers push-failure visibility).
+- Ownership: the harness owns `scripts/systemd/push-padme.conf` and `scripts/transcript-push-padme` (internal follow-up from the 1681 raid, not a foreign project ask).
+- Standing rulings: compatible with the archive rulings in `1383`, `1402`, and `1520`; keeps a legitimately absent padme from failing the archive run.
+- Disposition: accepted into the store; separate MR, no implementation priority conferred.
