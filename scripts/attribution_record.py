@@ -667,8 +667,8 @@ def capture_pr(args):
     """--capture-pr PR: seats, extract and capture of one merged PR in a single call.
 
     A seat that fails is a warning: the body keeps what was appended, the record is salvaged
-    and captured with what is derivable, and a rerun (often with --masked-evidence) skips the
-    seats the body already carries. Only an unmerged PR is refused.
+    and captured with what is derivable, and a rerun skips the seats the body already
+    carries. Pass --masked-evidence on the first run: a seat already recorded as not observed is not rewritten. Only an unmerged PR is refused.
     """
     pr = args.capture_pr
     fg = forge_for(pr)

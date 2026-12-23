@@ -355,3 +355,5 @@ def test_unobserved_reviewer_does_not_change_model_scores(monkeypatch):
     unobserved.pop('model-version')
     assert mixed['defect_labels'] == ['x:1']
     assert query.derive([mixed]) == query.derive([baseline])
+    mixed['defect_confirmed'] = [{'anchor': 'x:1', 'source': 'post-merge-fix', 'pr': 2}]
+    assert query.derive([mixed]) == query.derive([baseline])  # confirmed later, still seen by no observed seat

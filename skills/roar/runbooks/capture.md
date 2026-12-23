@@ -77,7 +77,8 @@ When roar runs this: roar steps 2-3, in the wrap-up worktree, before the worktre
    the `reviewer:` lines the block lacks (creating the block if absent), and
    prints each capture failure as a `not derivable:` warning (exit 0); carry them into step 11's report. The
    evidence anchor is the durable runtime-masked evidence described below;
-   without it, a seat whose model was `not observed` is a capture failure.
+   without it, a seat whose model was `not observed` is recorded as
+   `model-state=not-observed`, and a later rerun does not rewrite it.
 
    When the merged PR body carries an `attribution` block (ticket 1151), copy
    it instead of rebuilding it: read the merged PR's final body from the forge,

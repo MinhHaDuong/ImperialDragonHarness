@@ -178,12 +178,15 @@ def game_attempts(record, labels=None):
 
 
 def scoring_labels(record):
-    """Exclude findings adopted only from reviewers whose model was unobserved."""
-    labels = {event['anchor'] for event in record['defect_confirmed']}
-    labels.update(finding['anchor'] for reviewer in record['reviewers']
-                  if reviewer.get('model-state') != 'not-observed'
-                  for finding in reviewer['findings'] if finding['adopted'])
-    return labels
+    """Defect labels, less those only an unobserved reviewer reported, whether adopted or confirmed later."""
+    observed, unobserved, adopted = set(), set(), set()
+    for reviewer in record['reviewers']:
+        hidden = reviewer.get('model-state') == 'not-observed'
+        (unobserved if hidden else observed).update(f['anchor'] for f in reviewer['findings'])
+        if not hidden:
+            adopted.update(f['anchor'] for f in reviewer['findings'] if f['adopted'])
+    confirmed = {event['anchor'] for event in record['defect_confirmed']}
+    return (confirmed | adopted) - (unobserved - observed)
 
 
 def derive(records):
