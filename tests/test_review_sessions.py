@@ -2,10 +2,13 @@
 
 import hashlib
 import json
+import sys
+from pathlib import Path
 
 import pytest
 
-import review_sessions as rs
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
+import review_sessions as rs  # noqa: E402
 
 SID = '781cabc0-0b41-460d-8947-e4f158fed655'
 RAW = '20261223T130101Z-1234'
