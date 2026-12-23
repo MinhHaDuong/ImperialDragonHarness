@@ -8,6 +8,7 @@ Author: claude
 2026-12-23T09:49Z reviewer filed from arena 1318
 2026-12-23T10:05Z reviewer note Author, 2026-12-23: individual reviews added to the request, kept in the archive with link and hash in the notes
 2026-12-23T10:35Z reviewer received by harness: accepted with a narrower scope, see Receiver review (PR #2801)
+2026-12-23T14:05Z reviewer note 1686 (from padme 0147) needs the same join from a seat to its transcript, to read the served model. Share that code; 1686 does not wait for this ticket
 
 --- body ---
 ## Request
