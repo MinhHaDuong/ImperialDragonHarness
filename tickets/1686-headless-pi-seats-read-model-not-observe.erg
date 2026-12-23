@@ -6,6 +6,7 @@ Author: claude
 --- log ---
 2026-12-23T10:22Z claude created
 2026-12-23T10:22Z reviewer note filed from padme 0147, at the author's request, as facts without a proposed change
+2026-12-23T14:05Z reviewer received by harness: accepted, scope widened from Pi to every door, see Receiver review (PR #2803)
 
 --- body ---
 ## Context
@@ -50,3 +51,40 @@ with the pin `padme/qwen4-35b-a3b-nvfp4`.
 - How many past seats are affected.
 - Whether the other headless doors store the served model.
 - The effect on the route grid's estimates.
+
+## Receiver review (harness, 2026-12-23)
+
+Facts against framing: checked here and confirmed: both launch lines, both transcripts (15 and 14
+assistant messages, the pinned model, no `responseModel`), and the Pi 1.11.0 source lines. The
+requests to the local server and its log were not repeated. The title is too narrow. This is not a
+Pi defect: `identities()` writes `not observed` for every non-self seat, whatever its door.
+Counted in the review notes of harness, arena and padme, seats that ran, other than `self`:
+- After 1611 landed (2026-11-30): 218 seats, 147 headless and 71 subagent, all `not observed`.
+  Only five of them are Pi seats. In the same answers most `self` seats do name a model, so the
+  count can see one.
+- Reviews with such a seat but no reviewer line at all: 53 of 203 since then, 15 of 535 before.
+  Where a line survives, it cannot name the other seat's model.
+On the points the reporter left open: the last 25 headless Claude seats all have a live transcript
+naming a full model id on assistant messages. The last 5 Codex seats have a rollout naming a model,
+but whether that is the served or the configured one was not established. All 26 Pi seats whose
+transcript was found lack `responseModel`; 9 more have no file at the recorded path. The effect on
+the route grid was not examined.
+One more fact: the launch line of the seat for padme PR 395 has `unit: -`, which `vouches()`
+refuses. A join on `seat_id` finds that seat, a join on the unit does not.
+Duplicates and overlap: none open. This is a side effect of 1611 (closed). 1630 (closed) built the
+transcript reader and left headless seats out. 1523 (closed) covers the self seat only. 1685 (open)
+needs the same join.
+Ownership: harness (`seat_clock.py`, `gaze_close.py`, `attribution_record.py`). Pi's rule of storing
+only a mismatch belongs to Pi upstream; no change is asked there.
+Standing rulings: 1611 stands. A requested pin, a launcher stamp or a self-report never becomes an
+observed model. A missing `responseModel` is therefore not an observation by itself. 1523's author
+ruling also stands: a lost attribution fact warns, it does not block a review.
+Disposition: accepted. It passes the severity floor because Arena compares reviewers by recorded
+model (its ticket 1318), and that record has been empty for these seats since 30 November. The
+reporter gave no exit criteria. These are the receiver's:
+- [ ] A seat whose transcript attests the served model gets it on its seat and reviewer lines, for
+      each door where the evidence is established. Claude first; Codex once its field is understood
+- [ ] A Pi seat without `responseModel` stays distinguishable from an observed one
+- [ ] A seat with no observed model keeps a reviewer line that says so, and the record is captured
+- [ ] Test: two different pins over the same transcript give the same model (1611's regression)
+- [ ] Decide whether the seats since 2026-11-30 are re-derived from their transcripts or left as they are
