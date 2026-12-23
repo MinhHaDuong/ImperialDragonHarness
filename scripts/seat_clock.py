@@ -311,7 +311,7 @@ def door_family(runtime: str, model: str) -> str:
     """The family that really ran a seat on `runtime`'s own door (ticket 1360), never the plan label.
 
     The runtime's subagent (else headless) door with one family gives it; else the model's `<provider>/` prefix;
-    else `unconfirmed`. Read from skills/route/routes.json launch_doors."""
+    else `unconfirmed`. A padme model takes its family from the grid. Read from skills/route/routes.json launch_doors."""
     try:
         routes = json.loads(Path(__file__).resolve().parent.parent.joinpath('skills/route/routes.json')
                             .read_text(encoding='utf-8'))
@@ -321,8 +321,12 @@ def door_family(runtime: str, model: str) -> str:
         families = []
     if len(families) == 1 and not families[0].lower().startswith('any provider'):
         return families[0].lower()
-    model = model.strip()
-    return model.split('/', 1)[0].lower() if '/' in model else 'unconfirmed'
+    provider, slash, name = model.strip().partition('/')
+    if provider == 'padme':  # a host, not a family: the grid knows the models it serves
+        from gaze_seat import grid_family  # here: gaze_seat loads this module at import
+        family = grid_family(name, Path(__file__).resolve().parent.parent / 'skills/route/grid.json').lower()
+        return 'unconfirmed' if family == 'unknown' else family
+    return provider.lower() if slash else 'unconfirmed'
 
 
 def launched_seats() -> list[dict] | None:

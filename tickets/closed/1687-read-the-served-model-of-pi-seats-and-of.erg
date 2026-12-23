@@ -1,0 +1,48 @@
+%erg 0.1
+Title: Read the served model of Pi seats, and of Codex seats if their log proves it
+Created: 2026-12-23
+Author: reviewer
+Closed: Pi seats on padme and Anthropic give an observed model; Codex and Vibe logs prove none
+
+--- log ---
+2026-12-23T16:18Z reviewer created
+2026-12-23T16:22Z reviewer note evidence: 26 of the 38 Pi launches in padme's launch log now give a model, 0 before; the other 12 have no readable session file or no completed reply from a known server. Codex 0 of 535 and Vibe 0 of 11, as intended. Past records are not rewritten
+2026-12-23T16:22Z reviewer closed — Pi seats on padme and Anthropic give an observed model; Codex and Vibe logs prove none
+
+--- body ---
+## Context
+
+Author, 2026-12-23: asked why Codex, Pi and Vibe reviewers are recorded as "not observed" after
+ticket 1686, and approved this ticket. A reviewer whose served model is not observed is left out of
+the model scores, and those are mostly the independent, non-Anthropic reviewers.
+
+A model asked to name itself is no evidence: it repeats its prompt or guesses. The name must come
+from the server.
+
+## Findings, 2026-12-23, padme
+
+- **Pi 1.11.0** logs `responseModel` only when the server names another model than the one requested
+  (`anthropic-messages.js` 603-605, `openai-completions.js` 291). Silence therefore means "same model"
+  or "the server names none".
+- The padme server (basalt, port 8080) names the loaded model on each chunk and refuses an unknown
+  id (`model_not_found`), so it does not echo the request. Anthropic names its model on every reply.
+- **Codex 0.180.0**: `token_usage_record.model` is the model selected for the request
+  (`protocol.rs`, `TokenUsageRecord`). When the server names another model, Codex warns the user and
+  does not write it to the rollout (`rollout/src/policy.rs`). At `RUST_LOG=info` it would log
+  "server reported model"; one Terra call logged no such line.
+- **Vibe**: only its own settings were found in four sessions.
+
+## Actions
+
+1. For Pi, take the requested model as served when the reply completed, no other model was named, and
+   the provider and API are known to name their model (`anthropic`, `padme`).
+2. One completed reply of unknown origin leaves the whole session unproven.
+3. A padme model takes its family from the grid; `padme` is a host, not a family.
+4. Codex and Vibe stay "not observed".
+
+## Exit criteria
+
+- [x] A completed Pi reply from Anthropic or padme gives an observed model; errors, aborted replies and other providers do not
+- [x] A swapped model is still reported, beside the requested one
+- [x] The Codex question is answered from its source, and Codex stays "not observed"
+- [x] On real launches: Pi models recovered counted, none for Codex or Vibe
