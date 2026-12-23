@@ -349,7 +349,7 @@ def actor_line(runtime, model, effort):
             _attribution().identity(ident, writer=True)
         except ValueError as error:
             raise ValueError(f"--model {model!r}: {error}; expected provider/model-id, "
-                             "e.g. anthropic/claude-sonnet-5-5") from error
+                             "e.g. anthropic/claude-sonnet-5-6") from error
     name = git("config", "user.name", check=False).stdout.strip() or NOT_STATED
     return f"{ident} · user={getpass.getuser()} · git-name={name}"
 

@@ -2,11 +2,16 @@
 Title: Route every Opus 5.5 and Sonnet 5.5 use to 5.6
 Created: 2026-12-23
 Author: claude
+Closed: routes, prices and recommendations moved to 5.6 by author choice
 
 --- log ---
 2026-12-23T08:39Z claude created
 2026-12-23T08:39Z reviewer filed from arena 1313
 2026-12-23T10:35Z reviewer received by harness: accepted with corrections, see Receiver review (PR #2799)
+2026-12-23T14:34Z reviewer note evidence: served model read from transcripts on padme 2026-12-23, all at effort medium: claude -p opus and sonnet with and without --effort, one unpinned Agent child of each. Codex, Vibe and Pi on padme launch no Claude model (Pi declares padme and huggingface). No host setting was needed or changed. Coder gpt-6.2-sol medium; fast suite 2049 passed, lint clean, outside its sandbox
+2026-12-23T14:34Z reviewer closed — routes, prices and recommendations moved to 5.6 by author choice
+2026-12-23T15:04Z reviewer note verify-reroll — round 1: Every runtime that launches Opus or Sonnet checked by its served model (Pi on padme runs Opus 5.6, evidence note says it launches no Claude model)
+2026-12-23T15:04Z reviewer note correction: the 14:34Z evidence note was wrong about Pi. Pi 1.11.0 on padme declares Anthropic by OAuth and ran Opus 5.6 on 22-23 December. One probe each of claude-opus-5-6 and claude-sonnet-5-6 at thinking medium answered. Pi's anthropic-messages.js (lines 598-605) compares the model named in the server's message_start with the requested id and stores responseModel only on a difference; it was absent in both, so the served model is the requested one, given that the API always names it
 
 --- body ---
 ## Request
@@ -47,11 +52,11 @@ This is the author's choice, not a proven gain in quality. Record it as such in 
 
 ## Exit criteria
 
-- [ ] Clusters and the advisor fallback name 5.6, with the author's choice as the basis and unmeasured cells marked so
-- [ ] Effort for both 5.6 models set explicitly, at the level 5.5 has in each use, and read back from a session
-- [ ] Every runtime that launches Opus or Sonnet checked by its served model
-- [ ] The safeguard section checked against the vendor's 5.6 pages, or marked as describing 5.5 only
-- [ ] Past records and 5.5 measurements unchanged
+- [x] Clusters and the advisor fallback name 5.6, with the author's choice as the basis and unmeasured cells marked so
+- [x] Effort for both 5.6 models set explicitly, at the level 5.5 has in each use, and read back from a session
+- [x] Every runtime that launches Opus or Sonnet checked by its served model
+- [x] The safeguard section checked against the vendor's 5.6 pages, or marked as describing 5.5 only
+- [x] Past records and 5.5 measurements unchanged
 
 ## Receiver review (harness, 2026-12-23)
 
@@ -81,8 +86,8 @@ author's sentence settles the conflict, but the skill must say so: add a dated s
 like Terra's, or the next reader will revert the change. Context ceilings match on the word
 `opus` and need no edit.
 Disposition: accepted. Two exit criteria are added to the reporter's:
-- [ ] Price rows for both 5.6 ids, from the vendor's price page with its date
-- [ ] Dated standing exception in `skills/route/SKILL.md`, and the Codex and Pi recommendations updated
+- [x] Price rows for both 5.6 ids, from the vendor's price page with its date
+- [x] Dated standing exception in `skills/route/SKILL.md`, and the Codex and Pi recommendations updated
 
 ## Plan (raid fe01ed, 2026-12-23)
 

@@ -116,3 +116,20 @@ def test_routing_is_independent_of_inventory(tmp_path, capsys, monkeypatch):
     doc.write_text("<!-- route: current gpt-6.2-sol -->\n")
     (route / "routes-recommendations-vibe.md").write_text("")
     assert mf.main(args) == 0
+
+
+def test_routing_recognizes_an_explicitly_unmeasured_identity(tmp_path, capsys):
+    root = tree(tmp_path)
+    route = root / "skills/route"
+    grid = route / "grid.json"
+    data = json.loads(grid.read_text())
+    data["unmeasured"] = [
+        {"model": "claude-opus-5-6", "effort": "medium", "family": "Anthropic", "basis": "Author choice"},
+    ]
+    grid.write_text(json.dumps(data))
+    (route / "routes-recommendations-pi.md").write_text("<!-- route: current claude-opus-5-6 -->\n")
+
+    assert mf.main(["--root", str(root), "--routing"]) == 0, capsys.readouterr().out
+    assert "claude-opus-5-6" not in mf.price_rows(root)
+    flagged = run(root, {"anthropic": ["claude-opus-5-5"], "openai": ["gpt-6.2-sol"]})["flags"]["b"]
+    assert any("claude-opus-5-6" in x and "grid.json" in x and "not listed" in x for x in flagged)

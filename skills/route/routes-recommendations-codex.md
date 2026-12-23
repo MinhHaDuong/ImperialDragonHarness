@@ -35,7 +35,7 @@ Launch forms are in `routes.json` under `launch_doors.codex`.
   For `gpt-6.3-astra` at medium, use a fresh-context subagent and supply the <!-- route: current gpt-6.3-astra -->
   question and its evidence in the brief. The 2026-12-13 Codex launch is
   recorded in `routes.json` under `launch_doors.codex.subagent`. For a
-  contested call by an OpenAI asker, the fallback is Opus 5.5 at medium
+  contested call by an OpenAI asker, the fallback is Opus 5.6 at medium <!-- route: current claude-opus-5-6 -->
   through a reachable Anthropic door.
 - Judgment-heavy work: Sol 6.2 at low or medium remains an option when it
   fits the task. Record a shared producer and reviewer family when it occurs.

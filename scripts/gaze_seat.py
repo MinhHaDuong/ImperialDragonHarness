@@ -296,7 +296,8 @@ def grid_family(model_id: str, grid: Path) -> str:
     def norm(name: str) -> str:
         return re.sub(r'[\s_]+', '-', name.strip().lower())
     try:
-        rows = json.loads(grid.read_text(encoding='utf-8'))['grid']
+        data = json.loads(grid.read_text(encoding='utf-8'))
+        rows = [*data['grid'], *data.get('unmeasured', [])]
     except (OSError, ValueError, KeyError, TypeError):
         return 'unknown'
     return next((str(row['family']) for row in rows if norm(str(row.get('model', ''))) == norm(model_id)), 'unknown')

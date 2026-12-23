@@ -47,6 +47,10 @@ reviewers, advisors and fallbacks unless the author explicitly chooses otherwise
   It stays provisional, with no grid row, until the arena Terra bench reports;
   that readout confirms or revises the Terra routes.
 
+- Standing exception (author choice 2026-12-23, ticket 1684): route Opus and
+  Sonnet 5.6 at the existing efforts. The grid records these pairs as
+  unmeasured on its scale. Arena 1313 registered undecided on code quality.
+
 Arena protocol, runner, analysis and reports live in the independent repository.
 See [the integration contract](../../design/arena-integration.md) for locations,
 transferred tickets and the explicit grid refresh command.
@@ -205,7 +209,16 @@ executing, new tickets in the same project. Irreversible calls always wait.
    until the author sees the report. If no eligible advisor is reachable,
    defer the decision and continue unrelated work.
 
-## Safeguard fallback (Opus 5.5, Fable 5.x)
+## Safeguard fallback
+
+[Anthropic's 5.6 announcement](https://www.anthropic.com/news/claude-opus-5-6)
+(2026-12-21) says users are notified when flagged requests fall back. Opus
+5.6 biology requests can go to Opus 5, and some mathematics and cryptography
+requests to Opus 5.5. For Sonnet 5.6, both go to Sonnet 5.5. Opus-only LLM
+pretraining research can go to Opus 5.5 (summary only). Cybersecurity
+classifiers cover both models, and the page names no fallback for them.
+
+### Historical guidance for Opus 5.5 and Fable 5.x
 
 Read first-hand on 2026-12-02: Anthropic's Opus 5.5 page
 (https://www.anthropic.com/news/claude-opus-5-5, dated 2026-09-22).
@@ -222,9 +235,11 @@ Read first-hand on 2026-12-02: Anthropic's Opus 5.5 page
   same classifier, and that a Claude Code subagent falls back silently, are
   unverified here (third-party summary only).
 
-Consequence: work on LLM development (training, evaluation or serving of
+For Opus 5.5 and Fable 5.x, work on LLM development (training, evaluation or serving of
 frontier models, as in Arena) may be served by Opus 5, or Opus 4.8 for security
-work, while the request names `fable` or `opus`. The served model is read from
+work, while the request names `fable` or `opus`.
+
+The served model is read from
 the transcript or session header, never from the request (ticket 1630). A seat
 whose served model cannot be observed records `model=not observed`.
 
