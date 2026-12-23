@@ -46,7 +46,8 @@ def test_reader_uses_publishers_archive_and_checks_digest(tmp_path, monkeypatch,
     entries(monkeypatch, f'raw-output: seat=reader · door=codex · model=openai/fixture · raw_id={RAW} · sha256={digest}')
     assert rs.main(['branch:fixture']) == 0
     out = capsys.readouterr()
-    assert f'report={report if digest_matches else "missing"}' in out.out
+    [seat] = [line for line in out.out.splitlines() if line.startswith('seat reader: ')]
+    assert seat.endswith(f' · report={report if digest_matches else "missing"}')
     assert f'log={log}' in out.out
     live = tmp_path / 'codex-live/sessions' / log.name.removesuffix('.zst')
     live.parent.mkdir(parents=True)
