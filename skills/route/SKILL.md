@@ -24,6 +24,11 @@ For molt, mark each concrete model choice once beside its recommendation in
 changes. Exclude aliases, examples, and retired candidates. The comparison
 ignores provider and effort.
 
+For LLM-adjacent work, including arena, padme and git-erg, remind the author
+to avoid Anthropic models before routing unless the harness already did so
+this session. Prefer non-Anthropic models across providers for workers,
+reviewers, advisors and fallbacks unless the author explicitly chooses otherwise.
+
 ## Update discipline
 
 - The grid changes ONLY from cycle data from the independent arena repository or an explicit

@@ -50,6 +50,8 @@ makes its own. Open with the phase label and a one-line self-presentation.
 Names, phases, opening template and startup warnings:
 `skills/hunt/references/session-start.md`.
 
+LLM-adjacent work (arena, padme, git-erg…)? Remind once to avoid Anthropic models.
+
 # Sync before starting work
 
 Before substantial work — **not just before branching** — `git fetch origin`,
