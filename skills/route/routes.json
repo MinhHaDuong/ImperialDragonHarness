@@ -19,7 +19,7 @@
     "mistral": {
       "endpoint": "api.mistral.ai (pi built-in)",
       "key_env": "MISTRAL_API_KEY",
-      "status": "live where the host's Pi declares this provider; not on padme, whose Pi serves its local seats and huggingface only (pi --list-models, 2026-10-28): launch this family through its own CLI door",
+      "status": "live where the host's Pi declares this provider; declared on padme (pi --list-models, 2026-12-23), no call made there; its own CLI door also serves this family",
       "note": "Vibe (2.26.0) reaches Mistral through the Le Chat plan login in the OS keyring, default model mistral-vibe-cli-latest (mistral-medium-3.5 alias); the earlier note naming zai-glm-5-3 here was stale (ticket 1279). Mistral Large 4 (model card read 2026-12-02): mistral-large-4-0 (v26.10, also mistral-large) carries a GA badge; open weights mistralai/Mistral-Large-4-1T-A52B (1050B total, 52B active) under the Mistral Ecosystem Open Weight License; card price 0.7/2.1 per M in/out, 0.07 cached input; context 1M. Door re-probe 2026-12-02: /v1/models 200 with 62 ids, mistral-large-4-0 and mistral-vibe-cli-latest each answered a chat smoke (200, served id as requested); mistral-medium-3.5 is served too. Superseded 2026-10-06 note: preview at 0.68/2.09, weights due Oct 27; pi's generic custom provider sends the OpenAI 'store' param (422) — use the NATIVE mistral provider, which accepts unknown model ids; pi resolves catalog-unknown mistral models at thinking OFF.",
       "last_verified": "2026-12-02"
     },
