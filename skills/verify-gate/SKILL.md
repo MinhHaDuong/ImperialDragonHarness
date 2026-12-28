@@ -81,7 +81,7 @@ itself. Optionally:
   touches (§ Check plan). A project asks for the same through its declaration.
 
 Start the step clock in the first command, before any read: `python3 "$IDH_ROOT/scripts/step_clock.py" start`.
-Keep the printed token literally; the line printed by `step_clock.py end <token>` fills the verdict's `duration:`.
+Keep the printed token literally; the line printed by `python3 "$IDH_ROOT/scripts/step_clock.py" end <token>` fills the verdict's `duration:`.
 
 Every invocation produces the same verdict shape. Round is always derived from the
 review's `verdict` entries in `refs/notes/review` (§ Gate sessions, § Notes review),

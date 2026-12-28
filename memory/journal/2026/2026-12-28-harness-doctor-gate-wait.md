@@ -17,6 +17,6 @@ Below the floor, fixed in this visit's PR: `skills/verify-gate/SKILL.md` and `sk
 
 Setting left to the author: `/config`, "Push when actions required" (`inputNeededNotifEnabled` was false).
 
-Earlier visits: the 2026-12-01 revisit (tickets 1619 and 1621, `skills/replicate`) was not examined.
+Revisit of 2026-12-01 (`skills/replicate`): tickets 1619 and 1621 are closed and the fixes held. Lint rerun, control fired: `ticket_word` 5 to 1 (a later mention of 1620), `SKILL.md` body 734 to 687 lines. A corrected release is routed alike in `SKILL.md`, `acquisition.md`, `probe-approval.md` and `decision-delegation.md`: the author's reply or a bounded mandate. By search and not a full reread, Gavard and Carter are named only in the mapping file and in pointers to it.
 
 Revisit condition: about 2027-01-11, list again the permission waits over 5 minutes, and check that gate durations match the traces.
