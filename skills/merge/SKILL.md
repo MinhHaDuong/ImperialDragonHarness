@@ -134,8 +134,8 @@ re-gate.
 
 `N` is the merge request, `<branch>` its head branch, `<base>` its base.
 
-Start the step clock before step 0 and end it after step 8 (`skills/gaze/references/output.md`
-§ Duration clock). The `duration:` line goes in the report and, always, in a comment
+Start the step clock before step 0 (`python3 "$IDH_ROOT/scripts/step_clock.py" start`), keep the
+printed token literally, and end it after step 8 (`python3 "$IDH_ROOT/scripts/step_clock.py" end <token>`). The `duration:` line goes in the report and, always, in a comment
 on the request (`gh pr comment N --body "merge <head>: duration: …"`). <!-- harness-extension-point -->
 
 <!-- harness-extension-point -->

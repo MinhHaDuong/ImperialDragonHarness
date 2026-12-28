@@ -24,7 +24,7 @@ in the result file (by hand: `python3 "$IDH_ROOT/scripts/step_clock.py" end <tok
 add `--seconds` in a second call for `wall=`). Its single line (`duration: 4m12s`, or `duration: not measured`
 when no clock could be read) goes into the result block as printed. Never type a duration
 from memory or estimate: the line comes from the script or says `not measured`.
-This is the one statement of the rule; verify-gate, merge and raid point here.
+This is the one statement of the rule; verify-gate and merge carry only the two commands.
 The plan items' own wall times are the `ran:` line (`seat_clock.py roster`).
 
 ### Thresholds
