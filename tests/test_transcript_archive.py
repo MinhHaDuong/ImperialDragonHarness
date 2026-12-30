@@ -2,6 +2,7 @@
 import os
 import subprocess
 import sys
+from datetime import date, datetime
 from pathlib import Path
 
 import pytest
@@ -214,3 +215,79 @@ def test_a_rollout_under_archived_sessions_is_archived_flat(world):
     result = archive(world)
     assert result.returncode == 0, result.stderr
     assert zstd_text(target(world, "codex", "rollout-9.jsonl")) == path.read_bytes()
+
+
+# --- ticket 1688: retention window — prune the live trees past it, archive-first ---
+
+
+def _aged(world, rel, runtime_root, days=200):
+    """An old source file under a live root (NOW is 2033-05-18; keep-3 cutoff is 2033-03-01)."""
+    path = world["home"] / runtime_root / rel
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("old line\n" * 10)
+    os.utime(path, (NOW - days * 86400, NOW - days * 86400))
+    return path
+
+
+def test_prune_deletes_aged_sources_once_archived_and_keeps_the_window(world):
+    aged = _aged(world, "-p/aged.jsonl", ".claude/projects")
+    result = archive(world, "--prune")
+    assert result.returncode == 0, result.stderr
+    assert "pruned: 1 files" in result.stdout, result.stdout
+    assert not aged.exists()
+    assert zstd_text(target(world, "claude", "-p/aged.jsonl")) == b"old line\n" * 10
+    recent = world["files"]["claude"]  # NOW-2d: inside the window
+    assert recent.exists() and target(world, "claude", "-p/aaa.jsonl").is_file()
+
+
+def test_prune_dry_changes_nothing(world):
+    aged = _aged(world, "2026/10/31/rollout-old.jsonl", ".codex/sessions")
+    result = archive(world, "--prune-dry")
+    assert result.returncode == 0, result.stderr
+    assert "would prune: 1 files" in result.stdout, result.stdout
+    assert aged.exists()  # deleted nothing
+    assert not target(world, "codex", "2026/10/31/rollout-old.jsonl").exists()  # archived nothing
+
+
+def test_prune_keeps_a_source_whose_archive_failed(world):
+    aged = _aged(world, "--p--/old.jsonl", ".pi/agent/sessions")
+    env = dict(world["env"], PATH="/nonexistent")  # zstd unreachable: every archive fails
+    result = subprocess.run([sys.executable, str(SCRIPT), "--now", str(NOW), "--prune"],
+                            env=env, capture_output=True, text=True, timeout=60, check=False)
+    assert result.returncode == 1  # the failure is reported
+    assert aged.exists()  # ... and the unarchived source survives
+
+
+def test_prune_removes_directories_it_empties(world):
+    deep = world["home"] / ".claude/projects/-p/gone/deeper"
+    aged = _aged(world, "gone/deeper/x.jsonl", ".claude/projects")
+    result = archive(world, "--prune")
+    assert result.returncode == 0, result.stderr
+    assert aged.exists() is False
+    assert not deep.exists() and not deep.parent.exists()
+    assert (world["home"] / ".claude/projects/-p").is_dir()  # the root itself lives
+
+
+def test_keep_months_moves_the_cutoff(world):
+    mid = _aged(world, "-p/mid.jsonl", ".claude/projects", days=40)  # 2033-04-08
+    assert archive(world, "--prune", "--keep-months", "3").returncode == 0
+    assert mid.exists()  # keep 3: cutoff 2033-03-01, the file is inside
+    result = archive(world, "--prune", "--keep-months", "1")  # cutoff 2033-05-01
+    assert result.returncode == 0 and not mid.exists()
+    assert "pruned: 1 files" in result.stdout
+
+
+def test_cutoff_arithmetic_includes_the_current_month():
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import transcript_archive as ta
+    jan = datetime(2033, 1, 15).timestamp()
+    assert datetime.fromtimestamp(ta.cutoff(jan, 3)).date() == date(2032, 11, 1)
+    dec = datetime(2033, 12, 20).timestamp()
+    assert datetime.fromtimestamp(ta.cutoff(dec, 1)).date() == date(2033, 12, 1)
+    with pytest.raises(ValueError):
+        ta.cutoff(dec, 0)
+
+
+def test_service_unit_enables_prune():
+    unit = (ROOT / "scripts/systemd/transcript-archive.service").read_text()
+    assert "--prune" in unit

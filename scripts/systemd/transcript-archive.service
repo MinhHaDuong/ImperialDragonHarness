@@ -1,9 +1,9 @@
 [Unit]
-Description=Compress runtime transcripts into the agent-sessions store (tickets 1383, 1391)
+Description=Compress and prune runtime transcripts into the agent-sessions store (tickets 1383, 1391, 1688)
 
 [Service]
 Type=oneshot
-ExecStart=/usr/bin/python3 %h/.agents/scripts/transcript_archive.py
+ExecStart=/usr/bin/python3 %h/.agents/scripts/transcript_archive.py --prune
 StandardOutput=journal
 StandardError=journal
 # The first run compresses the whole backlog (about 9 GB raw on padme).
