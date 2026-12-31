@@ -1,0 +1,42 @@
+%erg 0.1
+Title: Prune live transcripts older than the retention window once archived
+Created: 2026-12-30
+Author: pi
+Closed: autoclosed — PR #2814
+
+--- log ---
+2026-12-30T11:27Z pi created
+2026-12-30T11:40Z pi note implemented in worktree transcript-retention: --prune/--prune-dry/--keep-months, archive-first with the mtime-current check as the zero-missing invariant
+2026-12-31T11:44Z MinhHaDuong closed — autoclosed — PR #2814
+
+--- body ---
+
+## Context
+
+The nightly archive (transcript-archive.timer, tickets 1383/1391) keeps every transcript in
+`<archive>/raw/<host>/<runtime>/`, but the live trees grow without bound: on padme (2026-12-30)
+claude and codex carried ~3 GB of July-September transcripts the archive already held. The
+author chose a three-month live window (October + November + December 2026 kept on the host,
+older ones only in the /data archive — verified per file, zero missing) and asked for the
+policy to run itself.
+
+## Design
+
+`transcript_archive.py` gains `--prune` / `--prune-dry` / `--keep-months N` (default 3, env
+`IDH_TRANSCRIPT_KEEP_MONTHS`). In the same pass, after each source is archived, a source whose
+mtime falls before the cutoff — first day of the month N-1 months back, local time — and whose
+archived copy is current (the mtime-equality check the archive already uses) is deleted; a
+source the archive failed to copy is never pruned, so the archive stays the complete record.
+Directories pruning empties are removed bottom-up; the source roots themselves never are.
+`--prune-dry` prints the deletion set and changes nothing. The service unit gains `--prune`
+(deployed on merge: user-level copy, daemon-reload, no root).
+
+## Exit criteria
+
+- [x] `--prune` deletes exactly the sources whose archive copy is current and whose mtime is
+      before the cutoff; unarchived or failed sources survive
+- [x] cutoff arithmetic tested across a year boundary; `--keep-months` moves it
+- [x] `--prune-dry` lists without deleting or archiving
+- [x] emptied directories removed, roots preserved
+- [x] service unit enables `--prune`; the existing unit test still passes
+- [ ] deployed to ~/.config/systemd/user on merge; next nightly run green (author-visible)
