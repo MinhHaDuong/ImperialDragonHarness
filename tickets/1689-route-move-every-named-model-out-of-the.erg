@@ -1,0 +1,110 @@
+%erg 0.1
+Title: Route: move every named model out of the prose into the data
+Created: 2026-12-31
+Author: MinhHaDuong
+
+--- log ---
+2026-12-31T09:29Z MinhHaDuong created
+2026-12-31T09:29Z MinhHaDuong filed from arena 1326
+2026-12-31T11:32Z MinhHaDuong receiver review: accepted into store
+
+--- body ---
+## Request
+
+Filed from arena 1326, on the author's word of 31 December 2026: "Le skill route nomme des relecteurs ??? C'est pas agnostique et contourne la table ???",
+then "Je sens qu'on va envoyer un ticket au harnais. Avec audit intégral." Ticket only: the harness owns the route skill and decides the change.
+
+`skills/route/SKILL.md` names the default reviewers in its prose. That goes round the table, and contradicts the skill's own rule (line 61:
+"model names live in data and in the per-runtime recommendation files").
+
+**Why it matters to Arena.** Arena 1326 will measure the reviewers of `hunt` by changing the routing table and nothing else. Today a changed `routes.json` or
+`grid.json` leaves the old reviewers in the prose, and the model reads two contrary rules.
+
+## Audit (31 December 2026, origin/main 0703819b5)
+
+Search of all tracked files for the names of Anthropic, OpenAI, Mistral, Qwen, GLM, DeepSeek and other models. Left out: `design/`, `memory/`,
+`tickets/`, `tests/`, `health/`, which are records or fixtures. Lines naming a model, by a word search on the eight Anthropic and OpenAI names in `skills/`,
+`rules/`, `agents/` and `profiles/`:
+
+| File | Lines | Kind |
+|---|---:|---|
+| `skills/route/routes-recommendations-claude-code.md` | 42 | allowed by the rule, but holds defaults of its own |
+| `skills/route/SKILL.md` | 35 | **against the rule** |
+| `skills/route/grid.json`, `routes.json`, `grid-coverage.json`, `ceilings.json` | 56 | data, in place |
+| `skills/route/routes-recommendations-codex.md`, `-pi.md` | 20 | allowed, same remark |
+| `skills/route/references/decorrelation.md` | 8 | **a section for one model**, "When the producer is Sol" |
+| `skills/lair/log-agent-metrics` | 1 | default model `opus` in the script |
+| `rules/claude-code.md` | 1 | launch tokens of one runtime, in place |
+
+`gaze`, `hunt`, `raid`, `merge`, `verify-gate`, the agents and the profiles name none: they send to the route skill, as they should.
+
+### 1. The default reviewer has no entry in the data
+
+- `SKILL.md` 144-150: gaze seats start with Terra for OpenAI, Haiku 5.5 for Anthropic, "never Luna".
+- `grid.json`: `clusters.ECONOMIQUES.tier_rule` speaks of "cheap work needing judgment", not of review. No key says "review".
+- The **advisor** is already done well: `clusters.ASSURANCE.advisor` holds the preferred identity, the fallback and the basis, and the prose only points to it.
+
+### 2. The texts disagree on that default
+
+| Text | Reviewer by default |
+|---|---|
+| `SKILL.md` 144-150 | Terra or Haiku |
+| `routes-recommendations-claude-code.md` 18 | "Ordinary review": `sonnet` at medium |
+| `routes-recommendations-codex.md` 30 | "choose by task" |
+
+One may be read as the gaze seat and another as any review. Nothing says so.
+
+### 3. The skill forbids what it prescribes
+
+Lines 73 and 166 say never to route to a pair that is not in the grid. Lines 44-51 route Terra, Opus 5.6 and Sonnet 5.6, which have no measured
+row. The exceptions are dated and explained, but in prose, where only a careful reader finds them. `grid.json` has an `unmeasured` list since 1684.
+
+### 4. The same rule is written several times
+
+The tier rule of 1660 (bulk, 100K tokens, Terra or Haiku, not Luna) is in `SKILL.md` 136-144, in `grid.json` `tier_rule`, and in the Claude Code and Pi
+recommendations. Each change of model edits them all: 1684 lists the places a request had missed.
+
+### 5. Model names in scripts, to be sorted by the receiver
+
+- `scripts/trace-stopguard.py` 58: `ADVISOR_MODELS = {"fable"}`, while the preferred advisor of `grid.json` is Astra 6.3. Advisor calls by headless
+  command are perhaps not counted; not tested here.
+- `scripts/gaze_wall_analysis.py` 275 lists three 5.5 or 5.1 identities; `skills/lair/log-agent-metrics` 14 defaults to `opus`.
+- `scripts/trace_events.py` (prices), `pi-haiku`, `launch_model_probe.py`, `model_freshness.py` and the probes name models by function. No objection.
+
+### 6. No check sees it
+
+`scripts/check-agnostic.sh` has no pattern for model names. `scripts/census/portability.py` counts four Anthropic names only.
+
+### Limits of the audit
+
+Mechanical search and one reader. A rule that aims at a model without naming it is not found. What sessions really followed was not measured.
+
+## Proposal, for the receiver to judge
+
+1. Put the default review seats in the data, on the model of `clusters.ASSURANCE.advisor`: by role, with family, effort, basis and state (provisional or measured).
+2. Leave in `SKILL.md` the criteria only, and a pointer to that key. Same for the section on one producer in `decorrelation.md`.
+3. Move the standing exceptions and the history of models to the data or to a reference that no launch reads.
+4. Have the recommendation files give the launch forms of each runtime and take the choice from the data.
+5. For the check, prefer one pattern in the existing `check-agnostic.sh` to a new guard, or none.
+
+The meaning of the author's rulings (1660, 1662, 1663, 1684) does not change: this moves them, it does not reopen them.
+
+## Exit criteria
+
+- [ ] `SKILL.md` and `decorrelation.md` name no model as a choice; a new or withdrawn model is a change of data files only
+- [ ] The default review seats have one home in the data, and the three texts above no longer disagree
+- [ ] The rule on pairs outside the grid and its exceptions agree with one another
+- [ ] A trial shows that changing the data alone changes the seats that a `gaze` plans, on Claude Code and on Pi
+- [ ] Arena is told, by a log line on its ticket 1326, which files make up a complete table
+
+## Receiver review
+
+Facts against framing: verified against this branch's tree (the audit cites origin/main 0703819b5); all six audit items reproduce. `SKILL.md` prose names the gaze default reviewers (Terra for an OpenAI seat, Haiku 5.5 for an Anthropic one, never Luna) while its own rule keeps model names in data; `grid.json` carries no review key, and `clusters.ASSURANCE.advisor` is the working precedent for a seat held in data. Three texts give different defaults: SKILL.md (Terra/Haiku), `routes-recommendations-claude-code.md` (`sonnet` @medium for ordinary review), `routes-recommendations-codex.md` ("choose by task"). The "never route" rules coexist with dated prose exceptions while `grid.json` holds the `unmeasured` list; the tier rule is written in four places; scripts name models (`trace-stopguard.py` `ADVISOR_MODELS = {"fable"}` against the preferred `gpt-6.3-astra`, `gaze_wall_analysis.py`, `log-agent-metrics` defaulting `opus`); `check-agnostic.sh` has no model-name pattern. The framing that the prose goes round the table is supported by the evidence.
+
+Duplicates and overlap: none found. No open ticket covers route-skill model names; the recent route commits (the 1684 series) moved grid data but left the prose defaults; no work in flight touches this.
+
+Ownership: the harness owns `skills/route/` and the grid; arena 1326 is the asker and the consumer of the measurement. Implementation proceeds under the harness's own authorization and planning after acceptance.
+
+Standing rulings: the proposal cites 1660 (vendor tier, gaze seats), 1662 (Sol 6.2 default lapsed), 1663 (Astra advisor) and 1684 (Opus/Sonnet 5.6); it moves their substance into data without reopening them. No conflict found.
+
+Disposition: accepted into the store. Ticket-only merge: no implementation priority or authority; the exit criteria stay on ticket 1689 for the implementing session.
