@@ -45,8 +45,12 @@ size (`one_per_rollout`).
 
 ## Retention
 
-The runtimes prune their live trees by age. The archive keeps everything and
-never deletes. A source that grew since its last copy is copied again.
+The nightly archive prunes the live trees by age: with `--prune` (set in the
+deployed unit), a source older than the retention window — three months by
+default, `--keep-months` or `IDH_TRANSCRIPT_KEEP_MONTHS` — is deleted once its
+archived copy is current (ticket 1688); a failed or unverified archive never
+prunes, and the source roots are never removed. The archive keeps every copy
+and never deletes one. A source that grew since its last copy is copied again.
 
 ## Privacy
 
