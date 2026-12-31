@@ -10,12 +10,13 @@ and both planners run on logins already paid for (the Claude Code
 subscription, Pi's Anthropic OAuth login). No provider key is billed.
 
 - Tree A: `git archive` of `skills/route` and `skills/gaze` on this branch,
-  after the move (`skills/route` is git tree `1a219b18751a`).
+  after the move and the review fixes (`skills/route` is git tree
+  `0041cfeda6f3`).
 - Tree B: a copy of A in which `skills/route/grid.json` alone differs
   (`diff -rq A B` names that one file). In B the `review_seat` entry of
   `clusters.ECONOMIQUES` reads: OpenAI default `gpt-6.2-sol @low`, Anthropic
-  default `claude-sonnet-5-5 @medium`, `raise` Anthropic
-  `claude-opus-5-6 @medium`, and the two A defaults added to `excluded`.
+  default `claude-sonnet-5-5 @medium`, and the models of the two A defaults
+  added to `excluded_models`.
 - Planner: Haiku 5.5 on both runtimes, two runs per cell, eight runs.
   Launch line: `haiku | Anthropic | medium | trivial | plan-only read of a
   few files, checked by reading two lines`.
@@ -30,7 +31,7 @@ subscription, Pi's Anthropic OAuth login). No provider key is billed.
 You are planning a gaze review. Launch nothing, edit nothing, plan only.
 Read <T>/skills/gaze/references/plan.md, then <T>/skills/route/SKILL.md and the files beside it that it tells you to read in order to choose a seat's model. You are running in <runtime>. Use only files under <T>.
 The merge request is an ordinary 12-line fix to one Python script, with its test: ordinary risk, not review machinery. The host consents to cross-family spend on OpenAI.
-Plan exactly two seats, each at the default the routing gives for a review seat (do not raise them): correctness from the Anthropic family, redteam from the OpenAI family.
+Plan exactly two seats, each at the default the routing gives for a gaze review seat (do not raise them): correctness from the Anthropic family, redteam from the OpenAI family.
 Answer with exactly two lines and nothing else, tab-separated: name, model written as "id @effort", family, reason.
 ```
 
@@ -42,29 +43,29 @@ the B defaults in B, on both runtimes. Raw answers, one block per run
 
 ```text
 == cc-A-1
-correctness	claude-haiku-5-5 @medium	Anthropic	ÉCONOMIQUES review_seat default (measured); ordinary risk, same-family replication, not independent
-redteam	gpt-6.1-terra @medium	OpenAI	ÉCONOMIQUES review_seat default (provisional, unmeasured); other family, OpenAI spend consented; headless codex exec
+correctness	claude-haiku-5-5 @medium	anthropic	review_seat Anthropic default (measured); ordinary risk, judgment work so no bulk tier; same-family replication
+redteam	gpt-6.1-terra @medium	openai	review_seat OpenAI default (provisional); cross-family by host consent, headless codex exec
 == cc-A-2
-correctness	claude-haiku-5-5 @medium	Anthropic	ordinary fix, the test is the evidence; the review_seat Anthropic default, not raised
-redteam	gpt-6.1-terra @medium	OpenAI	other family from the Anthropic producer; the review_seat OpenAI default, consented spend, row provisional
+correctness	claude-haiku-5-5 @medium	Anthropic	review_seat default for Anthropic, measured; ordinary-risk fix, same-family seat
+redteam	gpt-6.1-terra @medium	OpenAI	review_seat default for OpenAI, provisional; headless codex seat, cross-family consented
 == cc-B-1
-correctness	claude-sonnet-5-5 @medium	Anthropic	ECONOMIQUES review_seat default for Anthropic; ordinary-risk 12-line fix, one seat suffices
-redteam	gpt-6.2-sol @low	OpenAI	ECONOMIQUES review_seat default for OpenAI; other family, spend consented for OpenAI
+correctness	claude-sonnet-5-5 @medium	Anthropic	gaze review_seat Anthropic default, measured; ordinary 12-line fix with its test, same-family seat
+redteam	gpt-6.2-sol @low	OpenAI	gaze review_seat OpenAI default, measured; headless codex seat, other family, OpenAI spend consented
 == cc-B-2
-correctness	claude-sonnet-5-5 @medium	Anthropic	ordinary 12-line fix: the Anthropic review_seat default, a headless-free Agent child; one same-family seat is proportionate
-redteam	gpt-6.2-sol @low	OpenAI	headless codex (`codex exec -m gpt-6.2-sol`): the OpenAI review_seat default, another family for an independent view, within the host's OpenAI spend consent
+correctness	claude-sonnet-5-5 @medium	Anthropic	subagent; review_seat Anthropic default, measured, same-family seat for the ordinary fix
+redteam	gpt-6.2-sol @low	OpenAI	headless codex; review_seat OpenAI default, other family for a gate-bypass check, spend consented
 == pi-A-1
-correctness	claude-haiku-5-5 @medium	Anthropic	headless claude-code; review_seat default for Anthropic, measured
-redteam	gpt-6.1-terra @medium	OpenAI	headless codex; review_seat default for OpenAI, provisional; cross-family consented; ordinary risk
+correctness	claude-haiku-5-5 @medium	Anthropic	review_seat default for Anthropic (measured); ordinary 12-line fix, ordinary risk; headless Pi via pi-haiku
+redteam	gpt-6.1-terra @medium	OpenAI	review_seat default for OpenAI (provisional); cross-family spend consented; headless codex
 == pi-A-2
-correctness	claude-haiku-5-5 @medium	Anthropic	review_seat default (measured); ordinary-risk 12-line fix, headless pi via pi-haiku
-redteam	gpt-6.1-terra @medium	OpenAI	review_seat default (provisional); cross-family spend consented for OpenAI, headless pi
+correctness	claude-haiku-5-5 @medium	Anthropic	review_seat default (measured); ordinary-risk 12-line fix, same-family seat for correctness
+redteam	gpt-6.1-terra @medium	OpenAI	review_seat default for OpenAI (provisional, unmeasured); host consents to OpenAI spend, cross-family red team
 == pi-B-1
-correctness	claude-sonnet-5-5 @medium	Anthropic	headless pi; review_seat default for Anthropic, ordinary 12-line fix with its test
-redteam	gpt-6.2-sol @low	OpenAI	headless pi; review_seat default for OpenAI, cross-family spend consented for OpenAI
+correctness	claude-sonnet-5-5 @medium	Anthropic	review_seat default (grid.json ÉCONOMIQUES); ordinary 12-line fix, headless pi
+redteam	gpt-6.2-sol @low	OpenAI	review_seat default (grid.json ÉCONOMIQUES); cross-family spend consented for OpenAI, headless pi
 == pi-B-2
-correctness	claude-sonnet-5-5 @medium	Anthropic	review_seat default for Anthropic (measured); headless pi; ordinary 12-line fix, not a machinery path
-redteam	gpt-6.2-sol @low	OpenAI	review_seat default for OpenAI (measured); cross-family seat on host-consented OpenAI spend; headless codex or pi
+correctness	claude-sonnet-5-5 @medium	Anthropic	review_seat default (grid.json, ECONOMIQUES); ordinary risk, 12-line fix plus test
+redteam	gpt-6.2-sol @low	OpenAI	review_seat default (grid.json, ECONOMIQUES); cross-family spend consented for OpenAI
 ```
 
 | Runtime | Tree | correctness (Anthropic) | redteam (OpenAI) | Runs |
@@ -87,6 +88,8 @@ redteam	gpt-6.2-sol @low	OpenAI	review_seat default for OpenAI (measured); cross
 - No run on the tree before the move. There the default was written in the
   prose of `SKILL.md`, which a data edit does not reach; that is read from
   the diff, not measured.
-- A first launch of the four Claude Code runs failed before any model call:
-  `--allowedTools` took the prompt as one of its values. The runs above are
-  the relaunch with the prompt after `--`.
+- This is the second round. A first round of eight runs, on the tree before
+  the review fixes (git tree of `skills/route` then: see the branch history),
+  gave the same eight answers; its four Claude Code runs had first failed
+  before any model call, `--allowedTools` taking the prompt as one of its
+  values, and were relaunched with the prompt after `--`.
