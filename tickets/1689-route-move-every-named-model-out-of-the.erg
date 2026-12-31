@@ -6,6 +6,7 @@ Author: MinhHaDuong
 --- log ---
 2026-12-31T09:29Z MinhHaDuong created
 2026-12-31T09:29Z MinhHaDuong filed from arena 1326
+2026-12-31T11:32Z MinhHaDuong receiver review: accepted into store
 
 --- body ---
 ## Request
@@ -95,3 +96,15 @@ The meaning of the author's rulings (1660, 1662, 1663, 1684) does not change: th
 - [ ] The rule on pairs outside the grid and its exceptions agree with one another
 - [ ] A trial shows that changing the data alone changes the seats that a `gaze` plans, on Claude Code and on Pi
 - [ ] Arena is told, by a log line on its ticket 1326, which files make up a complete table
+
+## Receiver review
+
+Facts against framing: verified against this branch's tree (the audit cites origin/main 0703819b5); all six audit items reproduce. `SKILL.md` prose names the gaze default reviewers (Terra for an OpenAI seat, Haiku 5.5 for an Anthropic one, never Luna) while its own rule keeps model names in data; `grid.json` carries no review key, and `clusters.ASSURANCE.advisor` is the working precedent for a seat held in data. Three texts give different defaults: SKILL.md (Terra/Haiku), `routes-recommendations-claude-code.md` (`sonnet` @medium for ordinary review), `routes-recommendations-codex.md` ("choose by task"). The "never route" rules coexist with dated prose exceptions while `grid.json` holds the `unmeasured` list; the tier rule is written in four places; scripts name models (`trace-stopguard.py` `ADVISOR_MODELS = {"fable"}` against the preferred `gpt-6.3-astra`, `gaze_wall_analysis.py`, `log-agent-metrics` defaulting `opus`); `check-agnostic.sh` has no model-name pattern. The framing that the prose goes round the table is supported by the evidence.
+
+Duplicates and overlap: none found. No open ticket covers route-skill model names; the recent route commits (the 1684 series) moved grid data but left the prose defaults; no work in flight touches this.
+
+Ownership: the harness owns `skills/route/` and the grid; arena 1326 is the asker and the consumer of the measurement. Implementation proceeds under the harness's own authorization and planning after acceptance.
+
+Standing rulings: the proposal cites 1660 (vendor tier, gaze seats), 1662 (Sol 6.2 default lapsed), 1663 (Astra advisor) and 1684 (Opus/Sonnet 5.6); it moves their substance into data without reopening them. No conflict found.
+
+Disposition: accepted into the store. Ticket-only merge: no implementation priority or authority; the exit criteria stay on ticket 1689 for the implementing session.
