@@ -11,7 +11,7 @@ oversize context, uncleared content, or a cross-family need).
 
 | Work type | Token | Family | Note |
 |---|---|---|---|
-| Bulk (search, extraction, bulk reading), triage, mechanical checks, smoke runs | the identity the `tier_rule` of ÉCONOMIQUES gives (`grid.json`) | by the rule | an Anthropic identity as an `Agent` child by its short token; an OpenAI one as a headless seat, `codex exec -m <id>`, effort pinned medium (ticket 1365) |
+| Bulk (search, extraction, bulk reading), triage, mechanical checks, smoke runs | the identity the `tier_rule` of ÉCONOMIQUES gives (`grid.json`) | by the rule | an Anthropic identity as an `Agent` child by its short token; an OpenAI one as a headless seat, `codex exec -m <id>`, with the effort the identity names set on every launch (`-c model_reasoning_effort`, ticket 1365) |
 | Ordinary implementation, interactive | `sonnet` @high | Anthropic | Sonnet 5.6 with effort pinned high <!-- route: current claude-sonnet-5-6 --> |
 | Implementation run unattended | `haiku` @high | Anthropic | `Agent`-child option; provisional (arena 1098): Opus-level, ~1/8 cost, slow |
 | Review seat, ordinary review | the `review_seat` entry of ÉCONOMIQUES (`grid.json`): its Anthropic `default`, or its `raise` when the what needs more | Anthropic | `Agent` child by short token; same-family replication |
@@ -20,7 +20,7 @@ oversize context, uncleared content, or a cross-family need).
 | Adversarial judgment | `fable` | Anthropic | never orchestration or bulk |
 | Independent review of a risky change | `codex exec -m` (OpenAI), `vibe` (Mistral) | other | headless seat from bash; check `pi --list-models` for the host's configured providers |
 | Implementation by a Sol worker (other family from the session) | `codex exec -m gpt-6.2-sol` @low or @medium | OpenAI | headless worker from bash, eligible when selected for the task (1662) |
-| Review seat or cheap judgment, different family wanted | the OpenAI `default` of `review_seat` | OpenAI | headless seat, `codex exec -m <id>`; effort pinned medium (ticket 1365) |
+| Review seat or cheap judgment, different family wanted | the OpenAI `default` of `review_seat` | OpenAI | headless seat, `codex exec -m <id>`; the effort the identity names, set on every launch (ticket 1365) |
 | Uncleared content | local model via `pi -p`, or Albert via `pi-albert` | local; Albert: Qwen (`openweight-code`), OpenAI lineage (`openweight-large`), DINUM-hosted | Albert is PRIVÉ by author ruling 2026-10-28, not yet in the grid: smoke and spot check (arena) before routing work to it; never another hosted door |
 | Context over 230K | none | n/a | split the work |
 

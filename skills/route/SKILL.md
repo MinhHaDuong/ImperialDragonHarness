@@ -211,8 +211,9 @@ executing, new tickets in the same project. Irreversible calls always wait.
 A provider may serve a flagged request with another model of the same family
 while the request still names the model asked for. Known triggers are
 cybersecurity, biology and work on LLM development (training, evaluation or
-serving of frontier models, as in Arena). What each provider page says, model
-by model and with its read date, is in `references/model-history.md`.
+serving of frontier models, as in Arena). Anthropic's pages describe such
+fallbacks; no other provider's page read so far does. The readings, model by
+model and dated, are recorded in `references/model-history.md`.
 
 The served model is read from
 the transcript or session header, never from the request (ticket 1630). A seat
