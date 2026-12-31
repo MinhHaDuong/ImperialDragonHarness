@@ -327,7 +327,7 @@
         "excluded_models": [
           "gpt-6-luna"
         ],
-        "scope": "The seat a gaze review seat starts from, by the family wanted, correctness and red team included. Review is judgment work, so the bulk tier is excluded at any effort. gaze's plan raises a seat by task when the what needs it; for these seats this overrides the ASSURANCE rule for judgment work. A family without an entry is chosen by task from the grid. Ordinary review outside gaze is chosen by task and has no default here.",
+        "scope": "The seat a gaze review seat starts from, by the family wanted, correctness and red team included. Review is judgment work, so the models in `excluded_models` are excluded at any effort. gaze's plan raises a seat by task when the what needs it; for these seats this overrides the ASSURANCE rule for judgment work. A family without an entry is chosen by task from the grid. Ordinary review outside gaze is chosen by task and has no default here.",
         "basis": "Author ruling 2026-12-11 (ticket 1660) for gaze seats. Ordinary review by task: author ruling 2026-12-13 (ticket 1662)."
       },
       "caveat": "GLM Flash and Mimo remain provisional pending quota replay; no model-abandonment conclusion is supported by quota errors."

@@ -11,7 +11,7 @@ oversize context, uncleared content, or a cross-family need).
 
 | Work type | Token | Family | Note |
 |---|---|---|---|
-| Bulk (search, extraction, bulk reading), triage, mechanical checks, smoke runs | the identity the `tier_rule` of ÉCONOMIQUES gives (`grid.json`) | by the rule | an Anthropic identity as an `Agent` child by its short token; an OpenAI one as a headless seat, `codex exec -m <id>`, with the effort the identity names set on every launch (`-c model_reasoning_effort`, ticket 1365) |
+| Bulk (search, extraction, bulk reading), triage, mechanical checks, smoke runs | from the `tier_rule` of ÉCONOMIQUES (`grid.json`): for bulk, the identity its size rule gives; for cheap judgment, either identity it lists | that of the identity chosen | an Anthropic identity as an `Agent` child by its short token; an OpenAI one as a headless seat, `codex exec -m <id>`, with the effort the identity names set on every launch (`-c model_reasoning_effort`, ticket 1365) |
 | Ordinary implementation, interactive | `sonnet` @high | Anthropic | Sonnet 5.6 with effort pinned high <!-- route: current claude-sonnet-5-6 --> |
 | Implementation run unattended | `haiku` @high | Anthropic | `Agent`-child option; provisional (arena 1098): Opus-level, ~1/8 cost, slow |
 | Review seat of gaze | the Anthropic `default` of the `review_seat` entry of ÉCONOMIQUES (`grid.json`); raised by gaze's plan when the what needs it | Anthropic | `Agent` child by short token; same-family replication |
