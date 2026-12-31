@@ -20,14 +20,14 @@ Launch forms are in `routes.json` under `launch_doors.codex`.
 
 ## Which model for which work
 
-- Bulk search, extraction and reading: Luna (`gpt-6-luna`), the bulk tier, <!-- route: current gpt-6-luna -->
-  when the input exceeds 100K tokens or its size is unmeasurable (below
-  that, Haiku 5.5 is better where the Anthropic credentials are loaded;
-  arena 1116 ranked Luna below Haiku).
-- Cheap work that needs judgment (triage, mechanical checks): Terra
-  (`gpt-6.1-terra`), Haiku 5.5's peer; provisional until the arena Terra <!-- route: provisional gpt-6.1-terra -->
-  bench reads out. Not Luna.
-- Real implementation and ordinary review: choose by task using
+- Bulk work and cheap work that needs judgment: the `tier_rule` of the
+  ÉCONOMIQUES cluster in `grid.json` names the identity. Launch an OpenAI
+  identity with `-m <id>`; an Anthropic one needs a door that is not Codex,
+  where the Anthropic credentials are loaded.
+- Review seats of gaze start from the `review_seat` entry of the same
+  cluster, the one home of that default: its OpenAI `default` through
+  `spawn_agent` or `codex exec -m <id>`.
+- Real implementation and ordinary review outside gaze: choose by task using
   `SKILL.md` and the grid. Sol 6.2 at low or medium remains eligible <!-- route: current gpt-6.2-sol -->
   following the lapse of the automatic default (1662). Opus stays
   routable through an Anthropic door.

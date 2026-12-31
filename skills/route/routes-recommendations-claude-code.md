@@ -11,18 +11,19 @@ oversize context, uncleared content, or a cross-family need).
 
 | Work type | Token | Family | Note |
 |---|---|---|---|
-| Search, extraction, bulk reading | `haiku` | Anthropic | only when the input is measurably under 100K tokens (bytes / 4 plus output headroom); larger or unmeasurable goes to Luna below |
-| Triage, mechanical checks, smoke runs | `haiku` | Anthropic | cheap to verify; judgment work, not Luna |
+| Search, extraction, bulk reading | the identity the size rule of `tier_rule.bulk` gives (ÉCONOMIQUES, `grid.json`) | that of the identity | an Anthropic identity as an `Agent` child by its short token; an OpenAI one as a headless seat, `codex exec -m <id>`, with the effort the identity names set on every launch (`-c model_reasoning_effort`, ticket 1365) |
+| Triage, mechanical checks, smoke runs | the Anthropic identity of `tier_rule.cheap_judgment` | Anthropic | `Agent` child by its short token; cheap to verify; the OpenAI identity only when a different family is wanted (below) |
 | Ordinary implementation, interactive | `sonnet` @high | Anthropic | Sonnet 5.6 with effort pinned high <!-- route: current claude-sonnet-5-6 --> |
 | Implementation run unattended | `haiku` @high | Anthropic | `Agent`-child option; provisional (arena 1098): Opus-level, ~1/8 cost, slow |
-| Ordinary review | `sonnet` @medium | Anthropic | `Agent`-child option; same-family replication |
+| Review seat of gaze | the Anthropic `default` of the `review_seat` entry of ÉCONOMIQUES (`grid.json`); raised by gaze's plan when the what needs it | Anthropic | `Agent` child by short token; same-family replication |
+| Ordinary review outside gaze | by task; `sonnet` @medium is an option | Anthropic | `Agent`-child option; same-family replication |
 | Hard implementation, cross-cutting judgment | `opus` @medium | Anthropic | Opus 5.6 <!-- route: current claude-opus-5-6 --> |
 | Advisor call on a deep, well-defined problem | ASSURANCE advisor entry in the grid | OpenAI, with Anthropic fallback | for Astra, use the configured Pi OpenAI door described in the Pi recommendations |
 | Adversarial judgment | `fable` | Anthropic | never orchestration or bulk |
 | Independent review of a risky change | `codex exec -m` (OpenAI), `vibe` (Mistral) | other | headless seat from bash; check `pi --list-models` for the host's configured providers |
 | Implementation by a Sol worker (other family from the session) | `codex exec -m gpt-6.2-sol` @low or @medium | OpenAI | headless worker from bash, eligible when selected for the task (1662) |
-| Cheap work needing judgment, different family wanted | `codex exec -m gpt-6.1-terra` | OpenAI | headless seat; provisional until the arena Terra bench; effort pinned medium (ticket 1365) |
-| Bulk over 100K input tokens, or size unmeasurable | `codex exec -m gpt-6-luna` | OpenAI | headless seat; the bulk tier, not for judgment |
+| Review seat of gaze, different family wanted | the OpenAI `default` of `review_seat` | OpenAI | headless seat, `codex exec -m <id>`; the effort the identity names, set on every launch (ticket 1365) |
+| Cheap judgment, different family wanted | the OpenAI identity of `tier_rule.cheap_judgment` | OpenAI | headless seat, same form |
 | Uncleared content | local model via `pi -p`, or Albert via `pi-albert` | local; Albert: Qwen (`openweight-code`), OpenAI lineage (`openweight-large`), DINUM-hosted | Albert is PRIVÉ by author ruling 2026-10-28, not yet in the grid: smoke and spot check (arena) before routing work to it; never another hosted door |
 | Context over 230K | none | n/a | split the work |
 
@@ -88,17 +89,20 @@ effort: low`, and the worker wrote the requested file.
 
 ## Which model for which work
 
-- Search, extraction, bulk reading: `haiku`
-  (Haiku 5.5), only when the input is confidently under 100K prompt tokens,
-  decided on a size measurable before the call (bytes / 4 plus output
-  headroom), because the price multiplies by 5 above that. Larger or
-  unmeasurable bulk goes to Luna (`codex exec -m gpt-6-luna`); otherwise
-  split the task, or promote to `sonnet` and state why in the launch line.
-  Arena 1116 ranked Luna below Haiku: Luna is the bulk tier, not a peer.
-- Triage and mechanical checks (cheap judgment): `haiku`, or Terra out of
-  Claude Code (below); never Luna.
-- Ordinary implementation and review: choose by task. For ordinary
-  implementation through an `Agent` child, use `sonnet` at high effort.
+- Bulk: the `tier_rule` of the ÉCONOMIQUES cluster in `grid.json` names the
+  identity and the 100K input bound, decided on a size measurable before the
+  call (bytes / 4 plus output headroom). When neither tier fits, split the task, or promote to `sonnet` and state why in the launch line.
+- Triage and mechanical checks (cheap judgment): the Anthropic identity of
+  `tier_rule.cheap_judgment`; its OpenAI identity out of Claude Code, when a
+  different family is wanted.
+- Review seats of gaze: the `review_seat` entry of the same cluster, the one
+  home of that default. Launch its Anthropic identity as an `Agent` child,
+  its OpenAI one as a headless seat. Ordinary review outside gaze: by task.
+- A short token (`haiku`, `sonnet`, `opus`, `fable`) launches the current
+  model of that name; `launch_doors.claude-code` in `routes.json` records
+  which id each served when last verified.
+- Ordinary implementation: choose by task. Through an `Agent` child, use
+  `sonnet` at high effort.
 - Unattended implementation (batches, overnight), as an `Agent` child:
   `haiku` at effort high.
   On the arena 1098 sweep (ten coding tickets, one run per cell) it matched
@@ -118,15 +122,15 @@ effort: low`, and the worker wrote the requested file.
 - One-shot deep problems and adversarial judgment: `fable`. Not for
   orchestration or bulk work: as a coding worker at @low it matched Opus 5.5
   @medium at 1.7x the cost (arena 1098).
-- Out of Claude Code, when a different family is wanted: Terra
-  (`codex exec -m gpt-6.1-terra`, Haiku's peer, provisional until the arena
-  Terra bench) for cheap work that needs judgment; Luna
-  (`codex exec -m gpt-6-luna`) for bulk only. Terra has no grid row, so
-  `gaze_seat.py` answers `unknown` for its family: pass `--family OpenAI`
-  when launching a Terra seat.
+- Out of Claude Code, when a different family is wanted: launch the OpenAI
+  identity that `tier_rule` or `review_seat` gives with `codex exec -m <id>`.
+  `gaze_seat.py launch` takes the seat's family as `--family`: the `family`
+  of the identity's `grid` row or `unmeasured` entry.
 
 ## Reviews
 
+A gaze review seat starts from the `review_seat` entry of the ÉCONOMIQUES
+cluster in `grid.json` (`SKILL.md`, general recommendations).
 The reviewer should come from a different family than the producer when the
 risk justifies it. From Claude Code that means a headless seat, not an
 `Agent` child. If no such seat is reachable, say so in the report.
