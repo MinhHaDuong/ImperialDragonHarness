@@ -2,10 +2,12 @@
 Title: Prune live transcripts older than the retention window once archived
 Created: 2026-12-30
 Author: pi
+Closed: autoclosed — PR #2814
 
 --- log ---
 2026-12-30T11:27Z pi created
 2026-12-30T11:40Z pi note implemented in worktree transcript-retention: --prune/--prune-dry/--keep-months, archive-first with the mtime-current check as the zero-missing invariant
+2026-12-31T11:44Z MinhHaDuong closed — autoclosed — PR #2814
 
 --- body ---
 
