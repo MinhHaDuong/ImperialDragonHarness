@@ -22,13 +22,13 @@ For a contested call by an OpenAI asker, use Opus 5.6 at medium <!-- route: curr
 reachable Anthropic door.
 
 Follow the general recommendations in `SKILL.md` and the grid. Choose
-implementation and ordinary review workers by task after the lapse of the
-automatic default (1662). If you select Sol 6.2 at low or medium, use Pi
-where it reaches an OpenAI door or launch it through Codex. For cheap work
-follow the tier rule (`SKILL.md`): bulk under 100K input tokens goes to
-Haiku 5.5 when the Anthropic credentials are loaded, larger or unmeasurable
-bulk to Luna, and cheap judgment work to Terra (provisional until the arena
-Terra bench) or Haiku, not Luna. When a review of Claude-produced work must be
+implementation workers by task after the lapse of the automatic default
+(1662). If you select Sol 6.2 at low or medium, use Pi where it reaches an
+OpenAI door or launch it through Codex. For cheap work follow the `tier_rule`
+of the ÉCONOMIQUES cluster in `grid.json`; review seats start from the
+`review_seat` entry of the same cluster, the one home of the default. Name
+the identity as `<provider>/<id>:<level>`; an Anthropic identity needs the
+Anthropic credentials loaded. When a review of Claude-produced work must be
 independent (high risk, `references/decorrelation.md`), choose a non-Anthropic
 model.
 

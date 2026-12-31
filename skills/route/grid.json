@@ -1,6 +1,6 @@
 {
   "_comment": "Cumulative Arena identities; preliminary 0188 excluded. Model failures score 0/30 with consumed time/cost retained. Infrastructure failures and incomplete panels stay pending. Evidence and panel notes live in grid-coverage.json, keyed by arm. See design/arena-integration.md for historical refreshes. `family` is the model lineage, independent of provider or door. Local electricity converted at 1.08 USD/EUR; hosted API USD.",
-  "updated": "2026-12-23",
+  "updated": "2026-12-31",
   "grid": [
     {
       "model": "claude-opus-5-5",
@@ -256,6 +256,12 @@
       "effort": "high",
       "family": "Anthropic",
       "basis": "Author choice 2026-12-23 (ticket 1684)."
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "effort": "medium",
+      "family": "OpenAI",
+      "basis": "Author rulings 2026-12-11 (ticket 1660): routed for cheap judgment work and gaze review seats before it has a measured row. Provisional until the arena Terra bench reads out; that readout confirms or revises the Terra routes."
     }
   ],
   "clusters": {
@@ -288,7 +294,27 @@
         "mimo-v2.6-flash @medium*"
       ],
       "when": "routine, cheap-to-verify, bulk; by vendor tier (ticket 1660)",
-      "tier_rule": "Bulk (search, extraction, bulk reading): claude-haiku-5-5 when the input is measurably under 100K tokens, gpt-6-luna when larger or unmeasurable. Cheap work needing judgment (triage, mechanical checks): gpt-6.1-terra (provisional until the arena Terra bench; no member row, unbenched) or claude-haiku-5-5, not Luna.",
+      "tier_rule": "Bulk (search, extraction, bulk reading): claude-haiku-5-5 when the input is measurably under 100K tokens (bytes / 4 plus output headroom; its price multiplies by 5 above), gpt-6-luna when larger or unmeasurable. Cheap work needing judgment (triage, mechanical checks): gpt-6.1-terra (provisional, see `unmeasured`) or claude-haiku-5-5, not gpt-6-luna. Arena 1116 measured gpt-6-luna below claude-haiku-5-5, read as expected: gpt-6-luna is the bulk tier, gpt-6.1-terra is the peer of claude-haiku-5-5.",
+      "review_seat": {
+        "default": {
+          "OpenAI": {
+            "identity": "gpt-6.1-terra @medium",
+            "state": "provisional"
+          },
+          "Anthropic": {
+            "identity": "claude-haiku-5-5 @medium",
+            "state": "measured"
+          }
+        },
+        "excluded": [
+          "gpt-6-luna @medium"
+        ],
+        "raise": {
+          "Anthropic": "claude-sonnet-5-6 @medium"
+        },
+        "scope": "The seat a review starts from, by the family wanted: gaze seats (correctness and red team included) and ordinary review. Review is judgment work in the tier rule, so the bulk tier is excluded. A plan raises a seat when the what needs it, to the `raise` identity of its family or by task from the other clusters; for these seats this overrides the ASSURANCE rule for judgment work. A family without an entry is chosen by task from the grid.",
+        "basis": "Author ruling 2026-12-11 (ticket 1660). Ordinary review is chosen by task since the automatic default lapsed (author ruling 2026-12-13, ticket 1662). The Anthropic raise is the subagent option recorded for ordinary review before ticket 1689."
+      },
       "caveat": "GLM Flash and Mimo remain provisional pending quota replay; no model-abandonment conclusion is supported by quota errors."
     },
     "LOCAL-PRIVE": {
@@ -297,7 +323,8 @@
         "flash-next Q2_0 @xhigh",
         "qwen3.8-27b @xhigh"
       ],
-      "when": "uncleared content; offline; GPU idle"
+      "when": "uncleared content; offline; GPU idle",
+      "selection": "flash-next IQ3_S for quality, flash-next Q2_0 for speed on non-judgment tickets, qwen3.8-27b for vision."
     },
     "BANNIS": {
       "members": [
