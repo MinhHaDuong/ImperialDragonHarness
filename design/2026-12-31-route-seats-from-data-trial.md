@@ -9,8 +9,8 @@ Spend-free: a planner is asked for the plan lines only, no seat is launched,
 and both planners run on logins already paid for (the Claude Code
 subscription, Pi's Anthropic OAuth login). No provider key is billed.
 
-- Tree A: `git archive` of `skills/route` and `skills/gaze` at commit
-  `6dc73a933` (this branch, after the move).
+- Tree A: `git archive` of `skills/route` and `skills/gaze` on this branch,
+  after the move (`skills/route` is git tree `1a219b18751a`).
 - Tree B: a copy of A in which `skills/route/grid.json` alone differs
   (`diff -rq A B` names that one file). In B the `review_seat` entry of
   `clusters.ECONOMIQUES` reads: OpenAI default `gpt-6.2-sol @low`, Anthropic
