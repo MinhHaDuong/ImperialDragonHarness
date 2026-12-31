@@ -11,7 +11,8 @@ oversize context, uncleared content, or a cross-family need).
 
 | Work type | Token | Family | Note |
 |---|---|---|---|
-| Bulk (search, extraction, bulk reading), triage, mechanical checks, smoke runs | from the `tier_rule` of ÉCONOMIQUES (`grid.json`): for bulk, the identity its size rule gives; for cheap judgment, either identity it lists | that of the identity chosen | an Anthropic identity as an `Agent` child by its short token; an OpenAI one as a headless seat, `codex exec -m <id>`, with the effort the identity names set on every launch (`-c model_reasoning_effort`, ticket 1365) |
+| Search, extraction, bulk reading | the identity the size rule of `tier_rule.bulk` gives (ÉCONOMIQUES, `grid.json`) | that of the identity | an Anthropic identity as an `Agent` child by its short token; an OpenAI one as a headless seat, `codex exec -m <id>`, with the effort the identity names set on every launch (`-c model_reasoning_effort`, ticket 1365) |
+| Triage, mechanical checks, smoke runs | the Anthropic identity of `tier_rule.cheap_judgment` | Anthropic | `Agent` child by its short token; cheap to verify; the OpenAI identity only when a different family is wanted (below) |
 | Ordinary implementation, interactive | `sonnet` @high | Anthropic | Sonnet 5.6 with effort pinned high <!-- route: current claude-sonnet-5-6 --> |
 | Implementation run unattended | `haiku` @high | Anthropic | `Agent`-child option; provisional (arena 1098): Opus-level, ~1/8 cost, slow |
 | Review seat of gaze | the Anthropic `default` of the `review_seat` entry of ÉCONOMIQUES (`grid.json`); raised by gaze's plan when the what needs it | Anthropic | `Agent` child by short token; same-family replication |
@@ -88,11 +89,12 @@ effort: low`, and the worker wrote the requested file.
 
 ## Which model for which work
 
-- Bulk, triage and mechanical checks: the `tier_rule` of the ÉCONOMIQUES
-  cluster in `grid.json` names the identity and the 100K input bound, decided
-  on a size measurable before the call (bytes / 4 plus output headroom). When
-  neither tier fits, split the task, or promote to `sonnet` and state why in
-  the launch line.
+- Bulk: the `tier_rule` of the ÉCONOMIQUES cluster in `grid.json` names the
+  identity and the 100K input bound, decided on a size measurable before the
+  call (bytes / 4 plus output headroom). When neither tier fits, split the task, or promote to `sonnet` and state why in the launch line.
+- Triage and mechanical checks (cheap judgment): the Anthropic identity of
+  `tier_rule.cheap_judgment`; its OpenAI identity out of Claude Code, when a
+  different family is wanted.
 - Review seats of gaze: the `review_seat` entry of the same cluster, the one
   home of that default. Launch its Anthropic identity as an `Agent` child,
   its OpenAI one as a headless seat. Ordinary review outside gaze: by task.
