@@ -306,8 +306,29 @@ def test_prune_respects_a_failed_verification(world):
     assert aged.exists()  # a failed verify never prunes: the source survives
 
 
+def test_prune_respects_a_byte_count_mismatch(world):
+    """Gaze round-2 finding: a valid but shorter archive copy must not unlock deletion."""
+    aged = _aged(world, "-p/short.jsonl", ".claude/projects")
+    dest = target(world, "claude", "-p/short.jsonl")
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    subprocess.run(["zstd", "-q", "-o", str(dest)], input=b"short\n", check=True)
+    mtime = aged.stat().st_mtime_ns
+    os.utime(dest, ns=(mtime, mtime))  # current() sees a match; the stream holds fewer bytes
+    result = archive(world, "--prune", "--verify")
+    assert result.returncode == 1  # the mismatch is reported
+    assert "archive holds" in result.stderr  # per file, before any deletion
+    assert aged.exists()  # and the complete source survives
+
+
 def test_prune_leaves_a_source_that_changed_mid_pass(world, monkeypatch):
     """Gaze finding 2: an append landing between the eligibility stat and the unlink is not deleted."""
+    # The in-process run() resolves spool.source_roots at call time through the *_home
+    # helpers, which honour CLAUDE_CONFIG_DIR / CODEX_HOME / PI_CODING_AGENT_DIR /
+    # VIBE_HOME over Path.home(): remove them as the fixture removes them from the
+    # subprocess env, or a populated real installation in the ambient env would be
+    # walked — and pruned — by this test (gaze round 2, finding 1).
+    for key in ("CLAUDE_CONFIG_DIR", "CODEX_HOME", "PI_CODING_AGENT_DIR", "VIBE_HOME"):
+        monkeypatch.delenv(key, raising=False)
     monkeypatch.setenv("HOME", str(world["home"]))
     monkeypatch.setenv("IDH_ARCHIVE_ROOT", str(world["out"].parent))
     sys.path.insert(0, str(ROOT / "scripts"))

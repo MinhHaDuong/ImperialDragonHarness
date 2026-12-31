@@ -168,8 +168,12 @@ def run(now: float, min_age: float, level: int, do_verify: bool,
                     verify_ok = False
                     try:
                         have_files += 1
-                        have_bytes += decompressed_size(dest)
-                        verify_ok = True
+                        n = decompressed_size(dest)
+                        have_bytes += n
+                        verify_ok = n == st.st_size
+                        if not verify_ok:
+                            print(f'transcript_archive: {path}: archive holds {n} bytes, '
+                                  f'source has {st.st_size}', file=sys.stderr)
                     except (OSError, subprocess.CalledProcessError) as error:
                         failed += 1
                         print(f'transcript_archive: {path}: {error}', file=sys.stderr)
