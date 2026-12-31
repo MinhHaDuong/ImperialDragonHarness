@@ -22,15 +22,15 @@ For a contested call by an OpenAI asker, use Opus 5.6 at medium <!-- route: curr
 reachable Anthropic door.
 
 Follow the general recommendations in `SKILL.md` and the grid. Choose
-implementation workers by task after the lapse of the automatic default
-(1662). If you select Sol 6.2 at low or medium, use Pi where it reaches an
-OpenAI door or launch it through Codex. For cheap work follow the `tier_rule`
-of the ÉCONOMIQUES cluster in `grid.json`; review seats start from the
-`review_seat` entry of the same cluster, the one home of the default. Name
-the identity as `<provider>/<id>:<level>`; an Anthropic identity needs the
-Anthropic credentials loaded. When a review of Claude-produced work must be
-independent (high risk, `references/decorrelation.md`), choose a non-Anthropic
-model.
+implementation and ordinary review workers by task after the lapse of the
+automatic default (1662). If you select Sol 6.2 at low or medium, use Pi
+where it reaches an OpenAI door or launch it through Codex. For cheap work
+follow the `tier_rule` of the ÉCONOMIQUES cluster in `grid.json`; review
+seats of gaze start from the `review_seat` entry of the same cluster, the one
+home of that default. Name the identity as `<provider>/<id>:<level>`; an
+Anthropic identity needs the Anthropic credentials loaded. When a review of
+Claude-produced work must be independent (high risk,
+`references/decorrelation.md`), choose a non-Anthropic model.
 
 ## Albert seats stay out of the grid
 

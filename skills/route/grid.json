@@ -294,7 +294,25 @@
         "mimo-v2.6-flash @medium*"
       ],
       "when": "routine, cheap-to-verify, bulk; by vendor tier (ticket 1660)",
-      "tier_rule": "Bulk (search, extraction, bulk reading): claude-haiku-5-5 when the input is measurably under 100K tokens (bytes / 4 plus output headroom; its price multiplies by 5 above), gpt-6-luna when larger or unmeasurable. Cheap work needing judgment (triage, mechanical checks): gpt-6.1-terra (provisional, see `unmeasured`) or claude-haiku-5-5, not gpt-6-luna. Arena 1116 measured gpt-6-luna below claude-haiku-5-5, read as expected: gpt-6-luna is the bulk tier, gpt-6.1-terra is the peer of claude-haiku-5-5.",
+      "tier_rule": {
+        "bulk": {
+          "work": "search, extraction, bulk reading",
+          "input_under_100k_tokens": "claude-haiku-5-5 @medium",
+          "input_larger_or_unmeasurable": "gpt-6-luna @medium",
+          "note": "Decide on a size measurable before the call (bytes / 4 plus output headroom); the price of the smaller tier multiplies by 5 above 100K prompt tokens."
+        },
+        "cheap_judgment": {
+          "work": "triage, mechanical checks",
+          "identities": [
+            "gpt-6.1-terra @medium",
+            "claude-haiku-5-5 @medium"
+          ],
+          "excluded_models": [
+            "gpt-6-luna"
+          ]
+        },
+        "basis": "Author ruling, ticket 1660. Arena 1116 measured gpt-6-luna below claude-haiku-5-5, read as expected: gpt-6-luna is the bulk tier, gpt-6.1-terra is the peer of claude-haiku-5-5. gpt-6.1-terra is provisional (see `unmeasured`)."
+      },
       "review_seat": {
         "default": {
           "OpenAI": {
@@ -306,14 +324,11 @@
             "state": "measured"
           }
         },
-        "excluded": [
-          "gpt-6-luna @medium"
+        "excluded_models": [
+          "gpt-6-luna"
         ],
-        "raise": {
-          "Anthropic": "claude-sonnet-5-6 @medium"
-        },
-        "scope": "The seat a review starts from, by the family wanted: gaze seats (correctness and red team included) and ordinary review. Review is judgment work in the tier rule, so the bulk tier is excluded. A plan raises a seat when the what needs it, to the `raise` identity of its family or by task from the other clusters; for these seats this overrides the ASSURANCE rule for judgment work. A family without an entry is chosen by task from the grid.",
-        "basis": "Author ruling 2026-12-11 (ticket 1660). Ordinary review is chosen by task since the automatic default lapsed (author ruling 2026-12-13, ticket 1662). The Anthropic raise is the subagent option recorded for ordinary review before ticket 1689."
+        "scope": "The seat a gaze review seat starts from, by the family wanted, correctness and red team included. Review is judgment work, so the bulk tier is excluded at any effort. gaze's plan raises a seat by task when the what needs it; for these seats this overrides the ASSURANCE rule for judgment work. A family without an entry is chosen by task from the grid. Ordinary review outside gaze is chosen by task and has no default here.",
+        "basis": "Author ruling 2026-12-11 (ticket 1660) for gaze seats. Ordinary review by task: author ruling 2026-12-13 (ticket 1662)."
       },
       "caveat": "GLM Flash and Mimo remain provisional pending quota replay; no model-abandonment conclusion is supported by quota errors."
     },

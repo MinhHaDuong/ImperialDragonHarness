@@ -24,11 +24,11 @@ Launch forms are in `routes.json` under `launch_doors.codex`.
   ÉCONOMIQUES cluster in `grid.json` names the identity. Launch an OpenAI
   identity with `-m <id>`; an Anthropic one needs a door that is not Codex,
   where the Anthropic credentials are loaded.
-- Review seats start from the `review_seat` entry of the same cluster, the
-  one home of the default: its OpenAI `default` through `spawn_agent` or
-  `codex exec -m <id>`.
-- Real implementation: choose by task using `SKILL.md` and the grid. Sol 6.2
-  at low or medium remains eligible <!-- route: current gpt-6.2-sol -->
+- Review seats of gaze start from the `review_seat` entry of the same
+  cluster, the one home of that default: its OpenAI `default` through
+  `spawn_agent` or `codex exec -m <id>`.
+- Real implementation and ordinary review outside gaze: choose by task using
+  `SKILL.md` and the grid. Sol 6.2 at low or medium remains eligible <!-- route: current gpt-6.2-sol -->
   following the lapse of the automatic default (1662). Opus stays
   routable through an Anthropic door.
 - One-shot advisor calls use the ASSURANCE advisor entry in the grid.

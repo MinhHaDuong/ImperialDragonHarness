@@ -35,10 +35,9 @@ and `decorrelation.md` by ticket 1689, meaning unchanged.
   the existing efforts. The grid records these pairs as unmeasured on its
   scale; Arena 1313 registered undecided on code quality. In data:
   `grid.json` `unmeasured`.
-- **2026-12-31, ticket 1689.** Default review seats moved from prose to
-  `clusters.ECONOMIQUES.review_seat`. The Anthropic `raise` identity records
-  the `Agent`-child option (`sonnet` at medium) that the Claude Code
-  recommendations gave for ordinary review.
+- **2026-12-31, ticket 1689.** The default gaze review seats moved from prose
+  to `clusters.ECONOMIQUES.review_seat`, and the tier rule became structured
+  data. No ruling changed.
 
 ## Safeguard fallback, model by model
 

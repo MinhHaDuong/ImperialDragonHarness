@@ -39,9 +39,9 @@ A runtime's own subagents stay in its family, so a cross-family seat starts as a
 
 Before launching a worker, write one line: `worker | family | effort | risk row | reason`. Example: `<model as launched> | Anthropic | medium | trivial | ticket bookkeeping, cheapest adequate`. The reason is the point: writing it forces the proportionate choice.
 
-## When the producer is a headless worker
+## Finding the independent seat
 
-A producer of another family than the session's (a headless worker launched from bash) is reviewed by the same rule: a seat of the producer's own family supplies same-family replication. Choose another lineage when the risk calls for independent review.
+A seat of the producer's own family supplies same-family replication, in any runtime: a session reviewing the work of its own subagent, or a headless worker of another family reviewed by a seat of that worker's family. Choose another lineage when the risk calls for independent review.
 
 - **The independent seat is any family other than the producer's**, taken from the grid `family` of the model actually served. Where the risk row asks for one, take the cheapest reachable seat of another family; the choice among them is the grid's and `routes.json`'s, not this file's.
 - **A seat needs both a report and an observed model to count.** A provider may serve another model of the same family than the one requested (`skills/route/SKILL.md` § Safeguard fallback): the family holds, so the seat still counts as another lineage, but read the served model from the transcript or session header and record it.

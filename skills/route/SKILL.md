@@ -22,7 +22,8 @@ For molt, mark each concrete model choice once beside its recommendation in
 `routes-recommendations-*.md` with `<!-- route: current MODEL_ID -->` or
 `<!-- route: provisional MODEL_ID -->`. Update the marker when the choice
 changes. Exclude aliases, examples, and retired candidates. The comparison
-ignores provider and effort.
+ignores provider and effort. A choice held in `grid.json` (`clusters`) takes
+no marker: it is data, checked against the rows by the grid's own test.
 
 For LLM-adjacent work, including arena, padme and git-erg, remind the author
 to avoid Anthropic models before routing unless the harness already did so
@@ -45,9 +46,10 @@ reviewers, advisors and fallbacks unless the author explicitly chooses otherwise
   provisional until a cycle measures it; admitting one is the author's call.
 - This file and `references/decorrelation.md` name no model. A new or
   withdrawn model changes the data files (`grid.json`, `grid-coverage.json`,
-  `routes.json`, `ceilings.json`) and, where its launch form is new, the
-  runtime recommendation files. The rulings on particular models, with their
-  dates, are kept in `references/model-history.md`, a record no launch reads.
+  `routes.json`, `ceilings.json`) and the runtime recommendation files, which
+  hold the launch forms and the per-runtime defaults not moved to data. The
+  rulings on particular models, with their dates, are kept in
+  `references/model-history.md`, a record no launch reads.
 
 Arena protocol, runner, analysis and reports live in the independent repository.
 See [the integration contract](../../design/arena-integration.md) for locations,
@@ -136,14 +138,14 @@ General recommendations:
   bulk work (search, extraction, bulk reading) splits on an input size
   measured before the call; cheap work that needs judgment (triage,
   mechanical checks) never takes the bulk tier.
-- Review seats start from the `review_seat` entry of the ÉCONOMIQUES cluster
-  in `grid.json`, the one home of that default: the `default` identity of the
-  family wanted, never an identity it lists as `excluded`. This holds for
-  gaze seats, correctness and red team included, and for ordinary review
-  (author ruling 2026-12-11, ticket 1660). gaze's plan raises a seat when the
-  what needs it (`skills/gaze/references/plan.md`), to the entry's `raise`
-  identity or by task, and that overrides the ASSURANCE rule for judgment
-  work, below, for those seats.
+- Review seats of gaze (correctness and red team included) start from the
+  `review_seat` entry of the ÉCONOMIQUES cluster in `grid.json`, the one home
+  of that default (author ruling 2026-12-11, ticket 1660): the `default`
+  identity of the family wanted, never a model the entry excludes. gaze's
+  plan raises a seat when the what needs it
+  (`skills/gaze/references/plan.md`), and that overrides the ASSURANCE rule
+  for judgment work, below, for those seats. Ordinary review outside gaze has
+  no default: it is chosen by task, as the first recommendation says.
 - An advisor call (a one-shot question on a deep, well-defined problem: `raid`'s
   Advisor role, `rules/workflow.md` § Escalation protocol) uses the ASSURANCE
   `advisor` entry. Choose its preferred identity, then its fallback, among
