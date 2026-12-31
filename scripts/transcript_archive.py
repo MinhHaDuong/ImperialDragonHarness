@@ -17,7 +17,8 @@ decompressing every archived copy) and exits 1 when they differ.
 falls before the cutoff — the first day of the month `--keep-months` (default 3, env
 IDH_TRANSCRIPT_KEEP_MONTHS) months back, local time — and whose archived copy is current.
 A source the archive failed to copy is never pruned: the archive stays the complete record.
-Directories pruning empties are removed, the source roots never are. `--prune-dry` prints
+Empty directories under a source root are removed, the source roots never are.
+`--prune-dry` prints
 the deletion set and changes nothing.
 """
 from __future__ import annotations
@@ -68,7 +69,7 @@ def current(dest: Path, st: os.stat_result) -> bool:
 def archive_one(path: Path, st: os.stat_result, dest: Path, level: int) -> bool:
     """Compress path to dest via a temp file; False when the source moved under us."""
     spool.mkdir_private(dest.parent)
-    tmp = dest.with_name(dest.name + '.tmp')
+    tmp = dest.with_name(dest.name + f'.tmp.{os.getpid()}')
     try:
         subprocess.run(['zstd', '-q', '-T1', f'-{level}', '-f', '-o', str(tmp), str(path)], check=True)
         after = path.stat()
@@ -104,7 +105,8 @@ def cutoff(now: float, keep_months: int) -> float:
 
 
 def prune_empty_dirs(root: Path) -> None:
-    """Remove, bottom-up, the directories under root that pruning left empty; root itself stays."""
+    """Remove, bottom-up, the empty directories under root; root itself stays.
+    Pre-existing empty directories go too."""
     for base, _dirs, _names in os.walk(root, topdown=False):
         path = Path(base)
         if path == root:
@@ -114,6 +116,16 @@ def prune_empty_dirs(root: Path) -> None:
                 path.rmdir()
         except OSError:
             pass  # a seat still writing: the next run cleans it
+
+
+def _source_unchanged(path: Path, st: os.stat_result) -> bool:
+    """The source has not changed since eligible()'s snapshot: a change leaves it for the
+    next run, so an append landing mid-pass is never deleted unarchived."""
+    try:
+        live = path.stat()
+    except OSError:
+        return False
+    return (live.st_mtime_ns, live.st_size) == (st.st_mtime_ns, st.st_size)
 
 
 def run(now: float, min_age: float, level: int, do_verify: bool,
@@ -139,6 +151,7 @@ def run(now: float, min_age: float, level: int, do_verify: bool,
                 want_files += 1
                 want_bytes += st.st_size
                 archived = False
+                verify_ok = True
                 try:
                     if current(dest, st):
                         kept += 1
@@ -152,13 +165,16 @@ def run(now: float, min_age: float, level: int, do_verify: bool,
                     failed += 1
                     print(f'transcript_archive: {path}: {error}', file=sys.stderr)
                 if do_verify and archived:
+                    verify_ok = False
                     try:
                         have_files += 1
                         have_bytes += decompressed_size(dest)
+                        verify_ok = True
                     except (OSError, subprocess.CalledProcessError) as error:
                         failed += 1
                         print(f'transcript_archive: {path}: {error}', file=sys.stderr)
-                if prune and archived and st.st_mtime < cut and current(dest, st):
+                if (prune and archived and verify_ok and st.st_mtime < cut
+                        and current(dest, st) and _source_unchanged(path, st)):
                     try:
                         path.unlink()
                         pruned += 1

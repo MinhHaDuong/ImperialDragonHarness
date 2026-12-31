@@ -291,3 +291,64 @@ def test_cutoff_arithmetic_includes_the_current_month():
 def test_service_unit_enables_prune():
     unit = (ROOT / "scripts/systemd/transcript-archive.service").read_text()
     assert "--prune" in unit
+
+
+def test_prune_respects_a_failed_verification(world):
+    """Gaze finding 1: a corrupt archive copy whose mtime still matches must not unlock deletion."""
+    aged = _aged(world, "-p/aged.jsonl", ".claude/projects")
+    dest = target(world, "claude", "-p/aged.jsonl")
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_bytes(b"not a zst stream")
+    mtime = aged.stat().st_mtime_ns
+    os.utime(dest, ns=(mtime, mtime))  # current() sees a match; the bytes are garbage
+    result = archive(world, "--prune", "--verify")
+    assert result.returncode == 1  # the verification failure is reported
+    assert aged.exists()  # a failed verify never prunes: the source survives
+
+
+def test_prune_leaves_a_source_that_changed_mid_pass(world, monkeypatch):
+    """Gaze finding 2: an append landing between the eligibility stat and the unlink is not deleted."""
+    monkeypatch.setenv("HOME", str(world["home"]))
+    monkeypatch.setenv("IDH_ARCHIVE_ROOT", str(world["out"].parent))
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import transcript_archive as ta
+    aged = _aged(world, "-p/aged.jsonl", ".claude/projects")
+    calls = {"n": 0}
+
+    def fake_current(dest, st):
+        calls["n"] += 1
+        if calls["n"] == 2:
+            with aged.open("a") as handle:
+                handle.write("appended mid-pass\n")
+            os.utime(aged, (NOW - 100, NOW - 100))  # the source moved after eligible() stat'd it
+        return True
+
+    monkeypatch.setattr(ta, "current", fake_current)
+    assert ta.run(NOW, 86400, 3, False, True, False, 3) == 0
+    assert aged.exists()  # the revalidation before unlink saw the change
+    assert aged.read_text().endswith("appended mid-pass\n")
+
+
+def test_archive_one_tmp_name_is_unique_per_invocation(world, monkeypatch):
+    """Gaze finding 3: two overlapping invocations never compress to the same temporary pathname."""
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import transcript_archive as ta
+    src = world["files"]["claude"]
+    dest = target(world, "claude", "-p/aaa.jsonl")
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    st = src.stat()
+    captured = []
+
+    def fake_run(cmd, **kwargs):
+        captured.append(cmd)
+        Path(cmd[cmd.index("-o") + 1]).write_bytes(b"fake zst")
+        return subprocess.CompletedProcess(cmd, 0)
+
+    monkeypatch.setattr(ta.subprocess, "run", fake_run)
+    monkeypatch.setattr(ta.os, "getpid", lambda: 111)
+    assert ta.archive_one(src, st, dest, 3)
+    monkeypatch.setattr(ta.os, "getpid", lambda: 222)
+    assert ta.archive_one(src, st, dest, 3)
+    tmps = [Path(c[c.index("-o") + 1]) for c in captured]
+    assert len(set(tmps)) == 2
+    assert str(tmps[0]).endswith(".tmp.111") and str(tmps[1]).endswith(".tmp.222")
