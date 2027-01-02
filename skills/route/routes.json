@@ -112,6 +112,11 @@
         "families": ["any provider configured in the host's Pi"],
         "note": "Author 2026-10-08: Anthropic API credits for Max-plan owners are coming, so Pi can call Anthropic once the Claude weekly limit is exhausted. Wrapper scripts/pi-haiku (copy it to ~/.local/bin/pi-haiku on a host; the installed copy is host-local) runs Pi on anthropic/claude-haiku-5-5 only and refuses --model/--provider/--models/--api-key overrides, so no costlier model is reachable through it; the key is read from ~/.config/keys/anthropic.env into that process only. Verified 2026-10-08 after the Max-plan credits arrived: overrides refused; a call succeeded and the JSON events name claude-haiku-5-5. Live door for Haiku only; Pi still has no other Anthropic model through this wrapper. Configured providers differ per host. On padme (2026-12-23) pi --list-models shows the local padme seats, anthropic, openai, openai-codex, mistral, openrouter and albert, and no huggingface. Run 'pi --list-models' before routing to Pi.",
         "status": "verified 2026-10-08 for anthropic/claude-haiku-5-5 through pi-haiku; other providers per host configuration"
+      },
+      "acp": {
+        "form": "third-party extension @sirmacik/pi-acp-harness 0.2.1 (tools dispatch, pair, steer): starts new agent sessions over ACP, each on its own CLI login; it does not resume an existing session. Builder and worker sessions approve tool permissions automatically.",
+        "attribution": "These sessions run outside the route and review trail. Count one as review evidence only after reading its session id, served model and family from the agent's own transcript; otherwise record the model as not observed and claim no independent family. Gaze seats stay on the headless doors.",
+        "status": "unverified: installed on padme and doudou 2026-12-31, no completed run recorded. On doudou 2027-01-02 a codex dispatch failed because codex-acp is absent (ENOENT); codex-acp and pi-acp were not installed on either host."
       }
     },
     "codex": {
