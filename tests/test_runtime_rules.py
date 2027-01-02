@@ -25,7 +25,8 @@ def _lifecycle():
 def test_build_has_resident_rules_without_claude_code_or_comments():
     out = rr.build(REPO / "rules")
     assert "# Workflow" in out and "# Git Discipline" in out and "# Guards" in out
-    assert "# Claude Code idiosyncrasies" not in out
+    assert "claude-code" not in out.lower()
+    assert "claude code" not in out.lower()
     assert "<!--" not in out and "-->" not in out
     assert "last-reviewed" not in out
 

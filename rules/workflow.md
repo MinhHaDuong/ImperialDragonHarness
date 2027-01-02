@@ -1,13 +1,13 @@
 <!-- last-reviewed: 2026-11-01 -->
 <!-- Module: how an agent works, in every project. Owns posture, worktree
 isolation, sync, escalation, diagnosis, delegation, tickets and autonomy.
-Defers to git.md (git mechanics), guards.md (the floor no role crosses) and
-claude-code.md (Claude Code levers); procedure lives in the skills it names.
+Defers to git.md (git mechanics) and guards.md (the floor no role crosses);
+procedure lives in the skills it names.
 Loading: rules/README.md § Loading per runtime. -->
 # Workflow
 
-Resident. History lives in memory and tickets; runtime mechanics in
-`claude-code.md`. The installer manages the hooks; adapters keep the rules
+Resident. History lives in memory and tickets; runtime mechanics belong to
+each runtime. The installer manages the hooks; adapters keep the rules
 independent of forge and runtime.
 
 # Posture
