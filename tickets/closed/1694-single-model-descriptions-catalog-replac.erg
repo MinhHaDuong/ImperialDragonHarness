@@ -1,0 +1,40 @@
+%erg 0.1
+Title: Single model descriptions catalog replaces runtime route recommendations
+Created: 2027-01-02
+Author: Minh Ha-Duong
+Closed: autoclosed — PR #2830
+
+--- log ---
+2027-01-02T17:51Z Minh Ha-Duong created
+2027-01-02T18:14Z Minh-Ha-Duong resumed by a second session: restored launch-door check, code efforts, Sol worker limits and Albert reopening conditions lost with the recommendation files; fixed the verify-adherence pointer
+2027-01-02T18:23Z Minh Ha-Duong closed — autoclosed — PR #2830
+
+--- body ---
+## Context
+
+Author design, 2027-01-02: keep one model-descriptions file saying what each
+model is made for. The orchestrator consults it to choose the appropriate tool
+for the job. Manufacturer training claims are descriptions of the training
+process; Arena measurements remain end-to-end measurements, not general
+per-role measurements.
+
+## Plan
+
+- Add `skills/route/model-descriptions.md` as the single descriptive catalog.
+- Remove the four `routes-recommendations-*.md` files and their route markers.
+- Keep launch forms and runtime door details in `routes.json`; point the route
+  skill to the catalog instead of per-runtime recommendation files.
+- Migrate the active model-freshness reader, its tests and the molt invocation;
+  leave historical design, memory and closed-ticket files untouched.
+
+## Exit criteria
+
+- [x] `skills/route/model-descriptions.md` describes every model identity in
+  `grid.json` and `grid.json` `unmeasured`, with its purpose and evidence status.
+- [x] No `routes-recommendations-*.md` file or active reference to one remains.
+- [x] `skills/route/SKILL.md` points to the catalog and to `routes.json` for
+  launch forms; model descriptions are not presented as automatic defaults.
+- [x] `scripts/model_freshness.py`, its tests and `skills/molt/SKILL.md` no
+  longer depend on recommendation files or route markers; inventory checks
+  still read the catalog.
+- [x] Targeted tests, `make lint` and `make check-fast` pass.

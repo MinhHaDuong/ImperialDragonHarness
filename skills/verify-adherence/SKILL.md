@@ -210,8 +210,8 @@ Mechanical success does not discharge a required semantic review.
 
 When required, launch **one actual distinct worker** through an available
 runtime subagent tool or the existing detached CLI transport. Choose its route
-from the loaded `route` skill (`skills/route/SKILL.md` and its grid/cache/runtime
-recommendations); record the launch line before launch. Seats that must be
+from the loaded `route` skill (`skills/route/SKILL.md` and its grid, route
+cache and model descriptions); record the launch line before launch. Seats that must be
 independent follow `skills/route/references/decorrelation.md`. Give it:
 
 - The complete diff and base/head identifiers, with the project worktree path.
