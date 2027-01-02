@@ -85,12 +85,12 @@ and remove them after reporting.
     (the cwd after step 7b): an mtime scan under `docs/` following symlinks and checking
     supported staging extensions and `.bib` since local midnight (`docs/` is git-ignored,
     so git cannot see it). If it prints a line, include it in the final summary
-    as an offer of `/zotero check-staging`; the author accepts or not. No output, no
+    as an offer of `zotero check-staging`; the author accepts or not. No output, no
     mention. Proposed, never run automatically; it does not belong in molt.
     Likewise run `"$IDH_ROOT/skills/lair/zotero-publish-trigger"` (local files
     only: merged reading-note drafts against `publish-notes`' state file, no
     Zotero call, no network). A line means drafts are unpublished or changed
-    since their last publish: include it as an offer of `/zotero publish-notes`.
+    since their last publish: include it as an offer of `zotero publish-notes`.
     No output, no mention; never run automatically.
 12. **Suggest a smelt in the conclusion when relevant.** After completing
     all lair work, count journal experiences not yet covered by an accepted
@@ -118,7 +118,7 @@ and remove them after reporting.
 13. **Suggest a testing consultation when the traces show a speed bump.**
     From the primary checkout, run the survey over the last seven days:
     `python3 "$IDH_ROOT/scripts/gate_traces.py" survey --project "$(git rev-parse --show-toplevel)"`.
-    Carry what it prints into the final summary as an offer of `/test-doctor`; the
+    Carry what it prints into the final summary as an offer of `test-doctor`; the
     author accepts or not. It prints nothing when it read the traces and found
     no gate that waited long, and a line starting `test-doctor: not checked` or
     `test-doctor: checked` when it could not tell: pass that line on, since silence
@@ -145,7 +145,7 @@ and remove them after reporting.
     read from the `duration:` comments of its merge request, or derived from the
     request's opening to its merge, an upper bound that includes time in the queue; a
     ticket whose time could not be read is listed as unknown. Each line suggests
-    `/harness-doctor` with the complaint pre-filled; when it names `/test-doctor`,
+    `harness-doctor` with the complaint pre-filled; when it names `test-doctor`,
     attach the complaint to the step 13 offer rather than making a second one.
     It prints nothing when no ticket was slow. Suggestion only: never start a
     visit, ask a question, open a ticket or wait.
@@ -154,6 +154,6 @@ and remove them after reporting.
     `memory/journal/*/*-docs-visit-*.md` entry by the date in its name. It is due
     when that date is 30 or more days old, when no such entry exists, or when step
     10c2 saw a ROADMAP workstream close today (a reading, no script). Then add to
-    the final summary one line offering `/harness-doctor` with the docs visit
+    the final summary one line offering `harness-doctor` with the docs visit
     (`skills/harness-doctor/references/docs-visit.md`), naming the trigger.
     Suggestion only: never start a visit, ask a question, open a ticket or wait.

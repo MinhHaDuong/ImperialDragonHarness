@@ -14,7 +14,7 @@ includes queue wait). Without either, unknown, which is listed, never treated as
 A close that is not a solve (ticket 1420) has no solve time: won't-do, superseded
 or duplicate wording on the Closed line, or a "Tracker" title. Those and the
 unknown ones are reported as one summary line each with their ids, never as a
-per-ticket /harness-doctor suggestion, so the report neither cries wolf nor
+per-ticket harness-doctor suggestion, so the report neither cries wolf nor
 reads as an all-clear it cannot back.
 """
 import argparse
@@ -113,7 +113,8 @@ def render(items):
             continue
         pr = f"PR #{i['pr']}" if i.get('pr') else 'no PR'
         dur = f"{i['minutes']}m [{i['source']}]"
-        lines.append(f"slow ticket {i['ticket']}: {dur}, {pr}; suggest {i['doctor']} with this as the complaint")
+        doctor = i['doctor'].removeprefix('/')
+        lines.append(f"slow ticket {i['ticket']}: {dur}, {pr}; suggest {doctor} with this as the complaint")
     if nonsolve:
         lines.append(f"closed without a solve, not measured: {', '.join(nonsolve)}")
     if unknown:

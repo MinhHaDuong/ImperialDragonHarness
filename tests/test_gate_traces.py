@@ -195,7 +195,8 @@ def test_positive_control_a_slow_repeated_gate_fires(tmp_path, project):
     _slow_repeated(root, project)
     lines = pt.survey(root, project, days=7, now=NOW)
     assert len(lines) == 1
-    assert "make check-fast" in lines[0] and "ran 4x" in lines[0] and "/test-doctor" in lines[0]
+    assert "make check-fast" in lines[0] and "ran 4x" in lines[0]
+    assert lines[0].endswith("A consultation may help: test-doctor")
 
 
 def test_a_clean_trace_is_silent(tmp_path, project):

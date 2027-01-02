@@ -52,7 +52,8 @@ def test_routing_at_half_ci_boundary():
 
 def test_render_is_a_complaint_and_a_suggestion():
     line = st.render(st.classify([rec(31, ci_seconds=1800)]))
-    assert 'PR #7' in line and '31m' in line and '/test-doctor' in line
+    assert 'PR #7' in line and '31m' in line
+    assert line.endswith('suggest test-doctor with this as the complaint')
 
 
 def test_closed_ticket_pr_link_spellings():
@@ -84,7 +85,7 @@ def test_default_output_unchanged_and_since_widens_the_window(tmp_path, monkeypa
     st.main(str(tmp_path))
     assert capsys.readouterr().out == (
         'slow ticket 0001: 60m [derived (PR open to merge, upper bound incl. queue wait)], PR #11; '
-        'suggest /harness-doctor with this as the complaint\n')
+        'suggest harness-doctor with this as the complaint\n')
     st.cli([str(tmp_path), '--since', (now - timedelta(days=7)).strftime('%Y-%m-%d')])
     out = capsys.readouterr().out
     assert 'slow ticket 0001' in out and 'slow ticket 0002' in out
@@ -113,8 +114,8 @@ def test_nonsolve_closes_are_summarised_not_suggested():
     lines = st.render(st.classify(recs)).splitlines()
     assert len(lines) == 3
     assert lines[0].startswith('slow ticket 7')
-    assert '8 (tracker)' in lines[1] and '/harness-doctor' not in lines[1]
-    assert lines[2].endswith(': 9') and 'unknown' in lines[2] and '/harness-doctor' not in lines[2]
+    assert '8 (tracker)' in lines[1] and 'suggest ' not in lines[1]
+    assert lines[2].endswith(': 9') and 'unknown' in lines[2] and 'suggest ' not in lines[2]
 
 
 def test_nonsolve_matches_the_close_reason_not_a_passing_mention():

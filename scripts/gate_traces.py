@@ -409,7 +409,7 @@ def survey(root: Path, project: Path, days: float, now: datetime | None = None,
             flagged.append(
                 f'test-doctor: "{gate}" ran {stats["runs"]}x in {days:g}d in {project.name}: '
                 f'median {stats["median_s"]}s, p90 {stats["p90_s"]}s, '
-                f'{stats["total_min"]} min waited. A consultation may help: /test-doctor')
+                f'{stats["total_min"]} min waited. A consultation may help: test-doctor')
     if len(flagged) > LINES_SHOWN:
         extra_count = len(flagged) - LINES_SHOWN
         flagged = flagged[:LINES_SHOWN] + [f"test-doctor: {extra_count} more gate(s) over the same thresholds"]
