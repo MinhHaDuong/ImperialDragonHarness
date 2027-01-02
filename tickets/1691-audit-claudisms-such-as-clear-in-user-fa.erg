@@ -2,6 +2,7 @@
 Title: Audit claudisms such as /clear in user-facing recommendations
 Created: 2027-01-02
 Author: Minh Ha-Duong
+Blocked-by: 1693
 
 --- log ---
 2027-01-02T12:58Z Minh Ha-Duong created
@@ -57,17 +58,25 @@ in `skills/smelt/SKILL.md` and `skills/lair/SKILL.md` against ruling 1222 and
 include them only if they fall within this ticket's existing audit. No exit
 criterion is changed.
 
-## Raid Plan (f30ddf)
+## Raid Plan and decomposition (f30ddf)
 
-Proceed as one bounded change. First add parametrized `/clear` and `/compact`
-fixtures to `tests/test_check_agnostic.py`, run them red against the current
-gate, then add one bounded prose pattern with extension-marker and path
-boundaries. Revise the confirmed user-facing recommendations in the cited
-skills and emitted script strings; include the smelt invocation only as part
-of this existing audit, using plain skill names while preserving arguments.
-Do not build a runtime command map or Markdown parser. Feasibility must check
-the additional `/molt`, `/test-doctor`, and `/harness-doctor` suggestions and
-their output tests before execution. No exit criterion is changed.
+Feasibility returned WARN and the advisor recommended decomposition before
+execution. The initial one-change plan is superseded. The work is split into
+two sequential sign-off units; the original exit criteria remain unchanged.
+
+## Children
+
+- 1692: Session advice and reset guard
+- 1693: Other emitted skill recommendations
+
+## Decomposition
+
+Child 1692 covers the cited session-reset recommendations, the shared lair
+smelt/reset suggestion, and the bounded `/clear`/`/compact` regression guard.
+Child 1693 covers the other emitted skill recommendations, their output tests,
+and catalog regeneration. Child 1693 is blocked by 1692 because both edit
+`skills/lair/SKILL.md`. This tracker remains blocked by 1693 and closes only
+after both children land and the integration review passes.
 
 ## Receiver review (harness, 2027-01-02)
 

@@ -1,0 +1,57 @@
+%erg 0.1
+Title: Session advice and reset guard
+Created: 2027-01-02
+Author: pi
+
+--- log ---
+2027-01-02T13:43Z pi created
+
+--- body ---
+Parent: 1691
+
+## Context
+
+First wave of the claudism audit in 1691. Replace the confirmed session-reset
+and session-label recommendations without changing the standing distinction
+between author-typed commands and model-facing skill references.
+
+## Scope
+
+- In `skills/roar/SKILL.md`, replace the `/clear` and `/compact` recommendations
+  with fresh-session wording and advice against compacting. Preserve the
+  pending-item behavior and use the success message only when nothing is pending.
+- In `skills/lair/SKILL.md`, update only the combined smelt/reset suggestion at
+  step 12. Use a plain smelt skill reference and fresh-session wording; preserve
+  the threshold and no-launch behavior. Other lair recommendations belong to 1693.
+- Update the corresponding recommendations in `skills/perch/SKILL.md`,
+  `skills/smelt/SKILL.md`, and `skills/molt/SKILL.md`. In molt, say that another
+  session is active while retaining the PID, branch, and retry advice.
+- Add bounded `/clear` and `/compact` coverage to `scripts/check-agnostic.sh` or
+  the relevant skill tests. Reuse the extension marker; do not build a runtime
+  command map, Markdown parser, or blanket slash-command ban.
+
+## Relevant files
+
+- `skills/roar/SKILL.md`
+- `skills/lair/SKILL.md`
+- `skills/perch/SKILL.md`
+- `skills/smelt/SKILL.md`
+- `skills/molt/SKILL.md`
+- `scripts/check-agnostic.sh`
+- `tests/test_check_agnostic.py`
+- `tests/test_lair_dream_suggestion.py`
+
+## Exit criteria
+
+- [ ] The confirmed session-reset and session-label recommendations are
+      runtime-neutral on Pi and Codex, with arguments and proposal-only behavior
+      preserved.
+- [ ] The `/clear` and `/compact` pattern has positive and negative regression
+      coverage without weakening existing tests.
+
+## Test
+
+First add parametrized `/clear` and `/compact` fixtures to
+`tests/test_check_agnostic.py` and run them against the current gate; both must
+fail for the missing diagnostic. Then implement the bounded guard and run the
+targeted check-agnostic and lair suggestion tests.
