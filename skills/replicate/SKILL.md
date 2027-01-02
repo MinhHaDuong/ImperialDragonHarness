@@ -667,7 +667,7 @@ and leave their rows unresolved; a request for complete grants no missing
 approval and cannot manufacture computations. Sending or publishing remains
 the author's outward decision under host gates. Before any sending, the output
 recommends an independent review of the compiled report with
-`/external-peer-review <report pdf>`; this stage never launches it, and the
+`external-peer-review <report pdf>`; this stage never launches it, and the
 recommendation stays in the output, out of the folder.
 
 ## Zotero note
@@ -693,4 +693,4 @@ present under `references/independent-recomputation.md`, and the
 next blocker and local report/note status. State requested and actual execution
 perimeters separately from assessment coverage. Name any selected scope ID and its separately labelled changes.
 For `challenge`, either the plan path awaiting approval or the checks run.
-For `complete`, add the `/external-peer-review <report pdf>` recommendation.
+For `complete`, add the `external-peer-review <report pdf>` recommendation.

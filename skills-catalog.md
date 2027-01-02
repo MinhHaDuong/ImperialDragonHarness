@@ -20,7 +20,7 @@
 
 | Command | Description |
 |---------|-------------|
-| [`/yawn`](skills/yawn/SKILL.md) | Repo morning health check, read-only: git hygiene, test status, doc freshness; degrades without project conventions. Usually suggests /molt to fix findings. |
+| [`/yawn`](skills/yawn/SKILL.md) | Repo morning health check, read-only: git hygiene, test status, doc freshness; degrades without project conventions. Usually suggests molt to fix findings. |
 | [`/molt`](skills/molt/SKILL.md) | Repo housekeeping: git sync, yawn, fix-now repairs, tickets for findings. Safe interactively or in automated sweeps. Everything /roar missed. |
 | [`/dashboard`](skills/dashboard/SKILL.md) | Live dashboards for dev repos, hosting health and backups, or one repo’s tickets and PR progress. |
 | [`/perch`](skills/perch/SKILL.md) | Mid-session orientation: summarize what's done, surface unresolved points, assess clear-readiness. Read-only. |
@@ -31,7 +31,7 @@
 | Command | Description |
 |---------|-------------|
 | [`/test-doctor`](skills/test-doctor/SKILL.md) | Consulting doctor for a project's slow, flaky or stale test gates. Author-called. |
-| [`/trace-doctor`](skills/trace-doctor/SKILL.md) | Surveying doctor of session-trace costs and waits over all sessions; refers cases to /test-doctor, /harness-doctor or tickets. Never auto-applies. |
+| [`/trace-doctor`](skills/trace-doctor/SKILL.md) | Surveying doctor of session-trace costs and waits over all sessions; refers cases to test-doctor, harness-doctor or tickets. Never auto-applies. |
 | [`/harness-doctor`](skills/harness-doctor/SKILL.md) | Consulting doctor for harness skills and rules: contradiction, overlap, drift. Author-called, harness only. |
 
 ### Memory and learning

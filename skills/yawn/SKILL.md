@@ -3,7 +3,7 @@ metadata:
   category: session
   order: 1
 name: yawn
-description: "Repo morning health check, read-only: git hygiene, test status, doc freshness; degrades without project conventions. Usually suggests /molt to fix findings."
+description: "Repo morning health check, read-only: git hygiene, test status, doc freshness; degrades without project conventions. Usually suggests molt to fix findings."
 disable-model-invocation: false
 user-invocable: true
 argument-hint:
@@ -183,7 +183,7 @@ Last line of the report, only when the Action plan holds at least one `fix-now`
 or `open-ticket` entry (a `skip`-only plan gets none), outside the headings above:
 
 ```
-Next move: `/molt` effects the fix-now entries and files tickets for the open-ticket entries.
+Next move: `molt` effects the fix-now entries and files tickets for the open-ticket entries.
 ```
 
 An all-ok run emits no Action plan and no suggestion.

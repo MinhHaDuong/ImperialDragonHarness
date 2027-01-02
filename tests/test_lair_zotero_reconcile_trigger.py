@@ -20,7 +20,7 @@ def run(project: Path) -> str:
 def test_fresh_docs_file_fires(tmp_path):
     (tmp_path / "docs").mkdir()
     (tmp_path / "docs" / "new.pdf").write_text("x")
-    assert "/zotero check-staging" in run(tmp_path)
+    assert "run `zotero check-staging`? (proposal only; accept or skip)" in run(tmp_path)
 
 
 def test_old_docs_file_is_silent(tmp_path):
@@ -50,7 +50,7 @@ def test_midnight_exact_file_fires(tmp_path):
     f.write_text("x")
     midnight = datetime.now().replace(hour=0, minute=0, second=0, microsecond=0).timestamp()
     os.utime(f, (midnight, midnight))
-    assert "/zotero check-staging" in run(tmp_path)
+    assert "run `zotero check-staging`? (proposal only; accept or skip)" in run(tmp_path)
 
 
 def test_symlinked_staging_file_fires(tmp_path):
@@ -58,14 +58,14 @@ def test_symlinked_staging_file_fires(tmp_path):
     (tmp_path / "target").mkdir()
     (tmp_path / "target" / "new.pdf").write_text("x")
     (tmp_path / "docs" / "new.pdf").symlink_to("../target/new.pdf")
-    assert "/zotero check-staging" in run(tmp_path)
+    assert "run `zotero check-staging`? (proposal only; accept or skip)" in run(tmp_path)
 
 
 def test_symlinked_docs_dir_fires(tmp_path):
     (tmp_path / "elsewhere").mkdir()
     (tmp_path / "elsewhere" / "new.pdf").write_text("x")
     (tmp_path / "docs").symlink_to("elsewhere")
-    assert "/zotero check-staging" in run(tmp_path)
+    assert "run `zotero check-staging`? (proposal only; accept or skip)" in run(tmp_path)
 
 
 def test_trigger_step_is_reachable():
@@ -90,5 +90,5 @@ def test_only_fresh_staging_extensions_and_bib_trigger(tmp_path):
     for extension in ("pdf", "HTML", "htm", "jpg", "jpeg", "png", "djvu", "epub", "bib", "BIB"):
         path = docs / f"new.{extension}"
         path.touch()
-        assert "/zotero check-staging" in run(tmp_path), extension
+        assert "run `zotero check-staging`? (proposal only; accept or skip)" in run(tmp_path), extension
         path.unlink()

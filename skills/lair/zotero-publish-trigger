@@ -77,7 +77,7 @@ def main() -> None:
             ahead += 1
     if ahead:
         noun = "note" if ahead == 1 else "notes"
-        print(f"{ahead} merged {noun} not yet published: offer `/zotero publish-notes` "
+        print(f"{ahead} merged {noun} not yet published: offer `zotero publish-notes` "
               "(proposal only; accept or skip)")
 
 

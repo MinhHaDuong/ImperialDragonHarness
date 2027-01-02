@@ -17,4 +17,4 @@ since="$(date -d "$(date +%F) 00:00:00 1 second ago" '+%Y-%m-%d %H:%M:%S')"
 hit="$(find -L "$root/docs" -regextype posix-extended -type f -newermt "$since" \
   -iregex '.*\.(pdf|html?|jpe?g|png|djvu|epub|bib)' -print -quit 2>/dev/null || true)"
 [ -n "$hit" ] || exit 0
-echo "docs/ changed today (e.g. ${hit#"$root"/}): run \`/zotero check-staging\`? (proposal only; accept or skip)"
+echo "docs/ changed today (e.g. ${hit#"$root"/}): run \`zotero check-staging\`? (proposal only; accept or skip)"

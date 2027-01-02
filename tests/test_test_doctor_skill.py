@@ -40,7 +40,7 @@ def test_only_hunt_and_the_suggesters_mention_the_expert():
     mentioning = {
         path.parent.name
         for path in (REPO / "skills").glob("*/SKILL.md")
-        if "`/test-doctor`" in path.read_text()
+        if re.search(r"`/?test-doctor`", path.read_text())
     }
     assert mentioning <= {"hunt", "lair", "trace-doctor"}
 

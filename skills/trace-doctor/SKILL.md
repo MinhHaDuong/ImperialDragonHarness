@@ -3,7 +3,7 @@ metadata:
   category: maintenance
   order: 2
 name: trace-doctor
-description: "Surveying doctor of session-trace costs and waits over all sessions; refers cases to /test-doctor, /harness-doctor or tickets. Never auto-applies."
+description: "Surveying doctor of session-trace costs and waits over all sessions; refers cases to test-doctor, harness-doctor or tickets. Never auto-applies."
 disable-model-invocation: true
 user-invocable: true
 argument-hint: "[--days N]"
@@ -18,8 +18,8 @@ phase 3–4 playbook, and emit a ranked cost-saving recommendation report. Run
 when the author calls it, monthly by habit. `$ARGUMENTS` accepts `--days N` (default 28).
 
 **Role**: the surveying doctor, not a practitioner. It watches all sessions,
-finds patterns and refers cases: to `/test-doctor` for a slow gate, to
-`/harness-doctor` for a skill or rule defect, or to a ticket. It follows the
+finds patterns and refers cases: to `test-doctor` for a slow gate, to
+`harness-doctor` for a skill or rule defect, or to a ticket. It follows the
 ethic layer of `skills/harness-doctor/references/doctor-practice.md`, as a
 surveying doctor: its kit is § 1's survey commands, its history the watchlist
 and the treatment follow-up below; it does not follow the consultation layer.
@@ -139,7 +139,7 @@ Cost does not rank turns and wall-clock, so report velocity separately, from
    `AskUserQuestion` hours are the author's own latency, not tool friction;
    list them apart. When the Bash tail is mostly test or gate commands, the
    remedy is a consultation, not a ticket: run lair's step 13 gate survey
-   for each project concerned and offer `/test-doctor` with what it prints,
+   for each project concerned and offer `test-doctor` with what it prints,
    passing an inconclusive line on as lair does. Only the author starts the
    consultation.
 2. **Wait commands** (`wait_commands`, `wait_hours_upper_bound`). The regex runs
@@ -192,7 +192,7 @@ From `wall-time.json` (method and limits: the docstring of
 3. **Tree split** (agent-seconds summed over the run and its descendants):
    where parallel work goes. Generation is model latency, a route lever;
    poll/wait and background-wait are wait-primitive levers; test/gate is a
-   gate-survey lever (offer `/test-doctor` as in the velocity section).
+   gate-survey lever (offer `test-doctor` as in the velocity section).
 4. **Redundant testing**: test runs, and reruns of the same gate class in the
    same worktree with no mutation in between, after a pass and after a
    failure, with their minutes. A heuristic estimate; a test of the same

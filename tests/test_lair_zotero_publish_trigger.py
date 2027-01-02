@@ -1,4 +1,4 @@
-"""Lair offers `/zotero publish-notes` for drafts ahead of the local publish
+"""Lair offers `zotero publish-notes` for drafts ahead of the local publish
 record, from local files only (ticket 1527)."""
 import hashlib
 import json
@@ -46,7 +46,7 @@ def test_no_state_file_counts_all_drafts(tmp_path):
     out = run(proj, tmp_path / "state")
     assert out.count("\n") == 1
     assert "3 merged notes not yet published" in out
-    assert "/zotero publish-notes" in out
+    assert "offer `zotero publish-notes` (proposal only; accept or skip)" in out
 
 
 def test_drafts_ahead_one_line(tmp_path):
@@ -130,7 +130,7 @@ def test_editor_markup_is_adopted_and_publish_trigger_goes_quiet(tmp_path, monke
     state_path = zi.publish_state_file()
     state_path.parent.mkdir(parents=True)
     state = zi.read_publish_state(state_path)
-    assert "/zotero publish-notes" in run(project, state_root)
+    assert "offer `zotero publish-notes` (proposal only; accept or skip)" in run(project, state_root)
 
     body = ('<div data-schema-version="9">\n'
             '  <h1>Reading note: an invented work</h1>\n'
@@ -165,7 +165,7 @@ def test_editor_markup_is_adopted_and_publish_trigger_goes_quiet(tmp_path, monke
     assert status == 0
     assert report["results"][0]["status"] == "in sync (markup differs)"
     assert not state_path.exists()
-    assert "/zotero publish-notes" in run(project, state_root)
+    assert "offer `zotero publish-notes` (proposal only; accept or skip)" in run(project, state_root)
 
     status, report = publish(capsys, "proj", draft)
     assert status == 0
