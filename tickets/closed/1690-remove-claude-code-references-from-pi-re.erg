@@ -1,0 +1,42 @@
+%erg 0.1
+Title: Remove Claude Code references from Pi resident rules
+Created: 2027-01-02
+Author: pi
+Closed: autoclosed — PR #2822
+
+--- log ---
+2027-01-02T12:50Z pi created
+2027-01-02T12:52Z MinhHaDuong closed — autoclosed — PR #2822
+2027-01-02T13:17Z pi note clarified exit criteria before gate — gaze review complete; landing is merge follow-through
+
+--- body ---
+## Context
+Pi and Codex receive generated resident rules from `scripts/runtime_rules.py`.
+The generator excludes `rules/claude-code.md`, but `rules/workflow.md` still
+referenced that file in its module comment and body. The generated Pi rules
+therefore mentioned Claude Code despite the runtime-specific module being
+excluded.
+
+## Confirmation
+Building the generated rules reproduced `claude-code.md` in the output. The
+unrelated `.claude/worktrees` path in the shared git instructions was left
+unchanged.
+
+## Fix
+- `rules/workflow.md` now describes runtime mechanics without naming the
+  Claude Code-only rule.
+- `tests/test_runtime_rules.py` rejects both `claude-code` and `Claude Code`
+  in generated output.
+
+The fix is committed on `explore-pi-resident-rules`. The host-generated
+`~/.pi/agent/AGENTS.md` has not been rewritten.
+
+## Verification
+- The regression assertion failed before the fix and passes after it.
+- `make lint`, `make check-fast`, and `make check-agnostic-rules` pass.
+- The generator output check passes.
+
+## Exit criteria
+- [x] Confirm the generated Pi rules contain no Claude Code reference.
+- [x] Add regression coverage for the generated output.
+- [x] Review the branch and its generated-output evidence; landing is merge follow-through.
