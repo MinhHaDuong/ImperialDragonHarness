@@ -77,7 +77,7 @@
     }
   },
   "launch_doors": {
-    "_comment": "How a worker is reached, per runtime. Two doors: a subagent inside the current CLI, and a headless CLI started from bash with a given model. 'verified' lines were run once on the date shown (ticket 1063/1064 logs); 'unverified' lines were not run and are not to be trusted until they are.",
+    "_comment": "How a worker is reached, per runtime. Two doors: a subagent inside the current CLI, and a headless CLI started from bash with a given model. `pi.acp` only documents an extension: no launcher reads it. 'verified' lines were run once on the date shown (ticket 1063/1064 logs); 'unverified' lines were not run and are not to be trusted until they are.",
     "claude-code": {
       "subagent": {
         "form": "Agent tool with a per-launch model token (haiku|sonnet|opus|fable); Workflow agent() inherits the session model unless opts set otherwise",
@@ -116,7 +116,7 @@
       "acp": {
         "form": "third-party extension @sirmacik/pi-acp-harness 0.2.1 (tools dispatch, pair, steer): starts new agent sessions over ACP, each on its own CLI login; it does not resume an existing session. Builder and worker sessions approve tool permissions automatically.",
         "attribution": "These sessions run outside the route and review trail. Count one as review evidence only after reading its session id, served model and family from the agent's own transcript; otherwise record the model as not observed and claim no independent family. Gaze seats stay on the headless doors.",
-        "status": "unverified: installed on padme and doudou 2026-12-31, no completed run recorded. On doudou 2027-01-02 a codex dispatch failed because codex-acp is absent (ENOENT); codex-acp and pi-acp were not installed on either host."
+        "status": "unverified: installed on padme and doudou 2026-12-31, no completed run recorded. On 2027-01-02 a codex dispatch over ACP failed because codex-acp is absent (ENOENT); codex-acp and pi-acp were not installed on either host."
       }
     },
     "codex": {
