@@ -46,6 +46,17 @@ Additional occurrences worth checking during the audit (some are internal prose 
 - User-facing recommendations across `skills/` (`roar`, `lair`, `perch`, `smelt`, `molt`, and any others found by the audit) no longer emit Claude Code-only commands such as `/clear` or `/compact` unconditionally on non-Claude runtimes (Pi, Codex).
 - `check-agnostic.sh` (or the relevant skill tests) covers the audited pattern or documents why not.
 
+## Raid Imagine (f30ddf)
+
+Proceed with the runtime-neutral skill-message audit and a bounded regression
+check. The receiver review's four premise checks are sufficient. The Blind-Spot
+pass found one material omission: `adapters/README.md` shows different skill
+invocation syntax by runtime (`/skill:<name>` on Pi, `$<name>` on Codex, and
+`/<name>` on Claude Code), so the plan must check the `/smelt` recommendations
+in `skills/smelt/SKILL.md` and `skills/lair/SKILL.md` against ruling 1222 and
+include them only if they fall within this ticket's existing audit. No exit
+criterion is changed.
+
 ## Receiver review (harness, 2027-01-02)
 
 Facts against framing: all seven primary citations reproduce verbatim on this PR's base `origin/main` (`62e3e102f`): roar `SKILL.md:144`, `:230`, `:285-288`, lair `:114`, perch `:42`, smelt `:239`, molt `:45`; the secondary items also reproduce (molt `:134`/`:208`, yawn `:103`, `hunt/references/worktree-lifecycle.md:10`, yawn `:117` already behind `harness-extension-point`, trace-doctor `:139`). The reported incident sits outside this repository; Pi 1.12.0's own docs list `/new` as "Start a new session" and no `/clear`, consistent with the report. Observations are separated from the proposed fixes, which are not yet implemented.
