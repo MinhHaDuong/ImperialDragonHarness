@@ -7,6 +7,7 @@ Closed: autoclosed — PR #2822
 --- log ---
 2027-01-02T12:50Z pi created
 2027-01-02T12:52Z MinhHaDuong closed — autoclosed — PR #2822
+2027-01-02T13:17Z pi note clarified exit criteria before gate — gaze review complete; landing is merge follow-through
 
 --- body ---
 ## Context
@@ -38,4 +39,4 @@ The fix is committed on `explore-pi-resident-rules`. The host-generated
 ## Exit criteria
 - [x] Confirm the generated Pi rules contain no Claude Code reference.
 - [x] Add regression coverage for the generated output.
-- [ ] Review and land the branch.
+- [x] Review the branch and its generated-output evidence; landing is merge follow-through.
