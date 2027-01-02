@@ -2,12 +2,12 @@
 Title: Audit claudisms such as /clear in user-facing recommendations
 Created: 2027-01-02
 Author: Minh Ha-Duong
-Blocked-by: 1693
 
 --- log ---
 2027-01-02T12:58Z Minh Ha-Duong created
 2027-01-02T12:58Z Minh Ha-Duong filed from arena (Pi session, host doudou): user typed `/clear` twice after roar printed "State saved — safe to `/clear`"; in Pi `/clear` arrived as plain chat text instead of resetting the session
 2027-01-02T13:22Z Minh Ha-Duong receiver review: accepted into store
+2027-01-02T14:30Z Minh Ha-Duong note blocker 1693 closed — Blocked-by removed.
 
 --- body ---
 During an Arena session running in Pi on host `doudou` (2027-01-02), `/roar` ended with `"State saved — safe to /clear"`. The user typed `/clear` twice; Pi delivered both as ordinary chat messages instead of clearing the session (Pi's equivalent is `/new`).
