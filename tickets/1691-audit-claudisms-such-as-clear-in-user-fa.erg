@@ -1,0 +1,47 @@
+%erg 0.1
+Title: Audit claudisms such as /clear in user-facing recommendations
+Created: 2027-01-02
+Author: Minh Ha-Duong
+
+--- log ---
+2027-01-02T12:58Z Minh Ha-Duong created
+2027-01-02T12:58Z Minh Ha-Duong filed from arena (Pi session, host doudou): user typed `/clear` twice after roar printed "State saved — safe to `/clear`"; in Pi `/clear` arrived as plain chat text instead of resetting the session
+
+--- body ---
+During an Arena session running in Pi on host `doudou` (2027-01-02), `/roar` ended with `"State saved — safe to /clear"`. The user typed `/clear` twice; Pi delivered both as ordinary chat messages instead of clearing the session (Pi's equivalent is `/new`).
+
+## Observed claudisms in `origin/main` (`62e3e102f`)
+
+User-facing recommendations and messages in `skills/` assume Claude Code commands or terminology without runtime neutrality or a runtime-extension-point mapping:
+
+- `skills/roar/SKILL.md:144` — "launched in a new `/clear` session."
+- `skills/roar/SKILL.md:230` — "does not block the `/clear` verdict"
+- `skills/roar/SKILL.md:285-288` — prescribes `"State saved — safe to /clear"` and `"Advise /clear, never /compact."`
+- `skills/lair/SKILL.md:114` — `` `/smelt <project-repository>` dans une nouvelle session `/clear`. ``
+- `skills/perch/SKILL.md:42` — `"then we're clear to /clear"`
+- `skills/smelt/SKILL.md:239` — `"in a new /clear session"`
+- `skills/molt/SKILL.md:45` — `` ⚠ Housekeeping aborted: another Claude session is active (pid <N>, branch <branch>). ``
+
+Additional occurrences worth checking during the audit (some are internal prose rather than user-facing output):
+
+- `skills/molt/SKILL.md:134`, `:208` and `skills/yawn/SKILL.md:103` — "Bash tool"
+- `skills/hunt/references/worktree-lifecycle.md:10` — "in the Bash tool"
+- `skills/yawn/SKILL.md:117` — `CLAUDE_CODE_TMPDIR` (already marked with `harness-extension-point`)
+- `skills/trace-doctor/SKILL.md:139` — `AskUserQuestion`
+
+## Related work
+
+- Open PR #2822 ("Remove Claude Code references from Pi resident rules", branch `explore-pi-resident-rules`) targets Pi resident rules; this ticket covers user-facing recommendations and messages emitted by skills (such as `/clear`, `/compact`, and Claude-only session labels).
+- No open harness ticket matched `clear`, `compact`, `claud`, `agnostic`, `runtime`, or `slash` on `origin/main` (`62e3e102f`).
+
+## Proposed scope
+
+1. Audit `skills/` (and user-facing strings emitted by `scripts/`) for Claude Code-only slash commands, tool names, and session labels presented directly to the user.
+2. Replace them with runtime-neutral phrasing (for example, "start a fresh session" instead of `/clear`, and "do not compact" instead of `/compact`), or map them per runtime behind the existing runtime-agnostic extension-point convention (`scripts/check-agnostic.sh`).
+3. Consider whether `scripts/check-agnostic.sh` should flag bare `/clear` and `/compact` in user-facing skill prose outside runtime-gated blocks.
+
+## Exit criteria
+
+- User-facing recommendations across `skills/` (`roar`, `lair`, `perch`, `smelt`, `molt`, and any others found by the audit) no longer emit Claude Code-only commands such as `/clear` or `/compact` unconditionally on non-Claude runtimes (Pi, Codex).
+- `check-agnostic.sh` (or the relevant skill tests) covers the audited pattern or documents why not.
+
