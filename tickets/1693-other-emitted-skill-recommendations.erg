@@ -1,0 +1,61 @@
+%erg 0.1
+Title: Other emitted skill recommendations
+Created: 2027-01-02
+Author: pi
+Blocked-by: 1692
+
+--- log ---
+2027-01-02T13:43Z pi created
+
+--- body ---
+Parent: 1691
+
+## Context
+
+Second wave of the claudism audit in 1691. This child covers the other emitted
+skill recommendations found by feasibility, after 1692 has landed the session
+reset changes in the shared lair skill.
+
+## Scope
+
+- Update the non-reset lair recommendations for Zotero, test-doctor, slow
+  tickets, and harness-doctor, preserving their triggers and proposal-only
+  behavior.
+- Update the emitted recommendations in yawn, trace-doctor, and replicate,
+  including the external-peer-review offer. Use plain skill names while keeping
+  the arguments and internal identifiers unchanged.
+- Update the two lair Zotero trigger scripts and the display strings in
+  `scripts/gate_traces.py` and `scripts/slow_tickets.py`. Keep classifier values
+  such as `/test-doctor` internal; strip the slash only when rendering a suggestion.
+- Regenerate `skills-catalog.md` after the published description changes.
+
+## Relevant files
+
+- `skills/lair/SKILL.md`
+- `skills/lair/zotero-reconcile-trigger`
+- `skills/lair/zotero-publish-trigger`
+- `skills/yawn/SKILL.md`
+- `skills/trace-doctor/SKILL.md`
+- `skills/replicate/SKILL.md`
+- `scripts/gate_traces.py`
+- `scripts/slow_tickets.py`
+- `tests/test_lair_zotero_reconcile_trigger.py`
+- `tests/test_lair_zotero_publish_trigger.py`
+- `tests/test_gate_traces.py`
+- `tests/test_slow_tickets.py`
+- `tests/test_test_doctor_skill.py`
+- `tests/test_yawn_molt_suggestion.py`
+- `skills-catalog.md`
+
+## Exit criteria
+
+- [ ] Every confirmed emitted recommendation in this child's scope uses a
+      runtime-neutral skill reference while preserving its arguments and behavior.
+- [ ] Output assertions remain discriminating, internal classifier values are
+      unchanged, and the generated catalog is current.
+
+## Test
+
+Run the targeted lair Zotero, gate-traces, slow-tickets, test-doctor, and yawn
+suggestion tests. Update assertions to check the recommendation itself rather
+than a bare skill-name substring. Run `make skills-catalog` and `make check`.

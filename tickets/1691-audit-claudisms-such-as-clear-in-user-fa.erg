@@ -2,6 +2,7 @@
 Title: Audit claudisms such as /clear in user-facing recommendations
 Created: 2027-01-02
 Author: Minh Ha-Duong
+Blocked-by: 1693
 
 --- log ---
 2027-01-02T12:58Z Minh Ha-Duong created
@@ -45,6 +46,37 @@ Additional occurrences worth checking during the audit (some are internal prose 
 
 - User-facing recommendations across `skills/` (`roar`, `lair`, `perch`, `smelt`, `molt`, and any others found by the audit) no longer emit Claude Code-only commands such as `/clear` or `/compact` unconditionally on non-Claude runtimes (Pi, Codex).
 - `check-agnostic.sh` (or the relevant skill tests) covers the audited pattern or documents why not.
+
+## Raid Imagine (f30ddf)
+
+Proceed with the runtime-neutral skill-message audit and a bounded regression
+check. The receiver review's four premise checks are sufficient. The Blind-Spot
+pass found one material omission: `adapters/README.md` shows different skill
+invocation syntax by runtime (`/skill:<name>` on Pi, `$<name>` on Codex, and
+`/<name>` on Claude Code), so the plan must check the `/smelt` recommendations
+in `skills/smelt/SKILL.md` and `skills/lair/SKILL.md` against ruling 1222 and
+include them only if they fall within this ticket's existing audit. No exit
+criterion is changed.
+
+## Raid Plan and decomposition (f30ddf)
+
+Feasibility returned WARN and the advisor recommended decomposition before
+execution. The initial one-change plan is superseded. The work is split into
+two sequential sign-off units; the original exit criteria remain unchanged.
+
+## Children
+
+- 1692: Session advice and reset guard
+- 1693: Other emitted skill recommendations
+
+## Decomposition
+
+Child 1692 covers the cited session-reset recommendations, the shared lair
+smelt/reset suggestion, and the bounded `/clear`/`/compact` regression guard.
+Child 1693 covers the other emitted skill recommendations, their output tests,
+and catalog regeneration. Child 1693 is blocked by 1692 because both edit
+`skills/lair/SKILL.md`. This tracker remains blocked by 1693 and closes only
+after both children land and the integration review passes.
 
 ## Receiver review (harness, 2027-01-02)
 
