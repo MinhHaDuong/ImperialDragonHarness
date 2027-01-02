@@ -20,13 +20,13 @@ Run full repo housekeeping and act on every finding.
 
 ## Steps
 
-0. **Active-session guard.** Before doing anything else, check for other live Claude sessions on this repo:
+0. **Active-session guard.** Before doing anything else, check for other live sessions on this repo:
 
    ```bash
    git worktree list --porcelain | grep -E '^(worktree|locked|reason)' 
    ```
 
-   For each worktree entry that has a `locked` line, extract the PID from the reason (format: `claude agent <name> (pid <N>)`):
+   For each worktree entry that has a `locked` line, extract the PID from the reason (look for `(pid <N>)`):
 
    ```bash
    ps -p <N> -o pid= 2>/dev/null
@@ -42,7 +42,7 @@ Run full repo housekeeping and act on every finding.
    If **any** other locked worktree has a live PID, **stop immediately** — print:
 
    ```
-   ⚠ Housekeeping aborted: another Claude session is active (pid <N>, branch <branch>).
+   ⚠ Housekeeping aborted: another session is active (pid <N>, branch <branch>).
    Locked worktrees: <list>
    Re-run housekeeping after that session exits.
    ```

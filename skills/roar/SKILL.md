@@ -141,7 +141,7 @@ after the base moved: record again on the same head); elsewhere pass the project
 `skills/merge/SKILL.md` step 6 (a direct merge or `--auto`, by what the repo allows). This is standing authorization for roar's bounded wrap-up bundle;
 no further confirmation is needed. Do not bypass failing checks or protected
 branch requirements. Smelt, suggested in lair’s conclusion, remains a separately
-invoked and reviewed workflow, launched in a new `/clear` session.
+invoked and reviewed workflow, launched in a fresh session.
 A failed check or submission leaves the one branch preserved and reported.
 Do not wait for the bundle's checks: step 9's exit check lets the
 worktree go once the branch is pushed and merged or auto-merge is armed, or,
@@ -227,7 +227,7 @@ on a gated base, once a passing gate record covers the bundle's candidate.
        The removal rules (step 9b): `references/close-and-clean.md`. Never `--force`.
        A bundle merged directly reads MERGED and is done; an auto-merge-armed
        one is named in step 11 as pending forge
-       integration and does not block the `/clear` verdict; nothing re-checks
+       integration and does not block the fresh-session verdict; nothing re-checks
        it later, so a check that fails afterwards shows only on its merge
        request. On a gated base the exit check needs the merge request OPEN
        with a passing gate record (or MERGED), and the bundle stays a pending
@@ -282,10 +282,9 @@ on a gated base, once a passing gate record covers the bundle's candidate.
     auto-merge-armed wrap-up bundle that passed step 9's exit check does not
     block the verdict: its content is pushed and the forge will merge it, so
     the verdict line names its merge request. On a gated base a bundle not
-    yet MERGED is pending: name it, and do not say "safe to `/clear`". When nothing is pending, say
-    "State saved — safe to `/clear`"; otherwise name each pending item, since
-    only then has roar written everything durable. Advise `/clear`, never
-    `/compact`.
+    yet MERGED is pending. Name each pending item. Only when nothing is
+    pending, say "State saved — safe to start a fresh session". Advise
+    against compacting the current session.
 
 Note: STATE.md is updated on main during lair, not here. Worktree GC
 belongs to housekeeping (molt), not here: roar exits and disposes of its

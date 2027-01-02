@@ -132,6 +132,26 @@ def test_consumer_runner_extension_point(tmp_path, command, placement):
 
 
 @pytest.mark.adherence
+@pytest.mark.parametrize("command", ["/clear", "/compact"])
+def test_flags_session_reset_command(tmp_path, command):
+    line = f"Recommend `{command}`."
+    result = _run(_skill_doc(tmp_path, line))
+    assert f"SKILL.md:3: {line}" in result.stdout
+    assert result.returncode == 1
+
+
+@pytest.mark.adherence
+@pytest.mark.parametrize("command", ["/clear", "/compact"])
+def test_session_reset_command_boundaries_and_extension(tmp_path, command):
+    body = (
+        f"Read docs{command}.md and {command}-audit.json. Use /smelt.\n"
+        f"<!-- harness-extension-point -->\n{command}"
+    )
+    result = _run(_skill_doc(tmp_path, body))
+    assert result.returncode == 0, result.stdout
+
+
+@pytest.mark.adherence
 def test_real_skills_pass_agnostic_gate():
     """The declared adherence runner must scan real skills, not fixtures alone."""
     result = _run(SCRIPT.parent.parent / "skills")

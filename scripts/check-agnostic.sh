@@ -27,6 +27,8 @@ GLOBAL_PATTERNS=(
 # Added 2026-07-27: rules/ was never scanned and no pattern covered vendor env
 # names, so the first violation of this rule reached a merge gate unflagged.
 PROSE_PATTERNS=(
+    # Standalone session commands, including quoted examples. Skip path components and filenames.
+    '\(^\|[[:space:]`"(]\)/\(clear\|compact\)\($\|[[:space:]`"(),;:!?]\|\.[[:space:]]\|\.$\)'
     'CLAUDE_CODE_[A-Z_]'   # vendor-namespaced runtime knob; name the capability instead
     'Skill(skill'          # Claude Code tool-call syntax; name the skill in plain words (ticket 1222)
 )

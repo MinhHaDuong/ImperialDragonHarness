@@ -39,7 +39,7 @@ Read-only report from conversation context. Run at any point to re-orient.
    - Are Open items light enough to close out quickly? (ticket, memorize, or commit each one)
    - Is there uncommitted work that needs a commit first?
 
-   **If conditions are favorable:** propose a clear offer — one sentence naming exactly what you will do (e.g. "I can ticket X, save memory Y, and commit Z, then we're clear to /clear"). Wait for yes.
+   **If conditions are favorable:** propose a clear offer — one sentence naming exactly what you will do (e.g. "I can ticket X, save memory Y, and commit Z, then you can start a fresh session"). Wait for yes.
 
    **If not favorable** (deep mid-task, many open threads, risky uncommitted state): say nothing. The report stands alone.
 

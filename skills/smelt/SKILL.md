@@ -236,7 +236,7 @@ destination. A useful pattern or a reviewed memory PR is not that request.
 
 Lair completes its work and suggests smelt in its conclusion after 5 or more
 new experiences. It neither waits nor launches smelt. Smelt runs when explicitly
-invoked as a separate follow-up, in a new `/clear` session — a fresh context,
-not the wrapping session's compacted residue.
+invoked as a separate follow-up in a fresh session. Avoid compacting the
+wrap-up session for this follow-up.
 There is no timer or automatic periodic launch. Use an isolated project checkout. Missing paths or permissions are visible
 failures; never fall back to the harness or restore/change its primary branch.

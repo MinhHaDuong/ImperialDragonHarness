@@ -111,7 +111,7 @@ and remove them after reporting.
       report is still new, and a changed blob is new again.
     With **5 or more new experiences**, include in the final summary:
     “N nouvelles expériences depuis le dernier rapport accepté. Follow-up suggéré :
-    `/smelt <project-repository>` dans une nouvelle session `/clear`.” Do not
+    utiliser la compétence smelt avec `<project-repository>` dans une nouvelle session.” Do not
     ask a question, wait for a response, launch smelt or mark
     the experiences processed. Below the
     threshold, omit this suggestion. No timer or automatic invocation.
