@@ -9,7 +9,7 @@ Inventory flags:
   (b) named but absent from read lists (guessed door must be readable)
   (c) listed or named without a price row
   (d) routes.json last_verified older than 30 days
-Exit 0 clean, 1 flags, 3 unread only.
+Exit 0 clean, 1 flags, 3 unread only (with --catalog: no description found).
 Listings do not establish live access. A missing grid row says nothing about
 prior benchmarks.
 Served lists: `pi --list-models` (per provider) and the Codex model cache, or
@@ -26,7 +26,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-MODEL_ID = re.compile(r"\b(?:deepseek-flash|gpt-6-luna|(?:claude|gpt|qwen|glm|deepseek|mistral|mimo|gemini|kimi|minimax|zai)[a-z]*[-.]?[a-z0-9][a-z0-9.\-]*[0-9][a-z0-9.\-]*)\b", re.I)
+MODEL_ID = re.compile(r"\b(?:deepseek-flash|(?:claude|gpt|qwen|glm|deepseek|mistral|mimo|gemini|kimi|minimax|zai)[a-z]*[-.]?(?=[a-z.\-]*[0-9])[a-z0-9][a-z0-9.\-]*)\b", re.I)
 FAMILY_DOOR = {"claude": "anthropic", "gpt": "openai", "mistral": "mistral", "deepseek": "deepseek"}
 MAX_AGE_DAYS = 30
 

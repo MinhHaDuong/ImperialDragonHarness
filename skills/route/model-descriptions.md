@@ -97,7 +97,8 @@ Each entry separates three things:
 
 ### `gpt-6.2-astra`
 
-- **Made for**: advisor and deep, well-defined judgment work.
+- **Made for**: no current role. It is a benchmark reference in no cluster; the
+  advisor entry of `grid.json` names another model.
 - **Manufacturer claim**: none recorded in this catalog.
 - **Measurements**: arm `ast62m` is measured; see `grid.json` and
   `grid-coverage.json`.
@@ -190,20 +191,21 @@ Each entry separates three things:
 
 ### `qwen3-coder-30b`
 
-- **Made for**: no real work; the measured false-completion behavior keeps it
-  in the BANNIS cluster.
+- **Made for**: no real work; its low measured quality keeps it in the BANNIS
+  cluster.
 - **Manufacturer claim**: none recorded in this catalog.
-- **Measurements**: arm `c2` is measured and shows the false-completion concern;
-  see `grid.json` and `grid-coverage.json`.
+- **Measurements**: arm `c2` is measured, with one empty submission in ten
+  legs; see `grid.json` and `grid-coverage.json`.
 
 ## Door aliases outside the grid
 
-These aliases are not routable grid identities. Their doors and restrictions
-remain in `routes.json`; they must not be routed until admitted to the grid.
+These aliases have no grid row, so they take no routed agent work. The uses
+named below stay open. Their doors and restrictions are in `routes.json`.
 
 - Albert openweight-code / Qwen3-Coder-30B-A3B-Instruct: single-shot text
   use only; Pi tool calls are not reliable with the current provider behavior.
 - Albert openweight-large / gpt-oss-120b: single-shot calls only; the current
   experimentation rate limit is unsuitable for an agent leg.
-- Mistral Large 4 / mistral-large-4-0 and the Vibe alias
-  mistral-vibe-cli-latest: door-only aliases, with no grid row.
+- Vibe alias mistral-vibe-cli-latest: review seat of another family, through
+  the `vibe` door (`references/decorrelation.md`).
+- Mistral Large 4 / mistral-large-4-0: served, with no use recorded here.

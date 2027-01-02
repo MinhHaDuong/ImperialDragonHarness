@@ -102,11 +102,12 @@ def test_inventory_reads_model_descriptions(tmp_path):
 def test_catalog_model_id_boundaries(tmp_path):
     root = tree(tmp_path)
     (root / "skills/route/model-descriptions.md").write_text(
-        "`zai-glm-5-3`, `deepseek-flash` and `gpt-6-luna`.\n")
+        "`zai-glm-5-3`, `deepseek-flash`, `gpt-6-luna` and `gpt-7-sol`.\n")
     named = mf.named_models(root)
     assert "zai-glm-5-3" in named
     assert "deepseek-flash" in named
     assert "gpt-6-luna" in named
+    assert "gpt-7-sol" in named
     assert "glm-5-3" not in named
 
 
@@ -122,6 +123,15 @@ def test_catalog_check_does_not_read_doors(tmp_path, monkeypatch):
     assert mf.main(["--root", str(root), "--catalog"]) == 0
 
 
+def test_catalog_check_without_descriptions_is_unread(tmp_path):
+    root = tree(tmp_path)
+    catalog = root / "skills/route/model-descriptions.md"
+    catalog.write_text("No model here.\n")
+    assert mf.main(["--root", str(root), "--catalog"]) == 3
+    catalog.unlink()
+    assert mf.main(["--root", str(root), "--catalog"]) == 3
+
+
 def test_unmeasured_identity_is_not_a_price_row(tmp_path):
     root = tree(tmp_path)
     route = root / "skills/route"
@@ -131,7 +141,11 @@ def test_unmeasured_identity_is_not_a_price_row(tmp_path):
         {"model": "claude-opus-5-6", "effort": "medium", "family": "Anthropic", "basis": "Author choice"},
     ]
     grid.write_text(json.dumps(data))
-    (route / "model-descriptions.md").write_text("`claude-opus-5-6`\n")
+    catalog = route / "model-descriptions.md"
+    catalog.write_text("`claude-opus-5-5` and `gpt-6.2-sol`\n")
+    assert mf.main(["--root", str(root), "--catalog"]) == 1
+    catalog.write_text("`claude-opus-5-5`, `gpt-6.2-sol` and `claude-opus-5-6`\n")
+    assert mf.main(["--root", str(root), "--catalog"]) == 0
 
     assert "claude-opus-5-6" in mf.grid_models(root, include_unmeasured=True)
     assert "claude-opus-5-6" not in mf.price_rows(root)

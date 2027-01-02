@@ -132,7 +132,8 @@ General recommendations:
   ruling, ticket 1660). Its `tier_rule` in `grid.json` names the identities:
   bulk work (search, extraction, bulk reading) splits on an input size
   measured before the call; cheap work that needs judgment (triage,
-  mechanical checks) never takes the bulk tier.
+  mechanical checks) never takes the bulk tier. When neither bulk tier fits,
+  split the task, or promote it to MILIEU SOLIDE and say why in the launch line.
 - Review seats of gaze (correctness and red team included) start from the
   `review_seat` entry of the ÉCONOMIQUES cluster in `grid.json`, the one home
   of that default (author ruling 2026-12-11, ticket 1660): the `default`
@@ -168,9 +169,11 @@ Launch doors. A worker is reached in one of two ways: a subagent inside the
 current CLI, or a headless CLI started from bash with a given model. The
 exact forms, and which were verified, are in `routes.json` under
 `launch_doors`. Pin the model on every launch. To ask whether a door is
-configured on this host, run the harness helper `runtime.py can
+configured on this host, run `python3 "$IDH_ROOT/scripts/runtime.py" can
 launch.subagent` or `can launch.headless.<door>`: exit 0 means declared and on
 PATH, not that a launch will succeed.
+
+For helper commands, set `IDH_ROOT="${IDH_ROOT:-$(p="<loaded-SKILL.md>"; [ -d "$p" ] || p=$(dirname "$p"); cd -P "$p/../.." && pwd -P)}"` in the same shell call. Replace `<loaded-SKILL.md>` with the absolute path the runtime supplied for this skill, its SKILL.md or its directory; a pre-set `IDH_ROOT` wins. This follows a projected skill symlink to the canonical checkout; do not derive the helper root from the project cwd.
 
 Model descriptions. Read `model-descriptions.md` for what each model is made
 for and for the distinction between manufacturer claims and measurements.
