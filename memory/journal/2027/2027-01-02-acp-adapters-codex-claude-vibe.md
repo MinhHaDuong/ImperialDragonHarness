@@ -13,13 +13,13 @@ Trial: five `dispatch` calls from a Pi session, in a throwaway repository holdin
 |---|---|---|---|
 | claude | none | claude-fable-5-2 | Claude transcript |
 | codex | none | gpt-6.3-astra, effort low | Codex `turn_context` |
-| vibe | none | mistral-large-4-0 | agent's own report |
+| vibe | none | not observed | completion request names mistral-large-4-0 at high; session metadata names mistral-5-0-flash |
 | claude | haiku | claude-haiku-5-5 | Claude transcript |
 | codex | gpt-6.1-terra | gpt-6.1-terra, effort low | Codex `turn_context` |
 
 Observed:
 
-- The second Claude call and the second Codex call each continued the transcript of the first: one file per agent holds both prompts.
+- The second Claude call and the second Codex call each continued the transcript of the first: one file per agent holds both prompts (Claude `55c0e783-f688-4b74-a8c9-c68398855df6`, Codex `01a2d7e6-7e89-7250-af1e-baa50c4c0b33`). Vibe was called once (`1c197d15-0bde-a8a1-0446-941b9dbdb2ec`). Another directory, and an unpinned call after a pinned one, were not tried.
 - Unpinned calls took the host defaults in `~/.claude/settings.json` and `~/.codex/config.toml`.
 - The Claude session opened Remote Control, as `remoteControlAtStartup` is true in `~/.claude/settings.json`.
 - The Codex session ran with `workspace-write` and network access.
