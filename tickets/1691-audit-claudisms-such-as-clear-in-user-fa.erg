@@ -6,6 +6,7 @@ Author: Minh Ha-Duong
 --- log ---
 2027-01-02T12:58Z Minh Ha-Duong created
 2027-01-02T12:58Z Minh Ha-Duong filed from arena (Pi session, host doudou): user typed `/clear` twice after roar printed "State saved — safe to `/clear`"; in Pi `/clear` arrived as plain chat text instead of resetting the session
+2027-01-02T13:22Z Minh Ha-Duong receiver review: accepted into store
 
 --- body ---
 During an Arena session running in Pi on host `doudou` (2027-01-02), `/roar` ended with `"State saved — safe to /clear"`. The user typed `/clear` twice; Pi delivered both as ordinary chat messages instead of clearing the session (Pi's equivalent is `/new`).
@@ -44,4 +45,16 @@ Additional occurrences worth checking during the audit (some are internal prose 
 
 - User-facing recommendations across `skills/` (`roar`, `lair`, `perch`, `smelt`, `molt`, and any others found by the audit) no longer emit Claude Code-only commands such as `/clear` or `/compact` unconditionally on non-Claude runtimes (Pi, Codex).
 - `check-agnostic.sh` (or the relevant skill tests) covers the audited pattern or documents why not.
+
+## Receiver review (harness, 2027-01-02)
+
+Facts against framing: all seven primary citations reproduce verbatim on this PR's base `origin/main` (`62e3e102f`): roar `SKILL.md:144`, `:230`, `:285-288`, lair `:114`, perch `:42`, smelt `:239`, molt `:45`; the secondary items also reproduce (molt `:134`/`:208`, yawn `:103`, `hunt/references/worktree-lifecycle.md:10`, yawn `:117` already behind `harness-extension-point`, trace-doctor `:139`). The reported incident sits outside this repository; Pi 1.12.0's own docs list `/new` as "Start a new session" and no `/clear`, consistent with the report. Observations are separated from the proposed fixes, which are not yet implemented.
+
+Duplicates and overlap: no open ticket duplicates this request. PR #2822 (`explore-pi-resident-rules`) edits `rules/workflow.md`, `tests/test_runtime_rules.py` and its own ticket 1690, disjoint from this ticket-only PR. Closed 1222 fixed the naming convention for skill references and closed 0800/0810 frame runtime-agnosticism; neither covers user-facing session-reset commands in skill output. No work in flight touches the cited skill files.
+
+Ownership: the harness owns `skills/` and `scripts/check-agnostic.sh`; the request arrives from Arena (Pi session on doudou) and the change lands in this repository. A ticket-only merge accepts the request into the store without implementation priority or authority; implementation proceeds under the harness's own authorization and planning.
+
+Standing rulings: 1222 keeps `/name` where the text addresses a command the author types and requires plain names for skill references, so the audit must preserve that distinction rather than strip every slash command. The 0800/0810 decision (thin adapters, extension points, no speculative machinery) bounds proposed scope item 3: a new `check-agnostic.sh` pattern is warranted only if it covers an audited pattern, otherwise runtime-neutral phrasing suffices. This section satisfies 1680's intake requirement.
+
+Disposition: accept into the store as a ticket-only request. The sender's proposal is kept intact; scope items 1 to 3 remain proposals for the implementing session, with item 3 subordinate to the standing rulings above.
 
