@@ -15,7 +15,7 @@
 
 ## Smelts
 
-- [Tenth](smelts/2026-12-21-tenth-smelt.md) — proposed, awaiting the author.
+- [Tenth](smelts/2026-12-21-tenth-smelt.md) — accepted 2027-01-02, PR #2790 (merged 2026-12-21).
 - [Ninth](smelts/2026-12-06-ninth-smelt.md) — accepted, PR #2716 (2026-12-13).
 - [Eighth](smelts/2026-11-10-eighth-smelt.md) — accepted, PR #2445 (2026-11-12).
 - [Seventh](smelts/2026-11-08-seventh-smelt.md) — accepted 2026-11-08, PR #2263.
