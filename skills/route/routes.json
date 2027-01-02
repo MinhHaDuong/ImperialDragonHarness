@@ -85,6 +85,7 @@
         "families": ["Anthropic"],
         "status": "verified 2026-10-08"
       },
+      "agent_effort": "The Agent call has no effort parameter. Pin effort in an agent definition frontmatter or Workflow agent() opts.effort; an unpinned child uses the model API default (medium for Haiku, Opus 5.6 and Sonnet 5.6).",
       "headless": {
         "template": "claude -p --model <haiku|sonnet|opus|fable> --effort medium \"<prompt>\"",
         "host_config": "sealed by --restricted, not --safe-mode (--help 2.1.314): --restricted ignores the user, project and local settings files, so ~/.claude/settings.json (effortLevel low, per-model modelSettings) never reaches a seat; --safe-mode alone still loads them. The door pins every setting a seat needs: model, --effort medium (ticket 1371: unpinned, the seat ran at whatever default the CLI chose), tools by seat_rails. Not --bare: it skips the subscription login. Remaining host inputs: managed (policy) settings, ~/.claude.json account state, and the caller's environment, which gaze_seat.py replaces by an allowlist (ticket 1376: BASE_ENV plus this door's env_keep; CLAUDE_* and the rest are dropped)",
@@ -129,6 +130,9 @@
         "seat_rails_status": "flags read from --help 2026-10-27 (ticket 1256): read tools only, no shell, no write tool; codex holds the seat by its read-only sandbox instead. gaze_seat.py inserts them after the program and subcommand",
         "families": ["OpenAI"],
         "note": "Under a ChatGPT-account login every non-OpenAI model is rejected (HTTP 400). Read the 'model:' line of the session header; the model's own self-report is wrong (it said gpt-6.1-sol while running gpt-6-luna).",
+        "sol_worker_template": "codex exec -m gpt-6.2-sol -c 'model_reasoning_effort=\"<low|medium>\"' -s workspace-write -C <worktree> -o <outfile> - < <promptfile>",
+        "sol_worker_notes": "Pin low or medium explicitly and read the served model and effort from the session header. This headless worker does not inherit Claude Code Agent tool grants, worktree guard, nesting or attribution hooks; the brief must cover those gaps: name the one worktree and forbid git elsewhere. The sandbox writes only the workdir, /tmp and $TMPDIR. The launcher records the writer lines (attribution_record.py --record-writer) from the header model. Only the codex shell wrapper (shell-init) sets the agent forge credential (ticket 1284); push from the worker is untested, so keep pushes with the launcher.",
+        "cross_family_note": "Codex has no Anthropic door; when another family is required, use a headless CLI outside Codex from bash when one is reachable.",
         "status": "verified 2026-10-08 (-m gpt-6-luna accepted; -m claude-haiku-5-5 rejected)",
         "terra_status": "verified 2026-12-11 (codex-cli 0.177.1, --skip-git-repo-check --ignore-user-config -s read-only -m gpt-6.1-terra -c model_reasoning_effort=medium): header model gpt-6.1-terra, reasoning effort medium, answered; positive control gpt-6-luna same shape. Terra routes stay provisional until the arena Terra bench (ticket 1660)"
       }

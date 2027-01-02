@@ -39,6 +39,22 @@ and `decorrelation.md` by ticket 1689, meaning unchanged.
   to `clusters.ECONOMIQUES.review_seat`, and the tier rule became structured
   data. No ruling changed.
 
+## Effort and Albert readings
+
+Kept from the per-runtime recommendation files removed by ticket 1694.
+
+- **Arena 1098** (ten coding tickets, one run per cell). Haiku and Sonnet 5.5
+  lost about 4–5 points out of 30 at medium against high; for Haiku, xhigh
+  added nothing over high at about 4x the cost. Haiku at high matched Opus 5.5
+  at medium (mean 22.6 vs 24.5, paired median difference 0) at about one
+  eighth of the cost and about 6 minutes per ticket.
+- **Albert smoke, 2026-10-29** (arena repository,
+  `docs/2026-10-29-albert-smoke-spot-check.md`): 0 of 4 legs OK, so neither
+  Albert seat enters the grid. Any one of these reopens the question: Albert
+  parses Qwen3-Coder tool calls without `tool_choice`, or Pi sends
+  `tool_choice: "auto"`; a Pi retry policy waits out a 60 s rate window; or
+  the Production Limitée tier (declined by the author on 2026-10-23).
+
 ## Safeguard fallback, model by model
 
 [Anthropic's 5.6 announcement](https://www.anthropic.com/news/claude-opus-5-6)

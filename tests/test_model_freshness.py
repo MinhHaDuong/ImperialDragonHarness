@@ -24,7 +24,7 @@ def tree(tmp_path, verified="2026-11-20"):
     (route / "routes.json").write_text(
         '{\n "routes": {\n  "anthropic": {\n   "model": "claude-old-1", "note": "once used claude-retired-2",\n'
         f'   "last_verified": "{verified}"\n  }}\n }}\n}}\n')
-    (route / "routes-recommendations-pi.md").write_text("Use `claude-opus-5-5`.\n")
+    (route / "model-descriptions.md").write_text("Use `claude-opus-5-5`.\n")
     (tmp_path / "scripts" / "trace_events.py").write_text(
         'OPENAI_PRICING = {\n    "gpt-6.2-sol": 1,\n}\n')
     return tmp_path
@@ -63,7 +63,7 @@ def test_unread_door_is_reported_never_clean(tmp_path):
     # flag-free tree, so the exit code is the unread path alone
     (root / "skills/route/routes.json").write_text(
         '{\n "routes": {\n  "anthropic": {\n   "last_verified": "2026-11-20"\n  }\n }\n}\n')
-    (root / "skills/route/routes-recommendations-pi.md").write_text("")
+    (root / "skills/route/model-descriptions.md").write_text("")
     (root / "skills/route/grid.json").write_text(json.dumps({"grid": [{"model": "gpt-6.2-sol", "cost": "1"}]}))
     served.write_text(json.dumps({"anthropic": None}))
     assert mf.main(["--root", str(root), "--served", str(served), "--today", "2026-11-25"]) == 3
@@ -71,10 +71,10 @@ def test_unread_door_is_reported_never_clean(tmp_path):
 
 def test_model_served_by_another_door_is_not_unserved(tmp_path):
     root = tree(tmp_path)
-    (root / "skills/route/routes-recommendations-pi.md").write_text("`gpt-oss-120b` and `claude-opus-5-5`.\n")
+    (root / "skills/route/model-descriptions.md").write_text("`gpt-oss-120b` and `claude-opus-5-5`.\n")
     res = run(root, {"anthropic": ["claude-opus-5-5"], "openai": ["gpt-6.2-sol"], "albert": ["gpt-oss-120b"]})
     assert not any("gpt-oss-120b" in x for x in res["flags"]["b"])
-    (root / "skills/route/routes-recommendations-pi.md").write_text("`gpt-6.9` and `claude-opus-5-5`.\n")
+    (root / "skills/route/model-descriptions.md").write_text("`gpt-6.9` and `claude-opus-5-5`.\n")
     res = run(root, {"anthropic": ["claude-opus-5-5"], "openai": ["gpt-6.2-sol"]})
     assert any("gpt-6.9" in x for x in res["flags"]["b"])
     assert mf.door_of("gpt-oss-120b") is None
@@ -82,7 +82,7 @@ def test_model_served_by_another_door_is_not_unserved(tmp_path):
 
 def test_historical_mentions_do_not_create_route_alerts(tmp_path):
     root = tree(tmp_path)
-    (root / "skills/route/routes-recommendations-pi.md").write_text(
+    (root / "skills/route/model-descriptions.md").write_text(
         "Formerly claude-obsolete-3. Use `pi -m claude-current-4`.\n")
     result = run(root, {"anthropic": ["claude-opus-5-5"]})
     alerts = "\n".join(result["flags"]["b"] + result["flags"]["c"])
@@ -90,35 +90,39 @@ def test_historical_mentions_do_not_create_route_alerts(tmp_path):
     assert "claude-retired-2" not in alerts and "claude-obsolete-3" not in alerts
 
 
-def test_routing_is_independent_of_inventory(tmp_path, capsys, monkeypatch):
+def test_inventory_reads_model_descriptions(tmp_path):
     root = tree(tmp_path)
-    route = root / "skills/route"
-    doc = route / "routes-recommendations-pi.md"
-    doc.write_text(
-        "Retired `gpt-6-sol`. Formerly gpt-6.1-terra.\n"
-        "Exclude `qwen3-coder-30b-a3b-instruct @off · albert` and `gpt-oss-120b @medium · albert`.\n"
-        "Use `gpt-6.1-terra`. <!-- route: provisional gpt-6.1-terra -->\n"
-        "<!-- route: current gpt-6.2-sol -->\n"
-        "<!-- route: current local-new -->\n")
-    (route / "routes-recommendations-vibe.md").write_text(
-        "<!-- route: provisional openai/gpt-6.1-terra -->\n")
-    args = ["--root", str(root), "--routing"]
+    catalog = root / "skills/route/model-descriptions.md"
+    catalog.write_text("Use `gpt-6.9` for this description.\n")
+    named = mf.named_models(root)
+    assert named["gpt-6.9"][0].endswith("model-descriptions.md")
+    assert named["gpt-6.9"][1] == 1
+
+
+def test_catalog_model_id_boundaries(tmp_path):
+    root = tree(tmp_path)
+    (root / "skills/route/model-descriptions.md").write_text(
+        "`zai-glm-5-3`, `deepseek-flash` and `gpt-6-luna`.\n")
+    named = mf.named_models(root)
+    assert "zai-glm-5-3" in named
+    assert "deepseek-flash" in named
+    assert "gpt-6-luna" in named
+    assert "glm-5-3" not in named
+
+
+def test_catalog_check_does_not_read_doors(tmp_path, monkeypatch):
+    root = tree(tmp_path)
+    catalog = root / "skills/route/model-descriptions.md"
     monkeypatch.setattr(mf, "read_served", lambda _: pytest.fail("unexpected catalog read"))
-    for catalog in [None, ["gpt-hidden-1"]]:
-        fixture = root / "served.json"
-        fixture.write_text(json.dumps({"openai": catalog}))
-        assert mf.main(args + ["--served", str(fixture)]) == 1
-        output = capsys.readouterr().out
-        assert output.count("gpt-6.1-terra") == 1
-        assert "provisional" in output and f"{doc.name}:3" in output
-        assert "local-new" in output
-        assert all(m not in output for m in ("gpt-hidden", "gpt-6-sol", "gpt-6.2-sol", "qwen", "gpt-oss"))
-    doc.write_text("<!-- route: current gpt-6.2-sol -->\n")
-    (route / "routes-recommendations-vibe.md").write_text("")
-    assert mf.main(args) == 0
+    catalog.write_text("Use `gpt-6.9` for this description.\n")
+    assert mf.main(["--root", str(root), "--catalog"]) == 1
+    catalog.write_text("Use `claude-opus-5-5` for this description.\n")
+    assert mf.main(["--root", str(root), "--catalog"]) == 1
+    catalog.write_text("Use `claude-opus-5-5` and `gpt-6.2-sol`.\n")
+    assert mf.main(["--root", str(root), "--catalog"]) == 0
 
 
-def test_routing_recognizes_an_explicitly_unmeasured_identity(tmp_path, capsys):
+def test_unmeasured_identity_is_not_a_price_row(tmp_path):
     root = tree(tmp_path)
     route = root / "skills/route"
     grid = route / "grid.json"
@@ -127,9 +131,9 @@ def test_routing_recognizes_an_explicitly_unmeasured_identity(tmp_path, capsys):
         {"model": "claude-opus-5-6", "effort": "medium", "family": "Anthropic", "basis": "Author choice"},
     ]
     grid.write_text(json.dumps(data))
-    (route / "routes-recommendations-pi.md").write_text("<!-- route: current claude-opus-5-6 -->\n")
+    (route / "model-descriptions.md").write_text("`claude-opus-5-6`\n")
 
-    assert mf.main(["--root", str(root), "--routing"]) == 0, capsys.readouterr().out
+    assert "claude-opus-5-6" in mf.grid_models(root, include_unmeasured=True)
     assert "claude-opus-5-6" not in mf.price_rows(root)
     flagged = run(root, {"anthropic": ["claude-opus-5-5"], "openai": ["gpt-6.2-sol"]})["flags"]["b"]
     assert any("claude-opus-5-6" in x and "grid.json" in x and "not listed" in x for x in flagged)

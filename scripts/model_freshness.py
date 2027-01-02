@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
-"""Compare explicit recommendations with grid.json (--routing), or inspect inventory.
+"""Inspect the descriptive model catalog and route data.
 
-Routing checks model IDs only, independent of provider, effort and catalog access.
+The catalog is read for model IDs only, independent of provider, effort and
+catalog access. It does not declare routes. `--catalog` checks it against the
+grid without reading doors.
 Inventory flags:
   (a) listed without a grid row
   (b) named but absent from read lists (guessed door must be readable)
   (c) listed or named without a price row
   (d) routes.json last_verified older than 30 days
-Exit 0 clean, 1 flags, 3 unread only or no routing declarations.
+Exit 0 clean, 1 flags, 3 unread only.
 Listings do not establish live access. A missing grid row says nothing about
 prior benchmarks.
 Served lists: `pi --list-models` (per provider) and the Codex model cache, or
@@ -24,7 +26,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-MODEL_ID = re.compile(r"\b(?:claude|gpt|qwen|glm|deepseek|mistral|mimo|gemini|kimi|minimax)[a-z]*[-.]?[a-z0-9][a-z0-9.\-]*[0-9][a-z0-9.\-]*\b", re.I)
+MODEL_ID = re.compile(r"\b(?:deepseek-flash|gpt-6-luna|(?:claude|gpt|qwen|glm|deepseek|mistral|mimo|gemini|kimi|minimax|zai)[a-z]*[-.]?[a-z0-9][a-z0-9.\-]*[0-9][a-z0-9.\-]*)\b", re.I)
 FAMILY_DOOR = {"claude": "anthropic", "gpt": "openai", "mistral": "mistral", "deepseek": "deepseek"}
 MAX_AGE_DAYS = 30
 
@@ -95,7 +97,7 @@ def named_models(root: Path) -> dict[str, tuple[str, int]]:
     for row in [*tables["grid"], *tables.get("unmeasured", [])]:
         add(row["model"], grid)
     # Route notes and verification transcripts contain retired model IDs.
-    # Read structured selections and the commands in recommendation docs.
+    # Read structured selections and the descriptive catalog.
     def selections(value):
         if isinstance(value, dict):
             for key, child in value.items():
@@ -110,10 +112,11 @@ def named_models(root: Path) -> dict[str, tuple[str, int]]:
 
     routes = route / "routes.json"
     selections(json.loads(routes.read_text(encoding="utf-8")))
-    for path in sorted(route.glob("routes-recommendations-*.md")):
-        for code in re.findall(r"`([^`]+)`", path.read_text(encoding="utf-8")):
+    catalog = route / "model-descriptions.md"
+    if catalog.exists():
+        for code in re.findall(r"`([^`]+)`", catalog.read_text(encoding="utf-8")):
             for model in MODEL_ID.findall(code):
-                add(model, path)
+                add(model, catalog)
     trace = root / "scripts" / "trace_events.py"
     if trace.exists():
         block = re.search(r"OPENAI_PRICING = \{(.*?)\n\}", trace.read_text(), re.S)
@@ -158,21 +161,28 @@ def grid_models(root: Path, *, include_unmeasured: bool = False) -> set[str]:
     return {norm(row["model"]) for row in rows}
 
 
-def report_routing(root: Path) -> int:
-    """Only explicit declarations count. Commands can also illustrate exclusions."""
-    choices = {}
-    for path in sorted((root / "skills/route").glob("routes-recommendations-*.md")):
-        for n, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
-            for status, model in re.findall(r"<!-- route: (current|provisional) (\S+) -->", line):
-                choices.setdefault(norm(model), f"{status} at {path.relative_to(root)}:{n}")
-    if not choices:
-        print("No routing declarations found", file=sys.stderr)
+def report_catalog(root: Path) -> int:
+    """Check descriptive catalog IDs against the grid without reading doors."""
+    catalog = root / "skills/route/model-descriptions.md"
+    described = {}
+    if catalog.exists():
+        for n, line in enumerate(catalog.read_text(encoding="utf-8").splitlines(), 1):
+            for code in re.findall(r"`([^`]+)`", line):
+                for model in MODEL_ID.findall(code):
+                    described.setdefault(norm(model), f"described at {catalog.relative_to(root)}:{n}")
+    if not described:
+        print("No model descriptions found", file=sys.stderr)
         return 3
-    gaps = sorted(choices.keys() - grid_models(root, include_unmeasured=True))
-    print(f"Recommended models without a grid row: {len(gaps)}")
+    grid = grid_models(root, include_unmeasured=True)
+    gaps = sorted(described.keys() - grid)
+    missing = sorted(grid - described.keys())
+    print(f"Described models without a grid row: {len(gaps)}")
     for model in gaps:
-        print(f"  {model} ({choices[model]})")
-    return int(bool(gaps))
+        print(f"  {model} ({described[model]})")
+    print(f"Grid identities without a description: {len(missing)}")
+    for model in missing:
+        print(f"  {model}")
+    return int(bool(gaps or missing))
 
 
 def probe(root: Path, served: dict[str, set[str] | None], today: dt.date) -> dict:
@@ -204,10 +214,10 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--root", type=Path, default=ROOT)
     ap.add_argument("--served", type=Path, help="JSON {door: [ids] | null} instead of reading the doors")
     ap.add_argument("--today", type=dt.date.fromisoformat, default=dt.date.today())
-    ap.add_argument("--routing", action="store_true", help="check recommendations only, skip catalogs")
+    ap.add_argument("--catalog", action="store_true", help="check model descriptions against the grid without reading doors")
     args = ap.parse_args(argv)
-    if args.routing:
-        return report_routing(args.root)
+    if args.catalog:
+        return report_catalog(args.root)
     if args.served:
         served = {d: (None if s is None else set(s)) for d, s in json.loads(args.served.read_text()).items()}
     else:

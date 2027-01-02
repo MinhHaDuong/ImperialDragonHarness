@@ -16,14 +16,8 @@ grid (which model is worth what, at explicit effort levels), the route-state
 cache (`routes.json` beside this file — which doors are alive, at what caps
 and prices, plus how each runtime launches a worker), and the guidance an
 orchestrator uses to choose a worker before any expensive model touches the
-work.
-
-For molt, mark each concrete model choice once beside its recommendation in
-`routes-recommendations-*.md` with `<!-- route: current MODEL_ID -->` or
-`<!-- route: provisional MODEL_ID -->`. Update the marker when the choice
-changes. Exclude aliases, examples, and retired candidates. The comparison
-ignores provider and effort. A choice held in `grid.json` (`clusters`) takes
-no marker: it is data, checked against the rows by the grid's own test.
+work. The guidance includes the descriptive catalog in
+`model-descriptions.md`.
 
 For LLM-adjacent work, including arena, padme and git-erg, remind the author
 to avoid Anthropic models before routing unless the harness already did so
@@ -44,10 +38,10 @@ reviewers, advisors and fallbacks unless the author explicitly chooses otherwise
 - A pair routed before it is measured is an `unmeasured` entry of `grid.json`,
   with the author ruling or choice that admits it as its `basis`. It stays
   provisional until a cycle measures it; admitting one is the author's call.
-- This file and `references/decorrelation.md` name no model. A new or
+- This file and `references/decorrelation.md` name no model as a choice. A new or
   withdrawn model changes the data files (`grid.json`, `grid-coverage.json`,
-  `routes.json`, `ceilings.json`) and the runtime recommendation files, which
-  hold the launch forms and the per-runtime defaults not moved to data. The
+  `routes.json`, `ceilings.json`) and `model-descriptions.md`, which holds the
+  descriptive catalog. Launch forms remain in `routes.json`. The
   rulings on particular models, with their dates, are kept in
   `references/model-history.md`, a record no launch reads.
 
@@ -58,8 +52,8 @@ transferred tickets and the explicit grid refresh command.
 ## Performance grid
 
 The grid lives in `grid.json` beside this file (data, not portable
-instructions; model names live in data and in the per-runtime
-recommendation files). Read it for quality/speed/cost per identity and the
+instructions; model names live in data and in the descriptive catalog).
+Read it for quality/speed/cost per identity and the
 provisional marks; per-arm coverage counts and evidence notes live in
 `grid-coverage.json` (keyed by arm, not needed to choose); update both ONLY
 from arena cycle data.
@@ -123,7 +117,8 @@ maps a level to a model. Inputs:
    label of each row.
 3. The route cache (`routes.json`): which doors are alive, their caps, and
    how each runtime launches a worker (`launch_doors`).
-4. The general recommendations below, then your runtime's file.
+4. The general recommendations below, then `model-descriptions.md` and the
+   launch doors in `routes.json`.
 
 General recommendations:
 
@@ -152,7 +147,7 @@ General recommendations:
   reachable doors and eligible families. Contested calls require a different
   family from the asker. Uncleared content forces LOCAL/PRIVÉ.
 - Concrete implementation goes to MILIEU SOLIDE; judgment, consistency or
-  monster work to ASSURANCE. Uncleared content forces LOCAL/PRIVÉ (Albert counts as PRIVÉ by author ruling 2026-10-28; its seats are not in the grid and serve single-shot calls only, `routes-recommendations-pi.md` § Albert seats stay out of the grid). Ambiguous
+  monster work to ASSURANCE. Uncleared content forces LOCAL/PRIVÉ (Albert counts as PRIVÉ by author ruling 2026-10-28; its seats are not in the grid and serve single-shot calls only, `model-descriptions.md` § Door aliases outside the grid). Ambiguous
   tasks wait for a human before any spend; when `rules/workflow.md` batches
   decisions, the batched list wins: collect, ask once, with a recommended default. The 230K context guard outranks all of
   it: oversize context is a split-the-work ticket.
@@ -172,14 +167,15 @@ General recommendations:
 Launch doors. A worker is reached in one of two ways: a subagent inside the
 current CLI, or a headless CLI started from bash with a given model. The
 exact forms, and which were verified, are in `routes.json` under
-`launch_doors`. Pin the model on every launch.
+`launch_doors`. Pin the model on every launch. To ask whether a door is
+configured on this host, run the harness helper `runtime.py can
+launch.subagent` or `can launch.headless.<door>`: exit 0 means declared and on
+PATH, not that a launch will succeed.
 
-Runtime recommendations. Read the file for the runtime you are running in:
-
-- If you are Claude Code, read `routes-recommendations-claude-code.md`.
-- If you are Codex, read `routes-recommendations-codex.md`.
-- If you are Pi, read `routes-recommendations-pi.md`.
-- If you are Vibe, read `routes-recommendations-vibe.md`.
+Model descriptions. Read `model-descriptions.md` for what each model is made
+for and for the distinction between manufacturer claims and measurements.
+Use it with the grid and `routes.json`; it does not define automatic defaults.
+Launch forms and runtime door details are in `routes.json` under `launch_doors`.
 
 Within-cluster selection keys: cost per leg (grid above), latency, and
 environment: privacy/clearance (forces LOCAL/PRIVÉ), offline, GPU idle vs
