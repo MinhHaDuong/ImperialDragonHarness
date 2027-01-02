@@ -1,7 +1,7 @@
 """Lair step 12 suggests a smelt, it never runs one (ticket 0910).
 
 Step 12 counts journal experiences not yet covered by an accepted report in
-``memory/smelts/`` and, at five or more, suggests ``/smelt`` in the final
+``memory/smelts/`` and, at five or more, suggests the smelt skill in the final
 summary. Its negative semantics are the deliverable: no question, no waiting
 for a response, no invocation, no timer — smelt is a separate invocation by
 the author. These tests pin those negatives against drift of the skill text,
@@ -90,11 +90,8 @@ def test_step_12_keeps_threshold_and_suggestion_text():
         "its own words — the suggestion appears only above it and the "
         "summary stays silent below"
     )
-    assert "/smelt <project-repository>" in text, (
-        "lair step 12 must keep the suggestion's `/smelt "
-        "<project-repository>` quote — the author's separate invocation is "
-        "the follow-up being suggested"
-    )
+    assert "compétence smelt avec `<project-repository>`" in text
+    assert "dans une nouvelle session" in text
     assert "final summary" in text, (
         "the suggestion belongs to lair's final summary — after all lair "
         "work, not mid-run"
