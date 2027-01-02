@@ -1,6 +1,6 @@
 # Imperial Dragon Harness — State
 
-Last updated: 2026-12-31T18:06Z
+Last updated: 2027-01-02T19:41Z
 
 Live counts: `erg ready tickets/` · `erg list` · `/dashboard`.
 
@@ -8,7 +8,7 @@ Live counts: `erg ready tickets/` · `erg list` · `/dashboard`.
 Choose implementation and ordinary review workers for AI-related work by task. The author let the 1627 Sol 6.2 default lapse after Arena 1224 (1662). Sol 6.2 remains eligible at measured low and medium effort, and Opus stays routable. The decision covers launched workers and review seats. One-shot advisor calls prefer Astra 6.3 at medium effort, subject to clearance and family constraints (1663).
 Opus and Sonnet are routed at 5.6 by author choice of 2026-12-23, not yet measured on the grid (1684). Terra 6.1 is routed provisionally until its arena bench reports (1660).
 The default gaze review seats and the tier rule live in `skills/route/grid.json` (`clusters.ECONOMIQUES`), and the route prose only points to them (1689). Arena is told through MinhHaDuong/arena#7, which arena had not merged on 2026-12-31.
-Pi on padme and doudou carries the third-party extension `@sirmacik/pi-acp-harness` 0.2.1 with the Claude ACP adapter, installed at the author's request on 2026-12-31 and not yet exercised; it starts new agent sessions outside the route and review trail.
+Pi on padme and doudou carries the third-party extension `@sirmacik/pi-acp-harness` 0.2.1 with the Claude, Codex and Vibe ACP adapters. `dispatch` answered for all three on doudou on 2027-01-02; `pair` and padme are untried. Its sessions run outside the route and review trail; limits are in `launch_doors.pi.acp` of `skills/route/routes.json`.
 Review records link writers and seats to their sessions (1685) and carry the served model where the log proves it: headless Claude seats, and Pi seats on Anthropic or padme; Codex and Vibe stay "not observed" (1686, 1687).
 The author ruled out a Google connection on 2026-12-03 (1636).
 On padme, the after-merge hook adds `~/.local/bin` to PATH so non-interactive shells can find uv (1625).
