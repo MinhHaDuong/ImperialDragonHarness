@@ -44,3 +44,7 @@ Ticket 1694 merged at `28e61ea09`, after the commit this visit pinned. It remove
 - Proposal 3 stays open with a new home: the ACP note would go in `launch_doors.pi` of `routes.json`.
 - Proposal 4 stays open with a new home: the padme inventory is in `launch_doors.pi.headless.note` and still repeated in `decorrelation.md`.
 - Proposal 5 is unchanged.
+
+## Proposals 2 to 5 applied (same day)
+
+On the author's request. The ACP note is in `launch_doors.pi.acp` of `routes.json`. `tests/test_branch_cleanup_recipes.py` pins the words "Roar's step 10" in `rules/git.md`, so that line became a bare pointer and was not removed.

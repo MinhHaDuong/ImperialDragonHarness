@@ -27,7 +27,7 @@ Resident. Rules only; incidents live in memory and tickets.
 - **Rebase before every gate.** A verdict on a stale base is partly void. Rebase onto `origin/main`.
 - **Anchor branch-mutating git after a fork returns.** The shell cwd may sit in another worktree: before the first `switch`/`checkout`/`merge`/`rebase`/`commit`/`push`/`reset` of that turn, check `git rev-parse --show-toplevel` or use `git -C <path>`.
 - **Remind the user of a merge left without its `/roar`.** Once, before you hand back.
-- **Roar's step 10 cleans only its task's branches and worktrees**; the rest is lair/molt's.
+- **Clean up after a merge by Roar's step 10**, nothing wider.
 
 ## Reading state you will act on
 
