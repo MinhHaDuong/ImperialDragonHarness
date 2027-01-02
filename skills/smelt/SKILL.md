@@ -10,7 +10,7 @@ argument-hint: "[<project-repository>] [--dry-run]"
 
 # Smelt — project memory consolidation
 
-Use `/smelt [<project-repository>] [--dry-run]`. With no argument the project
+Run the smelt skill with `[<project-repository>] [--dry-run]`. With no argument the project
 is the repository of the current working directory, resolved to its primary
 checkout, never a worktree path:
 `PROJECT=$(dirname "$(git rev-parse --path-format=absolute --git-common-dir)")`.
