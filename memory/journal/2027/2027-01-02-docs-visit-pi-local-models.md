@@ -34,3 +34,13 @@ Dismissed findings:
 - The nested replicate template index is an indirect citation, not a dead pointer.
 
 Revisit of 2026-10-29: the workflow now points to `skills/hunt/references/session-start.md`, and the North star is in `ROADMAP.md`; the Git/Roar restatement above remains open. Revisit condition: next docs visit around 2027-02-01 or before the Pi/local-model trial ends, and at the first real ACP launch check session id, requested and served model, family, and route/review-trail membership. If the served model is unobserved, record `model=not observed` and do not claim an independent family. Rerun the link sweep and the targeted identity tests after any route/attribution edit.
+
+## State after PR #2830 (same day)
+
+Ticket 1694 merged at `28e61ea09`, after the commit this visit pinned. It removed the four `skills/route/routes-recommendations-*.md` files and added `skills/route/model-descriptions.md`.
+
+- Proposal 1 is settled: the files holding the categorical choices are gone, and the catalog states no default.
+- Proposal 2 stays open: `skills/route/references/decorrelation.md` § Independent means another family still says a runtime's own subagents stay in its family. The Pi exception is now only in `skills/route/routes.json`, `launch_doors.pi.subagent`.
+- Proposal 3 stays open with a new home: the ACP note would go in `launch_doors.pi` of `routes.json`.
+- Proposal 4 stays open with a new home: the padme inventory is in `launch_doors.pi.headless.note` and still repeated in `decorrelation.md`.
+- Proposal 5 is unchanged.
